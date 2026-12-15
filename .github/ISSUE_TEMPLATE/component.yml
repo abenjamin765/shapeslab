@@ -1,0 +1,12 @@
+name: A component you need
+description: Something you had to build yourself because the kit doesn't have it.
+body:
+  - type: textarea
+    id: job
+    attributes:
+      label: What you were building, and what was missing
+      description: The real screen or task matters more than the component's name.
+    validations: { required: true }
+  - type: textarea
+    id: workaround
+    attributes: { label: What you did instead, description: "Your own code, another library, or nothing yet." }

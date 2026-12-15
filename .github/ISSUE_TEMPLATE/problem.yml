@@ -1,0 +1,23 @@
+name: Something is wrong
+description: A component looks wrong, behaves wrongly, or can't be used with a keyboard or a screen reader.
+body:
+  - type: input
+    id: component
+    attributes: { label: Component, placeholder: "Dialog, Slider, the whole page…" }
+    validations: { required: true }
+  - type: dropdown
+    id: language
+    attributes: { label: Language, options: [Lucent, Tactile, Both] }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: Steps to see it. A screenshot or a short recording helps most.
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Browser, system and assistive technology, placeholder: "Safari 26 on macOS, VoiceOver" }
+  - type: input
+    id: version
+    attributes: { label: Shapes UI version, placeholder: "1.0.0" }
