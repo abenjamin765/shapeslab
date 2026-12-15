@@ -1,0 +1,8 @@
+// shapeslab.dev: Shapes UI on Cloudflare Workers static assets. Deploy: npx wrangler@4 deploy
+// The earlier site is the "shapeslab" Worker at lab.shapeslab.dev; _redirects sends its old paths there.
+{
+  "name": "shapes-ui",
+  "compatibility_date": "2026-12-15",
+  "assets": { "directory": "." },
+  "routes": [{ "pattern": "shapeslab.dev", "custom_domain": true }, { "pattern": "www.shapeslab.dev", "custom_domain": true }]
+}

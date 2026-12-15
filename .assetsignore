@@ -1,0 +1,17 @@
+.git
+.gitignore
+.assetsignore
+.claude-plugin
+.wrangler
+node_modules
+wrangler.jsonc
+package.json
+package-lock.json
+scripts
+bin
+shots
+trials
+reviews
+launch
+fcd5726
+STRATEGY.md
