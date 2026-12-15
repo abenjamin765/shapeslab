@@ -246,7 +246,7 @@ Use one stylesheet (\`collections/${c}.css\`, which includes \`shapes.css\`) and
 ## Start
 
 1. \`npx shapeslab ${c}\` copies the kit into \`./shapes/\`.
-2. In the page's \`<head>\`: \`<link rel="stylesheet" href="./shapes/collections/${c}.css">\`; on \`<body>\`: \`class="sh-page"\`.
+2. In the page's \`<head>\`: \`<link rel="stylesheet" href="./shapes/collections/${c}.css">\`; on \`<body>\`: \`class="sh-page"\`; the content goes in \`<main class="sh-main">\`, the column with the page margins.
 3. Components are modules: \`import { createButton } from "./shapes/components/button/button.js";\` (each README has its markup).
 4. Serve the folder (\`npx serve\`); module scripts do not run from \`file://\`.
 
@@ -303,7 +303,7 @@ await writeFile(new URL("llms.txt", root), `# Shapes UI
 ## Start
 
 1. \`npx shapeslab lucent\` (or \`tactile\`) copies the kit into \`./shapes/\`.
-2. In the page's \`<head>\`: \`<link rel="stylesheet" href="./shapes/collections/lucent.css">\`; on \`<body>\`: \`class="sh-page"\`.
+2. In the page's \`<head>\`: \`<link rel="stylesheet" href="./shapes/collections/lucent.css">\`; on \`<body>\`: \`class="sh-page"\`; the content goes in \`<main class="sh-main">\`, the column with the page margins.
 3. Components are modules: \`import { createButton } from "./shapes/components/button/button.js";\` (each README has its markup).
 4. Serve the folder (\`npx serve\`); module scripts do not run from \`file://\`.
 
