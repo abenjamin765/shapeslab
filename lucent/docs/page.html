@@ -410,15 +410,14 @@ html[data-motion=&quot;reduce&quot;]:has(&gt; .sh-page) { scroll-behavior: auto;
     <summary><span><code>components/<wbr>page/<wbr>lucent.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
     <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Page · Lucent skin. White type on a dark ground lit by four soft lights; the content carries the
    colour and the glass floats above it. Ground colours are tokens (collections/lucent/tokens.css). */
-.sh-page {
-  color: var(--on-ground); font: 400 17px/1.5 var(--lucent-font);
+.sh-page { color: var(--on-ground); font: 400 17px/1.5 var(--lucent-font); background: var(--lucent-ground); }
+.sh-page::before {
+  content: &quot;&quot;; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(60rem 40rem at 12% -5%, var(--lucent-aurora-1) 0%, transparent 60%),
     radial-gradient(50rem 45rem at 95% 10%, var(--lucent-aurora-2) 0%, transparent 62%),
     radial-gradient(60rem 50rem at 60% 70%, var(--lucent-aurora-3) 0%, transparent 60%),
-    radial-gradient(40rem 40rem at 0% 90%, var(--lucent-aurora-4) 0%, transparent 60%),
-    var(--lucent-ground);
-  background-attachment: fixed;
+    radial-gradient(40rem 40rem at 0% 90%, var(--lucent-aurora-4) 0%, transparent 60%);
 }
 
 /* ── Type ───────────────────────────────────────────────────────────────────────────────────────── */

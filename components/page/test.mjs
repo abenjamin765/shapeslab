@@ -2,8 +2,8 @@
 // opens only the menu, an <img> picture reaches the lightbox, hidden tiles stay hidden, the tile shows the keyboard
 // focus, the grid is one column at 375px, and smooth scrolling stops under reduced motion.
 export default async function test({ page, collection, assert, wait }) {
-  const ground = await page.evaluate(() => { const s = getComputedStyle(document.body); return { image: s.backgroundImage, color: s.backgroundColor }; });
-  if (collection === "lucent") assert.match(ground.image, /radial-gradient/, "Lucent: the aurora is on the body");
+  const ground = await page.evaluate(() => { const s = getComputedStyle(document.body), l = getComputedStyle(document.body, "::before"); return { image: s.backgroundImage + l.backgroundImage, color: s.backgroundColor }; });
+  if (collection === "lucent") assert.match(ground.image, /radial-gradient/, "Lucent: the aurora is on the body's fixed layer");
   else assert.equal(ground.color, "rgb(36, 51, 230)", "Tactile: the field is on the body");
 
   const clear = await page.evaluate(() => document.querySelector(".sh-hero").getBoundingClientRect().top - document.querySelector(".sh-island").getBoundingClientRect().bottom);

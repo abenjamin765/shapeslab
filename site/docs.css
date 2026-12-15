@@ -54,7 +54,8 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 @media (max-width: 40rem) { .code pre { padding: 3.25rem 1.25rem 1.125rem; } }
 
 /* ══ Lucent: white on the dark ground, glass where it floats ═════════════════════════════════════════ */
-[data-collection="lucent"] body.docs-page { background: radial-gradient(70rem 28rem at 50% -8rem, rgb(42 60 255 / .45), transparent 70%), radial-gradient(40rem 20rem at 0% -4rem, rgb(255 122 61 / .35), transparent 70%), #0a0a12; background-attachment: scroll; }
+[data-collection="lucent"] body.docs-page { background: radial-gradient(70rem 28rem at 50% -8rem, rgb(42 60 255 / .45), transparent 70%), radial-gradient(40rem 20rem at 0% -4rem, rgb(255 122 61 / .35), transparent 70%), #0a0a12; }
+[data-collection="lucent"] body.docs-page::before { content: none; }
 [data-collection="lucent"] .docs-nav-head { color: rgb(255 255 255 / .55); }
 [data-collection="lucent"] :is(.docs-nav, .docs-toc) a { color: rgb(255 255 255 / .72); transition: background-color .2s, color .2s; }
 [data-collection="lucent"] :is(.docs-nav, .docs-toc) a:hover { color: #fff; background: rgb(255 255 255 / .08); }
