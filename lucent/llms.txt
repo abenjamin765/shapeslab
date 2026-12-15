@@ -4,6 +4,13 @@
 
 Use one stylesheet (`collections/lucent.css`, which includes `shapes.css`) and import each component's `create…` function from `components/<name>/<name>.js`. Every motion honours `prefers-reduced-motion` and `html[data-motion="reduce"]`. Read a component's README before using it: it has the exact markup, the API, the keys and the tokens.
 
+## Start
+
+1. `npx shapeslab lucent` copies the kit into `./shapes/`.
+2. In the page's `<head>`: `<link rel="stylesheet" href="./shapes/collections/lucent.css">`; on `<body>`: `class="sh-page"`.
+3. Components are modules: `import { createButton } from "./shapes/components/button/button.js";` (each README has its markup).
+4. Serve the folder (`npx serve`); module scripts do not run from `file://`.
+
 ## Guides
 
 - [Getting started](docs/getting-started.md)

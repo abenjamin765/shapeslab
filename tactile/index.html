@@ -509,7 +509,9 @@
       <p>Choose exactly one option from a short list. Each option is a whole row, so there is room for a lead (a person's initials, an icon), a name and a quieter line under it, and the whole row is the target. The chosen row is lit (Lucent) or pressed into the paper (Tactile), so the choice reads from across the screen.</p>
 <p>It is native radios, so it needs no script: the arrow keys, the form's value and <code>required</code> are the browser's.</p>
 <p>Use something else when:</p>
-<ul><li><strong>Two to five short labels that switch a view</strong>: the Filter (segmented).</li><li><strong>More than about seven options, or options that are only words</strong>: the Select.</li><li><strong>Any number of options at once</strong>: Checkboxes.</li><li><strong>An action rather than a value</strong>: a Menu.</li></ul>
+<ul><li><strong>Two to five short labels that switch a view</strong>: the Filter (segmented).</li><li><strong>More than about seven options</strong>: the Select.</li></ul>
+<p>Plain one-word options are fine here: a row needs only its text and its input, <code>&lt;label class=&quot;sh-radio-option&quot;&gt;&lt;span class=&quot;sh-radio-text&quot;&gt;Saturday&lt;/span&gt;&lt;input class=&quot;sh-radio&quot; type=&quot;radio&quot; name=&quot;day&quot; value=&quot;sat&quot;&gt;&lt;/label&gt;</code>. For two or three choices that go into a form (Saturday or Sunday), a Radio group beats a Select, which hides them behind a press.</p>
+<ul><li><strong>Any number of options at once</strong>: Checkboxes.</li><li><strong>An action rather than a value</strong>: a Menu.</li></ul>
       <dl class="sh-facts"><div><dt>Group</dt><dd>Forms</dd></div><div><dt>Spring</dt><dd>k440 c26 m1 · 471 ms · 8.4% overshoot</dd></div><div><dt>Status</dt><dd>Preview</dd></div></dl>
       <p><a class="docs-link" href="docs/radio.html">Read the Radio group docs</a></p>
     </template>

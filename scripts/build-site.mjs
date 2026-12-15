@@ -243,6 +243,13 @@ const llms = c => { const C = COLLECTIONS[c]; return `# Shapes UI · ${C.name}
 
 Use one stylesheet (\`collections/${c}.css\`, which includes \`shapes.css\`) and import each component's \`create…\` function from \`components/<name>/<name>.js\`. Every motion honours \`prefers-reduced-motion\` and \`html[data-motion="reduce"]\`. Read a component's README before using it: it has the exact markup, the API, the keys and the tokens.
 
+## Start
+
+1. \`npx shapeslab ${c}\` copies the kit into \`./shapes/\`.
+2. In the page's \`<head>\`: \`<link rel="stylesheet" href="./shapes/collections/${c}.css">\`; on \`<body>\`: \`class="sh-page"\`.
+3. Components are modules: \`import { createButton } from "./shapes/components/button/button.js";\` (each README has its markup).
+4. Serve the folder (\`npx serve\`); module scripts do not run from \`file://\`.
+
 ## Guides
 
 ${GUIDES.map(g => `- [${g === "getting-started" ? "Getting started" : g[0].toUpperCase() + g.slice(1)}](docs/${g}.md)`).join("\n")}
@@ -292,5 +299,14 @@ await writeFile(new URL("llms.txt", root), `# Shapes UI
 
 - [Lucent](lucent/llms.txt): ${COLLECTIONS.lucent.line} Glass controls above rich content.
 - [Tactile](tactile/llms.txt): ${COLLECTIONS.tactile.line} Bevelled paper on a colour field.
+
+## Start
+
+1. \`npx shapeslab lucent\` (or \`tactile\`) copies the kit into \`./shapes/\`.
+2. In the page's \`<head>\`: \`<link rel="stylesheet" href="./shapes/collections/lucent.css">\`; on \`<body>\`: \`class="sh-page"\`.
+3. Components are modules: \`import { createButton } from "./shapes/components/button/button.js";\` (each README has its markup).
+4. Serve the folder (\`npx serve\`); module scripts do not run from \`file://\`.
+
+Each language's llms.txt lists its guides and every component's README.
 `);
 console.log(`built ${components.length} components × ${Object.keys(COLLECTIONS).length} collections`);

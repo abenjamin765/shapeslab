@@ -13,7 +13,9 @@ It is native radios, so it needs no script: the arrow keys, the form's value and
 Use something else when:
 
 - **Two to five short labels that switch a view**: the Filter (segmented).
-- **More than about seven options, or options that are only words**: the Select.
+- **More than about seven options**: the Select.
+
+Plain one-word options are fine here: a row needs only its text and its input, `<label class="sh-radio-option"><span class="sh-radio-text">Saturday</span><input class="sh-radio" type="radio" name="day" value="sat"></label>`. For two or three choices that go into a form (Saturday or Sunday), a Radio group beats a Select, which hides them behind a press.
 - **Any number of options at once**: Checkboxes.
 - **An action rather than a value**: a Menu.
 

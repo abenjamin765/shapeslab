@@ -210,6 +210,7 @@ The parts, from the outside in:
   - `.sh-checks` is a `<ul>` of short lines, each with a check mark.
   - `.sh-actions` holds its buttons and sits at the foot of the card, so the buttons of cards in a row line up.
   - Use `.sh-tile` for work that has a picture and opens; use `.sh-card` for words.
+  - A form sits on an `.sh-card` too (`<form class="sh-card">`): the Field's contrast is measured on that surface.
 - `.sh-muted` goes on any text element (`<p class="sh-muted">`) for quieter text, measured to pass on the ground.
 - `.sh-foot` is the `<footer>`, placed after `</main>` so it is the page's footer landmark: it takes the same width and gutter as `.sh-main`, its children sit at the two ends of one row, and stack on a phone.
 - `.sh-facts` is a `<dl>` of short label and value pairs, each pair in a `<div>` (`<div><dt>Year</dt><dd>2024</dd></div>`).
