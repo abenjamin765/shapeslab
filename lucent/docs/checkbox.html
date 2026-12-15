@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" data-collection="lucent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkbox · Lucent · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/lucent.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../lucent/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/lucent.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Lucent">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Lucent</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab lucent</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html" aria-current="page">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Forms</p>
+      <h1 class="sh-display">Checkbox</h1>
+      <p class="sh-lede">A native checkbox whose mark draws itself, with a mixed state for &quot;some of these&quot;.</p>
+      <p class="docs-md"><a href="../../components/checkbox/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/checkbox/demo.html?collection=lucent" title="Checkbox demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/checkbox/demo.html?collection=lucent" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>A native checkbox whose mark draws itself, with a mixed state for &quot;some of these&quot;. Use it for choices that are applied together later (a checklist, filters in a form, &quot;remember me&quot;), and for a parent that selects a group.</p>
+<p>Don't use it for a setting that takes effect at once (use a switch), or for choosing one option from several (use radio buttons or a segmented control).</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;label&gt;&lt;input class=&quot;sh-checkbox&quot; type=&quot;checkbox&quot;&gt; Medication chart signed&lt;/label&gt;</code></pre></div>
+<ul><li><code>.sh-checkbox</code> is an <code>&lt;input type=&quot;checkbox&quot;&gt;</code>. Its <code>::before</code> is the fill and its <code>::after</code> is the mark: a tick, or a dash when it is indeterminate.</li><li>Wrap it in its <code>&lt;label&gt;</code> (or point a label at it with <code>for</code>) so the whole row toggles it.</li><li><code>checked</code>, <code>disabled</code> and the <code>indeterminate</code> property are native. State is <code>:checked</code> and <code>:indeterminate</code>, nothing else.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<p>There is no script. It toggles, submits, validates (<code>required</code>) and sends <code>input</code> and <code>change</code> like any checkbox. Only the mixed state needs a line of script, as it does everywhere, because HTML has no attribute for it:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>parent.indeterminate = some &amp;&amp; !every;   // shows the dash; screen readers say &quot;mixed&quot;</code></pre></div>
+<ul><li>The demo shows a &quot;select all&quot; parent kept in step with its items in about ten lines. That logic belongs to the page, not the component.</li><li>The size is set by <code>--size</code> on <code>.sh-checkbox</code> (22px in Lucent, 24px in Tactile). Let the label carry the hit area.</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Idea</td><td>the box fills with light, and the mark draws itself in the light</td><td>a blue tile pops into a little well in the paper, and the tick is drawn on it</td></tr><tr><td>Press</td><td>box scales to 0.92</td><td>well gives to 0.86, then springs back on the bounce</td></tr><tr><td>Fill</td><td>white light condenses out of a 4px blur, scale 0.6 → 1, on the spring</td><td>tile pops from scale 0.45 → 1 on the bounce</td></tr><tr><td>Mark</td><td>draws left to right in 280ms after 90ms</td><td>draws left to right in 240ms after 110ms</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td></tr><tr><td>Unchecking</td><td>fill and mark leave in 160ms, ease-in</td><td>fill and mark leave in 140ms, ease-in</td></tr></tbody></table></div>
+<p>Both strokes of the tick (and the dash) run left to right, so revealing the mark from the left draws it the way a hand would.</p>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>It is a native checkbox: Space toggles it, it is in the tab order, its label names it, and an indeterminate box is announced as &quot;mixed&quot;.</li><li>Group related boxes in a <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code>.</li><li>Checked and mixed differ by their mark's shape (tick or dash), not only by colour.</li><li>Contrast, measured with Shapes Color Lab: - Lucent: the box's rim, rgb(255 255 255 / .62), against the glass at least 4.41:1; the lit box (#fff) against the glass at least 6.78:1; the mark #111 on #fff 18.88:1; white label text on thick glass at least 5.80:1. Glass values sampled on the rendered backdrop over the brightest parts of art a1, a4 and a6. - Tactile: the well's edge (#8c8c87) on paper 3.07:1 and on its white inside 3.38:1; the blue tile (#2433e6) on paper 7.08:1; the white tick on blue 7.80:1.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, nothing scales or blurs and the mark is not wiped in. Fill and mark fade in place over 120ms, already drawn.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--size</code> (on <code>.sh-checkbox</code>)</td><td>the box</td></tr><tr><td><code>--tick</code>, <code>--dash</code> (on <code>.sh-checkbox</code>)</td><td>the marks, as SVG data URLs used as masks</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>Lucent: the glass of the box</td></tr><tr><td><code>--field</code></td><td>Tactile: the tile</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs <code>appearance: none</code> with pseudo-elements on a checkbox, CSS masks, <code>clip-path</code> transitions and <code>linear()</code> easing, which current Chrome, Edge, Safari and Firefox all have. Checked with the Chromium, WebKit and Firefox engines in Playwright.</p>
+<h2 id="source">Source</h2>
+<p>CSS only: linking <code>lucent.css</code> brings it in. It depends only on the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>checkbox/<wbr>checkbox.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Checkbox · structure. No look and no motion personality: those come from the collection skin
+   (checkbox/lucent.css or checkbox/tactile.css) and the collection tokens.
+   The checkbox is the native input, drawn with its two pseudo-elements: ::before is the fill, ::after the
+   mark (a tick, or a dash when indeterminate). The mark is revealed left to right, the way both strokes run,
+   so it draws itself. It needs no script; only `indeterminate` has to be set from script, as everywhere. */
+/* ── Checkbox ───────────────────────────────────────────────────────────────────────────────────── */
+.sh-checkbox {
+  --size: 1.375rem;
+  appearance: none; -webkit-appearance: none; margin: 0; flex: none; font: inherit;
+  position: relative; display: inline-block; vertical-align: middle;
+  width: var(--size); height: var(--size); border-radius: 7px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sh-checkbox::before, .sh-checkbox::after { content: &quot;&quot;; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.sh-checkbox::before { opacity: 0; }
+.sh-checkbox::after {
+  mask: var(--tick) center / 100% no-repeat; -webkit-mask: var(--tick) center / 100% no-repeat;
+  opacity: 0; clip-path: inset(0 calc(100% * var(--sh-move)) 0 0);
+}
+.sh-checkbox:indeterminate::after { mask-image: var(--dash); -webkit-mask-image: var(--dash); }
+.sh-checkbox:is(:checked, :indeterminate)::before { opacity: 1; }
+.sh-checkbox:is(:checked, :indeterminate)::after { opacity: 1; clip-path: inset(0); }
+.sh-checkbox:disabled { cursor: default; opacity: var(--sh-disabled); }
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>checkbox/<wbr>lucent.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Checkbox · Lucent skin. */
+/* ── Checkbox: a glass box that fills with light; the mark draws itself in the light ──────────────── */
+.sh-checkbox {
+  --tick: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 11.5l3.4 3.4L16.2 8'/%3E%3C/svg%3E&quot;);
+  --dash: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6.5 11h9'/%3E%3C/svg%3E&quot;);
+  background: var(--lucent-thick);
+  backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .62);
+  transition: box-shadow .2s, scale .2s;
+}
+.sh-checkbox:hover:not(:disabled) { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .85); }
+.sh-checkbox:active:not(:disabled) { scale: calc(1 - .08 * var(--sh-move)); }
+/* the light condenses out of a blur, from a little smaller than the box */
+.sh-checkbox::before {
+  background: #fff; box-shadow: 0 0 10px rgb(255 255 255 / .35);
+  scale: calc(1 - .4 * var(--sh-move)); filter: blur(calc(4px * var(--sh-move)));
+  transition: opacity var(--exit), scale var(--exit), filter var(--exit);
+}
+.sh-checkbox:is(:checked, :indeterminate)::before {
+  scale: 1; filter: blur(0);
+  transition: opacity 160ms ease-out, filter 220ms ease-out,
+    scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+}
+/* the mark: dark on the light, drawn after the light has begun to gather */
+.sh-checkbox::after {
+  background: #111;
+  transition: opacity var(--exit), clip-path 0s var(--exit);
+}
+.sh-checkbox:is(:checked, :indeterminate)::after {
+  transition: opacity 80ms linear 90ms, clip-path calc(280ms * var(--sh-move)) cubic-bezier(.4, .1, .3, 1) 90ms;
+}
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

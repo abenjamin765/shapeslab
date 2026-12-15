@@ -1,0 +1,10 @@
+/* Shapes · Select · structure. A native <select> inside a Field (.sh-field), so it takes the Field's label, hint,
+   message and timing. The picker is the platform's own: no custom listbox. This draws the closed control as
+   the Field's well with a chevron at the end. */
+/* ── Select ─────────────────────────────────────────────────────────────────────────────────────── */
+.sh-field select {
+  box-sizing: border-box; display: block; width: 100%; height: 2.75rem; margin: .5rem 0 0; padding: 0 2.75rem 0 .875rem; border: 0;
+  font: inherit; color: inherit; text-overflow: ellipsis; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+  background-repeat: no-repeat; background-position: right .875rem center; background-size: 1rem;
+}

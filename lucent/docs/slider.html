@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" data-collection="lucent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider · Lucent · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/lucent.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../lucent/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/lucent.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Lucent">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Lucent</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab lucent</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html" aria-current="page">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Forms</p>
+      <h1 class="sh-display">Slider</h1>
+      <p class="sh-lede">Chooses a value from a continuous range where the feel matters more than the number: volume, a scrubber, brightness. A native range input.</p>
+      <p class="docs-md"><a href="../../components/slider/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/slider/demo.html?collection=lucent" title="Slider demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/slider/demo.html?collection=lucent" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>Chooses a value from a continuous range where the feel of the value matters more than its exact number: a volume, a scrubber, a brightness, a price ceiling. It is the platform's <code>&lt;input type=&quot;range&quot;&gt;</code>, so the keys, the form value, <code>step</code>, <code>list</code> and the screen-reader output are the platform's. <code>createSlider()</code> adds the lit fill, the glide of the thumb on the spring and the words a screen reader says.</p>
+<p>Don't use it:</p>
+<ul><li>when the exact number matters (a quantity, a year): use a number input;</li><li>when there are fewer than about six separate choices: use the Radio group or the Filter;</li><li>for a reading nobody can change (how far a task has got): use Progress, or a <code>&lt;meter&gt;</code>;</li><li>for a range with two thumbs (a minimum and a maximum). That is not here yet.</li></ul>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;label for=&quot;volume&quot;&gt;Volume&lt;/label&gt;
+&lt;input class=&quot;sh-slider&quot; id=&quot;volume&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;5&quot; value=&quot;60&quot;&gt;
+
+&lt;!-- with icons at the ends: decorative, so the label above still names the slider --&gt;
+&lt;div class=&quot;sh-slider-row&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M2.5 6.2h2L8 3.5v9l-3.5-2.7h-2z&quot;/&gt;&lt;/svg&gt;
+  &lt;input class=&quot;sh-slider&quot; id=&quot;volume&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;5&quot; value=&quot;60&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M2.5 6.2h2L8 3.5v9l-3.5-2.7h-2z&quot;/&gt;&lt;path d=&quot;M10.5 6a3 3 0 010 4M12.5 4.2a5.5 5.5 0 010 7.6&quot;/&gt;&lt;/svg&gt;
+&lt;/div&gt;
+
+&lt;!-- with marks: a datalist, named by list --&gt;
+&lt;label for=&quot;bright&quot;&gt;Brightness&lt;/label&gt;
+&lt;input class=&quot;sh-slider&quot; id=&quot;bright&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; step=&quot;5&quot; value=&quot;50&quot; list=&quot;marks&quot;&gt;
+&lt;datalist id=&quot;marks&quot;&gt;&lt;option value=&quot;0&quot;&gt;&lt;/option&gt;&lt;option value=&quot;25&quot;&gt;&lt;/option&gt;&lt;option value=&quot;50&quot;&gt;&lt;/option&gt;&lt;option value=&quot;75&quot;&gt;&lt;/option&gt;&lt;option value=&quot;100&quot;&gt;&lt;/option&gt;&lt;/datalist&gt;
+
+&lt;!-- a value that follows a clock: it never glides --&gt;
+&lt;input class=&quot;sh-slider&quot; id=&quot;scrub&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;184&quot; value=&quot;80&quot; aria-labelledby=&quot;song&quot; data-continuous&gt;</code></pre></div>
+<ul><li><code>.sh-slider</code> is the input itself. It fills its container's width; set the width where you place it. In a Setting row it takes 11rem at the end of the row.</li><li>A visible <code>&lt;label for&gt;</code> (or <code>aria-labelledby</code>) names it. The <code>.sh-slider-row</code> icons are <code>aria-hidden</code>; they are meaning for the eye (quiet, loud), not names. The icons are in <code>docs/icons.md</code>.</li><li><code>min</code>, <code>max</code>, <code>step</code>, <code>value</code> and <code>disabled</code> are the native attributes.</li><li><code>list</code> names a <code>&lt;datalist&gt;</code>; its options are drawn as marks under the track. A mark is only drawn for an option inside the range.</li><li><code>data-continuous</code> turns the glide off, for a value that follows a clock (the position of a song). The fill follows the value at once.</li><li>In a Field (label above, hint under it) the slider sits as the field's own child and the Field draws nothing round it: its well is for text inputs. A slider can only be judged through <code>setCustomValidity()</code> (see <code>components/field/README.md</code>).</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createSlider } from &quot;./shapes/components/slider/slider.js&quot;;
+
+const volume = createSlider(document.querySelector(&quot;#volume&quot;), {
+  format: (value, max) =&gt; `${value} percent`,   // optional: becomes aria-valuetext
+});
+volume.set(30);     // value, fill and aria-valuetext; the thumb glides there; clamped to min and max by the platform
+volume.value();     // 30
+volume.destroy();   // back to the native slider</code></pre></div>
+<ul><li>The value changes live on <code>input</code> and <code>change</code> fires on release, as native. Listen to them on the element.</li><li>The keys are native: the arrows step by <code>step</code>, Page Up and Page Down take a larger step, Home and End go to the ends.</li><li><code>format(value, max)</code> is called each time the value changes, and its text becomes <code>aria-valuetext</code>. Without it a screen reader says the number. Use it when the number alone is not what people want to hear (&quot;1 minute 20 seconds of 3 minutes 4 seconds&quot;).</li><li>The fill is <code>--sh-slider-value</code>, a number from 0 to 1, set on the element. <code>createSlider()</code> keeps it in step on every <code>input</code> and on <code>set()</code>. Setting <code>input.value</code> yourself changes the value but not the fill: use <code>set()</code>. A form <code>reset</code> puts the fill back by itself.</li><li>A jump glides the thumb on the spring: a key, a click on the track and <code>set()</code>. A drag follows the pointer exactly, with no lag and no spring, because the thumb is under the finger. A press that moves more than 3px is a drag.</li><li><code>data-held</code> is set on the element while it is pressed (it is what the skins draw the held thumb from, since <code>:active</code> does not hold on every touch screen). <code>data-detent</code> is set while the value sits on one of the marks. <code>data-empty</code> is set when <code>min</code> and <code>max</code> are the same, which draws it empty and unavailable.</li><li>Created twice on one element, the last one wins; after <code>destroy()</code> the element is the native slider and <code>set()</code> does nothing.</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Idea</td><td>a lit track, light coming through; a white bead</td><td>a groove pressed into the paper; a paper key on a ledge</td></tr><tr><td>Fill</td><td>white, up to the thumb's centre, over a glass track</td><td>the field's blue, up to the thumb's centre, over a groove</td></tr><tr><td>Jump (key, click on the track, <code>set()</code>)</td><td>the thumb and the fill glide to the new value on the spring</td><td>the same, on the bounce; the key stays on the track at both ends</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td></tr><tr><td>Drag</td><td>follows the pointer exactly</td><td>follows the pointer exactly</td></tr><tr><td>Held</td><td>the bead swells to 1.4× and turns to a clear lens with a white rim; the fill runs on under the whole lens, so the lens shows the lit track and not the fill's end</td><td>the key drops onto its ledge: it goes 4% narrower and 10% lower, and its ledge shortens from 3px to 1px</td></tr><tr><td>On a mark</td><td>none</td><td>each time the value lands on a mark the key clicks down onto its ledge and comes straight back up (about a quarter of the spring's length; a cross-fade under reduced motion); at rest on a mark it looks like any other</td></tr><tr><td>Hover</td><td>a halo of light round the bead</td><td>none (Tactile is pressed, not hovered)</td></tr></tbody></table></div>
+<p>The glide is a registered number (<code>--sh-slider-lag</code>, how far behind its value the thumb still is) played with the Web Animations API over <code>--morph-ms</code> on <code>--morph-ease</code>, so the numbers come from the collection. The native thumb stays the real one: it is where the pointer, the keys and the screen reader find it.</p>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>Native <code>slider</code> semantics from <code>&lt;input type=&quot;range&quot;&gt;</code>: the value, the range, the step, and the orientation. It is in the Tab order.</li><li>A visible name is required (label, or <code>aria-labelledby</code>). <code>aria-valuetext</code> through <code>format</code> whenever the number alone is not meaningful.</li><li>Target size: the input is at least 24px tall (44px on a touch screen) and as wide as its container, and pressing anywhere on it takes the thumb there and starts a drag. So the target is larger than the 20px (Lucent) or 24px (Tactile) thumb you see.</li><li>Focus ring on the thumb: 2px white in Lucent, 2.5px <code>#111</code> in Tactile, 3px outside the thumb in Lucent and 5px outside the key in Tactile (5px at the top and sides, and 2px clear below the 3px ledge, so the ring does not sit on it).</li><li>Disabled is the one look: the whole slider dims to <code>--sh-disabled</code> and does not answer.</li><li>Contrast (non-text, 3:1 needed), sampled from 2× shots of the demo (the volume slider at 60%) and checked with Shapes Color Lab (<code>measure --usage non-text</code>): - Lucent, on thick glass over the demo art / over the brightest art (a6): the white fill against the glass track 7.88:1 / 3.44:1; the white thumb against the glass beside it 17.06:1 / 5.74:1, and against the empty track 7.95:1 / 3.46:1. Held, the lens is white at 80% with a white 1.5px rim, over the lit track: on the demo art the lens against the glass round it is 11.28:1 and against the empty track 5.10:1 (the same under reduced motion); on the brightest art (a6) the lens was not re-measured after it was made brighter, so the rim carries it there as before. The focus ring against the glass round it 17.80:1 / 5.93:1. The marks (white at 80%) against the glass 11.19:1 / 4.36:1. - Tactile, on paper: the fill <code>--field</code> <code>#2433e6</code> against the paper 7.08:1 and against the groove (<code>#dcdcd5</code>) 5.66:1; the key's edge <code>#8c8c87</code> against the paper 3.07:1 (the same edge as the Checkbox's); the focus ring <code>#111</code> against the paper 17.14:1; the marks <code>#6e6e73</code> against the paper 4.60:1. The empty groove against the paper is 1.25:1: it shows where the range goes, and the fill and the key carry the value. If you change <code>--field</code>, keep it at 3:1 against the paper and the groove.</li><li>Forced colours: the track is outlined in <code>CanvasText</code> on <code>Canvas</code>, the fill is <code>Highlight</code>, the thumb and the marks are <code>CanvasText</code>, and disabled is <code>GrayText</code> at full strength.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, nothing glides and nothing swells. A jump moves the thumb and the fill straight to the new value; a press shows by colour only (Lucent's bead turns to the clear lens at its own size; Tactile's key keeps its size and its ledge shortens). A drag is unchanged.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--sh-slider-track</code>, <code>--sh-slider-fill</code> (on <code>.sh-slider</code>)</td><td>the colours of the track and the fill</td></tr><tr><td><code>--sh-slider-thumb</code>, <code>--sh-slider-track-h</code> (on <code>.sh-slider</code>)</td><td>the thumb's size (20px, or 24px in Tactile) and the track's thickness (6px, or 8px)</td></tr><tr><td><code>--sh-slider-tick</code>, <code>--sh-slider-ring</code></td><td>the marks' colour and the focus ring</td></tr><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>how the thumb glides</td></tr><tr><td><code>--field</code></td><td>Tactile: the fill's colour</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs <code>&lt;input type=&quot;range&quot;&gt;</code> with <code>appearance: none</code> and its pseudo-elements (<code>::-webkit-slider-thumb</code>, <code>::-moz-range-thumb</code>), registered custom properties (<code>@property</code>) so the glide can be animated, <code>clamp()</code>, <code>translate</code> and <code>:dir()</code>, which current Chrome, Edge, Safari and Firefox all have. Without <code>@property</code> the thumb and the fill follow the value without gliding. Without script the slider is still a native range input in the skin's colours, and Firefox fills its own track. Checked with the Chromium, WebKit and Firefox engines in Playwright.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>lucent.css</code> and import from <code>components/slider/slider.js</code>. Each depends only on <code>components/motion.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>slider/<wbr>slider.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Slider. A native &lt;input type=&quot;range&quot;&gt; already is a slider: the keys, the form value, `step`, `list` and
+   the screen-reader output. createSlider() adds what the platform can't: the lit fill (--sh-slider-value, a fraction
+   from 0 to 1), a glide on the collection's spring when the value jumps (the keys, a click on the track, set()),
+   the held state, the ticks of a &lt;datalist&gt;, aria-valuetext from a format function, and data-detent while the value sits on a tick.
+   Dragging never glides: the thumb is under the finger. data-continuous turns the glide off for a value that follows
+   the clock. The glide is a registered number (--sh-slider-lag: how far behind its value the thumb still is) played
+   with the Web Animations API, so the native thumb stays the real one. */
+import { instance, ms, token, reduced } from &quot;../motion.js&quot;;
+
+export function createSlider(el, { format } = {}) {
+  const { on, signal, destroy } = instance(el, createSlider);
+  const num = (v, d) =&gt; (Number.isFinite(parseFloat(v)) ? parseFloat(v) : d);
+  const lo = () =&gt; num(el.min, 0), hi = () =&gt; num(el.max, 100);
+  const fraction = () =&gt; (hi() &gt; lo() ? (Math.min(Math.max(+el.value, lo()), hi()) - lo()) / (hi() - lo()) : 0);   // min = max draws empty
+  const thumb = () =&gt; parseFloat(getComputedStyle(el).getPropertyValue(&quot;--sh-slider-thumb&quot;)) || 0;
+  const ticks = () =&gt; [...(el.list?.options ?? [])].map(o =&gt; num(o.value, NaN)).filter(v =&gt; v &gt;= lo() &amp;&amp; v &lt;= hi());
+  let shown = fraction(), glide = null, down = null, moved = false;
+
+  function paint({ glides = false } = {}) {
+    // where the thumb is drawn now, mid-glide too (its target plus the lag still to run), against where it must be
+    const lag = glide ? parseFloat(getComputedStyle(el).getPropertyValue(&quot;--sh-slider-lag&quot;)) || 0 : 0;
+    const f = fraction(), behind = shown + lag - f;
+    glide?.cancel();
+    el.style.setProperty(&quot;--sh-slider-value&quot;, f);
+    el.toggleAttribute(&quot;data-empty&quot;, hi() &lt;= lo());
+    el.toggleAttribute(&quot;data-detent&quot;, ticks().includes(+el.value));
+    if (format) el.setAttribute(&quot;aria-valuetext&quot;, String(format(+el.value, hi())));
+    if (glides &amp;&amp; behind &amp;&amp; !reduced() &amp;&amp; !el.hasAttribute(&quot;data-continuous&quot;)) {
+      el.style.setProperty(&quot;--sh-slider-span&quot;, `${el.clientWidth - thumb()}px`);   // the lag in pixels is the lag times the thumb's travel
+      glide = el.animate([{ &quot;--sh-slider-lag&quot;: behind }, { &quot;--sh-slider-lag&quot;: 0 }], { duration: ms(&quot;--morph-ms&quot;), easing: token(&quot;--morph-ease&quot;) });
+    }
+    shown = f;
+  }
+  // the ticks are drawn as marks under the track, positioned as the thumb's centre would be
+  function drawTicks() {
+    const at = ticks().map(v =&gt; (hi() &gt; lo() ? (v - lo()) / (hi() - lo()) : 0));
+    el.toggleAttribute(&quot;data-ticks&quot;, at.length &gt; 0);
+    if (!at.length) { for (const n of [&quot;images&quot;, &quot;pos&quot;]) el.style.removeProperty(`--sh-slider-tick-${n}`); return; }
+    el.style.setProperty(&quot;--sh-slider-tick-images&quot;, at.map(() =&gt; &quot;linear-gradient(var(--sh-slider-tick) 0 0)&quot;).join(&quot;,&quot;));
+    el.style.setProperty(&quot;--sh-slider-tick-pos&quot;, at.map(f =&gt; `calc(var(--sh-slider-thumb) / 2 - 1px + ${f} * (100% - var(--sh-slider-thumb) + 2px)) 100%`).join(&quot;,&quot;));
+  }
+
+  // a press that then moves is a drag and follows the finger exactly; a click on the track (no move) glides
+  on(el, &quot;pointerdown&quot;, e =&gt; { down = [e.clientX, e.clientY]; moved = false; el.dataset.held = &quot;&quot;; });
+  on(el, &quot;pointermove&quot;, e =&gt; { if (down &amp;&amp; Math.hypot(e.clientX - down[0], e.clientY - down[1]) &gt; 3) moved = true; });
+  for (const type of [&quot;pointerup&quot;, &quot;pointercancel&quot;]) on(window, type, () =&gt; { down = null; el.removeAttribute(&quot;data-held&quot;); });
+  on(el, &quot;input&quot;, () =&gt; paint({ glides: !(down &amp;&amp; moved) }));
+  if (el.form) on(el.form, &quot;reset&quot;, () =&gt; setTimeout(() =&gt; { if (!signal.aborted) paint(); }));   // the form puts the value back after the event
+
+  el.dataset.enhanced = &quot;&quot;;
+  paint(); drawTicks();
+  signal.addEventListener(&quot;abort&quot;, () =&gt; {
+    glide?.cancel();
+    el.removeAttribute(&quot;data-enhanced&quot;); el.removeAttribute(&quot;data-held&quot;); el.removeAttribute(&quot;data-detent&quot;); el.removeAttribute(&quot;data-empty&quot;); el.removeAttribute(&quot;data-ticks&quot;);
+    for (const p of [&quot;value&quot;, &quot;span&quot;, &quot;tick-images&quot;, &quot;tick-pos&quot;]) el.style.removeProperty(`--sh-slider-${p}`);
+    if (format) el.removeAttribute(&quot;aria-valuetext&quot;);   // ours: a stale &quot;60 percent&quot; must not outlive us
+  });
+
+  return {
+    set(v) { if (signal.aborted) return; el.value = v; paint({ glides: true }); },
+    value: () =&gt; +el.value,
+    destroy,
+  };
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>slider/<wbr>slider.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Slider · structure. A native &lt;input type=&quot;range&quot;&gt; drawn by its own pseudo-elements, so the keys, the form
+   value, `step`, `list` and the screen-reader output stay the platform's. No look and no motion personality here:
+   those come from the collection skin (slider/lucent.css or slider/tactile.css), which sets the thumb's size and the
+   colours. createSlider() keeps --sh-slider-value (the fraction 0 to 1) in step and glides the thumb with
+   --sh-slider-lag (how far behind the value it still is). The fill is the track's own background, ending at the
+   thumb's centre; the thumb travels from half its width to the track's width less half. */
+@property --sh-slider-value { syntax: &quot;&lt;number&gt;&quot;; inherits: true; initial-value: 0; }
+@property --sh-slider-lag { syntax: &quot;&lt;number&gt;&quot;; inherits: true; initial-value: 0; }
+/* how far the fill runs on past the thumb's centre: 0 at rest; a skin whose held thumb is see-through sets it to the thumb's radius so the fill has no end to show */
+@property --sh-slider-reach { syntax: &quot;&lt;length&gt;&quot;; inherits: true; initial-value: 0px; }
+
+.sh-slider {
+  --sh-slider-thumb: 20px; --sh-slider-track-h: 6px; --sh-slider-dir: 1;
+  /* where the thumb is drawn: the value plus what is left of the glide, kept on the track (a spring may overshoot) */
+  --sh-slider-pos: clamp(0, calc(var(--sh-slider-value) + var(--sh-slider-lag)), 1);
+  --sh-slider-fill-end: calc(var(--sh-slider-thumb) / 2 + var(--sh-slider-reach) + var(--sh-slider-pos) * (100% - var(--sh-slider-thumb)));
+  -webkit-appearance: none; appearance: none; box-sizing: border-box; display: block; inline-size: 100%;
+  block-size: max(1.5rem, var(--sh-slider-thumb)); margin: 0; padding: 0; border: 0; background: none;
+  cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; vertical-align: middle;
+}
+.sh-slider:dir(rtl) { --sh-slider-dir: -1; }
+@media (pointer: coarse) { .sh-slider { block-size: 2.75rem; } }   /* the whole row is the target: pressing it anywhere takes the thumb there */
+
+/* the room for the ticks, under the track */
+.sh-slider[data-ticks] { block-size: calc(max(1.5rem, var(--sh-slider-thumb)) + 8px); padding-block-end: 8px;
+  background-image: var(--sh-slider-tick-images); background-position: var(--sh-slider-tick-pos); background-size: 2px 5px; background-repeat: no-repeat; }
+@media (pointer: coarse) { .sh-slider[data-ticks] { block-size: calc(2.75rem + 8px); } }
+.sh-slider::-webkit-slider-runnable-track {
+  box-sizing: border-box; block-size: var(--sh-slider-track-h); border-radius: 999px;
+  background: linear-gradient(var(--sh-slider-fill), var(--sh-slider-fill)) left top / var(--sh-slider-fill-end) 100% no-repeat, var(--sh-slider-track);
+}
+.sh-slider::-moz-range-track {
+  box-sizing: border-box; block-size: var(--sh-slider-track-h); border-radius: 999px;
+  background: linear-gradient(var(--sh-slider-fill), var(--sh-slider-fill)) left top / var(--sh-slider-fill-end) 100% no-repeat, var(--sh-slider-track);
+}
+.sh-slider:dir(rtl)::-webkit-slider-runnable-track {
+  background: linear-gradient(var(--sh-slider-fill), var(--sh-slider-fill)) right top / var(--sh-slider-fill-end) 100% no-repeat, var(--sh-slider-track);
+}
+.sh-slider:dir(rtl)::-moz-range-track {
+  background: linear-gradient(var(--sh-slider-fill), var(--sh-slider-fill)) right top / var(--sh-slider-fill-end) 100% no-repeat, var(--sh-slider-track);
+}
+/* without script (no data-enhanced) Firefox still fills its own track */
+.sh-slider:not([data-enhanced])::-moz-range-progress { block-size: var(--sh-slider-track-h); border-radius: 999px; background: var(--sh-slider-fill); }
+.sh-slider::-webkit-slider-thumb {
+  box-sizing: border-box; inline-size: var(--sh-slider-thumb); block-size: var(--sh-slider-thumb); border: 0; border-radius: 50%;
+  /* behind its value by --sh-slider-lag of the track, and on its way */
+  translate: calc(clamp(0 - var(--sh-slider-value), var(--sh-slider-lag), 1 - var(--sh-slider-value)) * var(--sh-slider-span, 0px) * var(--sh-slider-dir)) 0;
+}
+.sh-slider::-moz-range-thumb {
+  box-sizing: border-box; inline-size: var(--sh-slider-thumb); block-size: var(--sh-slider-thumb); border: 0; border-radius: 50%;
+  /* behind its value by --sh-slider-lag of the track, and on its way */
+  translate: calc(clamp(0 - var(--sh-slider-value), var(--sh-slider-lag), 1 - var(--sh-slider-value)) * var(--sh-slider-span, 0px) * var(--sh-slider-dir)) 0;
+}
+.sh-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; margin-block-start: calc((var(--sh-slider-track-h) - var(--sh-slider-thumb)) / 2); }
+
+.sh-slider:focus-visible { outline: none; }
+.sh-slider:focus-visible::-webkit-slider-thumb { outline: var(--sh-slider-ring); outline-offset: 3px; }
+.sh-slider:focus-visible::-moz-range-thumb { outline: var(--sh-slider-ring); outline-offset: 3px; }
+
+/* disabled is the one look; a range with nothing to choose (min = max) looks the same and has no travel to offer */
+.sh-slider:is(:disabled, [data-empty]) { cursor: default; opacity: var(--sh-disabled); }
+.sh-slider[data-empty] { pointer-events: none; }
+
+/* inside a Setting row the slider sits at the end and needs a width of its own */
+.sh-setting &gt; .sh-slider { inline-size: min(11rem, 100%); }
+/* leading and trailing icons: decorative, so the row is a flex line and the slider takes what is left */
+.sh-slider-row { display: flex; align-items: center; gap: .625rem; }
+.sh-slider-row &gt; .sh-slider { flex: 1; min-inline-size: 0; }
+.sh-slider-row &gt; svg { flex: none; inline-size: 1rem; block-size: 1rem; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>slider/<wbr>lucent.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Slider · Lucent skin. A lit track: the part up to the value is light coming through, the rest is glass.
+   The thumb is a white bead; held, it swells into a clear lens, as the Switch's does. */
+.sh-slider {
+  --sh-slider-thumb: 20px; --sh-slider-track-h: 6px;
+  --sh-slider-track: rgb(255 255 255 / .24); --sh-slider-fill: #fff; --sh-slider-tick: rgb(255 255 255 / .8);
+  --sh-slider-ring: 2px solid var(--focus);
+  --sh-slider-lift: 0 1px 2px rgb(0 0 0 / .18), 0 2px 8px rgb(0 0 0 / .3), 0 0 0 .5px rgb(0 0 0 / .08);
+}
+.sh-slider { transition: --sh-slider-reach max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease); }
+.sh-slider::-webkit-slider-runnable-track { box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .22), inset 0 1px 2px rgb(0 0 0 / .18); }
+.sh-slider::-moz-range-track { box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .22), inset 0 1px 2px rgb(0 0 0 / .18); }
+.sh-slider::-webkit-slider-thumb {
+  background: #fff; box-shadow: var(--sh-slider-lift);
+  transition: scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease), background-color 180ms, box-shadow 180ms;
+}
+.sh-slider::-moz-range-thumb {
+  background: #fff; box-shadow: var(--sh-slider-lift);
+  transition: scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease), background-color 180ms, box-shadow 180ms;
+}
+/* pressed: the bead swells into a lens you can see the track through (under reduced motion it does not swell, only brightens) */
+.sh-slider:is(:active, [data-held]):not(:disabled)::-webkit-slider-thumb {
+  scale: calc(1 + .4 * var(--sh-move)); background: rgb(255 255 255 / .8); box-shadow: inset 0 0 0 1.5px #fff, 0 2px 10px rgb(0 0 0 / .3);
+}
+.sh-slider:is(:active, [data-held]):not(:disabled)::-moz-range-thumb {
+  scale: calc(1 + .4 * var(--sh-move)); background: rgb(255 255 255 / .8); box-shadow: inset 0 0 0 1.5px #fff, 0 2px 10px rgb(0 0 0 / .3);
+}
+/* the fill runs on under the whole lens, so the lens shows the lit track and not the end of it */
+.sh-slider:is(:active, [data-held]):not(:disabled) { --sh-slider-reach: calc(var(--sh-slider-thumb) * (.5 + .2 * var(--sh-move))); }
+/* a halo of light on hover */
+.sh-slider:hover:not(:active, [data-held], :disabled)::-webkit-slider-thumb { box-shadow: var(--sh-slider-lift), 0 0 0 4px rgb(255 255 255 / .22); }
+.sh-slider:hover:not(:active, [data-held], :disabled)::-moz-range-thumb { box-shadow: var(--sh-slider-lift), 0 0 0 4px rgb(255 255 255 / .22); }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

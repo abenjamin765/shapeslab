@@ -1,0 +1,130 @@
+/* Shapes foundation · include once, before any Shapes transition.
+   Every transition reads these properties and nothing else from your page: change a value here and every
+   transition follows. MIT licence. The motion tokens are derived from the Shapes Kit.
+
+   The reduced-motion contract, in one sentence: under reduced motion the end state and the information are
+   kept and the travel is dropped. Every transition writes its distances as calc(<distance> * var(--sh-move)),
+   so it still arrives exactly where it was going; it just does not travel there. */
+:root {
+  /* ── time ─────────────────────────────────────────────────────────────────────────────────────────── */
+  --sh-fast: 140ms;   /* a state change in place: a press, a check, a tab indicator */
+  --sh-base: 220ms;   /* something arrives: a dialog, a menu, a toast */
+  --sh-exit: 160ms;   /* the same thing leaving: nobody waits to watch something go */
+  --sh-slow: 360ms;   /* a change of place: a view, a list reflow */
+
+  /* ── curves ───────────────────────────────────────────────────────────────────────────────────────── */
+  --sh-ease-out: cubic-bezier(.22, .61, .36, 1);   /* arrive and settle */
+  --sh-ease-in: cubic-bezier(.55, 0, .8, .3);       /* leave, accelerating away */
+  --sh-ease-in-out: cubic-bezier(.65, 0, .35, 1);   /* travel from one place to another */
+  /* Springs, integrated by the Shapes motion instrument and written as linear(). Use each with its own
+     duration, because the duration is the settle time. */
+  --sh-spring: linear(0 0%, 0.033 3.4%, 0.112 6.9%, 0.214 10.3%, 0.325 13.8%, 0.435 17.2%, 0.537 20.7%, 0.628 24.1%, 0.707 27.6%, 0.774 31%, 0.829 34.5%, 0.873 37.9%, 0.908 41.4%, 0.936 44.8%, 0.956 48.3%, 0.972 51.7%, 0.983 55.2%, 0.991 58.6%, 0.997 62.1%, 1 65.5%, 1.003 69%, 1.004 72.4%, 1.004 75.9%, 1.004 79.3%, 1.004 82.8%, 1.004 86.2%, 1.003 89.7%, 1.003 93.1%, 1.002 96.6%, 1 100%);
+  --sh-spring-dur: 464ms;   /* stiffness 300, damping 30, mass 1: 0.4% overshoot, settles at 464ms */
+  --sh-bounce: linear(0 0%, 0.029 3.3%, 0.103 6.7%, 0.202 10%, 0.313 13.3%, 0.427 16.7%, 0.536 20%, 0.636 23.3%, 0.723 26.7%, 0.799 30%, 0.861 33.3%, 0.911 36.7%, 0.95 40%, 0.979 43.3%, 1 46.7%, 1.015 50%, 1.024 53.3%, 1.028 56.7%, 1.03 60%, 1.03 63.3%, 1.028 66.7%, 1.025 70%, 1.022 73.3%, 1.018 76.7%, 1.015 80%, 1.012 83.3%, 1.009 86.7%, 1.007 90%, 1.005 93.3%, 1.003 96.7%, 1 100%);
+  --sh-bounce-dur: 480ms;   /* stiffness 260, damping 24, mass 1: 3% overshoot, settles at 480ms */
+
+  /* ── the reduced-motion hook ──────────────────────────────────────────────────────────────────────── */
+  --sh-move: 1;       /* travel multiplier: 1 normally, 0 under reduced motion */
+  --sh-fade: 120ms;   /* how long a change takes once it cannot move: a cross-fade, never a jump-cut */
+
+  /* ── surface: neutral defaults, meant to be overridden with your own ──────────────────────────────── */
+  color-scheme: light dark;
+  --sh-canvas: light-dark(#f3f4f6, #16181b);
+  --sh-surface: light-dark(#ffffff, #1c1e22);
+  --sh-surface-2: light-dark(#f6f7f8, #24272c);
+  --sh-hover: light-dark(#eef0f2, #2b2e34);
+  --sh-text: light-dark(#14171b, #f1f2f4);
+  --sh-text-2: light-dark(#59616c, #a3a9b2);
+  --sh-line: light-dark(#e2e4e8, #30333a);
+  --sh-ink: light-dark(#14171b, #f1f2f4);            /* the primary action */
+  --sh-on-ink: light-dark(#ffffff, #14171b);
+  --sh-danger: light-dark(#c0261d, #ff7a6e);
+  --sh-focus: light-dark(#2156d9, #8ab0ff);
+  --sh-scrim: rgb(12 14 18 / .42);
+  --sh-shadow: 0 0 0 .5px rgb(12 14 18 / .12), 0 8px 28px -6px rgb(12 14 18 / .22);
+  --sh-radius: 10px;
+  --sh-radius-lg: 14px;
+  --sh-hit: 2.25rem;  /* smallest target; 2.75rem on touch */
+  --sh-disabled: .45; /* how far a disabled control dims, whichever control it is */
+}
+@media (pointer: coarse) { :root { --sh-hit: 2.75rem; } }
+@media (prefers-reduced-motion: reduce) { :root { --sh-move: 0; } }
+/* An explicit choice on the page beats the system setting, in both directions. */
+:root[data-motion="reduce"] { --sh-move: 0; }
+:root[data-motion="full"] { --sh-move: 1; }
+
+/* Shapes components bring their own reset, so they look right on a page that has none. It keys on the sh- prefix
+   alone (any element whose class starts with sh-, and what is inside it). :where() keeps the specificity at zero:
+   every component and skin rule, and every rule of yours, still wins. */
+:where([class^="sh-"], [class*=" sh-"]), :where([class^="sh-"], [class*=" sh-"]) :where(*, ::before, ::after) { box-sizing: border-box; }
+:where([class^="sh-"], [class*=" sh-"]) :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote) { margin: 0; }
+:where([class^="sh-"], [class*=" sh-"]) :where(ul, ol) { padding: 0; list-style: none; }
+:where(button):where([class^="sh-"], [class*=" sh-"], [class^="sh-"] *, [class*=" sh-"] *) { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+:where(a):where([class^="sh-"] *, [class*=" sh-"] *) { color: inherit; text-decoration: none; }
+/* hidden always hides, even where your own CSS gives the element a display (a grid card, a flex row) */
+:where([class^="sh-"], [class*=" sh-"]) :where([hidden]), :where([class^="sh-"], [class*=" sh-"])[hidden] { display: none !important; }
+/* visible only to screen readers: status lines and labels for icon-only controls */
+.sh-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── Forced colours (Windows high contrast) ─────────────────────────────────────────────────────────
+   The system removes fills and shadows, which is all a surface, a selection and a custom checkbox are made of
+   here. So: surfaces and buttons get an edge, a selection is the system highlight, the focused menu item gets
+   a ring, and the checkbox and switch are redrawn in system colours. !important because this is the user's
+   setting and has to beat every skin, whatever its weight. */
+@media (forced-colors: active) {
+  :is(.sh-island, .sh-menu, .sh-lightbox, .sh-toast, .sh-segmented, .sh-accordion details, .sh-dialog, .sh-tooltip, .sh-tabs, .sh-drawer, .sh-card, .sh-surface, .sh-tile) { border: 1px solid CanvasText !important; }
+  :is(.sh-button, .sh-menu-button, .sh-island-close, .sh-drawer-close, .sh-lightbox-close, .sh-island-menu, .sh-toast-action) { border: 1px solid ButtonText !important; }
+  :is(.sh-field, .sh-setting) select { -webkit-appearance: auto !important; appearance: auto !important; background-image: none !important; }   /* the system draws its own arrow */
+  :is(.sh-accordion, .sh-segmented) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }   /* thick glass is a brightness(.85) of the page: grey behind system text */
+  .sh-list-row { border: 1px solid CanvasText !important; }
+  .sh-list-row[aria-current]:not([aria-current="false"]) { outline: 3px solid Highlight !important; outline-offset: -3px; }
+  .sh-field :is(input:not(:where([type="checkbox"], [type="radio"], [type="range"])), textarea, select), .sh-dialog :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])) { border: 1px solid FieldText !important; }
+  :is(.sh-segmented-thumb, .sh-tabs-thumb) { forced-color-adjust: none; background: Highlight !important; box-shadow: none !important; }
+  :is(.sh-segmented [aria-checked="true"], .sh-tabs [aria-selected="true"]) { forced-color-adjust: none; color: HighlightText !important; }
+  .sh-menu [role="menuitem"]:focus { outline: 2px solid Highlight !important; outline-offset: -2px; }
+  .sh-field-message > *::before { forced-color-adjust: none; background: CanvasText !important; }   /* the alert glyph is a mask over a fill */
+  :is(.sh-checkbox, .sh-switch) { forced-color-adjust: none; background: Canvas !important; border: 1.5px solid CanvasText !important; box-shadow: none !important; }
+  :is(.sh-checkbox, .sh-switch):checked, .sh-checkbox:indeterminate { background: Highlight !important; border-color: Highlight !important; }
+  .sh-checkbox::before, .sh-switch::after { display: none !important; }
+  .sh-checkbox::after { background: HighlightText !important; }
+  .sh-switch::before { top: calc(var(--gap) - 1.5px); left: calc(var(--gap) - 1.5px); background: CanvasText !important; box-shadow: none !important; }
+  .sh-switch:checked::before { background: HighlightText !important; }
+  :is(.sh-checkbox, .sh-switch):disabled { border-color: GrayText !important; }
+  /* the radio is the system's own again; the chosen row, whose fill is lost, gets an edge of the highlight colour (it sits on the row's fill layer, so the focus ring is still the outline) */
+  .sh-radio { -webkit-appearance: auto !important; appearance: auto !important; background: none !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .sh-radio::before { display: none !important; }
+  .sh-radio-option:has(.sh-radio:checked)::before { background: none !important; box-shadow: none !important; border: 3px solid Highlight; }
+  .sh-radio-option:has(.sh-radio:disabled:checked)::before { border-color: GrayText; opacity: 1 !important; }
+  /* disabled is the system's grey at full strength: dimmed as well, it would be too faint to read */
+  :is(.sh-button, .sh-segmented [role="radio"], .sh-tabs [role="tab"], .sh-menu [role="menuitem"], .sh-accordion summary):is(:disabled, [aria-disabled="true"]:not([data-state])),
+  .sh-list-main:is(:disabled, [aria-disabled="true"]) > *,
+  .sh-radio-option:has(.sh-radio:disabled), .sh-radio-option:has(.sh-radio:disabled) :is(.sh-radio-hint, .sh-radio-trail),
+  :is(.sh-field:not(fieldset):has(:is(input, textarea, select):disabled), fieldset.sh-field:disabled), :is(.sh-field:not(fieldset):has(:is(input, textarea, select):disabled), fieldset.sh-field:disabled) :is(label, legend, .sh-field-hint, input, textarea, select) { color: GrayText !important; border-color: GrayText !important; opacity: 1 !important; }
+  fieldset.sh-field:not(:disabled) label:not(.sh-radio-option):has(> input:disabled) { color: GrayText !important; opacity: 1 !important; }   /* one disabled option in a group */
+  /* disabled and selected: the selection is an outline, so that grey words are not put on the highlight */
+  :is(.sh-segmented, .sh-tabs):has(:is([aria-checked="true"], [aria-selected="true"]):is(:disabled, [aria-disabled="true"])) :is(.sh-segmented-thumb, .sh-tabs-thumb) { background: Canvas !important; border: 2px solid GrayText; opacity: 1 !important; }
+  .sh-badge:not([data-dot]) { border: 1px solid CanvasText !important; }
+  .sh-badge[data-tone="accent"]:not([data-dot]) { forced-color-adjust: none; color: HighlightText !important; background: Highlight !important; border-color: Highlight !important; box-shadow: none !important; }
+  .sh-badge[data-dot] { forced-color-adjust: none; background: CanvasText !important; box-shadow: none !important; }
+  .sh-badge[data-dot][data-tone="accent"] { background: Highlight !important; }
+  .sh-badge[data-dot][data-done] { background: transparent !important; box-shadow: inset 0 0 0 2px CanvasText !important; }
+  .sh-tag::before, .sh-tag-key { forced-color-adjust: none; background: Canvas !important; border: 1px solid CanvasText; box-shadow: none !important; }   /* the tone is lost; the key stays a square with an edge */
+  /* an avatar: an edge round the disc and the initials in the system text colour (the photo, if any, stays) */
+  .sh-avatar { border: 1px solid CanvasText !important; background: Canvas !important; color: CanvasText !important; }
+  .sh-avatar::after { display: none; }
+  .sh-setting + .sh-setting::before { forced-color-adjust: none; background: GrayText !important; }
+  /* a progress bar: an edge round the track, the fill (and the sweep or stripe, drawn from the same colour) in the system highlight */
+  .sh-progress { forced-color-adjust: none; outline: 1px solid CanvasText; background-color: Canvas !important; box-shadow: none !important; --sh-progress-fill: Highlight !important; }
+  /* a slider: an edge round the track, the fill in the system highlight, the thumb in the text colour (disabled: all GrayText, at full strength) */
+  .sh-slider { forced-color-adjust: none; --sh-slider-track: Canvas !important; --sh-slider-fill: Highlight !important; --sh-slider-tick: CanvasText !important; --sh-slider-ring: 2px solid CanvasText !important; }
+  .sh-slider::-webkit-slider-runnable-track { outline: 1px solid CanvasText; box-shadow: none !important; }
+  .sh-slider::-moz-range-track { outline: 1px solid CanvasText; box-shadow: none !important; }
+  .sh-slider::-webkit-slider-thumb { background: CanvasText !important; box-shadow: none !important; }
+  .sh-slider::-moz-range-thumb { background: CanvasText !important; box-shadow: none !important; }
+  .sh-slider:is(:disabled, [data-empty]) { opacity: 1 !important; --sh-slider-fill: GrayText !important; --sh-slider-tick: GrayText !important; }
+  .sh-slider:is(:disabled, [data-empty])::-webkit-slider-runnable-track { outline-color: GrayText; }
+  .sh-slider:is(:disabled, [data-empty])::-moz-range-track { outline-color: GrayText; }
+  .sh-slider:is(:disabled, [data-empty])::-webkit-slider-thumb { background: GrayText !important; }
+  .sh-slider:is(:disabled, [data-empty])::-moz-range-thumb { background: GrayText !important; }
+  :is(a, button).sh-setting:hover { outline: 1px solid Highlight; outline-offset: -1px; }
+}

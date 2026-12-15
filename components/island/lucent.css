@@ -1,0 +1,39 @@
+/* Shapes · Island · Lucent skin. */
+/* ── Island ─────────────────────────────────────────────────────────────────────────────────────── */
+.sh-island { font-size: 15px; font-weight: 500; }
+.sh-island-bar a { color: var(--ink-quiet); transition: background-color .2s, color .2s; }
+.sh-island-bar a:hover { background: rgb(255 255 255 / .12); color: var(--ink); }
+.sh-island-bar .sh-island-brand { color: var(--ink); font-weight: 600; }
+.sh-island-brand .sh-island-mark { width: 1.375rem; height: 1.375rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #ffd29a 30%, #ff6a3d 70%); box-shadow: 0 0 0 .5px rgb(255 255 255 / .5); }
+.sh-island .sh-island-action { background: #fff; color: #111; font-weight: 600; transition: scale .2s, background-color .2s; }
+.sh-island .sh-island-action:hover { background: rgb(255 255 255 / .88); }
+.sh-island-menu { color: var(--ink); background: rgb(255 255 255 / .12); transition: background-color .2s, scale .2s; }
+.sh-island-menu:hover { background: rgb(255 255 255 / .2); }
+:is(.sh-island-action, .sh-island-copy, .sh-island-close, .sh-island-links a, .sh-island-menu):active { scale: .96; }
+.sh-island-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -.02em; }
+.sh-island-close { background: rgb(255 255 255 / .12); color: var(--ink); transition: background-color .2s, scale .2s; }
+.sh-island-close:hover { background: rgb(255 255 255 / .2); }
+
+.sh-island-email { border-radius: 18px; background: rgb(0 0 0 / .18); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .14); }
+.sh-island-address { font-weight: 600; }
+.sh-island-copy { border-radius: 999px; background: #fff; color: #111; font-weight: 600; transition: scale .2s; }
+.sh-island-copy[data-done] { background: #c8ffd9; }
+.sh-island-links a { border-radius: 999px; background: rgb(255 255 255 / .1); color: var(--ink); font-size: 14px; transition: scale .2s, background-color .2s; }
+.sh-island-links a:hover { background: rgb(255 255 255 / .18); }
+
+/* The island is thin glass while it floats over the dark top of the page, and thickens as content scrolls
+   under it, so its text stays readable over bright art (thin: 2.0:1 worst over the tiles; thick: 5.1:1,
+   measured on the rendered backdrop). Thick wherever scroll timelines are missing, and while it is open. */
+.sh-island { background: var(--lucent-thick); backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter); }
+@supports (animation-timeline: scroll()) {
+  .sh-island:not(:has(.sh-island-panel:not([hidden]))) {
+    animation: lucent-thicken linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 96px;
+  }
+}
+@keyframes lucent-thicken {
+  from { background: var(--lucent-thin); backdrop-filter: var(--lucent-thin-filter); -webkit-backdrop-filter: var(--lucent-thin-filter); }
+  to { background: var(--lucent-thick); backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter); }
+}
+.sh-island-note { color: var(--ink-quiet); }

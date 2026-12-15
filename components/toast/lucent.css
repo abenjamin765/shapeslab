@@ -1,0 +1,17 @@
+/* Shapes · Toast · Lucent skin. */
+/* ── Toast: a dark glass pill that condenses into view near the bottom ──────────────────────────── */
+.sh-toast { border-radius: 999px; font-size: 15px; font-weight: 600;
+  opacity: 0; translate: 0 calc(12px * var(--sh-move)); scale: calc(1 - .08 * var(--sh-move)); filter: blur(calc(6px * var(--sh-move)));
+  transition: opacity var(--exit), scale var(--exit), filter var(--exit), translate var(--exit); }
+.sh-toast:popover-open:not([data-closing]) {
+  opacity: 1; translate: 0 0; scale: 1; filter: blur(0);
+  transition: opacity 200ms ease-out, filter 260ms ease-out, translate calc(var(--morph-ms) * 1ms) var(--morph-ease), scale calc(var(--morph-ms) * 1ms) var(--morph-ease);
+  @starting-style { opacity: 0; translate: 0 calc(12px * var(--sh-move)); scale: calc(1 - .08 * var(--sh-move)); filter: blur(calc(6px * var(--sh-move))); }
+}
+.sh-toast svg { color: #9dffc0; }
+
+/* the action: a white pill, the one bright thing on the glass (#111 on #fff 18.9:1) */
+.sh-toast-action { background: #fff; color: #111; font-weight: 600; transition: background-color .2s, scale .2s; }
+.sh-toast-action:hover { background: rgb(255 255 255 / .86); }
+.sh-toast-action:active { scale: calc(1 - .05 * var(--sh-move)); }
+.sh-toast:has(> .sh-toast-action) { height: 3rem; }

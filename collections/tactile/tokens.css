@@ -1,0 +1,36 @@
+/* Shapes · Tactile.
+   Opinion: interface as a physical thing. Bevelled, weighted, resting on a colour field with a hard shadow.
+   It is pressed rather than hovered, and it lands with a confident bounce (k440 c26 m1, 8.4%, 471 ms).
+   What arrives pops in; what leaves drops away quickly. */
+/* Where the system has no rounded system face, Nunito (SIL Open Font License, fonts/OFL-nunito.txt) keeps the collection's voice.
+   Latin only; a browser fetches it only when the faces before it in the stack are missing. */
+@font-face { font-family: Nunito; font-style: normal; font-weight: 200 1000; font-display: swap; src: url("fonts/nunito-latin.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+:root {
+  --spring-k: 440; --spring-c: 26; --spring-m: 1;
+  --morph-ms: 471;
+  --morph-ease: linear(0 0%, 0.029 2.6%, 0.103 5.1%, 0.206 7.7%, 0.325 10.3%, 0.449 12.8%, 0.57 15.4%, 0.681 17.9%, 0.78 20.5%, 0.865 23.1%, 0.934 25.6%, 0.988 28.2%, 1.028 30.8%, 1.056 33.3%, 1.073 35.9%, 1.082 38.5%, 1.084 41%, 1.08 43.6%, 1.074 46.2%, 1.065 48.7%, 1.054 51.3%, 1.044 53.8%, 1.034 56.4%, 1.025 59%, 1.017 61.5%, 1.01 64.1%, 1.005 66.7%, 1 69.2%, 0.997 71.8%, 0.995 74.4%, 0.994 76.9%, 0.993 79.5%, 0.993 82.1%, 0.993 84.6%, 0.994 87.2%, 0.995 89.7%, 0.996 92.3%, 0.996 94.9%, 0.997 97.4%, 1 100%);
+  --pop-ms: var(--morph-ms); --pop-ease: var(--morph-ease);
+  --reveal: pop;
+  --exit: 140ms cubic-bezier(.4, 0, 1, 1);
+  --island-r: 30px; --bar-h: 60px; --bar-inset: 8px; --bar-pad-start: 1rem; --bar-pad-end: 8px; --panel-pad: 1.375rem;
+  --tactile-font: ui-rounded, "SF Pro Rounded", Nunito, -apple-system, system-ui, sans-serif;
+  --paper: #f4f4f1; --field: #2433e6; --deep: #121a7a; --press: #da3541; --press-deep: #961b24;   /* #da3541: white text 4.60:1 (Shapes Color Lab fix from #ff5a5f) */
+  --bevel: inset 0 2px 0 #fff, inset 0 -3px 0 rgb(0 0 0 / .07);
+  --focus: #111;          /* the ring on paper: 17:1 */
+  --focus-field: var(--sun);   /* the ring on the field: #ffd23f on #2433e6 is 5.4:1. Change --field and this must still pass 3:1 */
+  --sun: #ffd23f;   /* the accent on the field: the <em> in a display heading */
+  /* the same four names in every language, for your own text: on a surface, and straight on the ground */
+  --ink: #111; --ink-quiet: #55555a; --on-ground: var(--paper); --on-ground-quiet: rgb(244 244 241 / .84);
+  --sh-disabled: .6;   /* paper is light: at Lucent's .45 a disabled label fell to 2.98:1; .6 keeps it readable while plainly off */
+}
+
+/* ── the material: paper with a bevel, resting on a hard shadow ─────────────────────────────────── */
+:is(.sh-island, .sh-menu, .sh-lightbox, .sh-toast, .sh-segmented, .sh-accordion details, .sh-dialog, .sh-tooltip, .sh-tabs, .sh-drawer, .sh-card, .sh-surface) {
+  background: var(--paper); color: #111; font-family: var(--tactile-font);
+  box-shadow: var(--bevel), 0 6px 0 var(--deep), 0 22px 44px rgb(0 0 30 / .3);
+}
+:focus-visible { outline: 2.5px solid var(--focus-field); outline-offset: 2px; }
+/* A ring drawn inside a paper surface sits on paper, so it is ink. :where() keeps this as weak as the rule above. */
+:where(.sh-island, .sh-menu, .sh-lightbox, .sh-toast, .sh-segmented, .sh-accordion details, .sh-dialog, .sh-tooltip, .sh-tabs, .sh-drawer, .sh-card, .sh-surface, .sh-tile) :focus-visible { outline-color: var(--focus); }
+/* .sh-surface: the material on an element of your own. */
+.sh-surface { border-radius: var(--island-r); }

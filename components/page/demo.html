@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  /* demo.css centres every demo on its stage; a page is a page */
+  body { display: block; padding: 0; }
+</style>
+</head>
+<body class="sh-page">
+
+<nav class="sh-island" aria-label="Site">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="#"><span class="sh-island-mark" aria-hidden="true"></span>Ines Vale</a>
+    <a href="#work">Work</a>
+    <a href="#faq">Questions</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="contact">Contact</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="contact" aria-labelledby="contact-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="contact-title">Say hello</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Booking commissions for the spring.</p>
+    <div class="sh-island-email">
+      <span class="sh-island-address">ines@example.com</span>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links in a Drawer, opened by .sh-island-menu on a phone -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="#faq">Questions <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+
+<main class="sh-main">
+  <header class="sh-hero">
+    <p class="sh-kicker">Photographer · Lisbon</p>
+    <h1 class="sh-display">People at work, and the light <em>after</em>.</h1>
+    <p class="sh-lede">Portraits for magazines and small cultural institutions, and landscapes at the edges of the day.</p>
+    <p class="sh-actions"><a class="sh-button" href="#work">See the work</a><a class="sh-button" data-variant="secondary" href="#faq">Questions</a></p>
+  </header>
+
+  <section class="sh-section" id="work" aria-labelledby="work-title">
+    <div class="sh-section-head">
+      <h2 class="sh-title" id="work-title">Selected work</h2>
+      <div class="sh-segmented" role="radiogroup" aria-label="Show">
+        <span class="sh-segmented-thumb" aria-hidden="true"></span>
+        <button type="button" role="radio" aria-checked="true" data-value="all">All</button>
+        <button type="button" role="radio" aria-checked="false" data-value="portrait">Portrait</button>
+        <button type="button" role="radio" aria-checked="false" data-value="landscape">Landscape</button>
+      </div>
+    </div>
+    <div class="sh-grid" style="--sh-columns: 3">
+      <article class="sh-tile" data-tags="portrait">
+        <div class="sh-art sh-art-1"></div>
+        <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Salt Season</button></h3>
+        <p class="sh-tile-text">Portrait · Faro, 2024</p>
+        <template class="sh-tile-case"><p>The salt pans at the end of summer, and the people who still rake them by hand.</p></template>
+      </article>
+      <article class="sh-tile" data-tags="portrait">
+        <div class="sh-art sh-art-2"></div>
+        <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Ana, Late Light</button></h3>
+        <p class="sh-tile-text">Portrait · Lisbon, 2023</p>
+        <template class="sh-tile-case"><p>A tailor in Alfama, photographed over one week in the last hour of her day.</p></template>
+      </article>
+      <article class="sh-tile" data-tags="landscape">
+        <img class="sh-art" alt="Hills in layers under a low sun" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232b1a4a'/%3E%3Cstop offset='.55' stop-color='%23e8765a'/%3E%3Cstop offset='1' stop-color='%23ffd29a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23s)'/%3E%3Ccircle cx='560' cy='330' r='60' fill='%23fff2d6'/%3E%3Cpath d='M0 420C160 360 300 400 420 370S700 330 800 360V600H0Z' fill='%237a2f55'/%3E%3Cpath d='M0 480C200 440 360 500 520 460S720 430 800 450V600H0Z' fill='%233a1640'/%3E%3Cpath d='M0 540C220 520 420 560 800 520V600H0Z' fill='%231a0b26'/%3E%3C/svg%3E">
+        <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Dry Country</button></h3>
+        <p class="sh-tile-text">Landscape · Alentejo, 2022</p>
+        <template class="sh-tile-case"><p>Three summers of drought on the plain, from first light to the hour the heat lifts.</p></template>
+      </article>
+      <article class="sh-tile" data-tags="landscape">
+        <div class="sh-art sh-art-4"></div>
+        <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Basalt Coast</button></h3>
+        <p class="sh-tile-text">Landscape · Azores, 2024</p>
+      </article>
+      <article class="sh-tile" data-tags="landscape">
+        <div class="sh-art sh-art-5"></div>
+        <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Fog Over the Douro</button></h3>
+        <p class="sh-tile-text">Landscape · Douro Valley, 2023</p>
+      </article>
+      <article class="sh-tile" data-tags="portrait">
+        <div class="sh-art sh-art-6"></div>
+        <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">The Net Menders</button></h3>
+        <p class="sh-tile-text">Portrait · Nazaré, 2022</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sh-section" id="plans" aria-labelledby="plans-title">
+    <div class="sh-section-head">
+      <h2 class="sh-title" id="plans-title">Plans</h2>
+      <div class="sh-segmented" id="billing" role="radiogroup" aria-label="Billing">
+        <span class="sh-segmented-thumb" aria-hidden="true"></span>
+        <button type="button" role="radio" aria-checked="true" data-value="monthly">Monthly</button>
+        <button type="button" role="radio" aria-checked="false" data-value="yearly">Yearly</button>
+      </div>
+    </div>
+    <div class="sh-grid">
+      <article class="sh-card">
+        <h3 class="sh-card-title">Solo</h3>
+        <p>For one photographer and their archive.</p>
+        <p class="sh-price"><span data-monthly="€8" data-yearly="€80">€8</span> <small data-monthly="a month" data-yearly="a year, two months free">a month</small></p>
+        <ul class="sh-checks">
+          <li>Unlimited galleries</li>
+          <li>Client proofing with comments</li>
+          <li>Your own domain</li>
+        </ul>
+        <p class="sh-actions"><a class="sh-button" data-variant="secondary" href="#plans">Choose Solo</a></p>
+      </article>
+      <article class="sh-card">
+        <h3 class="sh-card-title">Studio</h3>
+        <p>For a studio that shares one archive.</p>
+        <p class="sh-price"><span data-monthly="€24" data-yearly="€240">€24</span> <small data-monthly="a month" data-yearly="a year, two months free">a month</small></p>
+        <ul class="sh-checks">
+          <li>Everything in Solo</li>
+          <li>Five seats, each with its own login</li>
+          <li>Print sales with no commission</li>
+        </ul>
+        <p class="sh-actions"><a class="sh-button" href="#plans">Choose Studio</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sh-section sh-narrow" id="faq" aria-labelledby="faq-title">
+    <h2 class="sh-title" id="faq-title">Questions</h2>
+    <p class="sh-lede">The short answers. For anything else, write to me.</p>
+    <div class="sh-accordion">
+      <details>
+        <summary><span>Do you travel for commissions?</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+        <div class="sh-accordion-body"><p>Yes, anywhere in Portugal and Spain, and further for longer projects.</p></div>
+      </details>
+      <details>
+        <summary><span>Can I buy prints?</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+        <div class="sh-accordion-body"><p>Every landscape is available as a signed print in two sizes.</p></div>
+      </details>
+    </div>
+  </section>
+
+</main>
+<footer class="sh-foot">
+  <p>© 2026 Ines Vale</p>
+  <p class="sh-muted">Write to <a href="mailto:ines@example.com">ines@example.com</a></p>
+</footer>
+
+<!-- one menu per tile, cloned from here by the script -->
+<template id="tile-menu">
+  <button class="sh-menu-button sh-tile-more" type="button" aria-label="More"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg></button>
+  <div class="sh-menu">
+    <button role="menuitem" type="button" data-action="open"><span>Open</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9"/></svg></button>
+    <button role="menuitem" type="button" data-action="copy"><span>Copy link</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 014 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 01-4-4L5 7.5"/></svg></button>
+    <button role="menuitem" type="button" data-action="share"><span>Share…</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M5 5.5l3-3 3 3M4.5 8.5H3.5v5h9v-5h-1"/></svg></button>
+  </div>
+</template>
+
+<dialog class="sh-lightbox" aria-labelledby="lb-title">
+  <button class="sh-lightbox-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  <div class="sh-lightbox-scroll">
+    <div class="sh-lightbox-art"></div>
+    <div class="sh-lightbox-body">
+      <p class="sh-lightbox-kicker">Series</p>
+      <h2 class="sh-lightbox-title" id="lb-title"></h2>
+      <p class="sh-lightbox-sub"></p>
+      <div class="sh-lightbox-case"></div>
+      <nav class="sh-lightbox-pager" aria-label="More work">
+        <button class="sh-lightbox-prev" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg><span><small>Previous</small><span class="sh-lightbox-pager-name"></span></span></button>
+        <button class="sh-lightbox-next" type="button"><span><small>Next</small><span class="sh-lightbox-pager-name"></span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
+      </nav>
+    </div>
+  </div>
+</dialog>
+
+<script type="module">
+  import { createDrawer } from "../drawer/drawer.js";
+  import { createIsland } from "../island/island.js";
+  import { createFilter } from "../filter/filter.js";
+  import { createMenu } from "../menu/menu.js";
+  import { createLightbox } from "../lightbox/lightbox.js";
+  import { createAccordion } from "../accordion/accordion.js";
+  import { createToaster } from "../toast/toast.js";
+
+  const island = createIsland(document.querySelector(".sh-island"));
+  createDrawer(document.getElementById("site-menu"));
+  const tiles = [...document.querySelectorAll(".sh-tile")];
+  const filter = createFilter(document.querySelector(".sh-segmented"), tiles);
+  const billing = createFilter(document.getElementById("billing"), [], {
+    onChange(period) { for (const el of document.querySelectorAll("#plans [data-monthly]")) el.textContent = el.dataset[period]; },
+  });
+  const lightbox = createLightbox(document.querySelector(".sh-lightbox"), { tiles: () => tiles.filter(t => !t.hidden) });
+  createAccordion(document.querySelector(".sh-accordion"));
+  const toast = createToaster();
+  const menus = [];
+  for (const tile of tiles) {
+    const name = tile.querySelector(".sh-tile-title").textContent;
+    tile.append(document.getElementById("tile-menu").content.cloneNode(true));
+    const more = tile.querySelector(".sh-tile-more");
+    more.setAttribute("aria-label", `More for ${name}`);
+    menus.push(createMenu(more, tile.querySelector(".sh-menu")));
+    tile.querySelector(".sh-tile-open").addEventListener("click", () => lightbox.open(tile));
+    tile.addEventListener("sh-menu-select", e => {
+      const action = e.detail.item.dataset.action;
+      if (action === "open") return lightbox.open(tile);
+      toast(action === "copy" ? "Link copied" : "Share sheet would open here");
+      more.focus();
+    });
+  }
+
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const reset = async () => { island.setOpen(false, { focus: false }); menus.forEach(m => m.close(false)); await lightbox.close(); filter.select("all"); billing.select("monthly"); scrollTo({ top: 0, behavior: "instant" }); await wait(500); };
+  const toWork = async () => { await reset(); document.getElementById("work").scrollIntoView({ behavior: "instant" }); await wait(300); };
+  demoStage({
+    async play() { await toWork(); filter.select("landscape"); await wait(1200); await lightbox.open(tiles[2]); await wait(1300); await lightbox.close(); await wait(400); filter.select("all"); await wait(600); },
+    states: {
+      async rest() { await reset(); },
+      async work() { await toWork(); },
+      async menu() { await toWork(); menus[1].open(); await wait(900); },
+      async filtered() { await toWork(); filter.select("landscape"); await wait(1200); },
+      async photo() { await toWork(); await lightbox.open(tiles[2]); await wait(1100); },
+      async plans() { await reset(); document.getElementById("plans").scrollIntoView({ behavior: "instant" }); await wait(300); },
+      async "plans-yearly"() { await reset(); document.getElementById("plans").scrollIntoView({ behavior: "instant" }); billing.select("yearly"); await wait(700); },
+      async questions() { await reset(); document.getElementById("faq").scrollIntoView({ behavior: "instant" }); await wait(300); },
+    },
+  });
+</script>
+</body>
+</html>

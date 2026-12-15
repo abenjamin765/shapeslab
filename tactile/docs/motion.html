@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-collection="tactile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion · Tactile · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/tactile.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../tactile/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/tactile.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Tactile">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Tactile</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab tactile</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html" aria-current="page">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Guide</p>
+      <h1 class="sh-display">Motion</h1>
+      <p class="sh-lede">One spring for the whole language, a quick exit, and a reduced-motion mode that still explains what changed.</p>
+      <p class="docs-md"><a href="motion.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<p>Every movement in Tactile answers one of three questions: where did this come from, where did it go, and what changed? Movement that answers none of them was removed.</p>
+<h2 id="one-spring">One spring</h2>
+<p>Tactile uses one spring for everything that arrives or changes shape: k440 c26 m1 · 471 ms · 8.4% overshoot. A single spring is what makes a language feel like one material rather than a set of effects. The spring is written as a CSS <code>linear()</code> easing, sampled from the real spring equation, so it runs on the compositor with no JavaScript animation loop.</p>
+<h2 id="arriving-and-leaving">Arriving and leaving</h2>
+<ul><li><strong>Lucent</strong> condenses things out of light. They start slightly smaller and blurred and come into focus on the spring. Its items follow 22 ms apart.</li><li><strong>Tactile</strong> pops things up from smaller, and they overshoot a little and land. Its items drop into place 30–40 ms apart.</li></ul>
+<p>Leaving is always quick and eased in, at 140–160 ms. Nobody waits to watch something go. Exits are held with a <code>data-closing</code> attribute until they finish, so they play in every browser before the element is hidden.</p>
+<h2 id="where-it-comes-from">Where it comes from</h2>
+<p>Things grow out of the place that caused them:</p>
+<ul><li>a menu grows from the corner nearest its button;</li><li>the lightbox grows out of the tile you opened;</li><li>the island changes shape from the bar into the card.</li></ul>
+<p>The origin is what lets someone follow the change without reading it.</p>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>Under <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, nothing travels or scales. The end state and the information stay, and changes cross-fade over 120 ms so they never jump-cut. Every component's docs describe exactly what it does in this mode.</p>
+<h2 id="tuning">Tuning</h2>
+<p>You can change the spring for the whole language with two tokens (see <a href="tokens.html">Tokens</a>). Keep the overshoot under about 10%. More than that reads as a toy, which is a different language.</p>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#one-spring">One spring</a></li><li><a href="#arriving-and-leaving">Arriving and leaving</a></li><li><a href="#where-it-comes-from">Where it comes from</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#tuning">Tuning</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

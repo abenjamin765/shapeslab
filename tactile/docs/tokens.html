@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-collection="tactile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokens · Tactile · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/tactile.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../tactile/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/tactile.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Tactile">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Tactile</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab tactile</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html" aria-current="page">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Guide</p>
+      <h1 class="sh-display">Tokens</h1>
+      <p class="sh-lede">The values you can change, and the ones you shouldn't need to.</p>
+      <p class="docs-md"><a href="tokens.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<p>Tokens are CSS custom properties on <code>:root</code>. Override them in your own stylesheet, after the kit's:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="css"><code>:root { --field: #0f7a5a; }</code></pre></div>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>Lucent</th><th>Tactile</th><th>What it does</th></tr></thead><tbody><tr><td><code>--morph-ms</code></td><td>402</td><td>471</td><td>how long the spring takes to settle, as a bare number in milliseconds</td></tr><tr><td><code>--morph-ease</code></td><td><code>linear(…)</code></td><td><code>linear(…)</code></td><td>the spring itself, sampled as a CSS <code>linear()</code> easing</td></tr><tr><td><code>--spring-k</code>, <code>--spring-c</code>, <code>--spring-m</code></td><td>340, 26, 1</td><td>440, 26, 1</td><td>the spring's stiffness, damping and mass, kept for tools that regenerate the curve</td></tr><tr><td><code>--exit</code></td><td>160ms ease-in</td><td>140ms ease-in</td><td>how things leave</td></tr><tr><td><code>--reveal</code></td><td><code>condense</code></td><td><code>pop</code></td><td>how content arrives: out of a blur, or popping up</td></tr></tbody></table></div>
+<p>Change <code>--morph-ms</code> and <code>--morph-ease</code> together, because the duration is the time the curve takes to settle. To make a new spring, use <code>spring()</code> from <code>components/motion.js</code>:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { spring } from &quot;./shapes/components/motion.js&quot;;
+const s = spring({ stiffness: 300, damping: 22, mass: 1 });
+document.documentElement.style.setProperty(&quot;--morph-ms&quot;, s.ms);
+document.documentElement.style.setProperty(&quot;--morph-ease&quot;, s.easing);</code></pre></div>
+<h2 id="your-own-text-and-surfaces-in-either-language">Your own text and surfaces, in either language</h2>
+<p>Both languages define these, so a piece you write yourself works in both.</p>
+<div class="table"><table><thead><tr><th>Token or class</th><th>What it does</th></tr></thead><tbody><tr><td><code>--ink</code>, <code>--ink-quiet</code></td><td>text on a surface (glass or paper), and its quieter second line</td></tr><tr><td><code>--on-ground</code>, <code>--on-ground-quiet</code></td><td>text placed straight on the ground (the aurora or the field)</td></tr><tr><td><code>.sh-surface</code></td><td>the language's material on your own element: glass with its rim in Lucent, bevelled paper on its hard shadow in Tactile</td></tr></tbody></table></div>
+<p>The quiet colours are measured on each language's own ground. Over your own pictures or a recoloured field, measure them again.</p>
+<h2 id="lucent-s-glass">Lucent's glass</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it does</th></tr></thead><tbody><tr><td><code>--lucent-thin</code>, <code>--lucent-thin-filter</code></td><td>the glass that floats over content: a light tint and a strong blur</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>the glass that text is read on, used by menus and toasts and by the island once you scroll. Keep it at least this thick, or the text will fail contrast over bright art</td></tr><tr><td><code>--lucent-font</code></td><td>the type</td></tr><tr><td><code>--focus</code></td><td>the focus ring</td></tr><tr><td><code>--focus-field</code></td><td>Tactile only: the ring's colour where it is drawn on the field (the ring on paper stays <code>--focus</code>). <code>#ffd23f</code> on the blue field is 5.4:1. If you change <code>--field</code>, keep this at 3:1 or more against it</td></tr></tbody></table></div>
+<h2 id="tactile-s-paper">Tactile's paper</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it does</th></tr></thead><tbody><tr><td><code>--paper</code></td><td>the surface of every object</td></tr><tr><td><code>--field</code></td><td>the colour everything sits on, and the selected state</td></tr><tr><td><code>--deep</code></td><td>the hard shadow under objects</td></tr><tr><td><code>--press</code>, <code>--press-deep</code></td><td>primary buttons and their ledge. White text on <code>--press</code> measures 4.60:1; check yours with a contrast tool if you change it</td></tr><tr><td><code>--bevel</code></td><td>the light and dark edges that make paper look thick</td></tr><tr><td><code>--tactile-font</code></td><td>the type (SF Rounded where it exists)</td></tr></tbody></table></div>
+<h2 id="the-page">The page</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it does</th></tr></thead><tbody><tr><td><code>--lucent-ground</code></td><td>Lucent: the dark colour under the page</td></tr><tr><td><code>--lucent-aurora-1</code> to <code>--lucent-aurora-4</code></td><td>Lucent: the four lights that colour the page: top left, top right, lower middle and bottom left</td></tr><tr><td><code>--lucent-accent</code></td><td>Lucent: the gradient on the <code>&lt;em&gt;</code> in a display heading</td></tr><tr><td><code>--sun</code></td><td>Tactile: the yellow of the <code>&lt;em&gt;</code> in a display heading</td></tr><tr><td><code>--sh-gutter</code></td><td>the space either side of <code>.sh-main</code> (<code>clamp(1.25rem, 6vw, 6rem)</code>)</td></tr><tr><td><code>--sh-columns</code></td><td>how many columns an <code>.sh-grid</code> has on a wide screen (2)</td></tr><tr><td><code>--sh-grid-min</code></td><td>the narrowest a grid column may get before the grid drops a column (17rem)</td></tr><tr><td><code>--sh-gap</code></td><td>the space between tiles (1.75rem)</td></tr></tbody></table></div>
+<h2 id="foundation">Foundation</h2>
+<p><code>shapes.css</code> holds <code>--sh-move</code> (1, or 0 under reduced motion) and <code>--sh-fade</code> (120 ms). Components multiply every distance by <code>--sh-move</code>, which is how reduced motion keeps the end state and drops the travel. Leave these two alone.</p>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#motion">Motion</a></li><li><a href="#your-own-text-and-surfaces-in-either-language">Your own text and surfaces, in either language</a></li><li><a href="#lucent-s-glass">Lucent's glass</a></li><li><a href="#tactile-s-paper">Tactile's paper</a></li><li><a href="#the-page">The page</a></li><li><a href="#foundation">Foundation</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

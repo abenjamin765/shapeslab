@@ -1,0 +1,11 @@
+/* Shapes · Filter · structure. No look and no motion personality: those come from the collection skin
+   (filter/lucent.css or filter/tactile.css) and the collection tokens. */
+/* ── Filter (segmented control) ─────────────────────────────────────────────────────────────────── */
+.sh-segmented { position: relative; display: inline-flex; isolation: isolate; }
+.sh-segmented [role="radio"] { position: relative; height: 2.25rem; padding: 0 1rem; white-space: nowrap; transition: color .2s; }
+/* disabled: dimmed, and nothing under the pointer (no hover light, no click). Selected as well, the thumb dims and the
+   words on it don't: dimmed twice they measured 1.0–1.4:1 on the dimmed thumb. */
+.sh-segmented [role="radio"]:is(:disabled, [aria-disabled="true"]) { pointer-events: none; }
+.sh-segmented [role="radio"]:is(:disabled, [aria-disabled="true"]):not([aria-checked="true"]) { opacity: var(--sh-disabled); }
+.sh-segmented:has([aria-checked="true"]:is(:disabled, [aria-disabled="true"])) .sh-segmented-thumb { opacity: var(--sh-disabled); }
+.sh-segmented .sh-segmented-thumb { position: absolute; z-index: -1; top: var(--seg-pad, 4px); bottom: var(--seg-pad, 4px); left: 0; }

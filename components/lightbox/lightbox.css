@@ -1,0 +1,45 @@
+/* Shapes · Lightbox · structure. No look and no motion personality: those come from the collection skin
+   (lightbox/lucent.css or lightbox/tactile.css) and the collection tokens. */
+/* ── Lightbox ───────────────────────────────────────────────────────────────────────────────────── */
+.sh-lightbox {
+  inset: 0; margin: auto; width: min(50rem, 100vw - 2rem); max-width: none; max-height: calc(100dvh - 2rem);
+  padding: 0; border: 0; overflow: hidden;
+}
+.sh-lightbox[open] { display: flex; flex-direction: column; }
+/* the content scrolls inside the pane, so the pane, its rim and its close button stay put */
+.sh-lightbox .sh-lightbox-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; border-radius: inherit; }
+.sh-lightbox .sh-lightbox-art { aspect-ratio: 2 / 1; }
+.sh-lightbox .sh-lightbox-body { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: 1rem 3rem; align-items: start; }
+.sh-lightbox .sh-lightbox-case { display: contents; }   /* its paragraphs and facts join the grid */
+.sh-lightbox .sh-lightbox-body :is(h2, p) { grid-column: 1; }
+.sh-lightbox .sh-facts { grid-column: 2; grid-row: 1 / span 6; margin: 0; align-self: start; }
+.sh-lightbox .sh-facts dd { margin: 0; }
+.sh-lightbox .sh-lightbox-close { position: absolute; top: 1rem; right: 1rem; z-index: 1; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; }
+.sh-lightbox-close svg { width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; fill: none; }
+@media (max-width: 40rem) {
+  .sh-lightbox .sh-lightbox-body { grid-template-columns: minmax(0, 1fr); }
+  .sh-lightbox .sh-facts { grid-column: 1; grid-row: auto; }
+  /* two titles side by side in a phone's width: give the words the room, not the gaps */
+  .sh-lightbox .sh-lightbox-pager { gap: .5rem; }
+  .sh-lightbox-pager button { gap: .5rem; padding-inline: .75rem; }
+}
+html:has(.sh-lightbox[open]) { overflow: hidden; }
+html { scrollbar-gutter: stable; }
+
+/* The tile becomes the sheet and its picture becomes the sheet's picture, on the collection's spring.
+   Only while the Lightbox runs its own transition (it sets data-sh-lightbox on <html> for that long):
+   a page's other View Transitions keep their own timing. */
+html[data-sh-lightbox]::view-transition-group(*) {
+  animation-duration: calc(var(--morph-ms) * 1ms);
+  animation-timing-function: var(--morph-ease);
+}
+::view-transition-old(sh-lightbox), ::view-transition-new(sh-lightbox) { animation-duration: 220ms; height: 100%; }
+::view-transition-old(sh-lightbox-art), ::view-transition-new(sh-lightbox-art) { height: 100%; object-fit: cover; animation-duration: 220ms; }
+html[data-sh-lightbox]::view-transition-old(root), html[data-sh-lightbox]::view-transition-new(root) { animation-duration: calc(var(--morph-ms) * .6ms); }
+
+/* ── Lightbox pager ─────────────────────────────────────────────────────────────────────────────── */
+.sh-lightbox .sh-lightbox-pager { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+.sh-lightbox-pager button { display: inline-flex; align-items: center; gap: .75rem; min-height: 3.25rem; padding: .5rem 1rem; text-align: start; }
+.sh-lightbox-pager .sh-lightbox-next { margin-left: auto; text-align: end; }
+.sh-lightbox-pager small { display: block; font-size: 12px; }
+.sh-lightbox-pager svg { flex: none; width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }

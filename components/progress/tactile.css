@@ -1,0 +1,16 @@
+/* Shapes · Progress · Tactile skin. A groove pressed into the paper, filled with the field's colour; the fill steps
+   on the bounce and turns the Badge's green when it is done. Unknown, a stripe marches along the groove. */
+.sh-progress {
+  --sh-progress-track: #dcdcd5; --sh-progress-fill: var(--field);
+  box-shadow: inset 0 calc(var(--h, 4px) * .3) 0 rgb(0 0 0 / .1);
+  transition: --sh-progress calc(var(--morph-ms) * 1ms * var(--sh-move)) var(--morph-ease), --sh-progress-fill max(var(--sh-fade), calc(90ms * var(--sh-move)));
+}
+.sh-progress[data-continuous] { transition: --sh-progress-fill max(var(--sh-fade), calc(90ms * var(--sh-move))); }
+.sh-progress[data-done] { --sh-progress-fill: #00884a; }
+
+.sh-progress:indeterminate {
+  --period: 1rem;
+  background-image: linear-gradient(135deg, var(--sh-progress-fill) 25%, transparent 25% 50%, var(--sh-progress-fill) 50% 75%, transparent 75%);
+  background-repeat: repeat; background-size: var(--period) var(--period);
+  animation: sh-progress-march .7s linear infinite, sh-progress-breathe .6s ease-in-out infinite alternate;
+}

@@ -1,0 +1,25 @@
+/* Shapes · Switch · structure. No look and no motion personality: those come from the collection skin
+   (switch/lucent.css or switch/tactile.css) and the collection tokens.
+   The switch is the native checkbox itself (role="switch"), drawn with its two pseudo-elements: ::before is
+   the thumb, ::after is a fill the skin may use. It needs no script. */
+/* ── Switch ─────────────────────────────────────────────────────────────────────────────────────── */
+.sh-switch {
+  --w: 3.25rem; --h: 2rem; --gap: 3px; --thumb: calc(var(--h) - 2 * var(--gap));
+  appearance: none; -webkit-appearance: none; margin: 0; flex: none; font: inherit;
+  position: relative; display: inline-block; vertical-align: middle;
+  width: var(--w); height: var(--h); border-radius: 999px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sh-switch::before, .sh-switch::after { content: ""; position: absolute; border-radius: 999px; pointer-events: none; }
+.sh-switch::after { inset: 0; }
+.sh-switch::before {
+  z-index: 1; top: var(--gap); left: var(--gap); width: var(--thumb); height: var(--thumb);
+  /* the thumb travels on the spring; under reduced motion it does not travel at all, it fades in where it lands */
+  transition: translate calc(var(--morph-ms) * 1ms * var(--sh-move)) var(--morph-ease);
+  animation: sh-switch-land-off var(--sh-fade) ease-out;
+}
+.sh-switch:checked::before { translate: calc(var(--w) - var(--thumb) - 2 * var(--gap)) 0; animation-name: sh-switch-land-on; }
+/* two names, so the animation restarts on every change; it only shows when --sh-move is 0 */
+@keyframes sh-switch-land-on { from { opacity: var(--sh-move); } }
+@keyframes sh-switch-land-off { from { opacity: var(--sh-move); } }
+.sh-switch:disabled { cursor: default; opacity: var(--sh-disabled); }

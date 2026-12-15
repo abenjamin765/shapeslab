@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-collection="tactile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frameworks · Tactile · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/tactile.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../tactile/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/tactile.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Tactile">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Tactile</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab tactile</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html" aria-current="page">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Guide</p>
+      <h1 class="sh-display">Frameworks</h1>
+      <p class="sh-lede">Using Tactile from React, Vue, Svelte or a server-rendered app, and next to Tailwind or an app's own layered styles.</p>
+      <p class="docs-md"><a href="frameworks.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<p>Tactile is not written for a framework, so it works in all of them. The stylesheet styles your markup whatever rendered it. The components that need behaviour are functions you call on an element once it exists.</p>
+<p>There are no wrapper packages in this release. What follows is the whole integration.</p>
+<h2 id="the-rule">The rule</h2>
+<p>Every component that listens for input is created by one function and returns an object with <code>destroy()</code>:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>const menu = createMenu(button, panel);   // start
+menu.destroy();                           // stop: removes every listener it added</code></pre></div>
+<p>Creating a component again on the same element first undoes the earlier one. So a framework that runs your setup twice (React's Strict Mode does this in development) still gets one working component, and a hot reload does not stack listeners.</p>
+<p>Server-rendered pages (Astro, Rails, Laravel, Django, Eleventy, plain files) need none of this: create the components once when the page loads.</p>
+<h2 id="react">React</h2>
+<p>Create in an effect and return <code>destroy</code> as its cleanup.</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="jsx"><code>import { useEffect, useRef } from &quot;react&quot;;
+import { createMenu } from &quot;./shapes/components/menu/menu.js&quot;;
+
+export function MoreMenu({ label, onSelect }) {
+  const button = useRef(null), panel = useRef(null);
+  useEffect(() =&gt; createMenu(button.current, panel.current).destroy, []);
+  useEffect(() =&gt; {
+    const el = panel.current, pick = e =&gt; onSelect(e.detail.item.dataset.action);
+    el.addEventListener(&quot;sh-menu-select&quot;, pick);
+    return () =&gt; el.removeEventListener(&quot;sh-menu-select&quot;, pick);
+  }, [onSelect]);
+  return (
+    &lt;&gt;
+      &lt;button ref={button} className=&quot;sh-menu-button&quot; type=&quot;button&quot; aria-label={label}&gt;
+        &lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;4.5&quot; cy=&quot;10&quot; r=&quot;1.6&quot; /&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;1.6&quot; /&gt;&lt;circle cx=&quot;15.5&quot; cy=&quot;10&quot; r=&quot;1.6&quot; /&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+      &lt;div ref={panel} className=&quot;sh-menu&quot;&gt;
+        &lt;button role=&quot;menuitem&quot; type=&quot;button&quot; data-action=&quot;copy&quot;&gt;&lt;span&gt;Copy link&lt;/span&gt;&lt;/button&gt;
+        &lt;button role=&quot;menuitem&quot; type=&quot;button&quot; data-action=&quot;remove&quot; data-danger&gt;&lt;span&gt;Remove&lt;/span&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<p>Two things to know:</p>
+<ul><li><strong>The component owns some attributes</strong> on its elements while it runs (<code>aria-expanded</code>, <code>data-open</code>, <code>hidden</code> and the like). Leave those to it: don't also set them from React state. Ask the component instead (<code>menu.isOpen()</code>), or listen for its <code>sh-…</code> events.</li><li><strong>Components report through events,</strong> named <code>sh-&lt;component&gt;-&lt;event&gt;</code> and bubbling, as in the example. Each component's page lists its own.</li></ul>
+<h2 id="vue">Vue</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { onMounted, onBeforeUnmount, ref } from &quot;vue&quot;;
+import { createTabs } from &quot;./shapes/components/tabs/tabs.js&quot;;
+
+const root = ref(null); let tabs;
+onMounted(() =&gt; (tabs = createTabs(root.value)));
+onBeforeUnmount(() =&gt; tabs.destroy());</code></pre></div>
+<h2 id="svelte">Svelte</h2>
+<p>An action is the same two calls:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createAccordion } from &quot;./shapes/components/accordion/accordion.js&quot;;
+export const accordion = node =&gt; ({ destroy: createAccordion(node).destroy });</code></pre></div>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="svelte"><code>&lt;div class=&quot;sh-accordion&quot; use:accordion&gt;…&lt;/div&gt;</code></pre></div>
+<h2 id="an-app-that-has-its-own-styles">An app that has its own styles</h2>
+<p>Linked on its own, the kit's stylesheet is not in a cascade layer. Unlayered rules beat every layered rule, so if your app keeps its styles in layers (Tailwind v4 does), the kit's small reset wins over them inside Tactile components: your margins on a paragraph in a card, or your link styles, stop applying.</p>
+<p>Put the kit in a layer of its own, between your reset and your components. In Tailwind v4, in the CSS file that imports Tailwind:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="css"><code>/* first: this line fixes the order */
+@layer theme, base, shapes, components, utilities;
+@import &quot;tailwindcss&quot;;
+@import &quot;./shapes/dist/tactile.css&quot; layer(shapes);</code></pre></div>
+<p>Then:</p>
+<ul><li>the kit beats Tailwind's reset (<code>base</code>), so its components keep their look;</li><li>your <code>components</code> and <code>utilities</code> beat the kit, so <code>class=&quot;sh-button p-4&quot;</code> gets your padding, and your rules for text inside a card apply.</li></ul>
+<p>The <code>@layer</code> line has to come before the imports: a layer is placed where it is first named. Any app with its own layers works the same way: name <code>shapes</code> after your reset and before everything else. Rules of yours that are not in any layer still beat the whole kit, so if a plain <code>button { … }</code> rule of yours changes Tactile's buttons, move it into a layer.</p>
+<p>The components' scripts are unchanged: import them as above.</p>
+<h2 id="what-is-tested">What is tested</h2>
+<ul><li>The layer order above, against Tailwind v4's own order and the parts of its reset that touch the kit, in Chromium, WebKit and Firefox on every run (<code>scripts/check-layers.mjs</code>). It also checks that without the layer the fault is there, so the check can fail. It is a slice of Tailwind, not Tailwind itself.</li><li>Creating twice and destroying are tested in the kit on every run (<code>scripts/check-lifecycle.mjs</code>).</li><li>The React example above was run as written in React 19 with Vite, in Strict Mode: one click opens the menu, a choice reaches React state, and it works again after the component is unmounted and mounted (checked by hand on 2026-12-11; it is not part of the automatic tests).</li><li>The Vue and Svelte examples follow the same two calls and have not been run. If one does not work in your setup, that is a bug we want to hear about.</li></ul>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#the-rule">The rule</a></li><li><a href="#react">React</a></li><li><a href="#vue">Vue</a></li><li><a href="#svelte">Svelte</a></li><li><a href="#an-app-that-has-its-own-styles">An app that has its own styles</a></li><li><a href="#what-is-tested">What is tested</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

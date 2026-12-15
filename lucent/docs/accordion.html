@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-collection="lucent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accordion · Lucent · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/lucent.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../lucent/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/lucent.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Lucent">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Lucent</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab lucent</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html" aria-current="page">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Navigation</p>
+      <h1 class="sh-display">Accordion</h1>
+      <p class="sh-lede">A short list of questions or sections where one opens at a time, growing on the spring.</p>
+      <p class="docs-md"><a href="../../components/accordion/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/accordion/demo.html?collection=lucent" title="Accordion demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/accordion/demo.html?collection=lucent" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>A list of headings where each one opens to show its text. Use it for three to eight short answers or sections that most readers will only open one or two of, such as a FAQ or a &quot;how I work&quot; list.</p>
+<p>Don't use it for content every reader needs (just show it), for a long text that deserves its own page, or for navigation.</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;div class=&quot;sh-accordion&quot;&gt;
+  &lt;details&gt;
+    &lt;summary&gt;&lt;span&gt;I start where the work happens&lt;/span&gt;&lt;svg class=&quot;sh-accordion-icon&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 3v10M3 8h10&quot;/&gt;&lt;/svg&gt;&lt;/summary&gt;
+    &lt;div class=&quot;sh-accordion-body&quot;&gt;&lt;p&gt;The first two weeks of every project are spent on site: on the quay, at the bedside, in the tower.&lt;/p&gt;&lt;/div&gt;
+  &lt;/details&gt;
+  &lt;details&gt;
+    &lt;summary&gt;&lt;span&gt;Small team, short loops&lt;/span&gt;&lt;svg class=&quot;sh-accordion-icon&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 3v10M3 8h10&quot;/&gt;&lt;/svg&gt;&lt;/summary&gt;
+    &lt;div class=&quot;sh-accordion-body&quot;&gt;&lt;p&gt;I work directly with one or two of your engineers.&lt;/p&gt;&lt;/div&gt;
+  &lt;/details&gt;
+&lt;/div&gt;</code></pre></div>
+<ul><li><code>.sh-accordion</code> holds the items. In Lucent it is one glass card with hairlines between the rows. In Tactile each item is its own paper card.</li><li>Each item is a native <code>&lt;details&gt;</code> with a <code>&lt;summary&gt;</code> heading and a <code>.sh-accordion-body</code>.</li><li><code>.sh-accordion-icon</code> is a plus that turns 45 degrees into a cross when the item is open.</li><li>An item that is open when the page loads (<code>&lt;details open&gt;</code>) starts open.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createAccordion } from &quot;./shapes/components/accordion/accordion.js&quot;;
+
+const accordion = createAccordion(document.querySelector(&quot;.sh-accordion&quot;));
+accordion.open(0);    // open the first item (and fold any other)
+accordion.close(0);   // fold it</code></pre></div>
+<ul><li>Without script it is still a working <code>&lt;details&gt;</code> list. The script adds the motion and the one-open-at-a-time rule.</li><li><code>data-open</code> on each <code>&lt;details&gt;</code> says which item the user has asked to have open. It changes at the start of the gesture, so the icon can turn at once. The native <code>open</code> attribute follows when the motion ends.</li><li>Opening an item folds the one that was open. Press the heading of an open item to fold it.</li><li><strong>Disabled:</strong> <code>&lt;details&gt;</code> has no disabled of its own, so put <code>aria-disabled=&quot;true&quot;</code> on the <code>&lt;summary&gt;</code>. A click, Enter or Space on it does nothing; it dims to <code>--sh-disabled</code>, does not light, and keeps the arrow pointer. It stays in the Tab order, so its reason can be read: give it one with <code>aria-describedby</code> (a hint, or a Tooltip). <code>accordion.open()</code> from script still opens it. Find-in-page can still open a closed item in Chrome and Firefox, and nothing can stop that, so don't put content that must stay hidden inside a disabled item.</li><li>Find-in-page and anchor links open an item through the native <code>toggle</code> event, and <code>data-open</code> follows.</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Opens</td><td>the item grows to its new height on the spring, and its words condense out of a blur, 40ms apart</td><td>the item grows to its new height on the bounce, and its words pop in, 40ms apart</td></tr><tr><td>Icon</td><td>turns 45 degrees on the spring</td><td>turns 45 degrees on the bounce; the disc turns red with a white cross</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td></tr><tr><td>Folds</td><td>200ms, eased, then the item is closed</td><td>200ms, eased, then the item is closed</td></tr></tbody></table></div>
+<p>The item below an opening one is pushed down in step with its growth, since the height is animated and not faked. The fold is held until its animation finishes, so it plays before the native <code>open</code> attribute is removed.</p>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>It uses native <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>, so the role, the expanded state and find-in-page come from the browser.</li><li><strong>Enter</strong> or <strong>Space</strong> on a heading opens or folds its item. <strong>Tab</strong> moves between headings.</li><li>Headings are at least 3.5rem tall in Lucent and 4rem in Tactile, which is a comfortable target.</li><li>Contrast, Tactile: headings #111 on paper 17.14:1, body text #3a3a3f on paper 10.26:1, the open icon white on #da3541 4.60:1.</li><li>Contrast, Lucent, measured on the rendered glass over the page ground (<code>scripts/contrast.mjs</code> in the Shapes repository): headings (<code>--ink</code>) at least 13.55:1 over the page ground and 5.72:1 over the brightest art (a6, laid behind the page with <code>--bright</code>); body text (<code>--ink-quiet</code>, 84% white) at least 11.00:1 over the ground and 4.77:1 over a6. The Accordion is thick glass (<code>--lucent-thick</code>) for that reason: on thin glass its body text measured 1.80:1 over a6, so the card is a darker pane than it was.</li><li>Disabled heading, measured with <code>scripts/contrast.mjs</code> (exempt from 1.4.3; the aim is 3:1): Lucent 3.27:1 (at 0.45), Tactile 4.67:1 (at 0.6).</li><li>Focus ring: Lucent 2px white, Tactile 2.5px #111, inset on the heading.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, items open and fold at once, with no growth and no reveal. The icon still shows the state. Nothing scales or travels.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--reveal</code></td><td>whether the words condense (Lucent) or pop (Tactile)</td></tr><tr><td><code>--paper</code>, <code>--deep</code>, <code>--press</code></td><td>Tactile: the card, its shadow and the open icon</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs <code>&lt;details&gt;</code>, the Web Animations API and <code>linear()</code> easing, which current Chrome, Edge, Safari and Firefox all have. Checked with the Chromium, WebKit and Firefox engines in Playwright 1.62.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>lucent.css</code> and import from <code>components/accordion/accordion.js</code>. Each depends only on <code>components/motion.js</code>, <code>components/rove.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>accordion/<wbr>accordion.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Accordion. Native &lt;details&gt;, so it works without script and find-in-page opens it; this adds the
+   motion. Opening grows the item to its new height on the collection's spring and reveals its words;
+   closing folds it quickly, and only then removes [open]. One item open at a time (opening one folds the
+   others). data-open mirrors the intended state at once, so icons can turn as the gesture starts. */
+import { reduced, reveal, token, ms, instance } from &quot;../motion.js&quot;;
+import { unavailable } from &quot;../rove.js&quot;;
+
+export function createAccordion(root) {
+  const { on, destroy } = instance(root, createAccordion);
+  const items = [...root.querySelectorAll(&quot;details&quot;)];
+  for (const d of items) d.toggleAttribute(&quot;data-open&quot;, d.open);
+
+  function grow(d, from) {
+    const to = d.getBoundingClientRect().height;
+    return d.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: ms(&quot;--morph-ms&quot;), easing: token(&quot;--morph-ease&quot;) });
+  }
+
+  function open(d) {
+    for (const other of items) if (other !== d &amp;&amp; other.hasAttribute(&quot;data-open&quot;)) close(other);
+    const from = d.getBoundingClientRect().height;
+    d.getAnimations().forEach(a =&gt; a.cancel());
+    d.setAttribute(&quot;data-open&quot;, &quot;&quot;);
+    d.open = true;
+    if (reduced()) return;
+    grow(d, from);
+    reveal([...d.querySelector(&quot;.sh-accordion-body&quot;).children], 40);
+  }
+
+  function close(d) {
+    d.removeAttribute(&quot;data-open&quot;);
+    if (reduced()) { d.open = false; return; }
+    const from = d.getBoundingClientRect().height;
+    const to = d.querySelector(&quot;summary&quot;).getBoundingClientRect().height;
+    d.getAnimations().forEach(a =&gt; a.cancel());
+    const a = d.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: 200, easing: &quot;cubic-bezier(.4, 0, .2, 1)&quot; });
+    a.finished.then(() =&gt; { if (!d.hasAttribute(&quot;data-open&quot;)) d.open = false; }, () =&gt; {});
+  }
+
+  for (const d of items) {
+    on(d.querySelector(&quot;summary&quot;), &quot;click&quot;, e =&gt; {
+      e.preventDefault();
+      if (unavailable(e.currentTarget)) return;   // a click, Enter or Space; script may still open it
+      d.hasAttribute(&quot;data-open&quot;) ? close(d) : open(d);
+    });
+    on(d, &quot;toggle&quot;, () =&gt; d.toggleAttribute(&quot;data-open&quot;, d.open));   // find-in-page and the like
+  }
+  return { open: i =&gt; open(items[i]), close: i =&gt; close(items[i]), destroy };
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>accordion/<wbr>accordion.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Accordion · structure. No look and no motion personality: those come from the collection skin
+   (accordion/lucent.css or accordion/tactile.css) and the collection tokens. */
+/* ── Accordion ──────────────────────────────────────────────────────────────────────────────────── */
+.sh-accordion details { overflow: clip; }
+/* the padding is for a title that wraps: one line sits inside the minimum height as before */
+.sh-accordion summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-sizing: border-box; min-height: 3.5rem; padding-block: .75rem; cursor: pointer; list-style: none; }
+.sh-accordion summary[aria-disabled=&quot;true&quot;] { opacity: var(--sh-disabled); cursor: default; }   /* &lt;details&gt; has no disabled of its own */
+.sh-accordion summary &gt; :first-child { min-width: 0; overflow-wrap: anywhere; }
+.sh-accordion summary::-webkit-details-marker { display: none; }
+.sh-accordion .sh-accordion-icon { flex: none; width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; fill: none; transition: rotate calc(var(--morph-ms) * 1ms * var(--sh-move)) var(--morph-ease); }   /* under reduced motion the mark changes at once: it does not turn */
+.sh-accordion details[data-open] .sh-accordion-icon { rotate: 45deg; }
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>accordion/<wbr>lucent.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Accordion · Lucent skin. */
+/* ── Accordion: one glass card, rows divided by hairlines ────────────────────────────────────────── */
+.sh-accordion { border-radius: 24px; padding: 0 1.25rem; font-size: 17px; }
+.sh-accordion details + details { border-top: .5px solid rgb(255 255 255 / .18); }
+.sh-accordion summary { font-weight: 600; }
+.sh-accordion .sh-accordion-icon { opacity: .75; }
+.sh-accordion .sh-accordion-body { padding: 0 2.5rem 1.25rem 0; color: var(--ink-quiet); }
+.sh-accordion summary:focus-visible { outline-offset: -2px; border-radius: 12px; }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

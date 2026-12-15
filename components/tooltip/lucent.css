@@ -1,0 +1,21 @@
+/* Shapes · Tooltip · Lucent skin. */
+/* ── Tooltip: a small pill of glass that condenses out of a blur just off its trigger ───────────────── */
+.sh-tooltip {
+  border-radius: 999px; font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: .005em;
+  box-shadow: 0 6px 18px rgb(0 0 0 / .26), 0 1px 3px rgb(0 0 0 / .14);
+  opacity: 0; scale: calc(1 - .12 * var(--sh-move)); translate: 0 calc(4px * var(--_dir, 1) * var(--sh-move));
+  filter: blur(calc(4px * var(--sh-move)));
+  transition: opacity var(--exit), scale var(--exit), translate var(--exit), filter var(--exit);
+}
+.sh-tooltip:popover-open:not([data-closing]) {
+  opacity: 1; scale: 1; translate: 0 0; filter: blur(0);
+  transition: opacity 160ms ease-out, filter 220ms ease-out,
+    scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease),
+    translate max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+  @starting-style { opacity: 0; scale: calc(1 - .12 * var(--sh-move)); translate: 0 calc(4px * var(--_dir, 1) * var(--sh-move)); filter: blur(calc(4px * var(--sh-move))); }
+}
+/* warm: the next label just appears where it belongs, as on the Mac */
+.sh-tooltip[data-instant]:popover-open:not([data-closing]) {
+  transition: opacity 80ms linear;
+  @starting-style { opacity: 0; scale: 1; translate: 0 0; filter: blur(0); }
+}

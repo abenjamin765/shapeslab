@@ -1,0 +1,22 @@
+/* Shapes · Lightbox · Tactile skin. */
+/* ── Lightbox: a sheet of paper laid on the field ───────────────────────────────────────────────── */
+.sh-lightbox { border-radius: 34px; font-size: 17px; line-height: 1.5; font-weight: 500; box-shadow: var(--bevel), 0 8px 0 var(--deep), 0 30px 60px rgb(0 0 30 / .35); }
+.sh-lightbox::backdrop { background: color-mix(in srgb, var(--deep) 78%, transparent); }
+.sh-lightbox .sh-lightbox-art { margin: .75rem; border-radius: 24px; }
+.sh-lightbox .sh-lightbox-close { color: #111; background: var(--paper); box-shadow: 0 3px 0 rgb(0 0 0 / .25); top: 1.75rem; right: 1.75rem; }
+/* over a picture the ring is two bands, paper then ink, and reads on any picture (ink alone measured 2.27:1 on a dusk photograph) */
+.sh-lightbox .sh-lightbox-close:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2.5px; box-shadow: 0 3px 0 rgb(0 0 0 / .25), 0 0 0 2.5px var(--paper); }
+.sh-lightbox .sh-lightbox-close:active { translate: 0 2px; box-shadow: 0 1px 0 rgb(0 0 0 / .25); }
+.sh-lightbox .sh-lightbox-body { padding: 1rem 2rem 2.25rem; }
+.sh-lightbox .sh-lightbox-kicker { color: #55555a; font-size: 15px; font-weight: 650; }
+.sh-lightbox .sh-lightbox-title { margin-top: .125rem; font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -.035em; }
+.sh-lightbox .sh-lightbox-sub { margin-top: .5rem; color: #55555a; font-size: 19px; }
+.sh-lightbox .sh-lightbox-case p { margin-top: 1rem; color: #2a2a2e; text-wrap: pretty; }
+.sh-lightbox .sh-facts { display: grid; gap: .875rem; padding: 1.125rem 1.25rem; border-radius: 22px; background: #fff; box-shadow: inset 0 2px 4px rgb(0 0 0 / .08), inset 0 0 0 1px rgb(0 0 0 / .06); }
+.sh-lightbox .sh-facts dt { color: #6a6a70; font-size: 13px; font-weight: 650; }
+.sh-lightbox .sh-facts dd { font-size: 16px; font-weight: 800; }
+
+.sh-lightbox-pager button { border-radius: 999px; background: #e6e6e1; font-weight: 800; transition: translate .08s; }
+.sh-lightbox-pager button:hover { background: #dcdcd6; }
+.sh-lightbox-pager button:active { translate: 0 2px; }
+.sh-lightbox-pager small { color: #55555a; font-weight: 650; }

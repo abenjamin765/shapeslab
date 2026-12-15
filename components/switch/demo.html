@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  .settings { display: grid; margin-top: 1rem; }
+  .settings li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .875rem 1rem; }
+  .settings li + li { border-top: 1px solid var(--rule); }
+  .settings label { display: grid; gap: .125rem; cursor: pointer; }
+  .settings label span { font-size: 16px; font-weight: 600; }
+  .settings label small { font-size: 14px; }
+  .settings li:has(:disabled) label { cursor: default; opacity: .55; }
+  [data-collection="lucent"] .settings {
+    --rule: rgb(255 255 255 / .12); position: relative; margin: -4.5rem .75rem 0; border-radius: 22px;
+    background: var(--lucent-thick); backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter);
+    box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .3), 0 12px 40px rgb(0 0 0 / .28);
+  }
+  [data-collection="lucent"] .settings small { color: rgb(255 255 255 / .82); }
+  [data-collection="tactile"] .settings { --rule: #e2e2dc; margin: .25rem 0 -.5rem; }
+  [data-collection="tactile"] .settings li { padding-inline: .5rem; }
+  [data-collection="tactile"] .settings label span { font-weight: 750; }
+  [data-collection="tactile"] .settings small { color: #55555a; font-weight: 550; }
+</style>
+</head>
+<body>
+<article class="demo-card">
+  <div class="sh-art sh-art-4"></div>
+  <ul class="settings">
+    <li>
+      <label for="remind"><span>Handover reminders</span><small>Ten minutes before the shift ends</small></label>
+      <input class="sh-switch" id="remind" type="checkbox" role="switch" checked>
+    </li>
+    <li>
+      <label for="quiet"><span>Quiet alarms at night</span><small>Only urgent ones make a sound</small></label>
+      <input class="sh-switch" id="quiet" type="checkbox" role="switch">
+    </li>
+    <li>
+      <label for="share"><span>Share with Ward Seven</span><small>Ask the charge nurse to turn this on</small></label>
+      <input class="sh-switch" id="share" type="checkbox" role="switch" disabled>
+    </li>
+  </ul>
+</article>
+<script type="module">
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const [remind, quiet] = document.querySelectorAll(".sh-switch");
+  const set = (el, v) => { el.checked = v; el.dispatchEvent(new Event("change", { bubbles: true })); };
+  demoStage({
+    async play() { set(quiet, true); await wait(900); set(quiet, false); await wait(700); },
+    states: {
+      async rest() { set(remind, true); set(quiet, false); await wait(500); },
+      async on() { set(quiet, true); await wait(700); },
+      async off() { set(remind, false); await wait(700); },
+      async focus() { quiet.focus({ focusVisible: true }); await wait(100); },
+    },
+  });
+</script>
+</body>
+</html>

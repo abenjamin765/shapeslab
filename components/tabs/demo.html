@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  /* demo chrome: the tabs card sits over the lower part of a picture */
+  .stage { width: min(26rem, 100%); align-self: start; margin-top: max(0px, 50vh - 19rem); }   /* pinned, so the card grows downward only */
+  .stage .sh-tabs { margin: -6rem .75rem 0; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="sh-art sh-art-1"></div>
+  <div class="sh-tabs">
+    <div role="tablist" aria-label="Harbourlight">
+      <span class="sh-tabs-thumb" aria-hidden="true"></span>
+      <button type="button" role="tab" aria-selected="true" aria-controls="p-overview">Overview</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="p-process">Process</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="p-outcome">Outcome</button>
+    </div>
+    <div role="tabpanel" id="p-overview">
+      <h3>Berth planning for a container port</h3>
+      <p>Every berth on one tide-aware timeline, so a late ship becomes a drag rather than a morning of phone calls.</p>
+    </div>
+    <div role="tabpanel" id="p-process">
+      <h3>A month on the quay at night</h3>
+      <p>Most replanning happens after dark, so that is where the research happened: with gloves, glare and the radio.</p>
+      <p>Anything that needed two hands or a second look was cut.</p>
+    </div>
+    <div role="tabpanel" id="p-outcome">
+      <h3>Replanning time down 38%</h3>
+      <p>Planners moved off the whiteboard in six weeks.</p>
+    </div>
+  </div>
+</div>
+<script type="module">
+  import { createTabs } from "./tabs.js";
+  const tabs = createTabs(document.querySelector(".sh-tabs"));
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  demoStage({
+    async play() { tabs.select(1); await wait(800); tabs.select(2); await wait(800); tabs.select(0); },
+    states: {
+      async rest() { await wait(100); },
+      async process() { tabs.select(1); await wait(700); },
+      async outcome() { tabs.select(2); await wait(700); },
+      async disabled() { document.querySelectorAll('[role="tab"]')[1].disabled = true; await wait(100); },
+      async disabledSelected() { document.querySelector('[role="tab"]').setAttribute("aria-disabled", "true"); await wait(100); },
+      async keyboard() { document.querySelector('[role="tab"]').focus(); await wait(50); document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true })); await wait(700); },
+    },
+  });
+</script>
+</body>
+</html>

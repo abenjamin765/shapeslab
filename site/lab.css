@@ -1,0 +1,13 @@
+/* The Lab page: four groups, each a heading with what its state means, then its rows. */
+.lab-group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 2rem 4rem; align-items: start; }
+.lab-group > * { margin-top: 0; }
+.lab-head p { margin-top: .75rem; font-size: 15.5px; color: var(--on-ground-quiet); }
+.lab-rows { display: grid; grid-template-columns: minmax(0, 1fr); }
+.lab-row { padding: 1.5rem 0; border-top: 1px solid rgb(255 255 255 / .16); }
+.lab-row:first-child { padding-top: .375rem; border-top: 0; }
+.lab-row h3 { font-size: 19px; }
+.lab-row p { margin-top: .5rem; max-width: 40rem; color: var(--on-ground-quiet); }
+.lab-row a { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.lab-row .code { margin-top: 1rem; max-width: 34rem; }
+.lab-row .code pre { padding-right: 1.25rem; }
+@media (max-width: 56rem) { .lab-group { grid-template-columns: minmax(0, 1fr); } }

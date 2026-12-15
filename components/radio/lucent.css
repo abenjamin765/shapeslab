@@ -1,0 +1,32 @@
+/* Shapes · Radio group · Lucent skin. Rows of light on the glass they sit in. The chosen row is lit, as the List's current
+   row is; its radio is a glass ring, and the dot condenses in it out of a blur on the language's spring. */
+.sh-radio-option { font-family: var(--lucent-font); font-size: 16px; font-weight: 500; line-height: 1.35; color: var(--ink); transition: font-weight .2s; }
+.sh-radio-hint { color: var(--ink-quiet); font-size: 13.5px; line-height: 1.35; }
+.sh-radio-trail { color: var(--ink-quiet); font-size: 13.5px; }
+.sh-radio-option::before { background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5); transition: opacity var(--exit), background-color .2s; }
+.sh-radio-option:hover:not(:has(.sh-radio:disabled, .sh-radio:checked))::before { opacity: 1; background: rgb(255 255 255 / .07); box-shadow: none; transition: opacity .2s, background-color .2s; }
+.sh-radio-option:active:not(:has(.sh-radio:disabled, .sh-radio:checked))::before { opacity: 1; background: rgb(255 255 255 / .14); box-shadow: none; }
+.sh-radio-option:has(.sh-radio:checked)::before { transition: opacity .2s, background-color .2s; }
+.sh-radio-option:has(.sh-radio:checked) { font-weight: 600; }
+.sh-radio-option:has(.sh-radio:focus-visible) { outline-width: 2px; }
+.sh-radio-option:has(.sh-radio:checked) :is(.sh-radio-hint, .sh-radio-trail) { color: var(--ink); }   /* the lit row is brighter glass: quiet falls under 4.5:1 on it */
+
+.sh-radio {
+  background: var(--lucent-thick);
+  backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .85);   /* .62 measured 2.73:1 over the brightest art; the ring is the control's boundary, so it needs 3:1 */
+  transition: box-shadow .2s, scale .2s;
+}
+.sh-radio-option:hover .sh-radio:not(:disabled), .sh-radio:checked { box-shadow: inset 0 0 0 1.5px #fff; }
+.sh-radio-option:active .sh-radio:not(:disabled) { scale: calc(1 - .08 * var(--sh-move)); }
+/* the dot: condenses from a smaller, blurred point of light; the old one goes at once */
+.sh-radio::before {
+  background: #fff; box-shadow: 0 0 8px rgb(255 255 255 / .45);
+  scale: calc(1 - .55 * var(--sh-move)); filter: blur(calc(4px * var(--sh-move)));
+  transition: none;
+}
+.sh-radio:checked::before {
+  scale: 1; filter: blur(0);
+  transition: opacity var(--sh-fade) ease-out, filter 220ms ease-out,
+    scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+}

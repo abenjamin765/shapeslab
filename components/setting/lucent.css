@@ -1,0 +1,22 @@
+/* Shapes · Setting row · Lucent skin. The quiet words are 84% white, not --ink-quiet (72%): over bright art behind
+   thick glass 72% measures 3.99:1 and 84% holds 4.5:1. Rows of light on the glass they sit in: white words, a quieter hint, a
+   half-pixel hairline of light between rows, and a soft wash where a row can be pressed. */
+.sh-setting { font-family: var(--lucent-font); transition: background-color .2s; border-radius: 14px; }
+.sh-setting + .sh-setting::before { height: .5px; background: rgb(255 255 255 / .16); transition: opacity .2s; }
+.sh-setting-label { font-size: 16px; font-weight: 500; line-height: 1.3; }
+.sh-setting-hint { color: var(--ink-quiet); font-size: 14px; line-height: 1.4; }
+.sh-setting-value { color: var(--ink-quiet); font-size: 16px; }
+.sh-setting-value svg { stroke-width: 1.8; }
+/* pressable rows: a wash of light under the pointer, and the hairlines either side step aside for it */
+:is(a, button).sh-setting:hover { background: rgb(255 255 255 / .08); }
+:is(a, button).sh-setting:active { background: rgb(255 255 255 / .13); }
+:is(a, button).sh-setting:is(:hover, :active, :focus-visible)::before,
+:is(a, button).sh-setting:is(:hover, :active, :focus-visible) + .sh-setting::before { opacity: 0; }
+:is(a, button).sh-setting:active .sh-setting-value svg { translate: calc(2px * var(--sh-move)) 0; }
+.sh-setting-value svg { transition: translate .2s; }
+.sh-setting select:not([class]) {
+  color: var(--ink-quiet); color-scheme: dark;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-opacity='.84' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6.5l3-3 3 3M5 9.5l3 3 3-3'/%3E%3C/svg%3E");
+  transition: background-color .2s;
+}
+.sh-setting select:not([class]):hover { background-color: rgb(255 255 255 / .1); }

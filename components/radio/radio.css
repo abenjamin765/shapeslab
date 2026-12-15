@@ -1,0 +1,37 @@
+/* Shapes · Radio group · structure. No look and no motion personality: those come from radio/lucent.css or radio/tactile.css.
+   One choice from a short list of rich options, on native radios: the arrow keys, the form value and `required` are the
+   browser's, so there is no script. The whole row is the control: its <label> is the target, and the chosen row is lit.
+   The group is a fieldset.sh-field (components/field), so its legend, hint and message come from the Field. */
+/* ── Radio group ────────────────────────────────────────────────────────────────────────────────── */
+.sh-radio-group { display: grid; gap: .25rem; margin: .5rem 0 0; padding: 0; min-width: 0; }
+.sh-radio-option {
+  position: relative; isolation: isolate; box-sizing: border-box; display: flex; align-items: center; gap: .75rem;
+  min-height: 3.25rem; margin: 0; padding-block: .375rem; padding-inline: .5rem .75rem; border-radius: 18px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* the row's fill, on its own layer so that a disabled chosen row can dim it and leave the words alone */
+.sh-radio-option::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; }
+.sh-radio-option:has(.sh-radio:checked)::before { opacity: 1; }
+.sh-radio-lead { flex: none; display: grid; place-items: center; }
+.sh-radio-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+.sh-radio-hint { display: block; margin-top: .125rem; }
+.sh-radio-trail { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* the native input, redrawn: it is the ring, ::before is the dot */
+.sh-radio {
+  --size: 1.375rem;
+  appearance: none; -webkit-appearance: none; margin: 0; padding: 0; flex: none; font: inherit;
+  position: relative; display: inline-block; box-sizing: border-box; width: var(--size); min-width: 0; height: var(--size); border-radius: 50%; cursor: inherit;
+}
+.sh-radio::before { content: ""; position: absolute; inset: calc(var(--size) * .27); border-radius: 50%; opacity: 0; pointer-events: none; }
+.sh-radio:checked::before { opacity: 1; }
+.sh-radio:focus-visible { outline: none; }   /* the ring goes round the row (below) */
+.sh-radio-option:has(.sh-radio:focus-visible) { outline: 2.5px solid var(--focus); outline-offset: 1px; }
+
+/* disabled: the row dims to --sh-disabled and answers no pointer; the arrow keys pass over it (the platform's own). A chosen one dims
+   its fill and not its words, which dimmed twice would be unreadable. A disabled fieldset is dimmed whole by the Field, so no row dims
+   a second time inside it. */
+.sh-radio-option:has(.sh-radio:disabled) { cursor: default; }
+.sh-radio-option:has(.sh-radio:disabled:not(:checked)):not(:disabled *) { opacity: var(--sh-disabled); }
+.sh-radio-option:has(.sh-radio:disabled:checked):not(:disabled *)::before { opacity: var(--sh-disabled); }
+.sh-radio-option:has(.sh-radio:disabled:checked):not(:disabled *)::before { transition: none; }   /* disabling is at once; the skins' fill transitions are for choosing */

@@ -1,0 +1,45 @@
+/* Shapes · Page · Tactile skin. Paper-coloured type on a saturated field; cards are paper with a bevel on a
+   hard shadow, and go down when pressed. The field is --field (collections/tactile/tokens.css). */
+.sh-page { background: var(--field); color: var(--paper); font: 500 17px/1.45 var(--tactile-font); }
+
+/* ── Type ───────────────────────────────────────────────────────────────────────────────────────── */
+.sh-kicker { color: rgb(244 244 241 / .84); font-size: 15px; font-weight: 650; }
+.sh-display { font: 800 clamp(3.25rem, 7.5vw, 6.5rem)/.98 var(--tactile-font); letter-spacing: -.035em; }
+.sh-display em { color: var(--sun); }
+.sh-title { font-size: clamp(28px, 3.6vw, 36px); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+.sh-lede { color: rgb(244 244 241 / .88); font-size: clamp(18px, 1.8vw, 20px); }
+.sh-foot { color: rgb(244 244 241 / .84); font-size: 15px; }
+.sh-muted { color: rgb(244 244 241 / .84); }
+/* on the field a secondary button is a paper key on the field's own deep shadow */
+.sh-actions .sh-button[data-variant="secondary"] { --ledge: var(--deep); background: var(--paper); }
+
+/* ── Tile: a paper card holding its picture, pressed as a whole ──────────────────────────────────── */
+.sh-tile {
+  padding: .75rem .75rem 1.25rem; border-radius: 28px; background: var(--paper); color: #111;
+  box-shadow: var(--bevel), 0 6px 0 var(--deep), 0 20px 40px rgb(0 0 30 / .25);
+  transition: translate .12s, box-shadow .12s;
+}
+.sh-tile:has(.sh-tile-open:active) { translate: 0 3px; box-shadow: var(--bevel), 0 3px 0 var(--deep), 0 12px 28px rgb(0 0 30 / .25); }
+.sh-art { border-radius: 20px; }
+.sh-tile-title { margin: 1rem .5rem 0; font-size: 21px; font-weight: 800; line-height: 1.2; letter-spacing: -.015em; }
+.sh-tile-text { margin: .125rem .5rem 0; color: #55555a; font-size: 15px; }
+.sh-tile-more { top: 1.5rem; right: 1.5rem; }
+.sh-tile :is(.sh-muted, .sh-kicker) { color: #55555a; }
+
+/* ── Card: paper with the bevel on the hard shadow (the material in tokens.css); text is #111 and #3a3a3f ── */
+.sh-card { border-radius: 28px; color: #3a3a3f; font-size: 16px; }
+.sh-card-title { color: #111; font-size: 22px; font-weight: 800; letter-spacing: -.015em; line-height: 1.2; }
+.sh-price { color: #111; font: 800 48px/1.05 var(--tactile-font); letter-spacing: -.035em; }
+.sh-price small { font: 650 15px/1.4 var(--tactile-font); letter-spacing: 0; color: #55555a; }
+.sh-checks { --sh-check-color: var(--field); }
+.sh-card :is(.sh-muted, .sh-kicker) { color: #55555a; }
+/* on paper, a secondary button is the paper key again, not the one the hero puts on the field */
+.sh-card .sh-actions .sh-button[data-variant="secondary"] { --ledge: #c4c4bc; background: #e6e6e1; }
+
+/* ── Six placeholder pictures, for before the real ones exist ─────────────────────────────────────── */
+.sh-art-1 { background: radial-gradient(circle at 35% 45%, #ffd23f 0 22%, transparent 22.5%), radial-gradient(circle at 65% 55%, #ff5a5f 0 22%, transparent 22.5%), #e7e7e2; }
+.sh-art-2 { background: linear-gradient(#ff5a5f 0 0) 50% 50% / 46% 46% no-repeat, #ffd23f; }
+.sh-art-3 { background: radial-gradient(circle at 50% 100%, var(--field) 0 40%, transparent 40.5%), #8de0c2; }
+.sh-art-4 { background: conic-gradient(from 45deg at 50% 50%, #ffd23f 0 25%, #ff5a5f 0 50%, var(--field) 0 75%, #8de0c2 0); }
+.sh-art-5 { background: radial-gradient(circle at 70% 35%, #ffd23f 0 14%, transparent 14.5%), linear-gradient(var(--deep) 0 0) 0 100% / 100% 38% no-repeat, #8de0c2; }
+.sh-art-6 { background: repeating-linear-gradient(90deg, #ff5a5f 0 12%, #f4f4f1 12% 16%, #ffd23f 16% 28%, #f4f4f1 28% 32%), #f4f4f1; }

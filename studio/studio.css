@@ -1,0 +1,31 @@
+/* Studio chrome: neutral, kept out of the way of both collections. */
+.studio {
+  position: fixed; z-index: 20; left: 1rem; bottom: 1rem; width: 17.5rem;
+  display: grid; gap: .625rem; padding: .75rem;
+  border-radius: 14px; background: rgb(20 20 22 / .88); color: #f2f2f2;
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, sans-serif;
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 0 0 .5px rgb(255 255 255 / .12), 0 10px 30px rgb(0 0 0 / .3);
+}
+.studio :focus-visible { outline: 2px solid #8ab4ff; outline-offset: 1px; }
+.studio-body { display: grid; gap: .625rem; }
+.studio .studio-toggle { flex: none; height: 1.5rem; justify-self: start; padding: 0 .5rem; background: none; color: rgb(242 242 242 / .6); font-size: 12px; font-weight: 500; text-align: start; }
+.studio .studio-toggle::after { content: " ▾"; }
+.studio .studio-toggle[aria-expanded="false"]::after { content: " ▸"; }
+.studio:has(.studio-toggle[aria-expanded="false"]) { width: 12rem; gap: .25rem; padding: .375rem; }
+.studio-row { display: flex; gap: .25rem; }
+.studio button { flex: 1; height: 1.875rem; border-radius: 8px; background: rgb(255 255 255 / .08); }
+.studio button:hover:not(:disabled) { background: rgb(255 255 255 / .14); }
+.studio button:disabled { opacity: .4; cursor: default; }
+.studio button[aria-pressed="true"] { background: #f2f2f2; color: #141416; }
+.tune { display: grid; gap: .375rem; margin: 0; padding: .625rem; border: 0; border-radius: 10px; background: rgb(255 255 255 / .05); }
+.tune legend { float: left; padding: 0; color: rgb(242 242 242 / .6); font-size: 12px; font-weight: 500; }
+.tune label { display: grid; grid-template-columns: 4.25rem 1fr 2.5rem; align-items: center; gap: .5rem; color: rgb(242 242 242 / .8); }
+.tune input { width: 100%; margin: 0; accent-color: #f2f2f2; }
+.tune output { text-align: end; font-variant-numeric: tabular-nums; }
+.curve { width: 100%; height: auto; margin-top: .25rem; }
+.curve path { fill: none; vector-effect: non-scaling-stroke; }
+.curve .target { stroke: rgb(255 255 255 / .18); stroke-dasharray: 3 3; }
+.curve .line { stroke: #f2f2f2; stroke-width: 1.5; stroke-linejoin: round; }
+.readout { color: rgb(242 242 242 / .72); font-variant-numeric: tabular-nums; }
+@media (max-width: 44rem) { .studio { display: none; } }

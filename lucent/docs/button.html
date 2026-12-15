@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en" data-collection="lucent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button · Lucent · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/lucent.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../lucent/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/lucent.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Lucent">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Lucent</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab lucent</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html" aria-current="page">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Forms</p>
+      <h1 class="sh-display">Button</h1>
+      <p class="sh-lede">A primary or secondary button, or a round icon button, that can show the work it started, and how it went, without changing size.</p>
+      <p class="docs-md"><a href="../../components/button/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/button/demo.html?collection=lucent" title="Button demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/button/demo.html?collection=lucent" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>A primary or secondary button that can show the work it started, and how it went, without changing size. Use it for the one or two actions that finish a card, a form or a dialog: Publish, Send, Save draft. Give it <code>createButton()</code> when the action takes a moment and might fail.</p>
+<p>Don't use it for navigation (use a link), for a choice between values (use a segmented control or a switch), or for more than two actions side by side (put the rest in a menu). Don't use the pending state for work that finishes in under about 300ms; the ring would only flicker.</p>
+<p>The <strong>icon button</strong> is the same button, round, holding one icon: play, close, more, download. Use it where the icon is understood at a glance and space is short: a player's controls, a card's close, the &quot;···&quot; a menu hangs from. Give it a name (below), and a Tooltip when the icon alone might not say enough. Don't use it for an action people look for by its words (Publish, Delete account); write those out.</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;button class=&quot;sh-button&quot; type=&quot;submit&quot;
+        data-success=&quot;Published&quot; data-error=&quot;Couldn’t publish&quot;&gt;Publish&lt;/button&gt;
+&lt;button class=&quot;sh-button&quot; data-variant=&quot;secondary&quot; type=&quot;button&quot;&gt;Save draft&lt;/button&gt;</code></pre></div>
+<ul><li><code>.sh-button</code> is a primary button. <code>data-variant=&quot;secondary&quot;</code> makes it secondary.</li><li><code>data-success</code> and <code>data-error</code> are the words shown with the tick and the cross. They default to &quot;Done&quot; and &quot;Try again&quot;.</li><li>The script wraps the label in <code>.sh-button-label</code> and adds <code>.sh-button-spinner</code> (the progress ring) and two <code>.sh-button-outcome</code> parts. All four sit in one grid cell, so the button is as wide as its longest state from the start. Keep outcome words about as long as the label, or the button will be wider than its label needs.</li><li>Without script it is a plain, styled <code>&lt;button&gt;</code>.</li></ul>
+<h3 id="icon-button">Icon button</h3>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;button class=&quot;sh-button sh-icon-button&quot; type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 4l8 8M12 4l-8 8&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;button class=&quot;sh-button sh-icon-button&quot; data-variant=&quot;plain&quot; data-size=&quot;l&quot; type=&quot;button&quot; aria-label=&quot;Next&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path fill=&quot;currentColor&quot; d=&quot;M3.5 5.2v9.6a.8.8 0 001.2.7l7.2-4.8a.8.8 0 000-1.4L4.7 4.5a.8.8 0 00-1.2.7zM13.5 4.5h2.5v11h-2.5z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;button class=&quot;sh-button sh-icon-button&quot; data-variant=&quot;primary&quot; data-size=&quot;l&quot; type=&quot;button&quot; aria-label=&quot;Play&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path fill=&quot;currentColor&quot; d=&quot;M6.5 4.6v10.8a.9.9 0 001.36.77l8.6-5.4a.9.9 0 000-1.54l-8.6-5.4A.9.9 0 006.5 4.6z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;button class=&quot;sh-button sh-icon-button&quot; data-variant=&quot;over&quot; type=&quot;button&quot; aria-label=&quot;More for Salt Season&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle fill=&quot;currentColor&quot; cx=&quot;4.5&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;circle fill=&quot;currentColor&quot; cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;circle fill=&quot;currentColor&quot; cx=&quot;15.5&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;</code></pre></div>
+<ul><li><code>.sh-icon-button</code> on an <code>.sh-button</code> makes it round and sized for one icon. Everything a Button does, it does: it presses, shows pending and its outcome with <code>createButton()</code>, and keeps focus.</li><li><strong>A name is required.</strong> The button has no words, so give it <code>aria-label</code> (&quot;Close&quot;, &quot;More for Salt Season&quot;: what it does, to what), or <code>aria-labelledby</code> pointing at the Tooltip that shows on hover. <code>createButton()</code> warns in the console when an icon button has neither, and the test fails without one.</li><li><code>data-variant</code> picks the look. Default: <strong>on a surface</strong>, a lighter pane of the glass or a key one shade down from the paper, for a card, a sheet, a dialog, the Island. <code>&quot;plain&quot;</code>: the glyph alone in the surrounding text colour, with a disc only under the pointer, for a row of controls or a toolbar. <code>&quot;over&quot;</code>: its own disc of dark glass or paper with a ledge, and a focus ring that reads on any picture, for an icon placed on artwork. <code>&quot;primary&quot;</code>: the one main action (Play), white in Lucent and the red key in Tactile.</li><li><code>data-size</code>: <code>&quot;s&quot;</code> 2rem, default 2.5rem, <code>&quot;l&quot;</code> 3.5rem. Hit targets of 2rem and up meet WCAG 2.5.8; use <code>&quot;l&quot;</code> for the main control of a player.</li><li>The icon is any 16 × 16 or 20 × 20 icon from <a href="icons.html">Icons</a>, drawn one CSS pixel per unit at s and default size (a 16 × 16 icon is 1rem) and at 1.4 × at <code>&quot;l&quot;</code>. Strokes take <code>currentColor</code>; a shape with <code>fill=&quot;currentColor&quot;</code> is drawn solid with no stroke (the &quot;···&quot; dots, a play triangle). Don't add <code>width</code>, <code>height</code> or <code>stroke</code> attributes.</li><li>While pending, the icon gives way to the progress ring; the outcome shows only the tick or the cross, and its words (<code>data-success</code>, <code>data-error</code>) are read out but not drawn.</li><li><code>disabled</code> dims it to <code>--sh-disabled</code> (45%), as it does a text button.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createButton } from &quot;./shapes/components/button/button.js&quot;;
+
+const button = createButton(element, { hold: 2400 });
+button.pending();            // the label gives way to the progress ring
+button.success(&quot;Sent&quot;);      // tick draws, &quot;Sent&quot;; back to the label after `hold` ms (0 keeps it)
+button.error();              // cross, the data-error words; back after `hold` ms
+button.reset();              // back to the label now
+button.state();              // &quot;rest&quot; | &quot;pending&quot; | &quot;success&quot; | &quot;error&quot;
+
+element.addEventListener(&quot;sh-button-state&quot;, e =&gt; e.detail.state);</code></pre></div>
+<ul><li>State lives in <code>data-state</code> on the button (<code>pending</code>, <code>success</code>, <code>error</code>; absent at rest).</li><li><code>disabled</code> dims the button to <code>--sh-disabled</code> and it stops answering the pointer: no light, no press. Prefer leaving it enabled and saying what is missing when it is pressed; a disabled button can't say why.</li><li>While pending the button is <code>aria-disabled=&quot;true&quot;</code>, not <code>disabled</code>, so it keeps focus, and clicks and Enter are swallowed, so a form cannot be sent twice.</li><li>The button never changes width between states.</li><li>An icon button behaves the same. <code>aria-expanded=&quot;true&quot;</code> (set by the Menu on its &quot;···&quot;) holds it pressed in Tactile and lit in Lucent.</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Idea</td><td>the label dissolves into light and the result condenses out of it</td><td>a key that stays held down while it works and pops back up with the answer</td></tr><tr><td>Pending</td><td>label blurs out (5px, scale 1.06) in 160ms; ring condenses from 5px blur and scale 0.9 on the spring</td><td>the key goes down onto its ledge (4px) and stays there; the ring pops from scale 0.6 on the bounce</td></tr><tr><td>Success</td><td>fill turns mint; tick draws in 340ms after 120ms; words condense out of a blur</td><td>the key comes back up on the bounce and lights green; tick draws in 260ms; words pop in</td></tr><tr><td>Error</td><td>the rim catches a cold light and flickers twice over 900ms; cross and words condense in</td><td>the key comes back up shaking its head: 7, 6, 4, 2px over 440ms; cross and words pop in</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td></tr><tr><td>Leaves</td><td>160ms ease-in</td><td>140ms ease-in</td></tr></tbody></table></div>
+<p>Failure never relies on colour: the cross, the words and the flicker or the shake each say &quot;no&quot; on their own.</p>
+<p>The icon button presses the language's way: in Lucent it shrinks to 0.92 under the finger and its pane brightens on hover (200ms); in Tactile it goes down 3px onto its ledge (80ms) and comes back up, and a plain one sinks a dimple into what it sits on.</p>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>It is a native <code>&lt;button&gt;</code>: Enter and Space press it, and it is in the tab order.</li><li>The outcome is read out through one shared polite live region (<code>role=&quot;status&quot;</code>), so screen readers hear &quot;Published&quot; or &quot;Couldn’t save&quot;. Write outcome words that make sense on their own.</li><li>The visible outcome is <code>aria-hidden</code>, so the button keeps its name (its label) in every state.</li><li>Focus stays on the button through pending and the outcome.</li><li>Contrast, measured with Shapes Color Lab: - Lucent primary: #111 on #fff 18.88:1; success #111 on #c8ffd9 16.87:1. - Lucent secondary: #fff on thick glass at least 5.72:1, sampled on the rendered backdrop over the brightest art (a6) and four positions on a1, a3 and a6. - Tactile primary: #fff on #da3541 4.60:1; success #fff on #00884a 4.54:1. - Tactile secondary: #111 on #e6e6e1 15.08:1. - Icon button glyphs (non-text, 3:1 needed), Lucent, sampled over the brightest art (a6) behind the glass: on a surface at least 3.94:1, over a picture 7.89:1, plain 6.53:1; primary #111 on #fff 18.88:1. Tactile: #111 on #e6e6e1 15.08:1, on paper 17.14:1; primary #fff on #da3541 4.60:1.</li><li>Disabled (exempt from 1.4.3; the aim is 3:1), the words as drawn at <code>--sh-disabled</code> against the dimmed fill: Lucent primary 4.64:1, secondary 3.52:1; Tactile secondary 2.86:1, primary (white on the dimmed red) 2.47:1. Pair a disabled button with words that say why.</li><li>Focus ring: Lucent 2px white, at least 5.75:1 against thick glass over the brightest art; the <code>&quot;over&quot;</code> icon button adds a dark band inside its ring so the ring reads on a white picture too. Tactile 2.5px #111 on paper 17.14:1, and <code>&quot;over&quot;</code> draws a paper band inside the ink ring.</li><li>Forced colours (Windows high contrast): every button keeps a 1px border in the button text colour, so neither a key nor a disc vanishes when the system removes backgrounds.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, nothing scales, blurs, shakes or turns. The parts cross-fade in place over 120ms, the tick and cross arrive already drawn, and the progress ring holds still and breathes (its opacity pulses) instead of turning. The Lucent rim lights once instead of flickering. A Lucent icon button does not shrink under the finger; a Tactile key still sits down on its ledge, as a pressed key must, without the bounce on the way back.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--exit</code></td><td>how quickly the old part leaves</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>Lucent: the glass of the secondary button</td></tr><tr><td><code>--press</code>, <code>--press-deep</code></td><td>Tactile: the primary key and its ledge</td></tr><tr><td><code>--ledge</code>, <code>--lip</code> (on <code>.sh-button</code>)</td><td>Tactile: the ledge colour and the top highlight of one button</td></tr><tr><td><code>--size</code>, <code>--unit</code> (on <code>.sh-icon-button</code>)</td><td>an icon button's diameter, and how large one viewBox unit of its icon is drawn</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs CSS grid, <code>linear()</code> easing, <code>color-mix()</code> (a plain icon button's disc) and individual transform properties (<code>scale</code>, <code>translate</code>, <code>rotate</code>), which current Chrome, Edge, Safari and Firefox all have. Checked with the Chromium, WebKit and Firefox engines in Playwright. Safari on macOS does not move focus to a button on click; the pending state still swallows the click.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>lucent.css</code> and import from <code>components/button/button.js</code>. Each depends only on <code>components/motion.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>button/<wbr>button.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Button. A button that can show the work it started: pending, then success or error, then back.
+   The label, the progress ring and both outcomes sit stacked in one grid cell, so the button is sized for its
+   longest state from the start and never changes width. Outcomes are read out through one shared polite live
+   region; the visible outcome is aria-hidden so the button keeps its name. While pending, the button stays
+   focusable (aria-disabled, not disabled) and swallows clicks, so a form cannot be sent twice. */
+let live;
+function announce(text) {
+  if (!live) {
+    live = document.createElement(&quot;p&quot;);
+    live.setAttribute(&quot;role&quot;, &quot;status&quot;);
+    live.style.cssText = &quot;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0&quot;;
+    document.body.append(live);
+  }
+  live.textContent = &quot;&quot;;
+  requestAnimationFrame(() =&gt; (live.textContent = text));
+}
+
+const PARTS = `&lt;span class=&quot;sh-button-spinner&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot;&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;7&quot;/&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;7&quot; pathLength=&quot;1&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;`
+  + `&lt;span class=&quot;sh-button-outcome&quot; data-outcome=&quot;success&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot;&gt;&lt;path pathLength=&quot;1&quot; d=&quot;M5 10.5l3.2 3.2L15 6.5&quot;/&gt;&lt;/svg&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;`
+  + `&lt;span class=&quot;sh-button-outcome&quot; data-outcome=&quot;error&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot;&gt;&lt;path pathLength=&quot;1&quot; d=&quot;M6.5 6.5l7 7m0-7l-7 7&quot;/&gt;&lt;/svg&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;`;
+
+import { instance } from &quot;../motion.js&quot;;
+
+export function createButton(el, { hold = 2400 } = {}) {
+  const { on, signal, destroy } = instance(el, createButton);
+  // an icon button has no words of its own, so it must be given a name
+  if (el.classList.contains(&quot;sh-icon-button&quot;) &amp;&amp; !el.matches(&quot;[aria-label], [aria-labelledby], [title]&quot;) &amp;&amp; !el.textContent.trim())
+    console.warn(&quot;Shapes: an icon button needs a name. Give it aria-label, or aria-labelledby pointing at its tooltip.&quot;, el);
+  if (!el.querySelector(&quot;.sh-button-label&quot;)) {
+    const label = document.createElement(&quot;span&quot;);
+    label.className = &quot;sh-button-label&quot;;
+    label.append(...el.childNodes);
+    el.append(label);
+  }
+  if (!el.querySelector(&quot;.sh-button-spinner&quot;)) el.insertAdjacentHTML(&quot;beforeend&quot;, PARTS);   // static markup only; caller text goes in through textContent
+  const words = {
+    success: el.querySelector('[data-outcome=&quot;success&quot;] span'),
+    error: el.querySelector('[data-outcome=&quot;error&quot;] span'),
+  };
+  words.success.textContent = el.dataset.success || &quot;Done&quot;;
+  words.error.textContent = el.dataset.error || &quot;Try again&quot;;
+  let timer;
+
+  function set(state) {
+    if (signal.aborted) return;
+    clearTimeout(timer);
+    if (state) el.dataset.state = state; else delete el.dataset.state;
+    if (state === &quot;pending&quot;) el.setAttribute(&quot;aria-disabled&quot;, &quot;true&quot;); else el.removeAttribute(&quot;aria-disabled&quot;);
+    el.dispatchEvent(new CustomEvent(&quot;sh-button-state&quot;, { bubbles: true, detail: { state: state || &quot;rest&quot; } }));
+  }
+  function outcome(kind, text) {
+    if (text) words[kind].textContent = text;
+    set(kind);
+    announce(words[kind].textContent);
+    if (hold) timer = setTimeout(reset, hold);
+  }
+  const reset = () =&gt; set(null);
+  signal.addEventListener(&quot;abort&quot;, () =&gt; clearTimeout(timer));
+
+  on(el, &quot;click&quot;, e =&gt; {
+    if (el.dataset.state === &quot;pending&quot;) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+
+  return {
+    pending: () =&gt; set(&quot;pending&quot;),
+    success: text =&gt; outcome(&quot;success&quot;, text),
+    error: text =&gt; outcome(&quot;error&quot;, text),
+    reset,
+    state: () =&gt; el.dataset.state || &quot;rest&quot;,
+    destroy,
+  };
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>button/<wbr>button.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Button · structure. No look and no motion personality: those come from the collection skin
+   (button/lucent.css or button/tactile.css) and the collection tokens. */
+/* ── Button ─────────────────────────────────────────────────────────────────────────────────────── */
+.sh-button {
+  position: relative; display: inline-grid; place-items: center;
+  height: 2.75rem; padding: 0 1.25rem; border-radius: 999px;
+  white-space: nowrap; cursor: pointer; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.sh-button[aria-disabled=&quot;true&quot;] { cursor: progress; }
+/* label, ring and both outcomes share one cell, so the widest of them sets the width once */
+.sh-button &gt; :is(.sh-button-label, .sh-button-spinner, .sh-button-outcome) { grid-area: 1 / 1; }
+.sh-button-label, .sh-button-outcome { display: inline-flex; align-items: center; gap: .375rem; }
+.sh-button :is(.sh-button-spinner, .sh-button-outcome) { pointer-events: none; }
+.sh-button svg { display: block; width: 1.125rem; height: 1.125rem; overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.sh-button-outcome svg { flex: none; margin-left: -.125rem; }
+
+/* which part shows in which state */
+.sh-button[data-state] .sh-button-label,
+.sh-button :is(.sh-button-spinner, .sh-button-outcome) { opacity: 0; }
+.sh-button:not([data-state]) .sh-button-label,
+.sh-button[data-state=&quot;pending&quot;] .sh-button-spinner,
+.sh-button[data-state=&quot;success&quot;] [data-outcome=&quot;success&quot;],
+.sh-button[data-state=&quot;error&quot;] [data-outcome=&quot;error&quot;] { opacity: 1; }
+
+/* the progress ring: an arc that turns. Under reduced motion it holds still and breathes instead. */
+.sh-button-spinner circle:first-child { opacity: .22; }
+.sh-button-spinner circle + circle { stroke-dasharray: .28 .72; }
+.sh-button[data-state=&quot;pending&quot;] .sh-button-spinner svg {
+  animation: sh-button-turn .8s linear infinite, sh-button-breathe .6s ease-in-out infinite alternate;
+}
+@keyframes sh-button-turn { to { rotate: calc(1turn * var(--sh-move)); } }
+@keyframes sh-button-breathe { to { opacity: calc(1 - .6 * (1 - var(--sh-move))); } }
+
+/* the outcome glyph draws itself (under reduced motion it is already drawn, and fades) */
+.sh-button-outcome path { stroke-dasharray: 1 2; stroke-dashoffset: var(--sh-move); }
+.sh-button[data-state=&quot;success&quot;] [data-outcome=&quot;success&quot;] path,
+.sh-button[data-state=&quot;error&quot;] [data-outcome=&quot;error&quot;] path { stroke-dashoffset: 0; }
+
+/* ── Icon button: the same button, round, holding one icon. Add .sh-icon-button to an .sh-button.
+      data-variant: (none) on a surface · &quot;plain&quot; a glyph alone · &quot;over&quot; on a picture · &quot;primary&quot; the one action.
+      data-size: &quot;s&quot; 2rem · (none) 2.5rem · &quot;l&quot; 3.5rem. An icon is drawn one CSS pixel per viewBox unit at s and m
+      (a 16 × 16 icon is 1rem, a 20 × 20 one 1.25rem), larger at l. ─────────────────────────────────────────── */
+.sh-button.sh-icon-button {
+  --size: 2.5rem; --unit: .0625rem; --units: 20;
+  width: var(--size); height: var(--size); padding: 0; border-radius: 50%; flex: none; vertical-align: middle;
+}
+.sh-icon-button[data-size=&quot;s&quot;] { --size: 2rem; }
+.sh-icon-button[data-size=&quot;l&quot;] { --size: 3.5rem; --unit: .0875rem; }
+.sh-icon-button :is(svg[viewBox$=&quot; 16 16&quot;]) { --units: 16; }
+.sh-icon-button &gt; svg, .sh-icon-button &gt; .sh-button-label &gt; svg { width: calc(var(--units) * var(--unit)); height: calc(var(--units) * var(--unit)); }
+/* a shape that says fill=&quot;currentColor&quot; is drawn solid (the &quot;···&quot; dots, a play triangle) */
+.sh-icon-button svg [fill=&quot;currentColor&quot;] { stroke: none; }
+/* the outcome is the tick or the cross alone; its words are still read out */
+.sh-icon-button .sh-button-outcome &gt; span { display: none; }
+.sh-icon-button .sh-button-outcome svg { margin: 0; }
+.sh-icon-button[data-size=&quot;l&quot;] :is(.sh-button-spinner, .sh-button-outcome) svg { width: 1.5rem; height: 1.5rem; }
+.sh-button:disabled { cursor: default; opacity: var(--sh-disabled); pointer-events: none; }   /* nor does it light or go down under the pointer */
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>button/<wbr>lucent.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Button · Lucent skin. */
+/* ── Button: the label dissolves into light, the result condenses out of it ───────────────────────── */
+.sh-button {
+  font-family: var(--lucent-font); font-size: 15px; font-weight: 600;
+  color: #111; background: #fff;
+  transition: scale .2s, background-color .3s;
+}
+.sh-button:hover { background: rgb(255 255 255 / .88); }
+.sh-button:active:not([aria-disabled=&quot;true&quot;]) { scale: .96; }
+.sh-button[data-state=&quot;success&quot;] { background: #c8ffd9; }
+
+/* secondary: a pill of thick glass, so its white label stays readable over bright art */
+.sh-button[data-variant=&quot;secondary&quot;] {
+  color: var(--ink); background: var(--lucent-thick);
+  backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter);
+  box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .4), 0 6px 20px rgb(0 0 0 / .18);
+}
+.sh-button[data-variant=&quot;secondary&quot;]:hover { background: rgb(44 44 58 / .5); }
+
+.sh-button svg { stroke-width: 2; }
+.sh-button-spinner circle { stroke-width: 2.25; }
+
+/* leaving: quick, into a little blur */
+.sh-button :is(.sh-button-label, .sh-button-spinner, .sh-button-outcome) {
+  filter: blur(calc(5px * var(--sh-move))); scale: calc(1 - .1 * var(--sh-move));
+  transition: opacity var(--exit), filter var(--exit), scale var(--exit);
+}
+/* arriving: out of a blur, a touch larger than it lands, on the spring */
+.sh-button:not([data-state]) .sh-button-label,
+.sh-button[data-state=&quot;pending&quot;] .sh-button-spinner,
+.sh-button[data-state=&quot;success&quot;] [data-outcome=&quot;success&quot;],
+.sh-button[data-state=&quot;error&quot;] [data-outcome=&quot;error&quot;] {
+  filter: blur(0); scale: 1;
+  transition: opacity 200ms ease-out 60ms, filter 280ms ease-out 60ms,
+    scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease) 60ms;
+}
+.sh-button[data-state] .sh-button-label { scale: calc(1 + .06 * var(--sh-move)); }
+.sh-button-outcome path { transition: stroke-dashoffset 0s var(--exit); }
+.sh-button[data-state] [data-outcome] path { transition: stroke-dashoffset 340ms cubic-bezier(.3, .7, .3, 1) 120ms; }
+
+/* error: the rim catches a cold light and flickers twice, then lets go (once, softly, under reduced motion) */
+.sh-button::after {
+  content: &quot;&quot;; position: absolute; inset: -3px; border-radius: inherit; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 0 1.5px rgb(214 232 255), 0 0 18px 2px rgb(150 196 255 / .75);
+}
+.sh-button[data-state=&quot;error&quot;]::after { animation: sh-button-flicker 900ms linear; }
+@keyframes sh-button-flicker {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  20% { opacity: calc(1 - .8 * var(--sh-move)); }
+  32% { opacity: 1; }
+  46% { opacity: calc(1 - .7 * var(--sh-move)); }
+  58% { opacity: .9; }
+  100% { opacity: 0; }
+}
+
+/* ── Icon button: a disc of light. On a surface it is a lighter pane of the same glass; over a picture it is
+      its own small disc of dark glass with a rim; plain, only the glyph until pointed at; primary, solid white. ── */
+.sh-button.sh-icon-button {
+  color: var(--ink); background: rgb(255 255 255 / .12); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .2);
+  transition: background-color .2s, scale .2s;
+}
+.sh-button.sh-icon-button:is(:hover, [aria-expanded=&quot;true&quot;]) { background: rgb(255 255 255 / .2); }
+.sh-button.sh-icon-button:active:not([aria-disabled=&quot;true&quot;]):not(:disabled) { scale: calc(1 - .08 * var(--sh-move)); }
+.sh-button.sh-icon-button[data-variant=&quot;plain&quot;] { color: inherit; background: transparent; box-shadow: none; }
+.sh-button.sh-icon-button[data-variant=&quot;plain&quot;]:is(:hover, [aria-expanded=&quot;true&quot;]) { background: color-mix(in srgb, currentColor 12%, transparent); }
+.sh-button.sh-icon-button[data-variant=&quot;over&quot;] {
+  background: rgb(20 20 30 / .22); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .35);
+  backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+.sh-button.sh-icon-button[data-variant=&quot;over&quot;]:hover,
+.sh-button.sh-icon-button[data-variant=&quot;over&quot;][aria-expanded=&quot;true&quot;] { background: rgb(20 20 30 / .4); }
+/* over a bright picture a white ring alone can vanish, so it carries a dark band inside it */
+.sh-button.sh-icon-button[data-variant=&quot;over&quot;]:focus-visible { box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .35), 0 0 0 2px rgb(0 0 0 / .55); }
+.sh-button.sh-icon-button[data-variant=&quot;primary&quot;] { color: #111; background: #fff; box-shadow: 0 4px 16px rgb(0 0 0 / .2); }
+.sh-button.sh-icon-button[data-variant=&quot;primary&quot;]:is(:hover, [aria-expanded=&quot;true&quot;]) { background: rgb(255 255 255 / .88); }
+.sh-button.sh-icon-button[data-state=&quot;success&quot;] { color: #111; background: #c8ffd9; }
+.sh-icon-button svg { stroke-width: 2; }
+.sh-icon-button[data-size=&quot;s&quot;] svg { stroke-width: 1.6; }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

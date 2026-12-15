@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en" data-collection="tactile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page · Tactile · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/tactile.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../tactile/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/tactile.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Tactile">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Tactile</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab tactile</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html" aria-current="page">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Page</p>
+      <h1 class="sh-display">Page</h1>
+      <p class="sh-lede">The page around the components: the ground, the type, the tile, the grid and the spacing of sections. Start every new page here.</p>
+      <p class="docs-md"><a href="../../components/page/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/page/demo.html?collection=tactile" title="Page demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/page/demo.html?collection=tactile" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>The page around the components: the language's ground on <code>&lt;body&gt;</code>, a type scale, the tile that the Filter sorts and the Lightbox opens, a grid, and the spacing of the hero and the sections, with room under the fixed Island. Start every new page from the markup below, so the page and the components look designed together.</p>
+<p>It is CSS only and comes with the language's stylesheet. Don't use it inside an app shell or a page that already has its own design system; there, use the components on their own.</p>
+<h2 id="anatomy">Anatomy</h2>
+<p>A whole page, ready to copy. It links the stylesheet once, puts <code>.sh-page</code> on <code>&lt;body&gt;</code>, and uses the Island (with its mobile menu, a Drawer), the Filter, tiles with a Menu each, the Lightbox and the Accordion. Replace the words and the pictures; keep the classes.</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Ines Vale · Photographer&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;./shapes/collections/lucent.css&quot;&gt;
+&lt;/head&gt;
+&lt;body class=&quot;sh-page&quot;&gt;
+
+&lt;nav class=&quot;sh-island&quot; aria-label=&quot;Site&quot;&gt;
+  &lt;div class=&quot;sh-island-bar&quot;&gt;
+    &lt;a class=&quot;sh-island-brand&quot; href=&quot;#&quot;&gt;&lt;span class=&quot;sh-island-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Ines Vale&lt;/a&gt;
+    &lt;a href=&quot;#work&quot;&gt;Work&lt;/a&gt;
+    &lt;a href=&quot;#questions&quot;&gt;Questions&lt;/a&gt;
+    &lt;button class=&quot;sh-island-action sh-button&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;contact&quot;&gt;Contact&lt;/button&gt;
+    &lt;button class=&quot;sh-island-menu&quot; type=&quot;button&quot; commandfor=&quot;site-menu&quot; command=&quot;show-modal&quot; aria-label=&quot;Menu&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3.5 7h13M3.5 13h13&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;section class=&quot;sh-island-panel&quot; id=&quot;contact&quot; aria-labelledby=&quot;contact-title&quot; hidden&gt;
+    &lt;div class=&quot;sh-island-head&quot;&gt;
+      &lt;h2 id=&quot;contact-title&quot;&gt;Say hello&lt;/h2&gt;
+      &lt;button class=&quot;sh-island-close&quot; type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 4l8 8M12 4l-8 8&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;sh-island-note&quot;&gt;Booking commissions for the spring.&lt;/p&gt;
+    &lt;div class=&quot;sh-island-email&quot;&gt;
+      &lt;span class=&quot;sh-island-address&quot;&gt;ines@example.com&lt;/span&gt;
+      &lt;button class=&quot;sh-island-copy sh-button&quot; type=&quot;button&quot; data-autofocus&gt;&lt;span class=&quot;sh-island-copy-label&quot;&gt;Copy&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+  &lt;p class=&quot;sh-sr-only&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;/nav&gt;
+&lt;!-- the mobile menu: the island's links in a Drawer, opened by .sh-island-menu on a phone --&gt;
+&lt;dialog class=&quot;sh-drawer&quot; id=&quot;site-menu&quot; closedby=&quot;any&quot; aria-labelledby=&quot;site-menu-title&quot;&gt;
+  &lt;div class=&quot;sh-drawer-handle&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;sh-drawer-header&quot;&gt;
+    &lt;h2 id=&quot;site-menu-title&quot;&gt;Menu&lt;/h2&gt;
+    &lt;button class=&quot;sh-drawer-close&quot; type=&quot;button&quot; commandfor=&quot;site-menu&quot; command=&quot;close&quot; aria-label=&quot;Close menu&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 4l8 8M12 4l-8 8&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;sh-drawer-body&quot;&gt;
+    &lt;nav aria-label=&quot;Main&quot;&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href=&quot;#work&quot;&gt;Work &lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 3.5l4.5 4.5L6 12.5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#questions&quot;&gt;Questions &lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 3.5l4.5 4.5L6 12.5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
+
+&lt;main class=&quot;sh-main&quot;&gt;
+  &lt;header class=&quot;sh-hero&quot;&gt;
+    &lt;p class=&quot;sh-kicker&quot;&gt;Photographer · Lisbon&lt;/p&gt;
+    &lt;h1 class=&quot;sh-display&quot;&gt;People at work, and the light &lt;em&gt;after&lt;/em&gt;.&lt;/h1&gt;
+    &lt;p class=&quot;sh-lede&quot;&gt;Portraits for magazines and small cultural institutions, and landscapes at the edges of the day.&lt;/p&gt;
+    &lt;p class=&quot;sh-actions&quot;&gt;
+      &lt;a class=&quot;sh-button&quot; href=&quot;#work&quot;&gt;See the work&lt;/a&gt;
+      &lt;a class=&quot;sh-button&quot; data-variant=&quot;secondary&quot; href=&quot;#questions&quot;&gt;Questions&lt;/a&gt;
+    &lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;section class=&quot;sh-section&quot; id=&quot;work&quot; aria-labelledby=&quot;work-title&quot;&gt;
+    &lt;div class=&quot;sh-section-head&quot;&gt;
+      &lt;h2 class=&quot;sh-title&quot; id=&quot;work-title&quot;&gt;Selected work&lt;/h2&gt;
+      &lt;div class=&quot;sh-segmented&quot; role=&quot;radiogroup&quot; aria-label=&quot;Show&quot;&gt;
+        &lt;span class=&quot;sh-segmented-thumb&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+        &lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;true&quot; data-value=&quot;all&quot;&gt;All&lt;/button&gt;
+        &lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; data-value=&quot;portrait&quot;&gt;Portrait&lt;/button&gt;
+        &lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; data-value=&quot;landscape&quot;&gt;Landscape&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;sh-grid&quot; style=&quot;--sh-columns: 3&quot;&gt;
+      &lt;article class=&quot;sh-tile&quot; data-tags=&quot;portrait&quot;&gt;
+        &lt;div class=&quot;sh-art sh-art-1&quot;&gt;&lt;/div&gt;   &lt;!-- with a real picture: &lt;img class=&quot;sh-art&quot; src=&quot;photos/salt-season.jpg&quot; alt=&quot;A salt raker at dusk&quot;&gt; --&gt;
+        &lt;h3 class=&quot;sh-tile-title&quot;&gt;&lt;button class=&quot;sh-tile-open&quot; type=&quot;button&quot;&gt;Salt Season&lt;/button&gt;&lt;/h3&gt;
+        &lt;p class=&quot;sh-tile-text&quot;&gt;Portrait · Faro, 2024&lt;/p&gt;
+        &lt;template class=&quot;sh-tile-case&quot;&gt;
+          &lt;p&gt;The salt pans at the end of summer, and the people who still rake them by hand.&lt;/p&gt;
+          &lt;dl class=&quot;sh-facts&quot;&gt;&lt;div&gt;&lt;dt&gt;Client&lt;/dt&gt;&lt;dd&gt;Expresso&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;Year&lt;/dt&gt;&lt;dd&gt;2024&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;
+        &lt;/template&gt;
+      &lt;/article&gt;
+      &lt;article class=&quot;sh-tile&quot; data-tags=&quot;landscape&quot;&gt;
+        &lt;div class=&quot;sh-art sh-art-4&quot;&gt;&lt;/div&gt;
+        &lt;h3 class=&quot;sh-tile-title&quot;&gt;&lt;button class=&quot;sh-tile-open&quot; type=&quot;button&quot;&gt;Basalt Coast&lt;/button&gt;&lt;/h3&gt;
+        &lt;p class=&quot;sh-tile-text&quot;&gt;Landscape · Azores, 2024&lt;/p&gt;
+      &lt;/article&gt;
+      &lt;!-- …one &lt;article class=&quot;sh-tile&quot;&gt; per project --&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class=&quot;sh-section sh-narrow&quot; id=&quot;questions&quot; aria-labelledby=&quot;questions-title&quot;&gt;
+    &lt;h2 class=&quot;sh-title&quot; id=&quot;questions-title&quot;&gt;Questions&lt;/h2&gt;
+    &lt;div class=&quot;sh-accordion&quot;&gt;
+      &lt;details&gt;
+        &lt;summary&gt;&lt;span&gt;Do you travel for commissions?&lt;/span&gt;&lt;svg class=&quot;sh-accordion-icon&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 3v10M3 8h10&quot;/&gt;&lt;/svg&gt;&lt;/summary&gt;
+        &lt;div class=&quot;sh-accordion-body&quot;&gt;&lt;p&gt;Yes, anywhere in Portugal and Spain, and further for longer projects.&lt;/p&gt;&lt;/div&gt;
+      &lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+&lt;/main&gt;
+&lt;footer class=&quot;sh-foot&quot;&gt;
+  &lt;p&gt;© 2026 Ines Vale&lt;/p&gt;
+  &lt;p class=&quot;sh-muted&quot;&gt;Write to &lt;a href=&quot;mailto:ines@example.com&quot;&gt;ines@example.com&lt;/a&gt;&lt;/p&gt;
+&lt;/footer&gt;
+
+&lt;!-- one menu per tile: the script clones this into each tile --&gt;
+&lt;template id=&quot;tile-menu&quot;&gt;
+  &lt;button class=&quot;sh-menu-button sh-tile-more&quot; type=&quot;button&quot; aria-label=&quot;More&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;4.5&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;circle cx=&quot;15.5&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;div class=&quot;sh-menu&quot;&gt;
+    &lt;button role=&quot;menuitem&quot; type=&quot;button&quot; data-action=&quot;open&quot;&gt;&lt;span&gt;Open&lt;/span&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5.5 3.5h7v7M12.5 3.5l-9 9&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;button role=&quot;menuitem&quot; type=&quot;button&quot; data-action=&quot;copy&quot;&gt;&lt;span&gt;Copy link&lt;/span&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 014 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 01-4-4L5 7.5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;button role=&quot;menuitem&quot; type=&quot;button&quot; data-action=&quot;share&quot;&gt;&lt;span&gt;Share…&lt;/span&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 2.5v8M5 5.5l3-3 3 3M4.5 8.5H3.5v5h9v-5h-1&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;dialog class=&quot;sh-lightbox&quot; aria-labelledby=&quot;lightbox-title&quot;&gt;
+  &lt;button class=&quot;sh-lightbox-close&quot; type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 4l8 8M12 4l-8 8&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;div class=&quot;sh-lightbox-scroll&quot;&gt;
+    &lt;div class=&quot;sh-lightbox-art&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;sh-lightbox-body&quot;&gt;
+      &lt;p class=&quot;sh-lightbox-kicker&quot;&gt;Series&lt;/p&gt;
+      &lt;h2 class=&quot;sh-lightbox-title&quot; id=&quot;lightbox-title&quot;&gt;&lt;/h2&gt;
+      &lt;p class=&quot;sh-lightbox-sub&quot;&gt;&lt;/p&gt;
+      &lt;div class=&quot;sh-lightbox-case&quot;&gt;&lt;/div&gt;
+      &lt;nav class=&quot;sh-lightbox-pager&quot; aria-label=&quot;More work&quot;&gt;
+        &lt;button class=&quot;sh-lightbox-prev&quot; type=&quot;button&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M10 3.5L5.5 8l4.5 4.5&quot;/&gt;&lt;/svg&gt;&lt;span&gt;&lt;small&gt;Previous&lt;/small&gt;&lt;span class=&quot;sh-lightbox-pager-name&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;
+        &lt;button class=&quot;sh-lightbox-next&quot; type=&quot;button&quot;&gt;&lt;span&gt;&lt;small&gt;Next&lt;/small&gt;&lt;span class=&quot;sh-lightbox-pager-name&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 3.5L10.5 8 6 12.5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { createDrawer } from &quot;./shapes/components/drawer/drawer.js&quot;;
+  import { createIsland } from &quot;./shapes/components/island/island.js&quot;;
+  import { createFilter } from &quot;./shapes/components/filter/filter.js&quot;;
+  import { createMenu } from &quot;./shapes/components/menu/menu.js&quot;;
+  import { createLightbox } from &quot;./shapes/components/lightbox/lightbox.js&quot;;
+  import { createAccordion } from &quot;./shapes/components/accordion/accordion.js&quot;;
+  import { createToaster } from &quot;./shapes/components/toast/toast.js&quot;;
+
+  createIsland(document.querySelector(&quot;.sh-island&quot;));
+  createDrawer(document.getElementById(&quot;site-menu&quot;));
+  createAccordion(document.querySelector(&quot;.sh-accordion&quot;));
+  const toast = createToaster();
+  const tiles = [...document.querySelectorAll(&quot;.sh-tile&quot;)];
+  createFilter(document.querySelector(&quot;.sh-segmented&quot;), tiles);
+  const lightbox = createLightbox(document.querySelector(&quot;.sh-lightbox&quot;), { tiles: () =&gt; tiles.filter(t =&gt; !t.hidden) });
+
+  for (const tile of tiles) {
+    const name = tile.querySelector(&quot;.sh-tile-title&quot;).textContent;
+    tile.append(document.getElementById(&quot;tile-menu&quot;).content.cloneNode(true));
+    const more = tile.querySelector(&quot;.sh-tile-more&quot;);
+    more.setAttribute(&quot;aria-label&quot;, `More for ${name}`);
+    createMenu(more, tile.querySelector(&quot;.sh-menu&quot;));
+    tile.querySelector(&quot;.sh-tile-open&quot;).addEventListener(&quot;click&quot;, () =&gt; lightbox.open(tile));
+    // every project has an address: the page's URL plus #its-name
+    tile.id ||= name.toLowerCase().replace(/[^a-z0-9]+/g, &quot;-&quot;);
+    tile.addEventListener(&quot;sh-menu-select&quot;, async e =&gt; {
+      const action = e.detail.item.dataset.action, url = new URL(`#${tile.id}`, location.href).href;
+      if (action === &quot;open&quot;) return lightbox.open(tile);
+      // Share uses the system share sheet where there is one, and copies the link where there is not
+      if (action === &quot;share&quot; &amp;&amp; navigator.share) await navigator.share({ title: name, url }).catch(() =&gt; {});
+      else { await navigator.clipboard?.writeText(url).catch(() =&gt; {}); toast(&quot;Link copied&quot;); }
+      more.focus();
+    });
+  }
+  // a copied link opens its project
+  const linked = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (linked?.matches(&quot;.sh-tile&quot;)) lightbox.open(linked);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p>The parts, from the outside in:</p>
+<ul><li><code>.sh-page</code> goes on <code>&lt;body&gt;</code>. It sets the language's ground (Lucent: four soft lights on near-black; Tactile: the colour field), the text colour, the font and smooth scrolling for anchor links that stop below the Island. It also turns on the Shapes reset for the whole page: margins on headings and paragraphs, list bullets, and the browser's button and link styles are cleared. Running text links (<code>&lt;a&gt;</code> without a class directly inside a <code>&lt;p&gt;</code>) stay underlined.</li><li><strong>The Island is the page's navigation.</strong> It is fixed at the top of the window, outside <code>&lt;main&gt;</code>, and floats over the page as it scrolls; don't add a header of your own. On a phone it hides its links and shows its menu button (<code>.sh-island-menu</code>), which opens the Drawer <code>#site-menu</code> holding the same links. Keep the bar's links and the Drawer's links the same. See <code>components/island/README.md</code>.</li><li><code>.sh-main</code> is the column: at most 76rem wide, centred, with 9rem at the top so the first thing on the page starts below the fixed Island. Anchor links and <code>.sh-section</code>s also stop below it. Put everything except the Island and the dialogs inside it.</li><li><code>.sh-hero</code> holds the opening: <code>.sh-kicker</code> (a short line above), <code>.sh-display</code> (the one big heading; an <code>&lt;em&gt;</code> in it gets the language's accent), <code>.sh-lede</code> (one or two sentences) and <code>.sh-actions</code> (a row of <code>.sh-button</code>s; links are fine).</li><li><code>.sh-section</code> is each part of the page after the hero. It brings the space above it and lands anchor links below the Island. <code>.sh-section-head</code> puts the <code>.sh-title</code> and a control such as the Filter on one row. Add <code>.sh-narrow</code> to a section of reading text or an accordion (46rem wide).</li><li><code>.sh-grid</code> lays tiles out, at most <code>--sh-columns</code> across (2 by default; 3 in the example) and fewer when a column would be narrower than <code>--sh-grid-min</code> (17rem). One column on a phone.</li><li><code>.sh-tile</code> is the card. Its parts: - <code>.sh-art</code> is the picture. Use a real <code>&lt;img class=&quot;sh-art&quot; src=&quot;…&quot; alt=&quot;…&quot;&gt;</code>; it is cropped to 4:3 with <code>object-fit: cover</code>. Before the real pictures exist, use <code>&lt;div class=&quot;sh-art sh-art-1&quot;&gt;&lt;/div&gt;</code> to <code>sh-art-6</code>: six placeholder pictures drawn in the language's own colours. - <code>.sh-tile-title</code> is the heading (<code>&lt;h3&gt;</code> under a section's <code>&lt;h2&gt;</code>), holding the <code>.sh-tile-open</code> button. That button is stretched over the whole tile, so a click anywhere on the tile opens it, and a keyboard user reaches the tile with one Tab stop. The tile shows the focus ring. - <code>.sh-tile-text</code> is one line under the title. The Lightbox uses it as the sheet's subtitle. - <code>.sh-tile-more</code> is the optional &quot;···&quot; button, placed in the top right corner and above the stretched click target. Give it the Menu's class too: <code>class=&quot;sh-menu-button sh-tile-more&quot;</code>. - <code>&lt;template class=&quot;sh-tile-case&quot;&gt;</code> is optional: the text the Lightbox shows for this tile. Put a <code>&lt;dl class=&quot;sh-facts&quot;&gt;</code> in it and it sits beside the text.</li><li><code>.sh-card</code> is a surface that text is read on: a pricing plan, a feature, a quote (Lucent: thick glass; Tactile: paper with the bevel on the hard shadow). Put them in an <code>.sh-grid</code> and they share a height. Its parts, all optional: - <code>.sh-card-title</code> is its heading (<code>&lt;h3&gt;</code> under the section's <code>&lt;h2&gt;</code>). A plain <code>&lt;p&gt;</code> in it is its text. - <code>.sh-price</code> is a price with its period: <code>&lt;p class=&quot;sh-price&quot;&gt;€8 &lt;small&gt;a month&lt;/small&gt;&lt;/p&gt;</code>. - <code>.sh-checks</code> is a <code>&lt;ul&gt;</code> of short lines, each with a check mark. - <code>.sh-actions</code> holds its buttons and sits at the foot of the card, so the buttons of cards in a row line up. - Use <code>.sh-tile</code> for work that has a picture and opens; use <code>.sh-card</code> for words.</li><li><code>.sh-muted</code> goes on any text element (<code>&lt;p class=&quot;sh-muted&quot;&gt;</code>) for quieter text, measured to pass on the ground.</li><li><code>.sh-foot</code> is the <code>&lt;footer&gt;</code>, placed after <code>&lt;/main&gt;</code> so it is the page's footer landmark: it takes the same width and gutter as <code>.sh-main</code>, its children sit at the two ends of one row, and stack on a phone.</li><li><code>.sh-facts</code> is a <code>&lt;dl&gt;</code> of short label and value pairs, each pair in a <code>&lt;div&gt;</code> (<code>&lt;div&gt;&lt;dt&gt;Year&lt;/dt&gt;&lt;dd&gt;2024&lt;/dd&gt;&lt;/div&gt;</code>).</li><li>A page with no projects to show does not need tiles: delete the grid of <code>.sh-tile</code>s, the <code>#tile-menu</code> template, the <code>.sh-lightbox</code> dialog and the <code>for (const tile of tiles)</code> block with the three lines that create the filter and the lightbox. What is left is the Island, the hero, your sections and the Accordion.</li><li>The starter's script gives each tile an <code>id</code> made from its title, so &quot;Copy link&quot; copies an address that opens that project. Serve the page over <code>http://localhost</code> or HTTPS: module scripts do not run from a <code>file://</code> address, and the clipboard needs a secure address too.</li><li><code>.sh-sr-only</code> hides text from sight but not from screen readers (status lines, labels).</li></ul>
+<h2 id="a-tile-with-a-menu-and-a-lightbox">A tile with a menu and a lightbox</h2>
+<p>How a &quot;···&quot; menu lives on a card that also opens when clicked:</p>
+<ul><li><strong>Listen on <code>.sh-tile-open</code>, not on the <code>&lt;article&gt;</code>.</strong> The open button is stretched over the tile, and the &quot;···&quot; button sits above it (<code>z-index: 1</code>). A click on &quot;···&quot; never reaches the open button, and the menu itself opens in the top layer, so choosing an item never reaches the tile either. If you add a click listener to the whole <code>&lt;article&gt;</code>, every click inside it, including the menu's, opens the lightbox.</li><li>Other links or buttons you put inside a tile are lifted above the click target in the same way, so they keep working.</li><li>The Menu's <code>sh-menu-select</code> event bubbles to the tile, so one listener per tile handles its menu (see the script above).</li><li>After a menu action that stays on the page (Copy link), put focus back on the &quot;···&quot; button: <code>more.focus()</code>.</li></ul>
+<h2 id="plans-with-a-monthly-or-yearly-price">Plans with a monthly or yearly price</h2>
+<p>Two plans on cards, and a choice between monthly and yearly prices. The choice is the Filter's segmented control with no items to filter (<code>createFilter(group, [], { onChange })</code>): it is a choice between two named options, so it is a radio group, not a Switch. Paste the section into <code>&lt;main&gt;</code> and the script after the page's own.</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;section class=&quot;sh-section&quot; id=&quot;plans&quot; aria-labelledby=&quot;plans-title&quot;&gt;
+  &lt;div class=&quot;sh-section-head&quot;&gt;
+    &lt;h2 class=&quot;sh-title&quot; id=&quot;plans-title&quot;&gt;Plans&lt;/h2&gt;
+    &lt;div class=&quot;sh-segmented&quot; id=&quot;billing&quot; role=&quot;radiogroup&quot; aria-label=&quot;Billing&quot;&gt;
+      &lt;span class=&quot;sh-segmented-thumb&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;true&quot; data-value=&quot;monthly&quot;&gt;Monthly&lt;/button&gt;
+      &lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; data-value=&quot;yearly&quot;&gt;Yearly&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;sh-sr-only&quot; id=&quot;billing-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+  &lt;div class=&quot;sh-grid&quot;&gt;
+    &lt;article class=&quot;sh-card&quot;&gt;
+      &lt;h3 class=&quot;sh-card-title&quot;&gt;Solo&lt;/h3&gt;
+      &lt;p&gt;For one photographer and their archive.&lt;/p&gt;
+      &lt;p class=&quot;sh-price&quot;&gt;&lt;span data-monthly=&quot;€8&quot; data-yearly=&quot;€80&quot;&gt;€8&lt;/span&gt; &lt;small data-monthly=&quot;a month&quot; data-yearly=&quot;a year, two months free&quot;&gt;a month&lt;/small&gt;&lt;/p&gt;
+      &lt;ul class=&quot;sh-checks&quot;&gt;
+        &lt;li&gt;Unlimited galleries&lt;/li&gt;
+        &lt;li&gt;Client proofing with comments&lt;/li&gt;
+        &lt;li&gt;Your own domain&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p class=&quot;sh-actions&quot;&gt;&lt;a class=&quot;sh-button&quot; data-variant=&quot;secondary&quot; href=&quot;#plans&quot;&gt;Choose Solo&lt;/a&gt;&lt;/p&gt;
+    &lt;/article&gt;
+    &lt;article class=&quot;sh-card&quot;&gt;
+      &lt;h3 class=&quot;sh-card-title&quot;&gt;Studio&lt;/h3&gt;
+      &lt;p&gt;For a studio that shares one archive.&lt;/p&gt;
+      &lt;p class=&quot;sh-price&quot;&gt;&lt;span data-monthly=&quot;€24&quot; data-yearly=&quot;€240&quot;&gt;€24&lt;/span&gt; &lt;small data-monthly=&quot;a month&quot; data-yearly=&quot;a year, two months free&quot;&gt;a month&lt;/small&gt;&lt;/p&gt;
+      &lt;ul class=&quot;sh-checks&quot;&gt;
+        &lt;li&gt;Everything in Solo&lt;/li&gt;
+        &lt;li&gt;Five seats, each with its own login&lt;/li&gt;
+        &lt;li&gt;Print sales with no commission&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p class=&quot;sh-actions&quot;&gt;&lt;a class=&quot;sh-button&quot; href=&quot;#plans&quot;&gt;Choose Studio&lt;/a&gt;&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;script type=&quot;module&quot;&gt;
+  import { createFilter } from &quot;./shapes/components/filter/filter.js&quot;;
+
+  // A choice between two named options: the Filter's segmented control, with no items to filter.
+  createFilter(document.getElementById(&quot;billing&quot;), [], {
+    onChange(period) {
+      for (const el of document.querySelectorAll(&quot;#plans [data-monthly]&quot;)) el.textContent = el.dataset[period];
+      document.getElementById(&quot;billing-status&quot;).textContent = `Showing ${period} prices`;   // for screen readers
+    },
+  });
+&lt;/script&gt;</code></pre></div>
+<ul><li>Each price that changes carries both versions, <code>data-monthly</code> and <code>data-yearly</code>; <code>onChange</code> gets the chosen option's <code>data-value</code> and writes the matching one in.</li><li>Make the second plan the one you recommend by giving its button the primary look (no <code>data-variant</code>); the other is <code>data-variant=&quot;secondary&quot;</code>.</li><li>On a phone the cards stack, and the choice sits under the title.</li><li>The prices change in place, which a screen reader would not hear, so the hidden status line says it.</li><li>This script can live in the page's one <code>&lt;script type=&quot;module&quot;&gt;</code> with the rest; it is separate here only so the example stands alone.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<p>There is no script. Linking <code>collections/lucent.css</code> or <code>collections/tactile.css</code> brings the page layer with everything else.</p>
+<ul><li><strong><code>hidden</code> always hides.</strong> The Filter hides tiles with the <code>hidden</code> attribute. Any element whose class starts with <code>sh-</code> (and anything inside one) is <code>display: none</code> when <code>hidden</code>, even if a rule of yours gives it a <code>display</code>. If you filter your own elements without an <code>sh-</code> class, don't give them a <code>display</code> in your CSS, or add <code>[hidden] { display: none !important; }</code> for them: otherwise <code>display: grid</code> on a card beats the browser's <code>hidden</code> and the card stays visible.</li><li>The rhythm (space between kicker, heading, lede, actions and sections) is set with class selectors, so a bare reset such as <code>* { margin: 0 }</code> doesn't flatten it. A class rule of yours that comes later still wins.</li><li>Anchor links (<code>href=&quot;#work&quot;</code>) scroll smoothly and stop 6.5rem below the top, under the Island. Under reduced motion they jump.</li></ul>
+<h2 id="motion">Motion</h2>
+<p>The page itself barely moves; the components do.</p>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Anchor links</td><td>scroll smoothly</td><td>scroll smoothly</td></tr><tr><td>Tile, hover</td><td>the picture brightens a little over 300ms</td><td>nothing</td></tr><tr><td>Tile, press</td><td>nothing (the Lightbox opens)</td><td>the card goes down 3px onto its shadow in 120ms</td></tr><tr><td>Opening a tile</td><td>the Lightbox: the tile grows into the sheet on the spring, 402ms</td><td>the same, on the bounce, 471ms</td></tr></tbody></table></div>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>One <code>&lt;h1&gt;</code> (<code>.sh-display</code>), an <code>&lt;h2&gt;</code> per section (<code>.sh-title</code>) and an <code>&lt;h3&gt;</code> per tile (<code>.sh-tile-title</code>).</li><li>A tile is one Tab stop (its title button) plus its &quot;···&quot; button. The tile draws the focus ring when its title button has keyboard focus. Label the &quot;···&quot; button with the tile's name: &quot;More for Salt Season&quot;.</li><li>Give every <code>&lt;img class=&quot;sh-art&quot;&gt;</code> an <code>alt</code> that says what is in the picture. Placeholder <code>div</code>s have no text, which is right for decoration.</li><li>The rhythm leaves room under the Island; anchor targets are not hidden behind it.</li><li>Contrast, measured on the rendered page (text hidden, sampled over the brightest pixels behind it): - Lucent (<code>--on-ground-quiet</code> at 78% white, the lowest value that passes, sampled with <code>scripts/contrast.mjs page work</code>): kicker 5.08:1, lede 6.37:1, tile text 4.56:1 (the Azores tile, the brightest part of the ground in the grid; .72 measured 4.14:1 there), footer at least 6.53:1, muted 4.56:1 or better (the same colour as tile text). Display and titles are <code>--on-ground</code>. - Tactile, on the field: kicker 5.40:1, lede 5.79:1, footer and muted 5.40:1. On a paper tile: title #111 at 17.14:1, text #55555a at 6.73:1. - Card, Lucent (thick glass, sampled at 1100px and 375px with <code>scripts/contrast.mjs</code> in the Shapes repository): title <code>--ink</code> at least 15.73:1, text and list <code>--ink-quiet</code> at least 10.24:1, the price's period <code>--ink-quiet</code> 10.24:1; the check marks are <code>--ink</code>. Tactile (paper): title and price #111 17.14:1, text and list #3a3a3f 10.26:1, the period #55555a 6.73:1, the check marks --field 7.08:1.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, anchor links jump instead of scrolling, and the components fade in place as each one's README says.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--lucent-ground</code></td><td>Lucent: the near-black under everything</td></tr><tr><td><code>--lucent-aurora-1</code> … <code>--lucent-aurora-4</code></td><td>Lucent: the four lights in the ground (top left, top right, middle, bottom left). Use your own colours to make the site yours; keep them saturated and the ground dark</td></tr><tr><td><code>--lucent-accent</code></td><td>Lucent: the gradient on an <code>&lt;em&gt;</code> in <code>.sh-display</code></td></tr><tr><td><code>--field</code>, <code>--deep</code></td><td>Tactile: the field and the hard shadow under paper</td></tr><tr><td><code>--sun</code></td><td>Tactile: the colour of an <code>&lt;em&gt;</code> in <code>.sh-display</code></td></tr><tr><td><code>--ink</code>, <code>--ink-quiet</code></td><td>text on glass (a surface): the strong and the quiet strength. Every Lucent component reads these two</td></tr><tr><td><code>--on-ground</code>, <code>--on-ground-quiet</code></td><td>text straight on the page's ground: <code>.sh-page</code>, <code>.sh-kicker</code>, <code>.sh-lede</code>, <code>.sh-foot</code>, <code>.sh-muted</code>, <code>.sh-tile-text</code></td></tr><tr><td><code>--sh-columns</code>, <code>--sh-grid-min</code></td><td>the most tiles across, and the narrowest a column may get, on a <code>.sh-grid</code></td></tr><tr><td><code>--sh-gutter</code></td><td>the space either side of <code>.sh-main</code> (default <code>clamp(1.25rem, 6vw, 6rem)</code>)</td></tr></tbody></table></div>
+<p>Set tokens on <code>:root</code> in a stylesheet linked after the kit's:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="css"><code>:root { --lucent-aurora-1: #ff9f1c; --lucent-aurora-3: #0b6e4f; }</code></pre></div>
+<p><strong>A brighter ground.</strong> The kit's contrast numbers are measured on its own ground, the dark page with four soft lights. If your application puts the page over lighter art (a lit photograph, a bright album cover), measure the quiet text on that (<code>node scripts/contrast-app.mjs</code>), and change the token once on your application's root instead of overriding each selector:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="css"><code>:root { --on-ground-quiet: rgb(255 255 255 / .9); }   /* one value; every quiet line on the ground follows */</code></pre></div>
+<p>If glass sits over that art, set <code>--lucent-thick</code> (and <code>--lucent-thick-filter</code>) once the same way. Don't write a white alpha on a selector: the kit checks that its own skins never do.</p>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs <code>:has()</code>, <code>aspect-ratio</code>, <code>object-fit</code> and CSS math functions (<code>min()</code>, <code>max()</code>), which current Chrome, Edge, Safari and Firefox all have. Checked with the Chromium, WebKit and Firefox engines in Playwright 1.62.</p>
+<h2 id="source">Source</h2>
+<p>CSS only: linking <code>tactile.css</code> brings it in. It depends only on the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>page/<wbr>page.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Page · structure. The page around the components: the ground, the type, the tile, the grid and the
+   spacing of sections. No look: the collection skin (page/lucent.css or page/tactile.css) brings the ground,
+   the fonts, the colours and the six placeholder pictures. */
+
+/* ── Ground: put .sh-page on &lt;body&gt; ─────────────────────────────────────────────────────────────── */
+.sh-page { margin: 0; min-height: 100vh; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html:has(&gt; .sh-page) { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }   /* anchor links land below the island */
+@media (prefers-reduced-motion: reduce) { html:has(&gt; .sh-page) { scroll-behavior: auto; } }
+html[data-motion=&quot;reduce&quot;]:has(&gt; .sh-page) { scroll-behavior: auto; }
+/* inline links in running text are underlined; everything else is a component or yours to style */
+:where(.sh-page) :where(p) &gt; a:where(:not([class])) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* the column everything sits in, with room at the top for the fixed island */
+.sh-main { max-width: 76rem; margin-inline: auto; padding: 9rem var(--sh-gutter, clamp(1.25rem, 6vw, 6rem)) 4rem; box-sizing: content-box; }
+
+/* ── Type ───────────────────────────────────────────────────────────────────────────────────────── */
+.sh-display { text-wrap: balance; }
+.sh-display em { font-style: normal; }
+.sh-title { text-wrap: balance; }
+.sh-lede { max-width: 34rem; text-wrap: pretty; }
+
+/* ── Hero and sections: the vertical rhythm. Class-level, so a bare reset such as * { margin: 0 } does not flatten
+   it; a class rule of yours that comes later still wins. ──────────────────────────────────────────── */
+.sh-hero { max-width: 62rem; }
+.sh-section { margin-top: clamp(5rem, 10vw, 7.5rem); scroll-margin-top: 6.5rem; }
+.sh-section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
+.sh-narrow { max-width: 46rem; }
+.sh-hero &gt; * + *, .sh-section &gt; * + * { margin-top: 1.75rem; }
+.sh-kicker + * { margin-top: 1rem; }
+:is(.sh-title, .sh-section-head) + .sh-lede { margin-top: 1rem; }
+.sh-display + .sh-lede { margin-top: 1.5rem; }
+* + .sh-actions { margin-top: 2rem; }
+.sh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.sh-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: clamp(5rem, 10vw, 7.5rem); }
+/* after &lt;main&gt; the footer is the page's own footer, a landmark; it takes main's measure and gutter */
+.sh-main:has(+ .sh-foot) { padding-bottom: 0; }
+.sh-main + .sh-foot { max-width: 76rem; margin-inline: auto; padding: 0 var(--sh-gutter, clamp(1.25rem, 6vw, 6rem)) 4rem; box-sizing: content-box; }
+.sh-foot a { display: inline-block; padding-block: .25rem; margin-block: -.25rem; }
+
+/* ── Grid: at most --sh-columns across (2 by default), fewer when a column would be under --sh-grid-min ── */
+.sh-grid {
+  --sh-gap: 1.75rem;
+  display: grid; gap: var(--sh-gap);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--sh-grid-min, 17rem), (100% - (var(--sh-columns, 2) - 1) * var(--sh-gap)) / var(--sh-columns, 2))), 1fr));
+}
+
+/* ── Tile: a picture, a title that is the whole tile's click target, a line of text, an optional &quot;···&quot; ──── */
+.sh-tile { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.sh-art { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.sh-tile-title { text-wrap: balance; }
+.sh-tile-open { text-align: start; }
+.sh-tile-open::after { content: &quot;&quot;; position: absolute; inset: 0; z-index: 0; border-radius: inherit; }   /* stretched over the tile */
+.sh-tile-open:focus-visible { outline: none; }
+.sh-tile:has(.sh-tile-open:focus-visible) { outline: 2px solid var(--focus-field, var(--focus)); outline-offset: 4px; }
+.sh-tile-more { position: absolute; z-index: 1; top: 1rem; right: 1rem; }   /* above the click target */
+.sh-tile :where(a, button):not(.sh-tile-open, .sh-tile-more) { position: relative; z-index: 1; }   /* other links and buttons stay clickable */
+
+/* ── Card: a surface that text is read on (a pricing plan, a feature, a quote). The collection gives it its
+   material (collections/&lt;c&gt;/tokens.css). Its actions sit at the foot, so cards in a row line them up. ──── */
+.sh-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; min-width: 0; padding: 1.75rem 1.75rem 1.875rem; }
+.sh-card &gt; .sh-actions { margin-top: auto; padding-top: .75rem; }
+/* a price and its period: &lt;p class=&quot;sh-price&quot;&gt;$6 &lt;small&gt;a month&lt;/small&gt;&lt;/p&gt; */
+.sh-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; margin-top: .25rem; }
+.sh-price small { font-size: 15px; }
+/* a short list with check marks */
+.sh-checks { display: grid; gap: .5rem; }
+.sh-checks li { display: flex; gap: .625rem; }
+.sh-checks li::before {
+  content: &quot;&quot;; flex: none; width: 1.125rem; height: 1.125rem; margin-top: calc((1lh - 1.125rem) / 2);
+  background: var(--sh-check-color, currentColor); mask: var(--sh-check) center / contain no-repeat; -webkit-mask: var(--sh-check) center / contain no-repeat;
+  --sh-check: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5l3.2 3.2L14 5.5'/%3E%3C/svg%3E&quot;);
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>page/<wbr>tactile.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Page · Tactile skin. Paper-coloured type on a saturated field; cards are paper with a bevel on a
+   hard shadow, and go down when pressed. The field is --field (collections/tactile/tokens.css). */
+.sh-page { background: var(--field); color: var(--paper); font: 500 17px/1.45 var(--tactile-font); }
+
+/* ── Type ───────────────────────────────────────────────────────────────────────────────────────── */
+.sh-kicker { color: rgb(244 244 241 / .84); font-size: 15px; font-weight: 650; }
+.sh-display { font: 800 clamp(3.25rem, 7.5vw, 6.5rem)/.98 var(--tactile-font); letter-spacing: -.035em; }
+.sh-display em { color: var(--sun); }
+.sh-title { font-size: clamp(28px, 3.6vw, 36px); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+.sh-lede { color: rgb(244 244 241 / .88); font-size: clamp(18px, 1.8vw, 20px); }
+.sh-foot { color: rgb(244 244 241 / .84); font-size: 15px; }
+.sh-muted { color: rgb(244 244 241 / .84); }
+/* on the field a secondary button is a paper key on the field's own deep shadow */
+.sh-actions .sh-button[data-variant=&quot;secondary&quot;] { --ledge: var(--deep); background: var(--paper); }
+
+/* ── Tile: a paper card holding its picture, pressed as a whole ──────────────────────────────────── */
+.sh-tile {
+  padding: .75rem .75rem 1.25rem; border-radius: 28px; background: var(--paper); color: #111;
+  box-shadow: var(--bevel), 0 6px 0 var(--deep), 0 20px 40px rgb(0 0 30 / .25);
+  transition: translate .12s, box-shadow .12s;
+}
+.sh-tile:has(.sh-tile-open:active) { translate: 0 3px; box-shadow: var(--bevel), 0 3px 0 var(--deep), 0 12px 28px rgb(0 0 30 / .25); }
+.sh-art { border-radius: 20px; }
+.sh-tile-title { margin: 1rem .5rem 0; font-size: 21px; font-weight: 800; line-height: 1.2; letter-spacing: -.015em; }
+.sh-tile-text { margin: .125rem .5rem 0; color: #55555a; font-size: 15px; }
+.sh-tile-more { top: 1.5rem; right: 1.5rem; }
+.sh-tile :is(.sh-muted, .sh-kicker) { color: #55555a; }
+
+/* ── Card: paper with the bevel on the hard shadow (the material in tokens.css); text is #111 and #3a3a3f ── */
+.sh-card { border-radius: 28px; color: #3a3a3f; font-size: 16px; }
+.sh-card-title { color: #111; font-size: 22px; font-weight: 800; letter-spacing: -.015em; line-height: 1.2; }
+.sh-price { color: #111; font: 800 48px/1.05 var(--tactile-font); letter-spacing: -.035em; }
+.sh-price small { font: 650 15px/1.4 var(--tactile-font); letter-spacing: 0; color: #55555a; }
+.sh-checks { --sh-check-color: var(--field); }
+.sh-card :is(.sh-muted, .sh-kicker) { color: #55555a; }
+/* on paper, a secondary button is the paper key again, not the one the hero puts on the field */
+.sh-card .sh-actions .sh-button[data-variant=&quot;secondary&quot;] { --ledge: #c4c4bc; background: #e6e6e1; }
+
+/* ── Six placeholder pictures, for before the real ones exist ─────────────────────────────────────── */
+.sh-art-1 { background: radial-gradient(circle at 35% 45%, #ffd23f 0 22%, transparent 22.5%), radial-gradient(circle at 65% 55%, #ff5a5f 0 22%, transparent 22.5%), #e7e7e2; }
+.sh-art-2 { background: linear-gradient(#ff5a5f 0 0) 50% 50% / 46% 46% no-repeat, #ffd23f; }
+.sh-art-3 { background: radial-gradient(circle at 50% 100%, var(--field) 0 40%, transparent 40.5%), #8de0c2; }
+.sh-art-4 { background: conic-gradient(from 45deg at 50% 50%, #ffd23f 0 25%, #ff5a5f 0 50%, var(--field) 0 75%, #8de0c2 0); }
+.sh-art-5 { background: radial-gradient(circle at 70% 35%, #ffd23f 0 14%, transparent 14.5%), linear-gradient(var(--deep) 0 0) 0 100% / 100% 38% no-repeat, #8de0c2; }
+.sh-art-6 { background: repeating-linear-gradient(90deg, #ff5a5f 0 12%, #f4f4f1 12% 16%, #ffd23f 16% 28%, #f4f4f1 28% 32%), #f4f4f1; }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#a-tile-with-a-menu-and-a-lightbox">A tile with a menu and a lightbox</a></li><li><a href="#plans-with-a-monthly-or-yearly-price">Plans with a monthly or yearly price</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

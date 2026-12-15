@@ -1,0 +1,58 @@
+/* Shapes · Button · structure. No look and no motion personality: those come from the collection skin
+   (button/lucent.css or button/tactile.css) and the collection tokens. */
+/* ── Button ─────────────────────────────────────────────────────────────────────────────────────── */
+.sh-button {
+  position: relative; display: inline-grid; place-items: center;
+  height: 2.75rem; padding: 0 1.25rem; border-radius: 999px;
+  white-space: nowrap; cursor: pointer; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.sh-button[aria-disabled="true"] { cursor: progress; }
+/* label, ring and both outcomes share one cell, so the widest of them sets the width once */
+.sh-button > :is(.sh-button-label, .sh-button-spinner, .sh-button-outcome) { grid-area: 1 / 1; }
+.sh-button-label, .sh-button-outcome { display: inline-flex; align-items: center; gap: .375rem; }
+.sh-button :is(.sh-button-spinner, .sh-button-outcome) { pointer-events: none; }
+.sh-button svg { display: block; width: 1.125rem; height: 1.125rem; overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.sh-button-outcome svg { flex: none; margin-left: -.125rem; }
+
+/* which part shows in which state */
+.sh-button[data-state] .sh-button-label,
+.sh-button :is(.sh-button-spinner, .sh-button-outcome) { opacity: 0; }
+.sh-button:not([data-state]) .sh-button-label,
+.sh-button[data-state="pending"] .sh-button-spinner,
+.sh-button[data-state="success"] [data-outcome="success"],
+.sh-button[data-state="error"] [data-outcome="error"] { opacity: 1; }
+
+/* the progress ring: an arc that turns. Under reduced motion it holds still and breathes instead. */
+.sh-button-spinner circle:first-child { opacity: .22; }
+.sh-button-spinner circle + circle { stroke-dasharray: .28 .72; }
+.sh-button[data-state="pending"] .sh-button-spinner svg {
+  animation: sh-button-turn .8s linear infinite, sh-button-breathe .6s ease-in-out infinite alternate;
+}
+@keyframes sh-button-turn { to { rotate: calc(1turn * var(--sh-move)); } }
+@keyframes sh-button-breathe { to { opacity: calc(1 - .6 * (1 - var(--sh-move))); } }
+
+/* the outcome glyph draws itself (under reduced motion it is already drawn, and fades) */
+.sh-button-outcome path { stroke-dasharray: 1 2; stroke-dashoffset: var(--sh-move); }
+.sh-button[data-state="success"] [data-outcome="success"] path,
+.sh-button[data-state="error"] [data-outcome="error"] path { stroke-dashoffset: 0; }
+
+/* ── Icon button: the same button, round, holding one icon. Add .sh-icon-button to an .sh-button.
+      data-variant: (none) on a surface · "plain" a glyph alone · "over" on a picture · "primary" the one action.
+      data-size: "s" 2rem · (none) 2.5rem · "l" 3.5rem. An icon is drawn one CSS pixel per viewBox unit at s and m
+      (a 16 × 16 icon is 1rem, a 20 × 20 one 1.25rem), larger at l. ─────────────────────────────────────────── */
+.sh-button.sh-icon-button {
+  --size: 2.5rem; --unit: .0625rem; --units: 20;
+  width: var(--size); height: var(--size); padding: 0; border-radius: 50%; flex: none; vertical-align: middle;
+}
+.sh-icon-button[data-size="s"] { --size: 2rem; }
+.sh-icon-button[data-size="l"] { --size: 3.5rem; --unit: .0875rem; }
+.sh-icon-button :is(svg[viewBox$=" 16 16"]) { --units: 16; }
+.sh-icon-button > svg, .sh-icon-button > .sh-button-label > svg { width: calc(var(--units) * var(--unit)); height: calc(var(--units) * var(--unit)); }
+/* a shape that says fill="currentColor" is drawn solid (the "···" dots, a play triangle) */
+.sh-icon-button svg [fill="currentColor"] { stroke: none; }
+/* the outcome is the tick or the cross alone; its words are still read out */
+.sh-icon-button .sh-button-outcome > span { display: none; }
+.sh-icon-button .sh-button-outcome svg { margin: 0; }
+.sh-icon-button[data-size="l"] :is(.sh-button-spinner, .sh-button-outcome) svg { width: 1.5rem; height: 1.5rem; }
+.sh-button:disabled { cursor: default; opacity: var(--sh-disabled); pointer-events: none; }   /* nor does it light or go down under the pointer */

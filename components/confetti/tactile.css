@@ -1,0 +1,19 @@
+/* Shapes · Confetti · Tactile. Cut paper: chips pop out of the control, tumble, and fall under their own
+   weight. The colours are the collection's own. */
+.sh-confetti { --count: 18; --reach: 150; --arc: 140; --fall: 120; --spin: 420; --ms: 950; --size: 10px; }
+.sh-confetti i {
+  border-radius: 2.5px; background: var(--press);
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .45);
+  animation: sh-confetti-tactile calc(var(--ms) * 1ms) linear forwards;
+}
+.sh-confetti i:nth-child(5n + 1) { background: #ffd23f; }
+.sh-confetti i:nth-child(5n + 2) { background: #8fe0c4; border-radius: 50%; }
+.sh-confetti i:nth-child(5n + 3) { background: var(--field); width: calc(var(--size) * .6); }
+.sh-confetti i:nth-child(5n + 4) { background: #fff; --size: 7px; border-radius: 50%; }
+@keyframes sh-confetti-tactile {
+  from { opacity: 1; scale: .2; }
+  14%  { scale: 1.2; }
+  24%  { scale: 1; }
+  78%  { opacity: 1; scale: 1; }
+  to   { opacity: 0; scale: .6; }
+}

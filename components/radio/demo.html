@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio group · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  .choices { display: grid; gap: 1.25rem; }
+  .choices h2 { margin: 0; }
+  [data-collection="lucent"] .choices {
+    padding: 1.25rem .75rem 1.5rem; border-radius: 28px; width: min(26rem, 100%);
+    background: var(--lucent-thick); backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter);
+    box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .3), 0 12px 40px rgb(0 0 40 / .28);
+  }
+  [data-collection="lucent"] .choices h2 { margin-inline: .5rem; }
+  [data-collection="tactile"] .choices { padding: 1.25rem .75rem 1.5rem; }
+  [data-collection="tactile"] .choices h2 { margin-inline: .5rem; }
+  .choices .sh-field > legend { margin-inline: .5rem; }
+  .choices .sh-field-hint { margin-inline: .5rem; }
+  .choices .sh-field-message { margin-inline: .5rem; }
+  .choices .sh-radio-group { margin-top: .5rem; }
+  .backdrop { position: fixed; inset: 0; z-index: -1; width: auto; aspect-ratio: auto; border-radius: 0; outline: 0; }
+  #ask { margin-top: .25rem; justify-self: start; }
+  .sh-dialog .sh-radio-group { margin-top: .25rem; }
+</style>
+</head>
+<body>
+<div class="sh-art sh-art-6 backdrop" hidden></div>
+<form class="demo-card choices" id="form" novalidate>
+  <h2>Assign the task</h2>
+  <fieldset class="sh-field" id="who">
+    <legend>Assign to</legend>
+    <div class="sh-radio-group">
+      <label class="sh-radio-option"><span class="sh-radio-lead"><span class="sh-avatar" style="--tone:#ffd0a8" aria-hidden="true">AB</span></span><span class="sh-radio-text">Aaron Benjamin <small class="sh-radio-hint">Design</small></span><input class="sh-radio" type="radio" name="who" value="ab"></label>
+      <label class="sh-radio-option"><span class="sh-radio-lead"><span class="sh-avatar" style="--tone:#a9cbff" aria-hidden="true">MO</span></span><span class="sh-radio-text">Mira Okafor <small class="sh-radio-hint">Art direction</small></span><input class="sh-radio" type="radio" name="who" value="mo" checked></label>
+      <label class="sh-radio-option"><span class="sh-radio-lead"><span class="sh-avatar" style="--tone:#d3c1ff" aria-hidden="true">TA</span></span><span class="sh-radio-text">Teo Alvarez <small class="sh-radio-hint">On leave until January</small></span><input class="sh-radio" type="radio" name="who" value="ta" disabled></label>
+      <label class="sh-radio-option"><span class="sh-radio-lead"><span class="sh-avatar" style="--tone:#b9f0c8" aria-hidden="true">PS</span></span><span class="sh-radio-text">Priya Sethi <small class="sh-radio-hint">Illustrator</small></span><input class="sh-radio" type="radio" name="who" value="ps"></label>
+      <label class="sh-radio-option"><span class="sh-radio-lead"><span class="sh-avatar" style="--tone:#ffb4a6" aria-hidden="true">MO</span></span><span class="sh-radio-text">Maximilian Oyelaran-Whitcombe <small class="sh-radio-hint">Head of production and partnerships, Northern region</small></span><input class="sh-radio" type="radio" name="who" value="mw"></label>
+    </div>
+  </fieldset>
+  <fieldset class="sh-field" id="speed">
+    <legend>Delivery</legend>
+    <div class="sh-field-hint">Choose how soon it should arrive</div>
+    <div class="sh-radio-group">
+      <label class="sh-radio-option"><input class="sh-radio" type="radio" name="speed" value="std" required><span class="sh-radio-text">Standard <small class="sh-radio-hint">Wednesday 18 December</small></span><span class="sh-radio-trail">Free</span></label>
+      <label class="sh-radio-option"><input class="sh-radio" type="radio" name="speed" value="fast"><span class="sh-radio-text">Express <small class="sh-radio-hint">Tomorrow before noon</small></span><span class="sh-radio-trail">€6.50</span></label>
+    </div>
+    <div class="sh-field-message"><span>Choose a delivery speed</span></div>
+  </fieldset>
+  <button class="sh-button" id="ask" type="button" data-primary>Assign…</button>
+</form>
+<dialog class="sh-dialog" id="assign" aria-labelledby="assign-title">
+  <form method="dialog">
+    <h2 id="assign-title">Assign to…</h2>
+    <fieldset class="sh-field">
+      <legend class="sh-sr-only">Person</legend>
+      <div class="sh-radio-group">
+        <label class="sh-radio-option"><span class="sh-radio-lead"><span class="sh-avatar" style="--tone:#ffd0a8" aria-hidden="true">AB</span></span><span class="sh-radio-text">Aaron Benjamin <small class="sh-radio-hint">Design</small></span><input class="sh-radio" type="radio" name="dlg" value="ab"></label>
+        <label class="sh-radio-option"><span class="sh-radio-lead"><span class="sh-avatar" style="--tone:#a9cbff" aria-hidden="true">MO</span></span><span class="sh-radio-text">Mira Okafor <small class="sh-radio-hint">Art direction</small></span><input class="sh-radio" type="radio" name="dlg" value="mo" checked autofocus></label>
+        <label class="sh-radio-option"><span class="sh-radio-lead"><span class="sh-avatar" style="--tone:#b9f0c8" aria-hidden="true">PS</span></span><span class="sh-radio-text">Priya Sethi <small class="sh-radio-hint">Illustrator</small></span><input class="sh-radio" type="radio" name="dlg" value="ps"></label>
+      </div>
+    </fieldset>
+    <div class="sh-dialog-actions">
+      <button type="button" commandfor="assign" command="close" value="cancel">Cancel</button>
+      <button value="assign" data-primary>Assign</button>
+    </div>
+  </form>
+</dialog>
+<script type="module">
+  import { createField } from "../field/field.js";
+  const $ = s => document.querySelector(s);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const speed = createField($("#speed")), who = createField($("#who"));
+  const pick = (name, value) => { const r = document.querySelector(`input[name="${name}"][value="${value}"]`); r.checked = true; };
+  const dlg = $("#assign");
+  $("#ask").addEventListener("click", () => dlg.showModal());
+  const rest = async () => {
+    dlg.close(); $(".backdrop").hidden = true; document.activeElement?.blur();
+    pick("who", "mo"); $("#form").reset(); who.reset(); speed.reset(); pick("who", "mo"); await wait(500);
+  };
+  demoStage({
+    async play() { pick("who", "ps"); await wait(800); pick("who", "ab"); await wait(800); pick("who", "mo"); await wait(500); },
+    states: {
+      rest,
+      async checked() { await rest(); pick("who", "ps"); await wait(700); },
+      async focus() { await rest(); $('input[value="ps"]').focus({ focusVisible: true }); await wait(150); },
+      async "focus-chosen"() { await rest(); $('input[value="mo"]').focus({ focusVisible: true }); await wait(150); },
+      async invalid() { await rest(); speed.validate(); await wait(700); },
+      async bright() { await rest(); $(".backdrop").hidden = false; await wait(300); },
+      async dialog() { await rest(); dlg.showModal(); await wait(700); },
+    },
+  });
+</script>
+</body>
+</html>

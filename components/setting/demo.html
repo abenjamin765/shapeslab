@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting row · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  .panel { width: min(28rem, 100%); padding: 1.25rem 1.5rem 1rem; }
+  .panel h2 { margin: 0 0 .25rem; font-size: 20px; }
+  [data-collection="tactile"] .panel { padding: 1.25rem 1.5rem 1rem; }
+  .group-title { margin: 1.25rem 0 .25rem; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: rgb(255 255 255 / .84); }
+  [data-collection="tactile"] .group-title { color: var(--ink-quiet); }
+  [data-collection="tactile"] .group-title { font-weight: 800; }
+  .backdrop { position: fixed; inset: 0; z-index: -1; width: auto; aspect-ratio: auto; border-radius: 0; outline: 0; }
+</style>
+</head>
+<body>
+<div class="sh-art sh-art-6 backdrop" hidden></div>
+<section class="demo-card sh-surface panel" aria-labelledby="settings-title">
+  <h2 id="settings-title">Settings</h2>
+  <h3 class="group-title" id="playback">Playback</h3>
+  <div class="sh-settings" role="group" aria-labelledby="playback">
+    <div class="sh-setting">
+      <label class="sh-setting-label" for="tint">Tint the room with the artwork</label>
+      <span class="sh-setting-hint" id="tint-hint">The cover of what’s playing lights everything behind it.</span>
+      <input class="sh-switch" id="tint" type="checkbox" role="switch" checked aria-describedby="tint-hint">
+    </div>
+    <div class="sh-setting">
+      <label class="sh-setting-label" for="remaining">Show time remaining</label>
+      <input class="sh-switch" id="remaining" type="checkbox" role="switch">
+    </div>
+    <div class="sh-setting">
+      <label class="sh-setting-label" for="quality">Streaming quality</label>
+      <select id="quality"><option>Automatic</option><option>High</option><option>Lossless</option></select>
+    </div>
+    <div class="sh-setting">
+      <label class="sh-setting-label" for="crossfade">Crossfade songs</label>
+      <span class="sh-setting-hint" id="crossfade-hint">Needs a downloaded library.</span>
+      <input class="sh-switch" id="crossfade" type="checkbox" role="switch" disabled aria-describedby="crossfade-hint">
+    </div>
+  </div>
+  <h3 class="group-title" id="library">Library</h3>
+  <div class="sh-settings" role="group" aria-labelledby="library">
+    <a class="sh-setting" href="#moods">
+      <span class="sh-setting-label">Moods at the top</span>
+      <span class="sh-setting-value">4 of 6<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></span>
+    </a>
+    <div class="sh-setting">
+      <span class="sh-setting-label" id="history">Listening history</span>
+      <span class="sh-setting-hint" id="history-hint">312 songs over the last month.</span>
+      <button class="sh-button" data-variant="secondary" type="button" aria-describedby="history history-hint" data-success="Cleared">Clear</button>
+    </div>
+  </div>
+</section>
+<script type="module">
+  import { createButton } from "../button/button.js";
+  const clear = createButton(document.querySelector(".sh-button"));
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  document.querySelector(".sh-button").addEventListener("click", async () => { clear.pending(); await wait(900); clear.success(); });
+  document.querySelector('a.sh-setting').addEventListener("click", e => e.preventDefault());
+  const tint = document.getElementById("tint"), remaining = document.getElementById("remaining");
+  demoStage({
+    async play() { remaining.click(); await wait(900); remaining.click(); await wait(500); },
+    states: {
+      async rest() { document.querySelector(".backdrop").hidden = true; tint.checked = true; remaining.checked = false; clear.reset(); document.activeElement?.blur(); await wait(300); },
+      async bright() { document.querySelector(".backdrop").hidden = false; await wait(200); },
+      async "label-pressed"() { document.querySelector('label[for="remaining"]').click(); await wait(600); },
+      async "focus-switch"() { remaining.focus({ focusVisible: true }); await wait(100); },
+      async "focus-link"() { document.querySelector("a.sh-setting").focus({ focusVisible: true }); await wait(100); },
+      async "focus-select"() { document.getElementById("quality").focus({ focusVisible: true }); await wait(100); },
+    },
+  });
+</script>
+</body>
+</html>

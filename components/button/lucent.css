@@ -1,0 +1,79 @@
+/* Shapes · Button · Lucent skin. */
+/* ── Button: the label dissolves into light, the result condenses out of it ───────────────────────── */
+.sh-button {
+  font-family: var(--lucent-font); font-size: 15px; font-weight: 600;
+  color: #111; background: #fff;
+  transition: scale .2s, background-color .3s;
+}
+.sh-button:hover { background: rgb(255 255 255 / .88); }
+.sh-button:active:not([aria-disabled="true"]) { scale: .96; }
+.sh-button[data-state="success"] { background: #c8ffd9; }
+
+/* secondary: a pill of thick glass, so its white label stays readable over bright art */
+.sh-button[data-variant="secondary"] {
+  color: var(--ink); background: var(--lucent-thick);
+  backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter);
+  box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .4), 0 6px 20px rgb(0 0 0 / .18);
+}
+.sh-button[data-variant="secondary"]:hover { background: rgb(44 44 58 / .5); }
+
+.sh-button svg { stroke-width: 2; }
+.sh-button-spinner circle { stroke-width: 2.25; }
+
+/* leaving: quick, into a little blur */
+.sh-button :is(.sh-button-label, .sh-button-spinner, .sh-button-outcome) {
+  filter: blur(calc(5px * var(--sh-move))); scale: calc(1 - .1 * var(--sh-move));
+  transition: opacity var(--exit), filter var(--exit), scale var(--exit);
+}
+/* arriving: out of a blur, a touch larger than it lands, on the spring */
+.sh-button:not([data-state]) .sh-button-label,
+.sh-button[data-state="pending"] .sh-button-spinner,
+.sh-button[data-state="success"] [data-outcome="success"],
+.sh-button[data-state="error"] [data-outcome="error"] {
+  filter: blur(0); scale: 1;
+  transition: opacity 200ms ease-out 60ms, filter 280ms ease-out 60ms,
+    scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease) 60ms;
+}
+.sh-button[data-state] .sh-button-label { scale: calc(1 + .06 * var(--sh-move)); }
+.sh-button-outcome path { transition: stroke-dashoffset 0s var(--exit); }
+.sh-button[data-state] [data-outcome] path { transition: stroke-dashoffset 340ms cubic-bezier(.3, .7, .3, 1) 120ms; }
+
+/* error: the rim catches a cold light and flickers twice, then lets go (once, softly, under reduced motion) */
+.sh-button::after {
+  content: ""; position: absolute; inset: -3px; border-radius: inherit; pointer-events: none; opacity: 0;
+  box-shadow: 0 0 0 1.5px rgb(214 232 255), 0 0 18px 2px rgb(150 196 255 / .75);
+}
+.sh-button[data-state="error"]::after { animation: sh-button-flicker 900ms linear; }
+@keyframes sh-button-flicker {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  20% { opacity: calc(1 - .8 * var(--sh-move)); }
+  32% { opacity: 1; }
+  46% { opacity: calc(1 - .7 * var(--sh-move)); }
+  58% { opacity: .9; }
+  100% { opacity: 0; }
+}
+
+/* ── Icon button: a disc of light. On a surface it is a lighter pane of the same glass; over a picture it is
+      its own small disc of dark glass with a rim; plain, only the glyph until pointed at; primary, solid white. ── */
+.sh-button.sh-icon-button {
+  color: var(--ink); background: rgb(255 255 255 / .12); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .2);
+  transition: background-color .2s, scale .2s;
+}
+.sh-button.sh-icon-button:is(:hover, [aria-expanded="true"]) { background: rgb(255 255 255 / .2); }
+.sh-button.sh-icon-button:active:not([aria-disabled="true"]):not(:disabled) { scale: calc(1 - .08 * var(--sh-move)); }
+.sh-button.sh-icon-button[data-variant="plain"] { color: inherit; background: transparent; box-shadow: none; }
+.sh-button.sh-icon-button[data-variant="plain"]:is(:hover, [aria-expanded="true"]) { background: color-mix(in srgb, currentColor 12%, transparent); }
+.sh-button.sh-icon-button[data-variant="over"] {
+  background: rgb(20 20 30 / .22); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .35);
+  backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+.sh-button.sh-icon-button[data-variant="over"]:hover,
+.sh-button.sh-icon-button[data-variant="over"][aria-expanded="true"] { background: rgb(20 20 30 / .4); }
+/* over a bright picture a white ring alone can vanish, so it carries a dark band inside it */
+.sh-button.sh-icon-button[data-variant="over"]:focus-visible { box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .35), 0 0 0 2px rgb(0 0 0 / .55); }
+.sh-button.sh-icon-button[data-variant="primary"] { color: #111; background: #fff; box-shadow: 0 4px 16px rgb(0 0 0 / .2); }
+.sh-button.sh-icon-button[data-variant="primary"]:is(:hover, [aria-expanded="true"]) { background: rgb(255 255 255 / .88); }
+.sh-button.sh-icon-button[data-state="success"] { color: #111; background: #c8ffd9; }
+.sh-icon-button svg { stroke-width: 2; }
+.sh-icon-button[data-size="s"] svg { stroke-width: 1.6; }

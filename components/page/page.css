@@ -1,0 +1,72 @@
+/* Shapes · Page · structure. The page around the components: the ground, the type, the tile, the grid and the
+   spacing of sections. No look: the collection skin (page/lucent.css or page/tactile.css) brings the ground,
+   the fonts, the colours and the six placeholder pictures. */
+
+/* ── Ground: put .sh-page on <body> ─────────────────────────────────────────────────────────────── */
+.sh-page { margin: 0; min-height: 100vh; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html:has(> .sh-page) { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }   /* anchor links land below the island */
+@media (prefers-reduced-motion: reduce) { html:has(> .sh-page) { scroll-behavior: auto; } }
+html[data-motion="reduce"]:has(> .sh-page) { scroll-behavior: auto; }
+/* inline links in running text are underlined; everything else is a component or yours to style */
+:where(.sh-page) :where(p) > a:where(:not([class])) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* the column everything sits in, with room at the top for the fixed island */
+.sh-main { max-width: 76rem; margin-inline: auto; padding: 9rem var(--sh-gutter, clamp(1.25rem, 6vw, 6rem)) 4rem; box-sizing: content-box; }
+
+/* ── Type ───────────────────────────────────────────────────────────────────────────────────────── */
+.sh-display { text-wrap: balance; }
+.sh-display em { font-style: normal; }
+.sh-title { text-wrap: balance; }
+.sh-lede { max-width: 34rem; text-wrap: pretty; }
+
+/* ── Hero and sections: the vertical rhythm. Class-level, so a bare reset such as * { margin: 0 } does not flatten
+   it; a class rule of yours that comes later still wins. ──────────────────────────────────────────── */
+.sh-hero { max-width: 62rem; }
+.sh-section { margin-top: clamp(5rem, 10vw, 7.5rem); scroll-margin-top: 6.5rem; }
+.sh-section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; }
+.sh-narrow { max-width: 46rem; }
+.sh-hero > * + *, .sh-section > * + * { margin-top: 1.75rem; }
+.sh-kicker + * { margin-top: 1rem; }
+:is(.sh-title, .sh-section-head) + .sh-lede { margin-top: 1rem; }
+.sh-display + .sh-lede { margin-top: 1.5rem; }
+* + .sh-actions { margin-top: 2rem; }
+.sh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.sh-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: clamp(5rem, 10vw, 7.5rem); }
+/* after <main> the footer is the page's own footer, a landmark; it takes main's measure and gutter */
+.sh-main:has(+ .sh-foot) { padding-bottom: 0; }
+.sh-main + .sh-foot { max-width: 76rem; margin-inline: auto; padding: 0 var(--sh-gutter, clamp(1.25rem, 6vw, 6rem)) 4rem; box-sizing: content-box; }
+.sh-foot a { display: inline-block; padding-block: .25rem; margin-block: -.25rem; }
+
+/* ── Grid: at most --sh-columns across (2 by default), fewer when a column would be under --sh-grid-min ── */
+.sh-grid {
+  --sh-gap: 1.75rem;
+  display: grid; gap: var(--sh-gap);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--sh-grid-min, 17rem), (100% - (var(--sh-columns, 2) - 1) * var(--sh-gap)) / var(--sh-columns, 2))), 1fr));
+}
+
+/* ── Tile: a picture, a title that is the whole tile's click target, a line of text, an optional "···" ──── */
+.sh-tile { position: relative; display: flex; flex-direction: column; min-width: 0; }
+.sh-art { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.sh-tile-title { text-wrap: balance; }
+.sh-tile-open { text-align: start; }
+.sh-tile-open::after { content: ""; position: absolute; inset: 0; z-index: 0; border-radius: inherit; }   /* stretched over the tile */
+.sh-tile-open:focus-visible { outline: none; }
+.sh-tile:has(.sh-tile-open:focus-visible) { outline: 2px solid var(--focus-field, var(--focus)); outline-offset: 4px; }
+.sh-tile-more { position: absolute; z-index: 1; top: 1rem; right: 1rem; }   /* above the click target */
+.sh-tile :where(a, button):not(.sh-tile-open, .sh-tile-more) { position: relative; z-index: 1; }   /* other links and buttons stay clickable */
+
+/* ── Card: a surface that text is read on (a pricing plan, a feature, a quote). The collection gives it its
+   material (collections/<c>/tokens.css). Its actions sit at the foot, so cards in a row line them up. ──── */
+.sh-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; min-width: 0; padding: 1.75rem 1.75rem 1.875rem; }
+.sh-card > .sh-actions { margin-top: auto; padding-top: .75rem; }
+/* a price and its period: <p class="sh-price">$6 <small>a month</small></p> */
+.sh-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; margin-top: .25rem; }
+.sh-price small { font-size: 15px; }
+/* a short list with check marks */
+.sh-checks { display: grid; gap: .5rem; }
+.sh-checks li { display: flex; gap: .625rem; }
+.sh-checks li::before {
+  content: ""; flex: none; width: 1.125rem; height: 1.125rem; margin-top: calc((1lh - 1.125rem) / 2);
+  background: var(--sh-check-color, currentColor); mask: var(--sh-check) center / contain no-repeat; -webkit-mask: var(--sh-check) center / contain no-repeat;
+  --sh-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5l3.2 3.2L14 5.5'/%3E%3C/svg%3E");
+}

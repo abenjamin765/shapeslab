@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accordion · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  .sh-accordion { width: min(36rem, 100%); }
+</style>
+</head>
+<body>
+<div class="sh-accordion">
+  <details>
+    <summary><span>I start where the work happens</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><p>The first two weeks of every project are spent on site: on the quay, at the bedside, in the tower. Nothing gets drawn until I have watched the work at its busiest.</p></div>
+  </details>
+  <details>
+    <summary><span>Small team, short loops</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><p>I work directly with one or two of your engineers and put a working prototype in front of the people who will use it every week, never a slide deck.</p></div>
+  </details>
+  <details>
+    <summary><span>Two projects at a time</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><p>Never more. Engagements usually run eight to twelve weeks. I am booking spring now; write to me with a sentence about the problem and I will reply within a day.</p></div>
+  </details>
+  <details>
+    <summary><span>What you get at the end</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><p>A design your team can build, the research behind every decision, and a prototype tested with real users. Plus a month of answers after handover.</p></div>
+  </details>
+</div>
+<script type="module">
+  import { createAccordion } from "./accordion.js";
+  const accordion = createAccordion(document.querySelector(".sh-accordion"));
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const shut = async () => { for (let i = 0; i < 4; i++) accordion.close(i); await wait(500); };
+  demoStage({
+    async play() { await shut(); accordion.open(0); await wait(1200); accordion.open(2); await wait(1200); accordion.close(2); await wait(500); },
+    states: {
+      async rest() { await shut(); },
+      async disabled() { await shut(); document.querySelectorAll("summary")[1].setAttribute("aria-disabled", "true"); await wait(100); },
+      async open() { await shut(); accordion.open(0); await wait(900); },
+      async switched() { await shut(); accordion.open(0); await wait(700); accordion.open(2); await wait(900); },
+    },
+  });
+</script>
+</body>
+</html>

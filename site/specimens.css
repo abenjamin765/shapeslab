@@ -1,0 +1,314 @@
+/* The catalog's specimens: each tile's picture is the component itself, staged like a product shot. The markup
+   uses the kit's own classes, so the collection draws it; this file only stages it, head-on (scale, ground, echoes)
+   and gives it the motion landing.js cannot borrow from a popover or a measured glide. A specimen is drawn on a
+   480 by 360 canvas and scaled to its tile (--tile-w, set by landing.js). It is inert: a picture. */
+.spec-art { position: relative; overflow: hidden; }
+.spec { position: absolute; top: 0; left: 0; width: 480px; height: 360px; overflow: hidden; transform-origin: 0 0; scale: calc(var(--tile-w, 360) / 480); pointer-events: none; }
+.spec-stage { position: absolute; inset: 0; }
+.spec-stage > *, .spec-zoom { position: absolute; }
+.spec i { display: block; }
+.spec-zoom > * { position: static; zoom: var(--z, 1); }   /* zoom, not scale: it is laid out large, so it stays sharp */
+
+/* ── Switch: one enormous switch, caught just after it flipped; the crescents are where the thumb has been ── */
+.spec-switch .sh-switch { --w: 19.5rem; --h: 12rem; --gap: 18px; left: 50%; top: 50%; translate: -50% -50%; }
+.spec-switch .spec-trail { --W: 312px; --T: 120px; left: 50%; top: 50%; width: var(--W); height: 192px; translate: -50% -50%; clip-path: inset(0 calc(var(--W) - var(--T) - 18px) 0 0); transition: clip-path 0s .12s; }
+.spec-switch .spec-trail i { position: absolute; top: 18px; left: 18px; width: 156px; height: 156px; border-radius: 50%; transition: translate calc(var(--morph-ms) * 1ms * var(--sh-move, 1)) var(--morph-ease), opacity .2s; }
+.spec-switch .spec-trail i:nth-child(1) { translate: 0 0; opacity: .35; }
+.spec-switch .spec-trail i:nth-child(2) { translate: calc(var(--T) * .36) 0; opacity: .6; }
+.spec-switch .spec-trail i:nth-child(3) { translate: calc(var(--T) * .7) 0; opacity: .9; }
+.spec-switch:has(.sh-switch:not(:checked)) .spec-trail { clip-path: inset(0 0 0 calc(156px + 18px)); }
+.spec-switch:has(.sh-switch:not(:checked)) .spec-trail i:nth-child(1) { translate: var(--T) 0; }
+.spec-switch:has(.sh-switch:not(:checked)) .spec-trail i:nth-child(2) { translate: calc(var(--T) * .64) 0; }
+.spec-switch:has(.sh-switch:not(:checked)) .spec-trail i:nth-child(3) { translate: calc(var(--T) * .3) 0; }
+.spec-switch .spec-glow, .spec-switch .spec-slab { left: 50%; top: 50%; }
+
+[data-collection="lucent"] .spec-switch { background: radial-gradient(90% 70% at 10% 0%, #ff9a4d 0%, transparent 55%), radial-gradient(90% 90% at 96% 92%, #ff3d8b 0%, transparent 58%), #4316c4; }
+[data-collection="lucent"] .spec-switch .spec-glow { width: 460px; height: 300px; translate: -50% -42%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 214 170 / .5), transparent); filter: blur(30px); opacity: 0; transition: opacity .45s ease-out; }
+[data-collection="lucent"] .spec-switch:has(.sh-switch:checked) .spec-glow { opacity: 1; }
+[data-collection="lucent"] .spec-switch .spec-trail i { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .55); background: rgb(255 255 255 / .1); }
+[data-collection="lucent"] .spec-switch:has(.sh-switch:checked) .spec-trail i { box-shadow: inset 0 0 0 1.5px rgb(60 20 90 / .22); background: rgb(60 20 90 / .05); }
+[data-collection="lucent"] .spec-switch .spec-slab { display: none; }
+[data-collection="lucent"] .spec-switch .sh-switch { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .42), inset 0 6px 14px rgb(0 0 0 / .25), 0 30px 60px rgb(40 0 80 / .35); }
+[data-collection="lucent"] .spec-switch .sh-switch::before { box-shadow: 0 6px 12px rgb(0 0 0 / .16), 0 18px 44px rgb(0 0 0 / .24), inset 0 -10px 18px rgb(120 90 160 / .12); }
+
+[data-collection="tactile"] .spec-switch { background: #ff6b6f; }
+[data-collection="tactile"] .spec-switch .spec-trail { --W: 324px; --T: 132px; }
+[data-collection="tactile"] .spec-switch .spec-trail i { box-shadow: inset 0 0 0 2.5px rgb(244 244 241 / .7); }
+[data-collection="tactile"] .spec-switch .spec-slab { width: 324px; height: 192px; translate: -50% calc(-50% + 26px); border-radius: 999px; background: #b93a44; }
+[data-collection="tactile"] .spec-switch .spec-glow { display: none; }
+[data-collection="tactile"] .spec-switch .sh-switch { --w: 20.25rem; box-shadow: inset 0 12px 0 rgb(0 0 0 / .18), inset 0 0 0 6px rgb(0 0 0 / .06); }
+[data-collection="tactile"] .spec-switch .sh-switch::before { box-shadow: inset 0 -12px 0 rgb(0 0 0 / .08), 0 12px 0 rgb(0 0 30 / .38); }
+
+/* ── Menu: the pane, large, unfolding out of its button; the lit row is where the pointer rests ───────── */
+.spec-menu .spec-zoom-button { left: 100px; top: 18px; --z: 1.45; }
+.spec-menu .spec-zoom-pane { left: 100px; top: 92px; --z: 1.38; }
+.spec-menu .sh-menu { display: block; margin: 0; transform-origin: 0 0; transition: opacity var(--exit), scale var(--exit), filter var(--exit); }
+.spec-menu .sh-menu.is-open { opacity: 1; scale: 1; filter: none; transition: opacity 160ms ease-out, filter 260ms ease-out, scale max(var(--sh-fade, 120ms), calc(var(--morph-ms) * 1ms * var(--sh-move, 1))) var(--morph-ease); }
+.spec-menu .sh-menu > * { opacity: 0; translate: 0 calc(-8px * var(--sh-move, 1)); }
+.spec-menu .sh-menu.is-open > * { opacity: 1; translate: none; transition: opacity 200ms ease-out, translate calc(var(--morph-ms) * 1ms * var(--sh-move, 1)) var(--morph-ease); transition-delay: calc(60ms + var(--i, 0) * 34ms); }
+[data-collection="lucent"] .spec-menu { background: radial-gradient(100% 100% at 84% 0%, #5ee7ff 0%, transparent 55%), radial-gradient(90% 90% at 8% 92%, #5a3bff 0%, transparent 62%), radial-gradient(70% 60% at 30% 20%, #ff7ad9 0%, transparent 60%), #10206e; }
+[data-collection="lucent"] .spec-menu .is-lit { background: rgb(255 255 255 / .16); color: #fff; }
+[data-collection="tactile"] .spec-menu { background: var(--sun); }
+[data-collection="tactile"] .spec-menu .is-lit { background: var(--field); color: #fff; }
+
+/* ── Filter: the segmented control across the card, its thumb gliding; below it, what stays and what steps back ── */
+.spec-filter .spec-zoom { left: 26px; top: 58px; --z: 1.72; }
+.spec-filter .sh-segmented-thumb { transition: left calc(var(--morph-ms) * 1ms * var(--sh-move, 1)) var(--morph-ease), width calc(var(--morph-ms) * 1ms * var(--sh-move, 1)) var(--morph-ease); }
+.spec-filter .spec-chips { left: 26px; top: 176px; width: 430px; display: flex; gap: 14px; }
+.spec-filter .spec-chips i { flex: 1 1 0; height: 132px; border-radius: 20px; transition: flex-grow calc(var(--morph-ms) * 1ms * var(--sh-move, 1)) var(--morph-ease), opacity .28s ease-out; }
+.spec-filter [data-show="product"] .spec-chips i:not([data-tags~="product"]),
+.spec-filter [data-show="research"] .spec-chips i:not([data-tags~="research"]) { flex-grow: .16; opacity: .55; }
+[data-collection="lucent"] .spec-filter { background: radial-gradient(100% 90% at 8% 16%, #8dffb9 0%, transparent 55%), radial-gradient(90% 90% at 92% 92%, #12b5c9 0%, transparent 60%), #073f5e; }
+[data-collection="lucent"] .spec-filter .spec-chips i { box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .4), 0 14px 30px rgb(0 0 0 / .28); }
+[data-collection="tactile"] .spec-filter { background: #8de0c2; }
+[data-collection="tactile"] .spec-filter .spec-chips i { border: 7px solid var(--paper); box-shadow: 0 6px 0 rgb(0 60 50 / .32); }
+
+/* ── Button: one button at three moments, stepping down the card: the label, the work, the outcome ───── */
+.spec-button .spec-zoom { --z: 2.25; }
+.spec-button .spec-b1 { left: 20px; top: 26px; }
+.spec-button .spec-b2 { left: 104px; top: 134px; }
+.spec-button .spec-b3 { left: 188px; top: 242px; }
+[data-collection="lucent"] .spec-button { background: radial-gradient(110% 100% at 12% 4%, #ffd166 0%, transparent 52%), radial-gradient(100% 90% at 96% 96%, #ff3d6e 0%, transparent 60%), #b3300a; }
+[data-collection="lucent"] .spec-button .sh-button { box-shadow: 0 10px 24px rgb(90 10 0 / .32); }
+[data-collection="tactile"] .spec-button { background: #ffb3c7; }
+
+/* ── Checkbox: the one that answers for the others. One ticked of two, so it shows the dash; both, the tick ── */
+.spec-checkbox .spec-all { --size: 14rem; left: 40px; top: 70px; border-radius: 68px; }
+.spec-checkbox .spec-one, .spec-checkbox .spec-two { --size: 5.75rem; left: 338px; border-radius: 28px; }
+.spec-checkbox .spec-one { top: 76px; }
+.spec-checkbox .spec-two { top: 196px; }
+.spec-checkbox .spec-link { left: 264px; top: 122px; width: 74px; height: 120px; border-radius: 0 0 0 0; }
+.spec-checkbox .spec-link::before, .spec-checkbox .spec-link::after { content: ""; position: absolute; left: 0; right: 0; height: 60px; border-left: 3px solid; }
+.spec-checkbox .spec-link::before { top: 0; border-top: 3px solid; border-top-left-radius: 26px; left: 36px; }
+.spec-checkbox .spec-link::after { bottom: 0; border-bottom: 3px solid; border-bottom-left-radius: 26px; left: 36px; }
+[data-collection="lucent"] .spec-checkbox { background: radial-gradient(100% 100% at 90% 6%, #ffa3b8 0%, transparent 55%), radial-gradient(100% 90% at 4% 96%, #ff2d6f 0%, transparent 60%), #5c0a4a; }
+[data-collection="lucent"] .spec-checkbox .sh-checkbox { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .62), 0 20px 44px rgb(40 0 30 / .3); }
+[data-collection="lucent"] .spec-checkbox .spec-all { box-shadow: inset 0 0 0 4px rgb(255 255 255 / .62), 0 30px 60px rgb(40 0 30 / .34); }
+[data-collection="lucent"] .spec-checkbox .spec-all::before { box-shadow: 0 0 60px rgb(255 255 255 / .45); }
+[data-collection="lucent"] .spec-checkbox .spec-link { color: rgb(255 255 255 / .5); }
+[data-collection="lucent"] .spec-checkbox .spec-slab { display: none; }
+[data-collection="tactile"] .spec-checkbox { background: #c8b6ff; }
+[data-collection="tactile"] .spec-checkbox .spec-all { --size: 14rem; box-shadow: inset 0 0 0 9px #8c8c87, inset 0 22px 0 rgb(0 0 0 / .08); }
+[data-collection="tactile"] .spec-checkbox .spec-all::before { box-shadow: inset 0 9px 0 rgb(255 255 255 / .3), inset 0 -14px 0 rgb(0 0 0 / .18); }
+[data-collection="tactile"] .spec-checkbox :is(.spec-one, .spec-two) { box-shadow: inset 0 0 0 5px #8c8c87, inset 0 10px 0 rgb(0 0 0 / .08); }
+[data-collection="tactile"] .spec-checkbox .spec-slab { left: 40px; top: 88px; width: 224px; height: 224px; border-radius: 68px; background: #7d63d8; }
+[data-collection="tactile"] .spec-checkbox .spec-link { color: #7d63d8; }
+
+/* ── Toast: the word that comes up over the page's bottom edge, says its piece and drops away ────────── */
+.spec-toast .spec-under { left: 44px; top: -150px; width: 392px; height: 420px; border-radius: 40px; }
+.spec-toast .spec-zoom { left: 50%; top: 208px; translate: -50% 0; --z: 2.3; }
+.spec-toast .sh-toast { display: flex; }
+.spec-toast .sh-toast.is-open { opacity: 1; translate: 0 0; scale: 1; filter: none; }
+[data-collection="lucent"] .spec-toast .sh-toast.is-open { transition: opacity 200ms ease-out, filter 260ms ease-out, translate calc(var(--morph-ms) * 1ms) var(--morph-ease), scale calc(var(--morph-ms) * 1ms) var(--morph-ease); }
+[data-collection="tactile"] .spec-toast .sh-toast.is-open { transition: opacity 90ms linear, translate calc(var(--morph-ms) * 1ms) var(--morph-ease); }
+[data-collection="lucent"] .spec-toast { background: radial-gradient(90% 70% at 50% 110%, #3a2bd6 0%, transparent 70%), #07071a; }
+[data-collection="lucent"] .spec-toast .spec-under { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3), 0 40px 80px rgb(0 0 0 / .5); }
+[data-collection="tactile"] .spec-toast { background: #ff8a5b; }
+[data-collection="tactile"] .spec-toast .spec-under { border: 14px solid var(--paper); box-shadow: 0 12px 0 #b84a1e; }
+
+/* ── Tooltip: a name for the thing under the pointer; move along the bar and the next name is already there ── */
+.spec-tooltip .spec-bar { left: 36px; top: 196px; display: flex; gap: 6px; padding: 10px; border-radius: 999px; }
+.spec-tooltip .spec-bar span { display: grid; place-items: center; width: 124px; height: 124px; border-radius: 50%; transition: background-color .15s; }
+.spec-tooltip .spec-bar svg { width: 60px; height: 60px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.spec-tooltip .spec-tip { top: 78px; translate: -50% 0; --z: 2.5; }
+.spec-tooltip .spec-tip-1 { left: 108px; }
+.spec-tooltip .spec-tip-2 { left: 238px; }
+.spec-tooltip .sh-tooltip { display: block; --_dir: 1; }
+.spec-tooltip .sh-tooltip.is-open { opacity: 1; scale: 1; translate: 0 0; filter: none; transition: opacity 160ms ease-out, filter 220ms ease-out, scale max(var(--sh-fade, 120ms), calc(var(--morph-ms) * 1ms * var(--sh-move, 1))) var(--morph-ease), translate max(var(--sh-fade, 120ms), calc(var(--morph-ms) * 1ms * var(--sh-move, 1))) var(--morph-ease); }
+.spec-tooltip .sh-tooltip.is-open[data-instant] { transition: opacity 80ms linear; }
+.spec-tooltip .spec-pointer { left: 0; top: 0; width: 66px; height: 66px; translate: 252px 262px; fill: #fff; stroke: #111; stroke-width: 1.3; stroke-linejoin: round; filter: drop-shadow(0 6px 8px rgb(0 0 0 / .35)); transition: translate 520ms cubic-bezier(.3, .7, .2, 1); }
+.spec-tooltip [data-at="1"] .spec-pointer { translate: 122px 262px; }
+.spec-tooltip [data-at="0"] .spec-pointer { translate: 40px 330px; }
+[data-collection="lucent"] .spec-tooltip { background: radial-gradient(100% 100% at 6% 8%, #ff9be7 0%, transparent 55%), radial-gradient(100% 90% at 96% 92%, #6a5bff 0%, transparent 60%), #3b0a78; }
+[data-collection="lucent"] .spec-tooltip .spec-bar { color: #fff; background: rgb(30 30 40 / .3); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35), 0 20px 50px rgb(0 0 0 / .26); }
+[data-collection="lucent"] .spec-tooltip [data-at="1"] .spec-bar span:nth-child(1), [data-collection="lucent"] .spec-tooltip [data-at="2"] .spec-bar span:nth-child(2) { background: rgb(255 255 255 / .16); }
+[data-collection="tactile"] .spec-tooltip { background: #5cc8ff; }
+[data-collection="tactile"] .spec-tooltip .spec-bar { color: #111; background: var(--paper); box-shadow: inset 0 5px 0 #fff, inset 0 -7px 0 rgb(0 0 0 / .07), 0 11px 0 #1574b8; }
+[data-collection="tactile"] .spec-tooltip .spec-bar svg { stroke-width: 2.2; }
+[data-collection="tactile"] .spec-tooltip [data-at="1"] .spec-bar span:nth-child(1), [data-collection="tactile"] .spec-tooltip [data-at="2"] .spec-bar span:nth-child(2) { background: #e6e6e1; }
+
+/* Shared by the pieces that open over a page: the dimming layer, and the way a pictured overlay comes and goes */
+.spec-backdrop { inset: -120px; opacity: 0; transition: opacity var(--exit); }
+.spec-backdrop.is-open { opacity: 1; transition: opacity 260ms ease-out; }
+[data-collection="lucent"] .spec-backdrop { background: rgb(6 6 14 / .42); backdrop-filter: blur(10px) saturate(120%); -webkit-backdrop-filter: blur(10px) saturate(120%); }
+[data-collection="tactile"] .spec-backdrop { background: rgb(14 20 96 / .72); }
+
+/* ── Accordion: one row open and the rest waiting their turn ───────────────── */
+.spec-accordion .spec-zoom { left: 38px; top: 60px; --z: 1.34; }
+.spec-accordion .sh-accordion { width: 290px; }
+[data-collection="lucent"] .spec-accordion { background: radial-gradient(110% 100% at 0% 0%, #9db4ff 0%, transparent 55%), radial-gradient(100% 100% at 100% 100%, #7a3bff 0%, transparent 60%), radial-gradient(60% 60% at 80% 10%, #3fd0ff 0%, transparent 60%), #16125e; }
+[data-collection="tactile"] .spec-accordion { background: var(--press); }
+[data-collection="tactile"] .spec-accordion .sh-accordion details { box-shadow: var(--bevel), 0 5px 0 var(--press-deep), 0 14px 30px rgb(60 0 10 / .25); }
+
+/* ── Tabs: three sheets, one tab row; the thumb glides and the front sheet changes ───────────────────── */
+.spec-tabs .spec-zoom { left: 30px; top: 92px; --z: 1.4; }
+.spec-tabs .sh-tabs { width: 300px; }
+.spec-tabs .sh-tabs-thumb { transition: left calc(var(--morph-ms) * 1ms * var(--sh-move, 1)) var(--morph-ease), width calc(var(--morph-ms) * 1ms * var(--sh-move, 1)) var(--morph-ease); }
+.spec-tabs .spec-sheet { height: 120px; border-radius: 44px; }
+.spec-tabs .spec-sheet:nth-child(1) { left: 74px; top: 40px; width: 332px; opacity: .55; }
+.spec-tabs .spec-sheet:nth-child(2) { left: 52px; top: 66px; width: 376px; }
+[data-collection="lucent"] .spec-tabs { background: radial-gradient(100% 100% at 10% 0%, #7dffd6 0%, transparent 52%), radial-gradient(100% 100% at 100% 90%, #1a8cff 0%, transparent 60%), #05304f; }
+[data-collection="lucent"] .spec-tabs .spec-sheet { background: rgb(255 255 255 / .16); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .4); }
+[data-collection="tactile"] .spec-tabs { background: #7a4df2; }
+[data-collection="tactile"] .spec-tabs .spec-sheet { opacity: 1; background: #dcdcd4; box-shadow: inset 0 3px 0 #f4f4f1; }
+[data-collection="tactile"] .spec-tabs .spec-sheet:nth-child(1) { background: #c2c2b8; }
+
+/* ── Field: one long field running off the card, the address half typed and the field saying so ──────── */
+.spec-field .spec-zoom { left: 40px; top: 44px; --z: 2; }
+.spec-field .sh-field { width: 280px; }
+[data-collection="lucent"] .spec-field { background: radial-gradient(100% 100% at 100% 0%, #8fd0ff 0%, transparent 55%), radial-gradient(100% 100% at 0% 100%, #4a3bff 0%, transparent 62%), #0b1d7a; }
+[data-collection="tactile"] .spec-field { background: #cdf08a; }
+
+/* ── Dialog: the question that stops the page. It grows out of the button that asked it ──────────────── */
+.spec-dialog .spec-card { left: 40px; top: 8px; width: 400px; height: 344px; border-radius: 40px; }
+.spec-dialog .spec-card i { position: absolute; inset: 14px 14px 96px; border-radius: 28px; }
+.spec-dialog .spec-card span { position: absolute; left: 22px; bottom: 22px; display: grid; place-items: center; height: 54px; padding: 0 26px; border-radius: 999px; font-size: 20px; font-weight: 700; }
+.spec-dialog .spec-zoom { left: 34px; top: 66px; --z: 1.47; }
+.spec-dialog .sh-dialog { display: block; margin: 0; width: 280px; transform-origin: 18% 118%; }
+.spec-dialog .sh-dialog.is-open { opacity: 1; scale: 1; filter: none; }
+[data-collection="lucent"] .spec-dialog .sh-dialog.is-open { transition: opacity 200ms ease-out, filter 320ms ease-out, scale max(var(--sh-fade, 120ms), calc(var(--morph-ms) * 1ms * var(--sh-move, 1))) var(--morph-ease); }
+[data-collection="tactile"] .spec-dialog .sh-dialog.is-open { transition: opacity 90ms linear, scale max(var(--sh-fade, 120ms), calc(var(--morph-ms) * 1ms * var(--sh-move, 1))) var(--morph-ease); }
+[data-collection="lucent"] .spec-dialog { background: radial-gradient(100% 100% at 8% 0%, #ffc46b 0%, transparent 55%), radial-gradient(100% 100% at 100% 100%, #ff3d6e 0%, transparent 60%), #a3162e; }
+[data-collection="lucent"] .spec-dialog .spec-card { color: #fff; background: rgb(255 255 255 / .12); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3); }
+[data-collection="lucent"] .spec-dialog .spec-card span { background: rgb(255 255 255 / .2); }
+[data-collection="tactile"] .spec-dialog { background: var(--field); }
+[data-collection="tactile"] .spec-dialog .spec-card { color: #111; background: var(--paper); box-shadow: var(--bevel), 0 9px 0 var(--deep); }
+[data-collection="tactile"] .spec-dialog .spec-card span { background: #e6e6e1; box-shadow: inset 0 2px 0 rgb(255 255 255 / .7), 0 5px 0 #c9c9c1; font-weight: 800; }
+
+/* ── Drawer: the whole menu on a panel that comes in from the edge, over whatever the page was saying ── */
+.spec-drawer .spec-headline { left: 30px; top: 44px; width: 380px; margin: 0; font-size: 76px; font-weight: 800; line-height: .96; letter-spacing: -.04em; }
+.spec-drawer .spec-headline em { font-style: normal; }
+.spec-drawer .spec-zoom { left: 186px; top: 72px; --z: 1.32; }
+.spec-drawer .sh-drawer { --_fx: calc(100% + 6rem); --_fy: 0px; display: flex; flex-direction: column; margin: 0; width: 204px; height: 330px; padding: .75rem 0; }
+.spec-drawer .sh-drawer.is-open { opacity: 1; translate: 0 0; filter: none; }
+[data-collection="lucent"] .spec-drawer .sh-drawer { border-radius: 30px; }
+[data-collection="lucent"] .spec-drawer .sh-drawer.is-open { transition: opacity 180ms ease-out, filter 300ms ease-out, translate max(var(--sh-fade, 120ms), calc(var(--morph-ms) * 1ms * var(--sh-move, 1))) var(--morph-ease); }
+[data-collection="tactile"] .spec-drawer .sh-drawer { border-radius: 32px; box-shadow: var(--bevel), 0 7px 0 var(--deep), 0 30px 60px rgb(0 0 30 / .4); }
+[data-collection="tactile"] .spec-drawer .sh-drawer.is-open { transition: opacity 90ms linear, translate max(var(--sh-fade, 120ms), calc(var(--morph-ms) * 1ms * var(--sh-move, 1))) var(--morph-ease); }
+[data-collection="lucent"] .spec-drawer { background: radial-gradient(100% 100% at 0% 100%, #ff7a3d 0%, transparent 55%), radial-gradient(100% 100% at 100% 0%, #2a3cff 0%, transparent 60%), #b3246e; }
+[data-collection="lucent"] .spec-drawer .spec-headline { color: #fff; font-family: var(--lucent-font); font-weight: 700; }
+[data-collection="lucent"] .spec-drawer .spec-backdrop { backdrop-filter: blur(2px) saturate(120%); -webkit-backdrop-filter: blur(2px) saturate(120%); }
+[data-collection="tactile"] .spec-drawer { background: #12b886; }
+[data-collection="tactile"] .spec-drawer .spec-headline { color: #fff; font-family: var(--tactile-font); }
+[data-collection="tactile"] .spec-drawer .spec-headline em { color: var(--sun); }
+[data-collection="tactile"] .spec-drawer .spec-backdrop { background: rgb(0 60 44 / .5); }
+.spec [hidden] { display: none; }
+
+/* ── Island: the bar that becomes the thing you asked it for. Here it has opened; it closes and opens again ── */
+.spec-island .spec-zoom { left: 50%; top: 62px; translate: -50% 0; --z: 1.42; }
+.spec-island .sh-island { translate: none; z-index: auto; }
+.spec-island .sh-island-panel { width: 288px; }
+[data-collection="lucent"] .spec-island { background: radial-gradient(90% 80% at 50% -10%, #ffb36b 0%, transparent 60%), radial-gradient(100% 100% at 0% 100%, #c2185b 0%, transparent 55%), radial-gradient(100% 100% at 100% 100%, #6a2cf0 0%, transparent 60%), #1a0a3a; }
+[data-collection="lucent"] .spec-island .sh-island { box-shadow: 0 30px 60px rgb(0 0 30 / .4); }
+[data-collection="tactile"] .spec-island { background: #19b8c9; }
+[data-collection="tactile"] .spec-island .sh-island { box-shadow: var(--bevel), 0 6px 0 #0b6f7c, 0 24px 44px rgb(0 40 50 / .3); }
+
+/* ── Lightbox: a small picture that opens into its whole story; the rings are the sizes it passed through ── */
+.spec-lightbox .spec-thumb { left: 22px; top: 20px; width: 100px; height: 75px; border-radius: 18px; }
+.spec-lightbox .spec-ring { border-radius: 26px; transition: opacity .3s .15s; }
+.spec-lightbox .spec-ring:nth-child(2) { left: 30px; top: 28px; width: 190px; height: 142px; opacity: .5; }
+.spec-lightbox .spec-ring:nth-child(3) { left: 42px; top: 40px; width: 292px; height: 219px; border-radius: 34px; opacity: .8; }
+.spec-lightbox .spec-zoom { left: 78px; top: 54px; --z: 1.2; }
+.spec-lightbox .sh-lightbox { display: flex; flex-direction: column; margin: 0; width: 300px; height: 300px; transform-origin: 0 0; opacity: 0; scale: .26; translate: -30px -32px; transition: opacity var(--exit), scale .2s cubic-bezier(.4, 0, 1, 1), translate .2s cubic-bezier(.4, 0, 1, 1); }
+.spec-lightbox .sh-lightbox.is-open { opacity: 1; scale: 1; translate: 0 0; transition: opacity 120ms ease-out, scale calc(var(--morph-ms) * 1ms * var(--sh-move, 1)) var(--morph-ease), translate calc(var(--morph-ms) * 1ms * var(--sh-move, 1)) var(--morph-ease); }
+.spec-lightbox .spec-stage:has(.sh-lightbox:not(.is-open)) .spec-ring { opacity: 0; transition: opacity .1s; }
+.spec-lightbox .sh-lightbox .sh-lightbox-body { display: block; padding: 1rem 1.5rem 2rem; }
+.spec-lightbox .sh-lightbox .sh-lightbox-title { font-size: 38px; }
+.spec-lightbox .sh-lightbox .sh-lightbox-sub { font-size: 16px; }
+.spec-lightbox .sh-lightbox-scroll { overflow: hidden; }
+.spec-lightbox .sh-lightbox .sh-lightbox-art { aspect-ratio: auto; height: 92px; }
+[data-collection="lucent"] .spec-lightbox { background: radial-gradient(100% 100% at 100% 0%, #4b3bd6 0%, transparent 60%), radial-gradient(90% 90% at 0% 100%, #0d8a8a 0%, transparent 60%), #090920; }
+[data-collection="lucent"] .spec-lightbox .spec-thumb { outline: 1px solid rgb(255 255 255 / .3); outline-offset: -1px; }
+[data-collection="lucent"] .spec-lightbox .spec-ring { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .34); }
+[data-collection="lucent"] .spec-lightbox .sh-lightbox { backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22), 0 30px 60px rgb(0 0 0 / .45); }
+[data-collection="tactile"] .spec-lightbox { background: #f0469a; }
+[data-collection="tactile"] .spec-lightbox .spec-thumb { border: 6px solid var(--paper); box-shadow: 0 5px 0 #a81d63; }
+[data-collection="tactile"] .spec-lightbox .sh-lightbox { box-shadow: var(--bevel), 0 8px 0 #a81d63, 0 30px 60px rgb(80 0 40 / .35); }
+[data-collection="tactile"] .spec-lightbox .spec-ring { box-shadow: inset 0 0 0 3px rgb(244 244 241 / .55); }
+
+/* ── Page: the frame everything else lives in. The island stays where it is; the page runs under it ───── */
+.spec-page .spec-sheet { left: 46px; top: 26px; width: 388px; height: 560px; min-height: 0; overflow: hidden; border-radius: 40px; }
+.spec-page .spec-scroll { padding: 116px 30px 0; transition: translate 900ms cubic-bezier(.3, 0, .2, 1); }
+.spec-page .spec-scroll.is-down { translate: 0 -212px; }
+.spec-page .spec-scroll p { margin: 0; }
+.spec-page .sh-kicker { font-size: 13px; }
+.spec-page .sh-display { margin-top: 10px; font-size: 52px; }
+.spec-page .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 30px; }
+.spec-page .spec-grid i { aspect-ratio: 4 / 3; border-radius: 18px; }
+.spec-page .sh-island { position: absolute; top: 18px; }
+[data-collection="lucent"] .spec-page { background: #05050c; }
+[data-collection="lucent"] .spec-page .spec-sheet { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22), 0 40px 90px rgb(60 40 255 / .35); }
+[data-collection="lucent"] .spec-page .spec-grid i { outline: .5px solid rgb(255 255 255 / .2); outline-offset: -.5px; }
+[data-collection="tactile"] .spec-page { background: var(--sun); }
+[data-collection="tactile"] .spec-page .spec-sheet { box-shadow: 0 14px 0 #c79a00; }
+[data-collection="tactile"] .spec-page .spec-grid i { border: 6px solid var(--paper); box-shadow: 0 5px 0 var(--deep); }
+[data-collection="tactile"] .spec-page .sh-kicker { color: rgb(244 244 241 / .84); }
+[data-collection="tactile"] .spec-page .sh-island { box-shadow: var(--bevel), 0 5px 0 var(--deep); }
+
+/* ── Confetti: the moment after. The pieces are caught where a burst has thrown them (see confetti.js) ── */
+.spec-confetti .spec-zoom-button { left: 50%; top: 204px; translate: -50% 0; --z: 2.3; }
+.spec-confetti .spec-zoom-burst { left: 50%; top: var(--from); --z: 2.2; }
+.spec-confetti .sh-confetti i { animation: none; rotate: var(--r); translate: calc(cos(var(--a)) * var(--d) * var(--reach) * 1px) calc(sin(var(--a)) * var(--d) * var(--reach) * 1px + var(--d) * var(--d) * var(--drop)); transition: translate calc(var(--ms) * 1ms) cubic-bezier(.16, 1, .3, 1), opacity .15s, scale .3s; }
+.spec-confetti .sh-confetti.is-away i { translate: 0 0; opacity: 0; scale: .3; transition: none; }
+[data-collection="lucent"] .spec-confetti { --from: 256px; --drop: -8px; background: radial-gradient(70% 70% at 50% 70%, #6a2cf0 0%, transparent 70%), radial-gradient(90% 60% at 80% 0%, #c2185b 0%, transparent 60%), #0c0624; }
+[data-collection="lucent"] .spec-confetti .sh-confetti { --reach: 98; }
+[data-collection="lucent"] .spec-confetti .sh-confetti i { --a: calc(var(--t) * 360deg); rotate: none; }
+[data-collection="tactile"] .spec-confetti { --from: 196px; --drop: 34px; background: var(--deep); }
+[data-collection="tactile"] .spec-confetti .sh-confetti { --reach: 108; }
+[data-collection="tactile"] .spec-confetti .sh-confetti i { --a: calc(-160deg + var(--t) * 140deg); }
+
+/* ── Setting row: three rows of a settings sheet, held up close ─────────────────────────────────────── */
+.spec-setting .spec-panel { --z: 1.5; left: 50%; top: 50%; translate: -50% -50%; }
+.spec-setting .sh-settings { width: 15.5rem; }
+[data-collection="lucent"] .spec-setting { background: radial-gradient(90% 80% at 18% 10%, #6b5bff 0%, transparent 60%), radial-gradient(80% 80% at 92% 100%, #ff4f9a 0%, transparent 62%), #1a1240; }
+[data-collection="tactile"] .spec-setting { background: #9be3c4; }
+
+/* ── Badge: counts beside their names, one done, one only a dot ─────────────────────────────────────── */
+.spec-badge .spec-b-list { --z: 2; left: 50%; top: 50%; translate: -50% -50%; }
+.spec-badge .spec-b-list p { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; width: 10rem; margin: 0; padding: .3125rem 0; font-size: 15px; font-weight: 600; }
+[data-collection="lucent"] .spec-badge { background: radial-gradient(100% 90% at 85% 0%, #19c6b5 0%, transparent 58%), radial-gradient(90% 90% at 0% 100%, #3a2cff 0%, transparent 60%), #0d1a3a; color: #fff; }
+[data-collection="tactile"] .spec-badge { background: #ffd23f; color: #111; }
+[data-collection="tactile"] .spec-badge .spec-b-list p { font-weight: 800; }
+
+/* ── Avatar: three people at the large size, and a stack of four with a +N below them ─────────────────── */
+.spec-avatar .spec-a-pos { left: 50%; top: 50%; translate: -50% -50%; }
+.spec-avatar .spec-a-set { --z: 1.6; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem .75rem; width: 8.5rem; }
+.spec-avatar .spec-a-set .sh-avatar-stack { flex: 0 0 100%; justify-content: center; }
+[data-collection="lucent"] .spec-avatar { background: radial-gradient(90% 80% at 100% 0%, #ff6f91 0%, transparent 58%), radial-gradient(90% 90% at 0% 100%, #2a3cff 0%, transparent 60%), #1a0f3a; color: #fff; }
+[data-collection="tactile"] .spec-avatar { background: #00a37a; }
+
+/* ── Radio group: three people, the middle one chosen ───────────────────────────────────────────────── */
+.spec-radio .spec-r-list { --z: 1.5; left: 50%; top: 50%; translate: -50% -50%; width: 19rem; }   /* the group inside is zoomed, so it is laid out in about 12.7rem */
+[data-collection="lucent"] .spec-radio { background: radial-gradient(90% 80% at 15% 0%, #ff8a4d 0%, transparent 58%), radial-gradient(90% 90% at 100% 100%, #2a3cff 0%, transparent 60%), #1a0f3a; color: #fff; }
+[data-collection="tactile"] .spec-radio { background: #2433e6; }
+[data-collection="tactile"] .spec-radio .spec-r-list { padding: .5rem; border-radius: 22px; background: var(--paper); }
+/* ── Progress: three lines held up close: partway, unknown (it sweeps), done ───────────────────────── */
+.spec-progress .spec-pr-panel { --z: 1.6; left: 50%; top: 50%; translate: -50% -50%; }
+.spec-progress .spec-pr-card { display: grid; gap: 1.125rem; width: 14rem; padding: 1.125rem 1.25rem 1.25rem; }
+[data-collection="tactile"] .spec-progress .spec-pr-card { color: #111; background: var(--paper); }
+.spec-progress .spec-pr-card p { display: grid; gap: .5rem; margin: 0; font-size: 14px; font-weight: 600; }
+[data-collection="tactile"] .spec-progress .spec-pr-card p { font-weight: 800; }
+[data-collection="lucent"] .spec-progress { background: radial-gradient(90% 80% at 90% 0%, #ff8a4d 0%, transparent 58%), radial-gradient(90% 90% at 0% 100%, #2a3cff 0%, transparent 60%), #1a1240; color: #fff; }
+[data-collection="tactile"] .spec-progress { background: #ff9ec2; }
+
+/* ── Slider: two sliders held up close; the first is moved to and fro ──────────────────────────────── */
+.spec-slider .spec-sl-panel { --z: 1.6; left: 50%; top: 50%; translate: -50% -50%; }
+.spec-slider .spec-sl-card { display: grid; gap: .625rem; width: 14rem; padding: 1rem 1.25rem 1.125rem; }
+[data-collection="tactile"] .spec-slider .spec-sl-card { color: #111; background: var(--paper); }
+.spec-slider .spec-sl-card p { display: grid; gap: .125rem; margin: 0; font-size: 14px; font-weight: 600; }
+[data-collection="tactile"] .spec-slider .spec-sl-card p { font-weight: 800; }
+.spec-slider .sh-slider-row { color: var(--ink-quiet); }
+[data-collection="lucent"] .spec-slider { background: radial-gradient(90% 80% at 10% 0%, #5be3c1 0%, transparent 58%), radial-gradient(90% 90% at 100% 100%, #ff5ca8 0%, transparent 60%), #1b1442; color: #fff; }
+[data-collection="tactile"] .spec-slider { background: #7be0a8; }
+
+/* ── List: three slips, the first pressed down onto its ledge, the last one done ─────────────────────── */
+.spec-list .spec-zoom { left: 40px; top: 40px; --z: 1.6; }
+.spec-list .sh-list { width: 250px; }
+[data-collection="lucent"] .spec-list { background: radial-gradient(100% 100% at 0% 0%, #ff8ac3 0%, transparent 55%), radial-gradient(100% 100% at 100% 100%, #2a3cff 0%, transparent 60%), #1a0b3a; }
+[data-collection="tactile"] .spec-list { background: #ff8a5b; }
+
+/* ── Select: the Field's well with a chevron, a shift chosen ─────────────────────────────────────────── */
+.spec-select .spec-zoom { left: 40px; top: 90px; --z: 2; }
+.spec-select .sh-field { width: 260px; }
+[data-collection="lucent"] .spec-select { background: radial-gradient(100% 100% at 0% 0%, #ffd29a 0%, transparent 55%), radial-gradient(100% 100% at 100% 100%, #b3246e 0%, transparent 62%), #2a0b3a; }
+[data-collection="tactile"] .spec-select { background: #19c6b5; }

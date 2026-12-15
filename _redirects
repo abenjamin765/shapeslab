@@ -1,0 +1,35 @@
+# Old shapeslab.dev → lab.shapeslab.dev. Cloudflare Pages format (path, target, status).
+# The earlier shapeslab.dev site lives on unchanged at lab.shapeslab.dev. 302 on purpose: these products come back to the main
+# site later, so nothing should be cached as permanent. Source: the old site's sitemap.xml (43 URLs) and
+# its own _redirects, read 2026-12-09. One hop each: old short paths go straight to their /tools home.
+/tools/*        https://lab.shapeslab.dev/tools/:splat        302
+/design/*       https://lab.shapeslab.dev/design/:splat       302
+/docs/*         https://lab.shapeslab.dev/docs/:splat         302
+/kit/*          https://lab.shapeslab.dev/kit/:splat          302
+/kit            https://lab.shapeslab.dev/kit                 302
+/kit-src/*      https://lab.shapeslab.dev/kit-src/:splat      302
+/kit-demo.html  https://lab.shapeslab.dev/kit-demo.html       302
+/blog/*         https://lab.shapeslab.dev/blog/:splat         302
+/blog           https://lab.shapeslab.dev/blog                302
+/system         https://lab.shapeslab.dev/system              302
+/atlas          https://lab.shapeslab.dev/atlas               302
+/skills         https://lab.shapeslab.dev/skills              302
+/research       https://lab.shapeslab.dev/research            302
+/figures        https://lab.shapeslab.dev/figures             302
+/playground/*   https://lab.shapeslab.dev/playground/:splat   302
+/md/*           https://lab.shapeslab.dev/md/:splat           302
+/examples/*     https://lab.shapeslab.dev/examples/:splat     302
+/licenses/*     https://lab.shapeslab.dev/licenses/:splat     302
+/instruments         https://lab.shapeslab.dev/tools                  302
+/instruments/color   https://lab.shapeslab.dev/tools/color/contrast   302
+/instruments/motion  https://lab.shapeslab.dev/tools/motion/bench     302
+/color/*        https://lab.shapeslab.dev/tools/color/:splat    302
+/color          https://lab.shapeslab.dev/tools/color           302
+/layout/*       https://lab.shapeslab.dev/tools/layout/:splat   302
+/layout         https://lab.shapeslab.dev/tools/layout          302
+/motion/*       https://lab.shapeslab.dev/tools/motion/:splat   302
+/motion         https://lab.shapeslab.dev/tools/motion          302
+/surface/*      https://lab.shapeslab.dev/tools/surface/:splat  302
+/surface        https://lab.shapeslab.dev/tools/surface         302
+# Not redirected, on purpose: / (the new home), /llms.txt (the new site's own; the old one stays at
+# lab.shapeslab.dev/llms.txt), /robots.txt and /sitemap.xml (regenerated for the new site).

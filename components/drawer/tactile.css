@@ -1,0 +1,33 @@
+/* Shapes · Drawer · Tactile skin. */
+/* ── Drawer: the field darkens and a sheet of paper pops up from the edge, landing with the bounce ───── */
+.sh-drawer {
+  border-radius: 32px 32px 0 0; font-size: 17px; font-weight: 500;
+  box-shadow: var(--bevel), 0 -12px 40px rgb(0 0 30 / .3);
+  opacity: 0; translate: calc(var(--_fx) * var(--sh-move)) calc(var(--_fy) * var(--sh-move));
+  transition: opacity var(--exit), translate var(--exit);
+}
+.sh-drawer[open]:not([data-closing]) {
+  opacity: 1; translate: 0 0;
+  transition: opacity 90ms linear, translate max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+  @starting-style { opacity: 0; translate: calc(var(--_fx) * var(--sh-move)) calc(var(--_fy) * var(--sh-move)); }
+}
+@media (min-width: 40rem) {
+  .sh-drawer:not([data-sheet="bottom"]) { border-radius: 32px; box-shadow: var(--bevel), 0 7px 0 var(--deep), 0 30px 60px rgb(0 0 30 / .4); }
+}
+.sh-drawer::backdrop { background: color-mix(in srgb, color-mix(in srgb, var(--deep), #000 22%) 72%, transparent); opacity: 0; transition: opacity var(--exit); }
+.sh-drawer[open]:not([data-closing])::backdrop { opacity: calc(1 - .8 * var(--_pull, 0)); transition: opacity 200ms ease-out; }
+.sh-drawer[data-dragging]::backdrop { transition: none; }
+@starting-style { .sh-drawer[open]:not([data-closing])::backdrop { opacity: 0; } }
+
+.sh-drawer-handle::before { background: #cfcfc7; }
+.sh-drawer-header h2 { font-size: 18px; font-weight: 800; }
+.sh-drawer-close { color: #111; background: #e6e6e1; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .7), 0 3px 0 #c9c9c1; translate: 0 -1px; transition: translate .08s, box-shadow .08s; }
+.sh-drawer-close svg { stroke-width: 2.6; }
+.sh-drawer-close:active { translate: 0 2px; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .7), 0 0 0 #c9c9c1; }
+.sh-drawer nav a { border-radius: 18px; font-size: 22px; font-weight: 800; letter-spacing: -.015em; color: #111; }
+.sh-drawer nav a:hover { background: #e9e9e4; }
+.sh-drawer nav a:active { translate: 0 1px; }
+.sh-drawer nav a[aria-current="page"] { color: #fff; background: var(--field); box-shadow: inset 0 3px 0 var(--deep); }
+.sh-drawer nav a svg { stroke-width: 2.4; }
+.sh-drawer nav a:focus-visible { outline-offset: 2px; }
+.sh-drawer .sh-drawer-note { margin: 1rem .875rem 0; font-size: 15px; font-weight: 650; color: #55555a; }

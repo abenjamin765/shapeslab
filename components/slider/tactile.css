@@ -1,0 +1,24 @@
+/* Shapes · Slider · Tactile skin. A groove pressed into the paper, filled with the field's colour; the thumb is a
+   paper key on a ledge. Held, the key goes down onto its ledge. The glide is the bounce, and on a tick (a `list`)
+   the key drops a little as it lands, with no sound. */
+.sh-slider {
+  --sh-slider-thumb: 24px; --sh-slider-track-h: 8px;
+  --sh-slider-track: #dcdcd5; --sh-slider-fill: var(--field); --sh-slider-tick: #6e6e73;
+  --sh-slider-ring: 2.5px solid var(--focus);
+  --sh-slider-key: inset 0 2px 0 #fff, inset 0 -2px 0 rgb(0 0 0 / .08), inset 0 0 0 1.5px #8c8c87;
+  --sh-slider-ledge: 0 3px 0 rgb(0 0 30 / .35); --sh-slider-down: 0 1px 0 rgb(0 0 30 / .35);
+}
+.sh-slider::-webkit-slider-runnable-track { box-shadow: inset 0 3px 0 rgb(0 0 0 / .1); }
+.sh-slider::-moz-range-track { box-shadow: inset 0 3px 0 rgb(0 0 0 / .1); }
+.sh-slider::-webkit-slider-thumb { background: var(--paper); border-radius: 9px; transform-origin: 50% 100%; box-shadow: var(--sh-slider-key), var(--sh-slider-ledge); transition: box-shadow 90ms, scale max(var(--sh-fade), calc(var(--morph-ms) * .2ms * var(--sh-move))) ease-out; }
+.sh-slider::-moz-range-thumb { background: var(--paper); border-radius: 9px; transform-origin: 50% 100%; box-shadow: var(--sh-slider-key), var(--sh-slider-ledge); transition: box-shadow 90ms, scale max(var(--sh-fade), calc(var(--morph-ms) * .2ms * var(--sh-move))) ease-out; }
+/* held: the key drops onto its ledge */
+.sh-slider:is(:active, [data-held]):not(:disabled)::-webkit-slider-thumb { box-shadow: var(--sh-slider-key), var(--sh-slider-down); scale: calc(1 - .04 * var(--sh-move)) calc(1 - .1 * var(--sh-move)); }
+.sh-slider:is(:active, [data-held]):not(:disabled)::-moz-range-thumb { box-shadow: var(--sh-slider-key), var(--sh-slider-down); scale: calc(1 - .04 * var(--sh-move)) calc(1 - .1 * var(--sh-move)); }
+/* landing on a tick the key clicks down and comes straight back up; at rest on a tick it looks like any other */
+@keyframes sh-slider-click { from { box-shadow: var(--sh-slider-key), var(--sh-slider-down); } }
+.sh-slider[data-detent]:not(:active, [data-held])::-webkit-slider-thumb { animation: sh-slider-click max(var(--sh-fade), calc(var(--morph-ms) * .25ms * var(--sh-move))) ease-out; }
+.sh-slider[data-detent]:not(:active, [data-held])::-moz-range-thumb { animation: sh-slider-click max(var(--sh-fade), calc(var(--morph-ms) * .25ms * var(--sh-move))) ease-out; }
+/* the ring clears the ledge as well as the key */
+.sh-slider:focus-visible::-webkit-slider-thumb { outline-offset: 5px; }
+.sh-slider:focus-visible::-moz-range-thumb { outline-offset: 5px; }

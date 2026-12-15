@@ -1,0 +1,5 @@
+/* Shapes · Avatar · Tactile skin. A paper disc of the person's colour with a lip of light along its top and a fine dark edge: Tally's
+   look, now the kit's. The "+N" is a disc of grey paper, one shade down. Nothing moves. */
+.sh-avatar { font-family: var(--tactile-font); font-weight: 800; letter-spacing: .02em; color: #111; background: var(--tone, #e6e6e1); }
+.sh-avatar::after { box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .5), inset 0 0 0 1.5px rgb(0 0 0 / .1); }
+.sh-avatar-more { color: var(--ink); background: #d6d6d0; }

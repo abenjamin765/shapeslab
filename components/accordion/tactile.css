@@ -1,0 +1,9 @@
+/* Shapes · Accordion · Tactile skin. */
+/* ── Accordion: a stack of paper cards; the open one grows with the bounce ─────────────────────── */
+.sh-accordion { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.sh-accordion details { border-radius: 26px; padding: 0 1.25rem; font-size: 17px; box-shadow: var(--bevel), 0 5px 0 var(--deep), 0 14px 30px rgb(0 0 30 / .2); }
+.sh-accordion summary { min-height: 4rem; font-weight: 800; font-size: 18px; }
+.sh-accordion .sh-accordion-icon { box-sizing: content-box; padding: .5rem; border-radius: 50%; background: #e6e6e1; stroke-width: 2.2; }
+.sh-accordion details[data-open] .sh-accordion-icon { background: var(--press); color: #fff; }
+.sh-accordion .sh-accordion-body { padding: 0 3rem 1.375rem 0; color: #3a3a3f; }
+.sh-accordion summary:focus-visible { outline-offset: -2px; border-radius: 18px; }

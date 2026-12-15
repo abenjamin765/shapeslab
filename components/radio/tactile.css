@@ -1,0 +1,33 @@
+/* Shapes · Radio group · Tactile skin. Rows on paper. The chosen row is the field's key pressed into the paper: the field colour,
+   white words, a 3px ledge inside its top edge, and it goes down onto that ledge on the bounce. Its radio is a white
+   well with a dot of the field colour that pops in. */
+.sh-radio-option { font-family: var(--tactile-font); font-size: 16px; font-weight: 750; line-height: 1.2; color: #111; transition: color 90ms; }
+.sh-radio-hint { color: #55555a; font-size: 13.5px; font-weight: 650; }
+.sh-radio-trail { color: #55555a; font-size: 14px; font-weight: 700; }
+.sh-radio-option::before { background: var(--field); box-shadow: inset 0 3px 0 var(--deep); transition: opacity var(--exit); }
+.sh-radio-option:hover:not(:has(.sh-radio:disabled, .sh-radio:checked))::before { opacity: 1; background: #e9e9e4; box-shadow: none; transition: opacity 90ms; }
+.sh-radio-option:active:not(:has(.sh-radio:disabled, .sh-radio:checked))::before { opacity: 1; background: #e0e0da; box-shadow: none; }
+/* the key goes down: it lands from a few pixels above its ledge */
+.sh-radio-option::before { translate: 0 calc(-3px * var(--sh-move)); }
+.sh-radio-option:is(:hover, :active)::before { translate: none; }
+.sh-radio-option:has(.sh-radio:checked)::before {
+  translate: 0 0; transition: opacity 90ms linear, translate max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+}
+.sh-radio-option:has(.sh-radio:checked) { color: #fff; }
+.sh-radio-option:has(.sh-radio:checked) :is(.sh-radio-hint, .sh-radio-trail) { color: #fff; }   /* white on the field colours: see the README for the measured pairs */
+
+.sh-radio {
+  --size: 1.5rem;
+  background: #fff; box-shadow: inset 0 0 0 2px #8c8c87, inset 0 3px 0 rgb(0 0 0 / .08);   /* #8c8c87: 3.07:1 on paper */
+  transition: scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+}
+.sh-radio:checked { box-shadow: none; }
+.sh-radio-option:active .sh-radio:not(:disabled) { scale: calc(1 - .14 * var(--sh-move)); transition: scale .08s ease-out; }
+/* the dot pops in on the bounce; the old one goes at once */
+.sh-radio::before { background: var(--field); scale: calc(1 - .55 * var(--sh-move)); transition: none; }
+.sh-radio:checked::before {
+  scale: 1;
+  transition: opacity var(--sh-fade) linear, scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+}
+/* under the pointer the row is #e9e9e4, where the #8c8c87 ring is 2.77:1; a darker ring there is 3.80:1 */
+.sh-radio-option:hover .sh-radio:not(:disabled, :checked) { box-shadow: inset 0 0 0 2px #757570, inset 0 3px 0 rgb(0 0 0 / .08); }

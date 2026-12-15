@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  .demo-card { position: relative; }
+  .copy-link { display: inline-flex; align-items: center; height: 2.5rem; margin: 1rem .5rem 0; padding: 0 1.125rem; border-radius: 999px; font-weight: 600; }
+  [data-collection="lucent"] .copy-link { background: #fff; color: #111; }
+  [data-collection="tactile"] .copy-link { background: var(--press); color: #fff; font-weight: 800; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .45), 0 4px 0 var(--press-deep); }
+  [data-collection="tactile"] .copy-link:active { translate: 0 2px; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .45), 0 0 0 var(--press-deep); }
+</style>
+</head>
+<body>
+<article class="demo-card">
+  <div class="sh-art sh-art-2"></div>
+  <h2>Ward Six</h2>
+  <p>Night-shift handover for nurses</p>
+  <button class="copy-link" type="button">Copy link</button>
+  <button class="copy-link archive" type="button">Archive</button>
+  <button class="copy-link" type="button" id="notes-open" commandfor="notes" command="show-modal">Notes…</button>
+</article>
+<dialog class="sh-dialog" id="notes" closedby="any" aria-labelledby="notes-title">
+  <form method="dialog">
+    <h2 id="notes-title">Shift notes</h2>
+    <p>Three notes from the day shift.</p>
+    <div class="sh-dialog-actions">
+      <button type="button" class="clear-notes">Clear notes</button>
+      <button value="done" data-primary>Done</button>
+    </div>
+  </form>
+</dialog>
+<script type="module">
+  import { createToaster } from "./toast.js";
+  import { createDialog } from "../dialog/dialog.js";
+  const toast = createToaster({ duration: new URLSearchParams(location.search).has("frame") ? 6e5 : 2400 });   // framed as a picture, it stays
+  document.querySelector(".copy-link").addEventListener("click", () => toast("Link copied"));
+  const notes = createDialog(document.getElementById("notes"));
+  const archive = () => toast("Ward Six archived", { action: "Undo", onAction: () => toast("Ward Six is back") });
+  const clear = () => toast("Notes cleared", { action: "Undo", onAction: () => toast("Notes restored") });
+  document.querySelector(".archive").addEventListener("click", archive);
+  document.querySelector(".clear-notes").addEventListener("click", clear);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const gone = async () => { while (document.querySelector(".sh-toast:popover-open")) await wait(100); };
+  demoStage({
+    async play() { toast("Link copied"); await wait(900); toast("Ward Six.pdf is downloading"); await wait(3200); },
+    states: {
+      async rest() { await gone(); },
+      async shown() { await gone(); toast("Link copied"); await wait(800); },
+      async replaced() { await gone(); toast("Link copied"); await wait(500); toast("Ward Six.pdf is downloading"); await wait(700); },
+      async action() { await gone(); archive(); await wait(800); },
+      async actionFocus() { await gone(); archive(); await wait(500); document.querySelector(".sh-toast-action").focus({ focusVisible: true }); await wait(300); },
+      async inDialog() { await gone(); notes.open(); await wait(500); clear(); await wait(800); },
+    },
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+/* Shapes home, on top of landing.css. The page can change collection (see landing.js). */
+.switch-row { display: flex; flex-wrap: wrap; align-items: center; gap: .875rem; }
+.switch-label { font-size: 15px; }
+.hero-note { margin-top: 1.25rem; font-size: 14px; }
+
+/* the new collection spreads out from the switch */
+html[data-switching]::view-transition-old(root) { animation: none; }
+html[data-switching]::view-transition-new(root) { animation: home-spread 720ms cubic-bezier(.3, .7, .2, 1) both; }
+@keyframes home-spread { from { clip-path: circle(0 at var(--wx) var(--wy)); } to { clip-path: circle(150vmax at var(--wx) var(--wy)); } }
+
+.agent-steps { display: grid; gap: 1rem; }
+.agent-code .del, .agent-code .ins { display: block; }
+.collections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: 1.75rem; }
+@media (max-width: 44rem) { .collections { grid-template-columns: minmax(0, 1fr); } }
+.collection-card { display: flex; flex-direction: column; padding: .75rem .75rem 2rem; border-radius: 32px; }
+.collection-card picture { display: contents; }
+.collection-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 22px; }
+/* on a phone the card shows the application as a phone shows it, not the desktop window shrunk to a thumbnail */
+@media (max-width: 40rem) { .collection-card img { aspect-ratio: 39 / 44; } }
+.collection-card span { margin-inline: 1.25rem; }
+.collection-no { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.collection-name { margin-top: 1.75rem; font-size: 44px; line-height: 1; letter-spacing: -.035em; }
+.collection-line { margin-top: .75rem; max-width: 26rem; font-size: 16px; }
+.collection-facts { margin-top: 1rem; font-size: 13px; }
+/* each card always wears its own collection, whichever one the page is in */
+.is-lucent {
+  color: #fff; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+  background: radial-gradient(22rem 18rem at 8% 0%, #ff7a3d 0%, transparent 60%), radial-gradient(20rem 20rem at 100% 10%, #b3246e 0%, transparent 62%), radial-gradient(26rem 20rem at 60% 110%, #2a3cff 0%, transparent 60%), #0a0a12;
+  box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .3), 0 12px 40px rgb(0 0 0 / .28);
+}
+.is-lucent .collection-name { font-weight: 700; }
+.is-lucent .collection-no, .is-lucent .collection-facts { color: rgb(255 255 255 / .75); }
+.is-lucent .collection-line { color: rgb(255 255 255 / .88); }
+.is-tactile {
+  color: #111; font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; background: #f4f4f1;
+  box-shadow: inset 0 2px 0 #fff, inset 0 -3px 0 rgb(0 0 0 / .07), 0 6px 0 #121a7a, 0 22px 44px rgb(0 0 30 / .3);
+  transition: translate .1s, box-shadow .1s;
+}
+[data-collection="lucent"] .is-tactile { box-shadow: inset 0 2px 0 #fff, inset 0 -3px 0 rgb(0 0 0 / .07), 0 6px 0 #2433e6, 0 22px 44px rgb(0 0 30 / .4); }
+.is-tactile:active { translate: 0 4px; }
+.is-tactile .collection-name { font-weight: 800; color: #2433e6; }
+.is-tactile .collection-no, .is-tactile .collection-facts { color: #55555a; font-weight: 700; }
+.is-tactile .collection-line { color: #2a2a2e; font-weight: 500; }
+
+
+[data-collection="lucent"] .switch-label, [data-collection="lucent"] .hero-note { color: rgb(255 255 255 / .78); }
+[data-collection="lucent"] .agent-code .del { color: rgb(255 255 255 / .55); }
+[data-collection="lucent"] .agent-code .ins { color: #c8ffd9; }
+[data-collection="tactile"] .switch-label, [data-collection="tactile"] .hero-note { opacity: .88; }
+[data-collection="tactile"] .agent-code .del { color: #6a6a70; }
+[data-collection="tactile"] .agent-code .ins { color: #00552e; font-weight: 700; }
+
+/* the hero: the words, then the language's application, running */
+.home-hero { max-width: none; }
+.hero-words { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end; }
+.hero-words > div > * + * { margin-top: 1.5rem; }
+.hero-words > div:last-child { padding-bottom: .5rem; }
+@media (max-width: 60rem) { .hero-words { grid-template-columns: minmax(0, 1fr); } }
+.hero-app { margin-top: 3.5rem; }
+.app-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .875rem 2rem; }
+.app-open { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-size: 15px; font-weight: 600; }
+.app-open svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.skip-app:not(:focus-visible) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The window holds the application at its own size (1280 wide, or 390 on a phone) and landing.js scales it to fit.
+   Until it loads, the window shows a still of it. */
+.app-window { position: relative; margin-top: 1.25rem; overflow: hidden; aspect-ratio: 1280 / 800; background: center top / cover no-repeat; }
+.app-window iframe { display: block; border: 0; transform-origin: 0 0; }
+.app-caption { margin-top: 1.125rem; max-width: 52rem; font-size: 15px; }
+[data-collection="lucent"] .app-window { border-radius: 26px; background-image: url("../assets/afterglow.jpg"); box-shadow: 0 0 0 1px rgb(255 255 255 / .18), 0 40px 100px rgb(0 0 0 / .5); }
+[data-collection="tactile"] .app-window { border: 10px solid var(--paper); border-radius: 36px; background-image: url("../assets/tally.jpg"); box-shadow: 0 8px 0 var(--deep), 0 30px 60px rgb(0 0 30 / .35); }
+[data-collection="lucent"] .app-caption, [data-collection="lucent"] .app-open { color: var(--on-ground-quiet); }
+[data-collection="lucent"] .app-caption strong { color: #fff; font-weight: 600; }
+[data-collection="tactile"] .app-caption, [data-collection="tactile"] .app-open { color: var(--on-ground); }
+[data-collection="tactile"] .app-caption strong { font-weight: 800; }
+
+/* start: three steps, each with its line of code beside it, then three notes */
+.start-steps { display: grid; gap: 2.5rem; max-width: 62rem; counter-reset: step; }
+.start-steps li { counter-increment: step; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); grid-template-rows: auto 1fr; gap: .5rem 3rem; align-items: start; }
+.start-steps h3 { font-size: 19px; }
+.start-steps h3::before { content: counter(step) ". "; }
+.start-steps p { margin-top: .25rem; }
+.start-steps .code { grid-column: 2; grid-row: 1 / span 2; }
+.start-steps li > :not(.code) { grid-column: 1; }
+.start-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; margin-top: 3rem; font-size: 15.5px; }
+.start-notes strong { display: block; font-weight: 600; }
+.start-notes a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.start-notes code { font-size: .9em; }
+@media (max-width: 56rem) { .start-steps li, .start-notes { grid-template-columns: minmax(0, 1fr); } .start-steps .code { grid-column: 1; grid-row: auto; } }
+[data-collection="lucent"] .start-steps p, [data-collection="lucent"] .start-notes { color: var(--on-ground-quiet); }
+[data-collection="lucent"] .start-notes strong { color: #fff; }
+[data-collection="tactile"] .start-steps p, [data-collection="tactile"] .start-notes { color: var(--on-ground-quiet); }
+[data-collection="tactile"] .start-notes strong { color: var(--on-ground); font-weight: 800; }
+@media (max-width: 40rem) { .skip-app { display: none; } }   /* on a phone the application is a picture: nothing to skip */

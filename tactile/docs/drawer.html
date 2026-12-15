@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en" data-collection="tactile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawer · Tactile · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/tactile.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../tactile/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/tactile.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Tactile">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Tactile</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab tactile</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html" aria-current="page">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Navigation</p>
+      <h1 class="sh-display">Drawer</h1>
+      <p class="sh-lede">A sheet that slides over the page, from the bottom on phones and from the side on wide screens: the mobile menu, or a short task.</p>
+      <p class="docs-md"><a href="../../components/drawer/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/drawer/demo.html?collection=tactile" title="Drawer demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/drawer/demo.html?collection=tactile" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>A sheet that slides over the page, from the bottom on phones and from the side on wide screens. Use it as a site's mobile menu, or for a short task that belongs beside the page: filters, a cart, settings.</p>
+<p>Don't use it for a question that needs an answer (use the Dialog), for anything people must compare with the page behind (lay it out on the page), or as a second page of content.</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;button type=&quot;button&quot; commandfor=&quot;nav&quot; command=&quot;show-modal&quot; aria-label=&quot;Menu&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3.5 7h13M3.5 13h13&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+
+&lt;dialog class=&quot;sh-drawer&quot; id=&quot;nav&quot; closedby=&quot;any&quot; aria-labelledby=&quot;nav-title&quot;&gt;
+  &lt;div class=&quot;sh-drawer-handle&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;sh-drawer-header&quot;&gt;
+    &lt;h2 id=&quot;nav-title&quot;&gt;Menu&lt;/h2&gt;
+    &lt;button class=&quot;sh-drawer-close&quot; type=&quot;button&quot; commandfor=&quot;nav&quot; command=&quot;close&quot; aria-label=&quot;Close menu&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 4l8 8M12 4l-8 8&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;sh-drawer-body&quot;&gt;
+    &lt;nav aria-label=&quot;Main&quot;&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href=&quot;/work&quot; aria-current=&quot;page&quot;&gt;Work &lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 3.5l4.5 4.5L6 12.5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;/about&quot;&gt;About &lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 3.5l4.5 4.5L6 12.5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre></div>
+<ul><li><code>.sh-drawer</code> is a native <code>&lt;dialog&gt;</code>. Below 40rem it is a bottom sheet; from 40rem it is a panel floating at the inline end (the right in left-to-right pages). <code>data-sheet=&quot;bottom&quot;</code> keeps it a bottom sheet at every width.</li><li><code>.sh-drawer-handle</code> is the grabber of the bottom sheet (hidden on the side panel). It and <code>.sh-drawer-header</code> are where a drag starts.</li><li><code>.sh-drawer-body</code> scrolls on its own when the content is long.</li><li><code>nav a[aria-current=&quot;page&quot;]</code> marks where you are. <code>.sh-drawer-note</code> is a quiet line under the list.</li><li><strong>With the Island.</strong> On a site whose navigation is the Island, the menu button is the Island's own <code>.sh-island-menu</code>: put it in <code>.sh-island-bar</code> with <code>commandfor</code> pointing at this Drawer, instead of a button of your own. It shows only below 40rem, where the Island hides its links, and the Drawer lists the same links. The complete markup is in <code>components/island/README.md</code>.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createDrawer } from &quot;./shapes/components/drawer/drawer.js&quot;;
+
+const drawer = createDrawer(dialogElement);
+drawer.open(button);       // optional when the button uses command=&quot;show-modal&quot;
+drawer.close();
+drawer.isOpen();</code></pre></div>
+<ul><li>It is the Dialog underneath (<code>createDrawer</code> calls <code>createDialog</code>), so it has the same top layer, inert page, Esc, <code>closedby=&quot;any&quot;</code> backdrop click, invoker commands, held exit and focus return to the button.</li><li>A link inside closes it, so a menu that changes the page (or the hash) gets out of the way.</li><li><strong>Dragging the bottom sheet.</strong> Press on the handle or the header and it follows the pointer, resisting if pulled upward. Let go and: - if it was flicked down (faster than 0.5px/ms), or pulled past a third of its height without being flicked back up, it carries on down at the speed it was thrown (120–300ms) and closes; - otherwise it springs back on the language's spring. - The backdrop lightens as it is pulled. The end of a drag is never taken as a click.</li><li>Drags start only on the handle and header (<code>touch-action: none</code> there), so a long list in the body still scrolls natively.</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Arrives</td><td>rises from the edge out of an 8px blur, on the spring</td><td>pops up from the edge on the bounce, overshooting and landing</td></tr><tr><td>Behind</td><td>the page dims and blurs (10px), 260ms</td><td>the field darkens to deep blue (72%), 200ms</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td></tr><tr><td>Leaves</td><td>160ms ease-in, back to the edge, blurring</td><td>140ms ease-in, back to the edge</td></tr><tr><td>Let go</td><td>springs back on the spring, or carries on at its own speed</td><td>springs back on the bounce, or carries on at its own speed</td></tr></tbody></table></div>
+<p>The bottom sheet reaches 64px below the window and pads that back, so the overshoot never lifts its bottom edge into view. The side panel floats 8px in from the edges, so its overshoot needs no room.</p>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>A native modal <code>&lt;dialog&gt;</code>: the page behind is inert, focus moves in, and goes back to the menu button when it closes. Name it with <code>aria-labelledby</code>.</li><li><strong>Esc</strong> closes it; so do the close button, a link, the backdrop and a drag. The drag is never the only way.</li><li>Give the menu button an <code>aria-label</code> (&quot;Menu&quot;) and the close button one too (&quot;Close menu&quot;). Mark the current page with <code>aria-current=&quot;page&quot;</code>.</li><li>Contrast, measured with Shapes Color Lab on the rendered pixels (Lucent sampled with the brightest art, <code>.sh-art-6</code>'s colours, behind the sheet):</li></ul>
+<div class="table"><table><thead><tr><th>Pair</th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Heading</td><td>#fff on glass: 12.68:1</td><td>#111 on paper: 17.14:1</td></tr><tr><td>Links</td><td><code>--ink</code> on glass: 9.54:1 (6.74:1 over the brightest art, a6)</td><td>#111 on paper: 17.14:1</td></tr><tr><td>Current link</td><td>#fff on the lit row: 6.93:1</td><td>#fff on --field: 7.80:1</td></tr><tr><td>Note</td><td><code>--ink-quiet</code> on glass: 8.78:1 (7.78:1 over a6)</td><td>#55555a on paper: 6.73:1</td></tr></tbody></table></div>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, it does not travel or blur: the sheet and its backdrop fade in place over 120ms and out over the language's exit. Dragging still works, because the sheet only follows your own hand.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the arrival and the spring back</td></tr><tr><td><code>--exit</code></td><td>how quickly it leaves</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>Lucent: the glass of the sheet</td></tr><tr><td><code>--paper</code>, <code>--field</code>, <code>--deep</code></td><td>Tactile: the sheet, the current link and its pressed edge</td></tr></tbody></table></div>
+<p>The flick speed and pull distance are <code>FLICK</code> and <code>PULL</code> in <code>drawer.js</code>.</p>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs <code>&lt;dialog&gt;</code> with <code>showModal()</code>, <code>@starting-style</code> (including on <code>::backdrop</code>), <code>linear()</code> easing and pointer events with pointer capture. <code>closedby</code> and invoker commands are used where they exist; elsewhere the Dialog's script handles them. Checked with the Chromium, WebKit and Firefox engines in Playwright; the drag is tested with a mouse. Touch drags use the same pointer events, but touch input was not run in these tests.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>tactile.css</code> and import from <code>components/drawer/drawer.js</code>. Each depends only on <code>components/motion.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>drawer/<wbr>drawer.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Drawer. A sheet on a native modal &lt;dialog&gt;: from the bottom on narrow screens, from the inline end
+   on wide ones (or always from the bottom with data-sheet=&quot;bottom&quot;). Everything a dialog does comes from
+   createDialog: the held exit, Esc, closedby=&quot;any&quot;, invoker commands and focus back to the button.
+   This adds the bottom sheet's drag: grab the handle or the header and it follows the finger (resisting
+   upward); let go and it springs back on the collection's spring, or, if it was flicked down or pulled past a
+   third of its height, it carries on down at the speed it was thrown and closes. A link inside closes it. */
+import { createDialog } from &quot;../dialog/dialog.js&quot;;
+import { instance } from &quot;../motion.js&quot;;
+
+const FLICK = 0.5;                                   // px/ms downward that closes it whatever the distance
+const PULL = 0.35;                                   // fraction of its height that closes it when let go slowly
+
+export function createDrawer(dialog) {
+  const { on, destroy } = instance(dialog, createDrawer);
+  const api = createDialog(dialog);
+  const side = () =&gt; getComputedStyle(dialog).getPropertyValue(&quot;--_side&quot;).trim() === &quot;1&quot;;
+  let drag = null, dragged = false;
+
+  on(dialog, &quot;pointerdown&quot;, e =&gt; {
+    if (e.button !== 0 || side() || !api.isOpen()) return;
+    if (!e.target.closest(&quot;.sh-drawer-handle, .sh-drawer-header&quot;) || e.target.closest(&quot;a, button, input&quot;)) return;
+    drag = { id: e.pointerId, y0: e.clientY, y: 0, t: e.timeStamp, v: 0, h: dialog.offsetHeight, moved: false };
+  });
+
+  on(dialog, &quot;pointermove&quot;, e =&gt; {
+    if (e.pointerId !== drag?.id) return;
+    const dy = e.clientY - drag.y0;
+    if (!drag.moved) {
+      if (Math.abs(dy) &lt; 4) return;
+      drag.moved = true;
+      try { dialog.setPointerCapture(e.pointerId); } catch {}
+      dialog.setAttribute(&quot;data-dragging&quot;, &quot;&quot;);
+    }
+    const y = dy &lt; 0 ? -Math.sqrt(-dy) * 2 : dy;   // upward it resists, like a sheet already fully out
+    const dt = Math.max(1, e.timeStamp - drag.t);
+    drag.v = .7 * ((y - drag.y) / dt) + .3 * drag.v;
+    drag.y = y; drag.t = e.timeStamp;
+    dialog.style.translate = `0 ${y}px`;
+    dialog.style.setProperty(&quot;--_pull&quot;, Math.max(0, Math.min(1, y / drag.h)).toFixed(3));
+  });
+
+  function release(e) {
+    if (e.pointerId !== drag?.id) return;
+    const { y, h, moved } = drag, v = e.timeStamp - drag.t &gt; 80 ? 0 : drag.v;   // a finger that rested has no speed
+    drag = null;
+    if (!moved) return;
+    dragged = true;
+    dialog.removeAttribute(&quot;data-dragging&quot;);
+    if (e.type === &quot;pointerup&quot; &amp;&amp; (v &gt; FLICK || (y &gt; h * PULL &amp;&amp; v &gt; -.1))) {
+      /* Thrown: carry on from here at its own speed. The inline translate stays put until the dialog has
+         closed, so no CSS transition (which would outrank this animation) starts underneath it. */
+      const rest = h - y, duration = Math.min(300, Math.max(120, rest / Math.max(v, 1.4)));
+      dialog.animate([{ translate: `0 ${y}px` }, { translate: `0 ${h}px` }], { duration, easing: &quot;cubic-bezier(.2, .7, .4, 1)&quot;, fill: &quot;forwards&quot; });
+      api.close(&quot;drag&quot;);
+    } else {
+      dialog.style.translate = &quot;&quot;;                   // the open state's own spring takes it home
+      dialog.style.removeProperty(&quot;--_pull&quot;);
+    }
+  }
+  on(dialog, &quot;pointerup&quot;, release);
+  on(dialog, &quot;pointercancel&quot;, release);
+  on(dialog, &quot;click&quot;, e =&gt; {
+    if (dragged) { dragged = false; e.stopPropagation(); return; }   // the end of a drag is not a click
+    if (e.target.closest(&quot;a[href]&quot;)) api.close();
+  }, true);
+  on(dialog, &quot;close&quot;, () =&gt; {
+    dialog.getAnimations().forEach(a =&gt; a.cancel());
+    dialog.style.translate = &quot;&quot;;
+    dialog.style.removeProperty(&quot;--_pull&quot;);
+  });
+
+  return { ...api, destroy() { destroy(); api.destroy(); } };
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>drawer/<wbr>drawer.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Drawer · structure. No look and no motion personality: those come from the collection skin
+   (drawer/lucent.css or drawer/tactile.css) and the collection tokens. */
+/* ── Drawer ─────────────────────────────────────────────────────────────────────────────────────── */
+/* A bottom sheet. It reaches 64px below the window (and pads that back), so the spring's overshoot never
+   lifts its bottom edge into view. --_fx/--_fy say where it comes from; --_side tells drawer.js which it is. */
+.sh-drawer {
+  --_side: 0; --_fx: 0px; --_fy: 100%;
+  inset: auto 0 0; margin: 0 auto -64px; width: min(100%, 36rem); max-width: none;
+  max-height: calc(100dvh - 2.5rem + 64px); padding: 0 0 calc(64px + .75rem + env(safe-area-inset-bottom)); border: 0;
+  overflow: visible;
+}
+.sh-drawer[open] { display: flex; flex-direction: column; }
+.sh-drawer[data-dragging] { transition: none !important; user-select: none; }
+.sh-drawer-handle { flex: none; display: grid; place-items: center; height: 1.375rem; touch-action: none; cursor: grab; }
+.sh-drawer-handle::before { content: &quot;&quot;; width: 2.25rem; height: 5px; border-radius: 3px; }
+.sh-drawer-header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 .75rem 0 1.5rem; min-height: 3rem; touch-action: none; }
+.sh-drawer-header h2 { margin: 0; }
+.sh-drawer-close { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; }
+.sh-drawer-close svg { width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 2; stroke-linecap: round; fill: none; }
+.sh-drawer-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: .5rem .75rem 0; }
+.sh-drawer nav a { display: flex; align-items: center; justify-content: space-between; min-height: 3.25rem; padding: 0 .875rem; }
+.sh-drawer nav svg { width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+/* wide: a panel floating at the inline end, full height */
+@media (min-width: 40rem) {
+  .sh-drawer:not([data-sheet=&quot;bottom&quot;]) {
+    --_side: 1; --_fx: calc(100% + 1rem); --_fy: 0px;
+    inset: auto; inset-block: .5rem; inset-inline: auto .5rem; margin: 0; width: min(22rem, 100vw - 1rem); height: auto; max-height: none; padding: .75rem 0;
+  }
+  .sh-drawer:not([data-sheet=&quot;bottom&quot;]) .sh-drawer-handle { display: none; }
+  :dir(rtl) .sh-drawer:not([data-sheet=&quot;bottom&quot;]) { --_fx: calc(-100% - 1rem); }
+}
+html:has(.sh-drawer[open]) { overflow: hidden; }
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>drawer/<wbr>tactile.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Drawer · Tactile skin. */
+/* ── Drawer: the field darkens and a sheet of paper pops up from the edge, landing with the bounce ───── */
+.sh-drawer {
+  border-radius: 32px 32px 0 0; font-size: 17px; font-weight: 500;
+  box-shadow: var(--bevel), 0 -12px 40px rgb(0 0 30 / .3);
+  opacity: 0; translate: calc(var(--_fx) * var(--sh-move)) calc(var(--_fy) * var(--sh-move));
+  transition: opacity var(--exit), translate var(--exit);
+}
+.sh-drawer[open]:not([data-closing]) {
+  opacity: 1; translate: 0 0;
+  transition: opacity 90ms linear, translate max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+  @starting-style { opacity: 0; translate: calc(var(--_fx) * var(--sh-move)) calc(var(--_fy) * var(--sh-move)); }
+}
+@media (min-width: 40rem) {
+  .sh-drawer:not([data-sheet=&quot;bottom&quot;]) { border-radius: 32px; box-shadow: var(--bevel), 0 7px 0 var(--deep), 0 30px 60px rgb(0 0 30 / .4); }
+}
+.sh-drawer::backdrop { background: color-mix(in srgb, color-mix(in srgb, var(--deep), #000 22%) 72%, transparent); opacity: 0; transition: opacity var(--exit); }
+.sh-drawer[open]:not([data-closing])::backdrop { opacity: calc(1 - .8 * var(--_pull, 0)); transition: opacity 200ms ease-out; }
+.sh-drawer[data-dragging]::backdrop { transition: none; }
+@starting-style { .sh-drawer[open]:not([data-closing])::backdrop { opacity: 0; } }
+
+.sh-drawer-handle::before { background: #cfcfc7; }
+.sh-drawer-header h2 { font-size: 18px; font-weight: 800; }
+.sh-drawer-close { color: #111; background: #e6e6e1; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .7), 0 3px 0 #c9c9c1; translate: 0 -1px; transition: translate .08s, box-shadow .08s; }
+.sh-drawer-close svg { stroke-width: 2.6; }
+.sh-drawer-close:active { translate: 0 2px; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .7), 0 0 0 #c9c9c1; }
+.sh-drawer nav a { border-radius: 18px; font-size: 22px; font-weight: 800; letter-spacing: -.015em; color: #111; }
+.sh-drawer nav a:hover { background: #e9e9e4; }
+.sh-drawer nav a:active { translate: 0 1px; }
+.sh-drawer nav a[aria-current=&quot;page&quot;] { color: #fff; background: var(--field); box-shadow: inset 0 3px 0 var(--deep); }
+.sh-drawer nav a svg { stroke-width: 2.4; }
+.sh-drawer nav a:focus-visible { outline-offset: 2px; }
+.sh-drawer .sh-drawer-note { margin: 1rem .875rem 0; font-size: 15px; font-weight: 650; color: #55555a; }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

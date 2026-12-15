@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en" data-collection="lucent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting row · Lucent · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/lucent.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../lucent/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/lucent.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Lucent">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Lucent</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab lucent</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html" aria-current="page">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Forms</p>
+      <h1 class="sh-display">Setting row</h1>
+      <p class="sh-lede">One setting on one row: its label and an optional hint, with its control at the end, grouped with hairlines.</p>
+      <p class="docs-md"><a href="../../components/setting/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/setting/demo.html?collection=lucent" title="Setting row demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/setting/demo.html?collection=lucent" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>One setting on one row: a label, an optional hint under it, and the control at the end of the row. Rows sit in a group, divided by hairlines, the way every settings screen and preferences sheet is laid out. Use it for a screen or a dialog of options that take effect at once (a Switch), a choice from a few values (a select), a row that opens a deeper page (a value with a chevron), or an action about the setting (a button).</p>
+<p>Don't use it for a form someone fills in and sends (use Fields), or for a list of things (tasks, songs, files) that you act on.</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;h2 id=&quot;playback&quot;&gt;Playback&lt;/h2&gt;
+&lt;div class=&quot;sh-settings&quot; role=&quot;group&quot; aria-labelledby=&quot;playback&quot;&gt;
+  &lt;div class=&quot;sh-setting&quot;&gt;
+    &lt;label class=&quot;sh-setting-label&quot; for=&quot;tint&quot;&gt;Tint the room with the artwork&lt;/label&gt;
+    &lt;span class=&quot;sh-setting-hint&quot; id=&quot;tint-hint&quot;&gt;The cover of what’s playing lights everything behind it.&lt;/span&gt;
+    &lt;input class=&quot;sh-switch&quot; id=&quot;tint&quot; type=&quot;checkbox&quot; role=&quot;switch&quot; checked aria-describedby=&quot;tint-hint&quot;&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;sh-setting&quot;&gt;
+    &lt;label class=&quot;sh-setting-label&quot; for=&quot;quality&quot;&gt;Streaming quality&lt;/label&gt;
+    &lt;select id=&quot;quality&quot;&gt;&lt;option&gt;Automatic&lt;/option&gt;&lt;option&gt;High&lt;/option&gt;&lt;option&gt;Lossless&lt;/option&gt;&lt;/select&gt;
+  &lt;/div&gt;
+  &lt;a class=&quot;sh-setting&quot; href=&quot;#moods&quot;&gt;
+    &lt;span class=&quot;sh-setting-label&quot;&gt;Moods at the top&lt;/span&gt;
+    &lt;span class=&quot;sh-setting-value&quot;&gt;4 of 6&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 3.5L10.5 8 6 12.5&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+  &lt;/a&gt;
+  &lt;div class=&quot;sh-setting&quot;&gt;
+    &lt;span class=&quot;sh-setting-label&quot; id=&quot;history&quot;&gt;Listening history&lt;/span&gt;
+    &lt;span class=&quot;sh-setting-hint&quot; id=&quot;history-hint&quot;&gt;312 songs over the last month.&lt;/span&gt;
+    &lt;button class=&quot;sh-button&quot; data-variant=&quot;secondary&quot; type=&quot;button&quot; aria-describedby=&quot;history history-hint&quot;&gt;Clear&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+<ul><li><code>.sh-settings</code> is the group: rows with a hairline between each. It has no background of its own, because it sits inside a surface: a Dialog, a Tabs panel, a Drawer, an <code>.sh-card</code>. On the bare ground, add <code>.sh-surface</code> to it, and it takes the language's material and pads itself.</li><li>Give the group a heading and point <code>aria-labelledby</code> at it when there is more than one group.</li><li><code>.sh-setting</code> is one row. Its first part is <code>.sh-setting-label</code>, then an optional <code>.sh-setting-hint</code>, then the control. The control sits at the end, centred against the label and hint together.</li><li><strong>The label is the control's label.</strong> Write it as <code>&lt;label class=&quot;sh-setting-label&quot; for=&quot;…&quot;&gt;</code>; it stretches over the whole row, so a click anywhere on the row (the hint too) operates the control, as clicking a label does. The control stays above it and works as usual.</li><li><strong>The hint describes, it does not name.</strong> Give it an <code>id</code> and point the control's <code>aria-describedby</code> at it, so a screen reader says &quot;Tint the room with the artwork, switch, on. The cover of what’s playing…&quot;. Don't put the hint inside the <code>&lt;label&gt;</code>, or it becomes part of the name.</li><li><strong>The control</strong> can be: - a Switch (<code>.sh-switch</code>), for a setting that takes effect at once; - a <code>&lt;select&gt;</code>. A bare <code>&lt;select&gt;</code> (no class) is drawn as the row's value with a chevron, and opens the platform's own picker. A Select from the kit keeps its own look; - a Button or an icon button, for an action. Its label is then a <code>&lt;span class=&quot;sh-setting-label&quot;&gt;</code> and the button keeps its own words (&quot;Clear&quot;); point the button's <code>aria-describedby</code> at the label and hint so it is heard in context. A label <code>for</code> a button would rename it and make the whole row press it, which you don't want for &quot;Clear history&quot;; - a Checkbox, when the change only applies after a Save.</li><li><strong>A row that opens something</strong> is itself the link or button: <code>&lt;a class=&quot;sh-setting&quot;&gt;</code> or <code>&lt;button class=&quot;sh-setting&quot; type=&quot;button&quot;&gt;</code>, with a <code>.sh-setting-label</code> and a <code>.sh-setting-value</code> holding the current value and the chevron. The whole row is the target.</li><li>A disabled control (<code>disabled</code>) dims the row's words to 45%, and its label stops responding. So does <code>disabled</code> on a <code>&lt;button class=&quot;sh-setting&quot;&gt;</code>. A disabled option inside a select does not.</li><li>The label keeps at least 40% of the row. A value or a select that is longer than the rest is cut with an ellipsis, so write values short (&quot;4 of 6&quot;, not a sentence).</li><li>The quiet colour of hints and values comes from the skin. Your own text beside a group can use <code>--ink</code> and <code>--ink-quiet</code>.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<p>There is no script. Everything is native: the label and the control are joined by <code>for</code>, the Switch toggles on click, Space and its label, the select opens its picker, a link row follows its <code>href</code>.</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>document.querySelector(&quot;#tint&quot;).addEventListener(&quot;change&quot;, e =&gt; room.tint(e.target.checked));</code></pre></div>
+<ul><li>Rows are as tall as they need to be: at least 3.25rem in Lucent and 3.5rem in Tactile, and taller when the label or hint wraps.</li><li>The row reaches <code>--pad</code> past the group on each side (0.75rem in Lucent, 0.875rem in Tactile), so the pressed wash of a link row has room around its words, while the words line up with the text around the group.</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Idea</td><td>rows of light on the glass they sit in</td><td>rows printed on the paper; a row you can open is a strip of it that goes down</td></tr><tr><td>Hairline</td><td>0.5px of white light at 16%</td><td>a 2px rule, #e2e2dc</td></tr><tr><td>Pointing at a link row</td><td>a wash of light (white 8%) in 200ms, and the hairlines either side step aside</td><td>the strip greys to #ebebe6 in 120ms</td></tr><tr><td>Pressing a link row</td><td>the wash brightens to 13% and the chevron nudges 2px towards where it leads</td><td>the strip goes down 1px into the paper with a 2px shadow at its top edge, in 80ms</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot (the Switch and Button inside it)</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td></tr></tbody></table></div>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>Every control keeps its native role and keys; the row adds no role. A group with a heading is a <code>role=&quot;group&quot;</code> named by that heading.</li><li>The label names the control and the hint describes it (<code>aria-describedby</code>), so the name stays short and the hint is still heard.</li><li>The whole row is a click target for the control, which helps a pointer and a finger; the keyboard reaches the control itself.</li><li>A link row is one link: its label and value are read together (&quot;Moods at the top, 4 of 6, link&quot;).</li><li>Focus: the control shows its own ring. A link row draws the ring inside its edge, 2px white in Lucent (at least 5.75:1 against thick glass over the brightest art) and 2.5px #111 in Tactile (17.14:1 on paper).</li><li>Contrast, measured: - Lucent, sampled on thick glass over the brightest art (a6) with <code>scripts/contrast.mjs setting bright</code>: label #fff at least 5.75:1; hint and value at <code>--ink-quiet</code> (84% white) at least 4.77:1 (and 10.03:1 or more on the kit's dark ground). The old 72% measured 3.99:1 here, which is why the shared token is 84%. - Tactile: label #111 on paper 17.14:1; hint and value #55555a on paper 6.73:1, on a hovered link row (#ebebe6) 6.20:1.</li><li>Forced colours: the hairlines are drawn in the system's grey text colour, a hovered link row is outlined, and a bare select is the system's own.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, the chevron does not nudge and a Tactile row does not go down; the wash and the grey still fade in over 120ms. The Switch inside follows its own reduced-motion rules.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--pad</code> (on <code>.sh-setting</code>)</td><td>how far a row reaches past its group on each side, and where the hairline starts</td></tr><tr><td><code>--ink</code>, <code>--ink-quiet</code></td><td>the words of the label; your own quiet text beside a group</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>Lucent: the glass of an <code>.sh-settings.sh-surface</code></td></tr><tr><td><code>--paper</code></td><td>Tactile: the paper of an <code>.sh-settings.sh-surface</code></td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs CSS grid and <code>:has()</code> (to centre the control on a label with a hint), which current Chrome, Edge, Safari and Firefox all have. Checked with the Chromium, WebKit and Firefox engines in Playwright. Without <code>:has()</code> the control still sits at the end of the row, aligned to the label.</p>
+<h2 id="source">Source</h2>
+<p>CSS only: linking <code>lucent.css</code> brings it in. It depends only on the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>setting/<wbr>setting.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Setting row · structure. A label (and an optional hint) with its control at the end, rows grouped with
+   hairlines. No look and no motion personality: those come from setting/lucent.css or setting/tactile.css. */
+.sh-settings { display: grid; margin: 0; padding: 0; list-style: none; }
+.sh-settings.sh-surface { padding: .25rem 1.25rem; }
+.sh-setting {
+  --pad: .75rem;
+  position: relative; box-sizing: border-box; display: grid; grid-template-columns: minmax(40%, 1fr) minmax(0, auto); align-items: center; align-content: center; column-gap: 1.25rem;
+  min-height: 3.25rem; margin: 0 calc(-1 * var(--pad)); padding: .75rem var(--pad); list-style: none;
+  color: var(--ink); text-align: start; text-decoration: none;
+}
+/* the hairline between rows, from the text's edge to the row's end */
+.sh-setting + .sh-setting::before { content: &quot;&quot;; position: absolute; top: 0; inset-inline: var(--pad); pointer-events: none; }
+.sh-setting &gt; .sh-setting-label { grid-column: 1; margin: 0; padding: 0; color: var(--ink); }   /* the ink, also where a Dialog greys its labels */
+.sh-setting &gt; .sh-setting-hint { display: block; grid-column: 1; margin: .125rem 0 0; padding: 0; }
+/* the control sits at the end, centred on the label and hint together */
+.sh-setting &gt; :not(.sh-setting-label, .sh-setting-hint) { grid-column: 2; grid-row: 1; justify-self: end; min-width: 0; max-width: 100%; }   /* a long value gives way; the label keeps at least 40% */
+.sh-setting:has(&gt; .sh-setting-hint) &gt; :not(.sh-setting-label, .sh-setting-hint) { grid-row: 1 / span 2; }
+/* the label stretches over the whole row, so the row is the target; the control stays above it */
+label.sh-setting-label { cursor: pointer; }
+label.sh-setting-label::after { content: &quot;&quot;; position: absolute; inset: 0; border-radius: inherit; }
+.sh-setting &gt; :not(.sh-setting-label, .sh-setting-hint, .sh-setting-value) { position: relative; z-index: 1; }
+.sh-setting:is(:disabled, :has(:disabled:not(option, optgroup))) :is(.sh-setting-label, .sh-setting-hint, .sh-setting-value) { opacity: var(--sh-disabled); }
+.sh-setting:has(:disabled:not(option, optgroup)) label.sh-setting-label, :is(a, button).sh-setting:disabled { cursor: default; pointer-events: none; }
+
+/* a row that is itself a link or a button: it shows a value and a chevron, and opens what it names */
+:is(a, button).sh-setting { width: calc(100% + 2 * var(--pad)); border: 0; background: none; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sh-setting-value { position: relative; display: block; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-setting-value:has(&gt; svg) { padding-inline-end: 1.25rem; }   /* the chevron keeps its place when the words are cut short */
+.sh-setting-value svg { position: absolute; inset-inline-end: -.125rem; top: calc(50% - .5rem); width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+:is(a, button).sh-setting:focus-visible { outline-offset: -2px; }
+/* a bare &lt;select&gt; at the end is the value with a chevron: the platform's own picker opens from it */
+.sh-setting select:not([class]) {
+  -webkit-appearance: none; appearance: none; max-width: min(14rem, 100%); margin: 0; text-overflow: ellipsis; padding: .25rem 1.25rem .25rem .5rem; border: 0; border-radius: 10px;
+  background: transparent no-repeat right -.125rem center / 1rem; font: inherit; text-align: end; cursor: pointer;
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>setting/<wbr>lucent.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Setting row · Lucent skin. The quiet words are 84% white, not --ink-quiet (72%): over bright art behind
+   thick glass 72% measures 3.99:1 and 84% holds 4.5:1. Rows of light on the glass they sit in: white words, a quieter hint, a
+   half-pixel hairline of light between rows, and a soft wash where a row can be pressed. */
+.sh-setting { font-family: var(--lucent-font); transition: background-color .2s; border-radius: 14px; }
+.sh-setting + .sh-setting::before { height: .5px; background: rgb(255 255 255 / .16); transition: opacity .2s; }
+.sh-setting-label { font-size: 16px; font-weight: 500; line-height: 1.3; }
+.sh-setting-hint { color: var(--ink-quiet); font-size: 14px; line-height: 1.4; }
+.sh-setting-value { color: var(--ink-quiet); font-size: 16px; }
+.sh-setting-value svg { stroke-width: 1.8; }
+/* pressable rows: a wash of light under the pointer, and the hairlines either side step aside for it */
+:is(a, button).sh-setting:hover { background: rgb(255 255 255 / .08); }
+:is(a, button).sh-setting:active { background: rgb(255 255 255 / .13); }
+:is(a, button).sh-setting:is(:hover, :active, :focus-visible)::before,
+:is(a, button).sh-setting:is(:hover, :active, :focus-visible) + .sh-setting::before { opacity: 0; }
+:is(a, button).sh-setting:active .sh-setting-value svg { translate: calc(2px * var(--sh-move)) 0; }
+.sh-setting-value svg { transition: translate .2s; }
+.sh-setting select:not([class]) {
+  color: var(--ink-quiet); color-scheme: dark;
+  background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-opacity='.84' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 6.5l3-3 3 3M5 9.5l3 3 3-3'/%3E%3C/svg%3E&quot;);
+  transition: background-color .2s;
+}
+.sh-setting select:not([class]):hover { background-color: rgb(255 255 255 / .1); }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badge · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  .panel { width: min(24rem, 100%); padding: 1rem 1.25rem; }
+  .rows { display: grid; }
+  .row { display: flex; align-items: center; gap: .625rem; min-height: 3rem; font-size: 16px; }
+  .row + .row { border-top: .5px solid rgb(255 255 255 / .16); }
+  [data-collection="tactile"] .row + .row { border-top: 2px solid #e2e2dc; }
+  .row .name { flex: 1; min-width: 0; font-weight: 500; }
+  [data-collection="tactile"] .row .name { font-weight: 750; }
+  .row .name .sh-badge { margin-left: .375rem; }
+  .row button { width: 2rem; height: 2rem; border-radius: 50%; font-size: 18px; line-height: 1; }
+  [data-collection="lucent"] .row button { background: rgb(255 255 255 / .12); }
+  [data-collection="tactile"] .row button { background: #e6e6e1; color: #111; font-weight: 800; }
+  /* the Tag's panel: shown by the tag states only, so the Badge's own states are the page they always were */
+  #tag-panel { width: min(28rem, 100%); padding-bottom: .5rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .375rem 1.25rem; padding: .75rem 0; font-size: 16px; font-weight: 500; }
+  [data-collection="tactile"] .tags { font-weight: 750; }
+  .tags + .tags { border-top: .5px solid rgb(255 255 255 / .16); }
+  [data-collection="tactile"] .tags + .tags { border-top: 2px solid #e2e2dc; }
+  .tags .tags-label { flex: 0 0 100%; margin: 0; color: var(--ink-quiet); font-size: 13.5px; font-weight: 600; }
+  #tag-panel .sh-list { margin-top: .25rem; }
+  .backdrop { position: fixed; inset: 0; z-index: -1; width: auto; aspect-ratio: auto; border-radius: 0; outline: 0; }
+</style>
+</head>
+<body>
+<div class="sh-art sh-art-6 backdrop" hidden></div>
+<section class="demo-card sh-surface panel" aria-label="Projects">
+  <ul class="rows">
+    <li class="row"><span class="name">Harbour site</span><span class="sh-badge" id="harbour" data-count="7">7<span class="sh-sr-only"> open</span></span>
+      <button type="button" data-step="-1" data-for="harbour" aria-label="Finish a Harbour site task">−</button><button type="button" data-step="1" data-for="harbour" aria-label="Add a Harbour site task">+</button></li>
+    <li class="row"><span class="name">Spring sampler</span><span class="sh-badge" id="sampler" data-count="1">1<span class="sh-sr-only"> open</span></span>
+      <button type="button" data-step="-1" data-for="sampler" aria-label="Finish a Spring sampler task">−</button><button type="button" data-step="1" data-for="sampler" aria-label="Add a Spring sampler task">+</button></li>
+    <li class="row"><span class="name">Inbox</span><span class="sh-badge" id="inbox" data-tone="accent" data-count="12">12<span class="sh-sr-only"> unread</span></span>
+      <button type="button" data-step="-1" data-for="inbox" aria-label="Read a message">−</button><button type="button" data-step="1" data-for="inbox" aria-label="A new message">+</button></li>
+    <li class="row"><span class="name">For the spring sampler <span class="sh-badge">Shared</span></span></li>
+    <li class="row"><span class="name">Software update</span><span class="sh-badge" data-dot data-tone="accent">New</span></li>
+    <li class="row"><span class="name">Backups</span><span class="sh-badge" data-dot data-done>Up to date</span></li>
+  </ul>
+</section>
+<section class="demo-card sh-surface panel" id="tag-panel" aria-label="Tags" hidden>
+  <div class="tags" id="tags">
+    <p class="tags-label">Three tones</p>
+    <span class="sh-tag" style="--tone:#e0a400">Northlight</span>
+    <span class="sh-tag" style="--tone:#1597a8">Lune Ferries</span>
+    <span class="sh-tag" style="--tone:#e4572e">Halden report</span>
+  </div>
+  <div class="tags" id="tags-extremes">
+    <p class="tags-label">The palest and the darkest tone</p>
+    <span class="sh-tag" style="--tone:#f4f4f1">Pale as the paper</span>
+    <span class="sh-tag" style="--tone:#0b0b14">Nearly black</span>
+  </div>
+  <ul class="sh-list" data-variant="rows" id="tag-list">
+    <li class="sh-list-row"><span class="sh-list-lead"><span class="sh-tag-key" style="--tone:#e0a400" aria-hidden="true"></span></span><span class="sh-list-main"><span class="sh-list-title">Northlight</span><span class="sh-list-meta">Tromsø Planetarium</span></span></li>
+    <li class="sh-list-row"><span class="sh-list-lead"><span class="sh-tag-key" style="--tone:#1597a8" aria-hidden="true"></span></span><span class="sh-list-main"><span class="sh-list-title">Seat picker, the awkward cases</span><span class="sh-list-meta"><span class="sh-tag" style="--tone:#1597a8">Lune Ferries</span> · 2h</span></span></li>
+  </ul>
+</section>
+<script type="module">
+  import { createBadge } from "./badge.js";
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const badges = Object.fromEntries(["harbour", "sampler", "inbox"].map(id => [id, createBadge(document.getElementById(id))]));
+  const start = { harbour: 7, sampler: 1, inbox: 12 };
+  const count = id => +badges[id].value();
+  // a project's count turns done at zero; the inbox simply counts
+  const set = (id, n) => badges[id].set(Math.max(0, n), id === "inbox" ? {} : { done: n <= 0 });
+  for (const b of document.querySelectorAll("[data-step]")) b.addEventListener("click", () => set(b.dataset.for, count(b.dataset.for) + +b.dataset.step));
+  const show = tags => { document.querySelector(".panel[aria-label=Projects]").hidden = tags; document.querySelector("#tag-panel").hidden = !tags; };
+  const rest = async () => { show(false); document.querySelector(".backdrop").hidden = true; for (const [id, n] of Object.entries(start)) set(id, n); await wait(500); };
+  demoStage({
+    async play() { set("inbox", 13); await wait(700); set("sampler", 0); await wait(900); set("sampler", 1); set("inbox", 12); await wait(500); },
+    states: {
+      rest,
+      async bright() { document.querySelector(".backdrop").hidden = false; await wait(200); },
+      async counted() { set("harbour", 9); set("inbox", 13); await wait(80); },
+      async "ten"() { set("harbour", 10); set("inbox", 99); await wait(700); },
+      async tags() { await rest(); show(true); await wait(200); },
+      async "tags-bright"() { await rest(); show(true); document.querySelector(".backdrop").hidden = false; await wait(300); },
+      async done() { set("sampler", 0); await wait(700); },
+    },
+  });
+</script>
+</body>
+</html>

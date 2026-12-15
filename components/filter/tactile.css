@@ -1,0 +1,10 @@
+/* Shapes · Filter · Tactile skin. */
+/* ── Filter: a paper track with a pressed-in well; the selection is a well of the field's colour pressed into it, which bounces across.
+      Red is kept for the one action; a selection is a place, as in Tabs, the Drawer and a current List row ─── */
+.sh-segmented { --seg-pad: 5px; padding: 5px; border-radius: 999px; font-size: 16px; font-weight: 750; box-shadow: var(--bevel), 0 4px 0 var(--deep); }
+.sh-segmented [role="radio"] { height: 2.375rem; color: #55555a; }
+.sh-segmented [role="radio"]:hover { color: #111; }
+.sh-segmented [role="radio"][aria-checked="true"] { color: #fff; }
+.sh-segmented .sh-segmented-thumb { border-radius: 999px; background: var(--field); box-shadow: inset 0 3px 0 var(--deep), inset 0 0 0 1px rgb(0 0 0 / .12); }
+.sh-segmented [role="radio"]:focus-visible { outline-offset: -3px; border-radius: 999px; outline-color: #111; }
+.sh-segmented [role="radio"][aria-checked="true"]:focus-visible { outline-color: #fff; }   /* on the field's colour ink is 2.44:1 */

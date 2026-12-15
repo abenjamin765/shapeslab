@@ -1,0 +1,6 @@
+# Shapes UI
+
+> A UI kit in two design languages, Lucent and Tactile: animated interface components for sites and applications. Plain HTML, CSS and ES modules, with no build step and no dependencies.
+
+- [Lucent](lucent/llms.txt): Interfaces made of light. Glass controls above rich content.
+- [Tactile](tactile/llms.txt): Interfaces you can press. Bevelled paper on a colour field.

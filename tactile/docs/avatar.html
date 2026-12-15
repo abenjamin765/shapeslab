@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-collection="tactile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar · Tactile · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/tactile.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../tactile/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/tactile.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Tactile">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Tactile</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab tactile</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html" aria-current="page">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Forms · preview</p>
+      <h1 class="sh-display">Avatar</h1>
+      <p class="sh-lede">A person's initials on their own colour, in a round disc, alone or overlapping in a stack.</p>
+      <p class="docs-md"><a href="../../components/avatar/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/avatar/demo.html?collection=tactile" title="Avatar demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/avatar/demo.html?collection=tactile" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>A person (or a team) in a small space: who a task is assigned to, who wrote a comment, who is in a call. The initials sit on the person's own colour, so each person is recognisable before their name is read. A photo, when there is one, lies over the initials. It is markup and CSS: no script, and nothing moves.</p>
+<p>Use something else when:</p>
+<ul><li><strong>It is not a person or a team</strong> (a project, a file, a category): a Tag key (the Badge family), or a List thumbnail.</li><li><strong>It is a count or a status</strong>: the Badge.</li><li><strong>You are choosing a person</strong>: put avatars inside a Radio group option's lead or a Menu item. The avatar is not a control and takes no focus.</li></ul>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;!-- one person, named by the avatar itself --&gt;
+&lt;span class=&quot;sh-avatar&quot; style=&quot;--tone: #ffd0a8&quot; role=&quot;img&quot; aria-label=&quot;Aaron Benjamin&quot;&gt;AB&lt;/span&gt;
+
+&lt;!-- with a photo over the initials (and the one line that keeps the initials if the photo fails) --&gt;
+&lt;span class=&quot;sh-avatar&quot; style=&quot;--tone: #ffd0a8&quot; role=&quot;img&quot; aria-label=&quot;Aaron Benjamin&quot;&gt;AB&lt;img src=&quot;aaron.jpg&quot; alt=&quot;&quot; onerror=&quot;this.hidden = true&quot;&gt;&lt;/span&gt;
+
+&lt;!-- a size: data-size=&quot;s&quot; is 1.5rem, &quot;l&quot; is 3rem; the default is 2rem --&gt;
+&lt;span class=&quot;sh-avatar&quot; data-size=&quot;l&quot; style=&quot;--tone: #a9cbff&quot; role=&quot;img&quot; aria-label=&quot;Bo Okafor&quot;&gt;BO&lt;/span&gt;
+
+&lt;!-- a stack: the first is on top; &quot;+3&quot; is an avatar you write yourself --&gt;
+&lt;ul class=&quot;sh-avatar-stack&quot; role=&quot;img&quot; aria-label=&quot;In this call: Aaron, Bo, Priya and 3 more&quot;&gt;
+  &lt;li class=&quot;sh-avatar&quot; style=&quot;--tone: #ffd0a8&quot; aria-hidden=&quot;true&quot;&gt;AB&lt;/li&gt;
+  &lt;li class=&quot;sh-avatar&quot; style=&quot;--tone: #a9cbff&quot; aria-hidden=&quot;true&quot;&gt;BO&lt;/li&gt;
+  &lt;li class=&quot;sh-avatar&quot; style=&quot;--tone: #b9f0c8&quot; aria-hidden=&quot;true&quot;&gt;PS&lt;/li&gt;
+  &lt;li class=&quot;sh-avatar sh-avatar-more&quot; aria-hidden=&quot;true&quot;&gt;+3&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- beside the name, so the avatar is decorative: in a List row's lead --&gt;
+&lt;li class=&quot;sh-list-row&quot;&gt;
+  &lt;span class=&quot;sh-list-lead&quot;&gt;&lt;span class=&quot;sh-avatar&quot; style=&quot;--tone: #d3c1ff&quot; aria-hidden=&quot;true&quot;&gt;TA&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;sh-list-main&quot;&gt;&lt;span class=&quot;sh-list-title&quot;&gt;Teo Alvarez&lt;/span&gt;&lt;span class=&quot;sh-list-meta&quot;&gt;Developer&lt;/span&gt;&lt;/span&gt;
+&lt;/li&gt;</code></pre></div>
+<ul><li><strong><code>.sh-avatar</code></strong> is a round box, <code>--avatar</code> wide (2rem by default), with its initials centred in it. <code>data-size=&quot;s&quot;</code> is 1.5rem and <code>&quot;l&quot;</code> is 3rem. Set <code>--avatar</code> on the avatar or on any ancestor (a Tally slip sets <code>--avatar: 1.625rem</code> on its row on a phone) for another size; the initials are 41% of it.</li><li><strong><code>--tone</code></strong> is the person's colour. Pick pale tones: the initials are <code>#111</code>. With no <code>--tone</code> the disc is a pale grey. The same person should always have the same tone (store it with the person, or derive it from their id).</li><li><strong>Initials</strong> are the text. Write one to three letters in capitals; the avatar does not shorten a name for you.</li><li><strong>The photo</strong> is an <code>&lt;img alt=&quot;&quot;&gt;</code> inside, covering the disc. The initials are already drawn under it, so a slow photo shows initials, not an empty disc. The glass rim (Lucent) and the paper lip (Tactile) are drawn over the photo, so the two kinds of avatar are one family.</li><li><strong><code>.sh-avatar-stack</code></strong> is a <code>&lt;ul&gt;</code> of avatars (<code>&lt;li class=&quot;sh-avatar&quot;&gt;</code>). Each overlaps the one before by a quarter of its width (<code>--overlap</code>, .28) and has a bite taken out of it where the earlier one sits, <code>--avatar-gap</code> wide (2px). The first is on top. <code>data-size</code> on the stack sizes them all.</li><li><strong><code>.sh-avatar-more</code></strong> is the &quot;+3&quot;: an avatar whose text you write. The kit does not count.</li><li>The stack is for a few people: write the first four or five and then a &quot;+N&quot;.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<p>None. There is no script and no event.</p>
+<p>A photo that fails to load must leave the initials showing, and Chromium and WebKit draw a broken-image icon for an <code>&lt;img alt=&quot;&quot;&gt;</code> that failed (Firefox draws nothing). The <code>onerror=&quot;this.hidden = true&quot;</code> on the <code>&lt;img&gt;</code> hides it; the kit's CSS honours <code>hidden</code>. If your page forbids inline handlers, do the same once for every avatar:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>addEventListener(&quot;error&quot;, e =&gt; e.target.matches?.(&quot;.sh-avatar &gt; img&quot;) &amp;&amp; (e.target.hidden = true), true);</code></pre></div>
+<p>(Run it before the photos are requested, or also hide the ones that have already failed: <code>img.complete &amp;&amp; !img.naturalWidth</code>.)</p>
+<p>The stack's order needs no script and no <code>z-index</code>. Each later avatar is masked where the one before it sits, so the first is on top in any engine, and in a right-to-left page the stack runs from the right with the first still on top. The test reads the pixels to prove it.</p>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Idea</td><td>a bead of the person's colour in the glass: a glass rim and a soft light across the top</td><td>a paper disc with a lip of light on its top edge and a fine dark edge</td></tr><tr><td>Initials</td><td><code>#111</code>, weight 650</td><td><code>#111</code>, weight 800</td></tr><tr><td>&quot;+N&quot;</td><td>a darker glass disc, <code>--ink</code></td><td>a disc of grey paper one shade down, <code>--ink</code></td></tr><tr><td>Between avatars in a stack</td><td>the cut-out shows the glass</td><td>the cut-out shows the paper</td></tr><tr><td>Motion</td><td>none</td><td>none</td></tr></tbody></table></div>
+<p>An avatar has nothing to say with motion, so it has none. A stack whose avatars join or leave is not covered.</p>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li><strong>Name it, or hide it.</strong> Beside the person's name the avatar is decoration: <code>aria-hidden=&quot;true&quot;</code>. Where it is the only place the name appears, it is <code>role=&quot;img&quot;</code> with <code>aria-label</code> the person's name. Tally's slip names it with a Tooltip: <code>aria-labelledby</code> the tooltip's id (<code>apps/tally/app.js</code>).</li><li>A stack is one image: <code>role=&quot;img&quot;</code> and one <code>aria-label</code> that says who and how many more, on the list, and every avatar inside is <code>aria-hidden</code>. (A bare <code>&lt;ul&gt;</code> with hidden children would be read as an empty list, which is why the list takes <code>role=&quot;img&quot;</code>.)</li><li>The photo is <code>alt=&quot;&quot;</code>: the name is on the avatar, not on the photo.</li><li>An avatar takes no focus and has no state. If the person must be pressable (open their profile), wrap the avatar in a <code>&lt;button&gt;</code> or <code>&lt;a&gt;</code> with its own label.</li><li>Contrast, measured with Shapes Color Lab (<code>#111</code> on each tone the demo and Tally use): <code>#ffd0a8</code> 13.34:1, <code>#a9cbff</code> 11.40:1, <code>#b9f0c8</code> 14.71:1, <code>#ffb4a6</code> 11.09:1, <code>#d3c1ff</code> 11.55:1, <code>#ffd23f</code> 13.08:1, <code>#8de0c2</code> 12.21:1, and the no-tone greys <code>#e4e4ec</code> 14.93:1 (Lucent) and <code>#e6e6e1</code> 15.08:1 (Tactile). Lucent draws a soft light over the top of the disc, which lightens the ink a little where they overlap; with the ink taken as <code>#222</code> the lowest is 9.34:1 (<code>#ffb4a6</code>). <strong>Measure a new tone</strong>: a tone darker than about <code>#888</code> fails <code>#111</code> at 4.5:1.</li><li>The &quot;+N&quot; disc: Lucent <code>--ink</code> (<code>#fff</code>) on the dark glass, 14.97:1 at lowest on the rendered disc over the brightest art (a6) in the demo's glass panel (straight on bare art the disc is 72% dark over the art, so it is lighter there: about 7:1 over cream, estimated and not measured); Tactile <code>#111</code> on <code>#d6d6d0</code> 12.94:1.</li><li>Forced colours: the disc is a 1px <code>CanvasText</code> edge on <code>Canvas</code>, the initials are <code>CanvasText</code>, and the sheen and lip are dropped; a photo stays.</li><li>Not yet checked with a screen reader. <code>role=&quot;img&quot;</code> with <code>aria-label</code> is read as the person's name by every engine, but that has not been confirmed here with VoiceOver.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>Nothing moves, so nothing changes.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--avatar</code></td><td>the diameter (2rem); the initials follow at 41% (36% in a stack)</td></tr><tr><td><code>--tone</code></td><td>the person's colour</td></tr><tr><td><code>--avatar-gap</code>, <code>--overlap</code> (on <code>.sh-avatar-stack</code>)</td><td>the gap between stacked avatars (2px) and how much of one the next covers (.28)</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs CSS <code>mask</code> with a radial gradient, <code>:dir()</code>, <code>calc()</code> with custom properties, and <code>inline-grid</code>, which current Chrome, Edge, Safari and Firefox all have. The stack's order does not depend on <code>sibling-index()</code> or <code>z-index</code>. Checked with the Chromium, WebKit and Firefox engines in Playwright, in both languages and in a right-to-left page.</p>
+<h2 id="source">Source</h2>
+<p>CSS only: linking <code>tactile.css</code> brings it in. It depends only on the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>avatar/<wbr>avatar.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Avatar · structure. A person's initials on their own colour (--tone), in a round box that is --avatar wide (2rem by default).
+   Markup and CSS only: no script, no motion. The look comes from avatar/lucent.css or avatar/tactile.css.
+   A photo (an &lt;img alt=&quot;&quot;&gt; inside) lies over the initials, so a photo that fails to load leaves the initials showing.
+   A stack is a list of avatars, each overlapping the one before it by about a third; the first is on top. */
+.sh-avatar {
+  position: relative; isolation: isolate; box-sizing: border-box; display: inline-grid; place-items: center; flex: none; overflow: hidden;
+  width: var(--avatar, 2rem); height: var(--avatar, 2rem); margin: 0; padding: 0; border-radius: 50%;
+  font-size: calc(var(--avatar, 2rem) * .41); line-height: 1; white-space: nowrap; vertical-align: middle;
+  user-select: none; -webkit-user-select: none;
+}
+:is(.sh-avatar, .sh-avatar-stack)[data-size=&quot;s&quot;] { --avatar: 1.5rem; }
+:is(.sh-avatar, .sh-avatar-stack)[data-size=&quot;l&quot;] { --avatar: 3rem; }
+.sh-avatar &gt; img[hidden] { display: none; }
+.sh-avatar &gt; img { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+/* the rim and the sheen: on top of the photo, so the two kinds of avatar are one family (the skin draws them) */
+.sh-avatar::after { content: &quot;&quot;; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; }
+
+.sh-avatar-stack { --avatar-gap: 2px; --overlap: .28; display: flex; align-items: center; width: max-content; margin: 0; padding: 0; list-style: none; }
+/* The first is on top without any z-index (which would need a count): every later avatar has a bite taken out of it where the one before
+   it sits, as wide as that avatar and --avatar-gap more. The bite is the gap that separates them on any ground, and it is mirrored in a
+   right-to-left page. --overlap is how much of an avatar the next one covers, so the centres are 1 - overlap of a width apart. The
+   initials are a little smaller, and move over to the part of the disc that shows. */
+.sh-avatar-stack &gt; .sh-avatar { font-size: calc(var(--avatar, 2rem) * .36); }
+.sh-avatar-stack &gt; .sh-avatar:not(:first-child) {
+  --reach: calc(var(--avatar, 2rem) / 2 + var(--avatar-gap));
+  margin-inline-start: calc(var(--avatar, 2rem) * var(--overlap) * -1);
+  padding-inline-start: calc(var(--avatar, 2rem) * var(--overlap) + var(--avatar-gap));
+  mask: radial-gradient(circle at calc(50% - var(--avatar, 2rem) * (1 - var(--overlap))) 50%, transparent var(--reach), #000 calc(var(--reach) + 1px));
+}
+.sh-avatar-stack &gt; .sh-avatar:not(:first-child):dir(rtl) {
+  mask: radial-gradient(circle at calc(50% + var(--avatar, 2rem) * (1 - var(--overlap))) 50%, transparent var(--reach), #000 calc(var(--reach) + 1px));
+}
+/* &quot;+3&quot; is a count, not words: it reads the same in a right-to-left page */
+.sh-avatar-more { unicode-bidi: plaintext; }   /* the text alone: the disc keeps the page's direction, so its bite stays on the right side */
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>avatar/<wbr>tactile.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Avatar · Tactile skin. A paper disc of the person's colour with a lip of light along its top and a fine dark edge: Tally's
+   look, now the kit's. The &quot;+N&quot; is a disc of grey paper, one shade down. Nothing moves. */
+.sh-avatar { font-family: var(--tactile-font); font-weight: 800; letter-spacing: .02em; color: #111; background: var(--tone, #e6e6e1); }
+.sh-avatar::after { box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .5), inset 0 0 0 1.5px rgb(0 0 0 / .1); }
+.sh-avatar-more { color: var(--ink); background: #d6d6d0; }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lightbox · Shapes</title>
+<script src="../demo.js"></script>
+</head>
+<body>
+<div class="demo-grid">
+  <article class="sh-tile">
+    <div class="sh-art sh-art-1"></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Harbourlight</button></h3>
+    <p class="sh-tile-text">Berth planning for a container port</p>
+    <template class="sh-tile-case">
+      <p>Planners at the port juggled forty vessels a week across a whiteboard, three spreadsheets and the radio. Harbourlight puts every berth on one tide-aware timeline, so a late ship becomes a drag rather than a morning of phone calls.</p>
+      <p>I spent the first month on the quay at night, when most of the replanning happens, and designed for gloves, glare and interruption.</p>
+      <dl class="sh-facts"><div><dt>Role</dt><dd>Lead designer</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Outcome</dt><dd>Replanning time down 38%</dd></div></dl>
+    </template>
+  </article>
+  <article class="sh-tile">
+    <div class="sh-art sh-art-2"></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Ward Six</button></h3>
+    <p class="sh-tile-text">Night-shift handover for nurses</p>
+    <template class="sh-tile-case">
+      <p>Handover happened in a corridor, from memory, at seven in the morning. Ward Six gives each patient a single card that the night nurse fills in through the shift and the day nurse reads in under a minute.</p>
+      <p>Every field was tested at the bedside. Anything that took two hands or a second look was removed.</p>
+      <dl class="sh-facts"><div><dt>Role</dt><dd>Design and research</dd></div><div><dt>Year</dt><dd>2024</dd></div><div><dt>Outcome</dt><dd>Missed handover items halved</dd></div></dl>
+    </template>
+  </article>
+  <article class="sh-tile">
+    <div class="sh-art sh-art-3"></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Tower</button></h3>
+    <p class="sh-tile-text">A calmer strip board for approach control</p>
+    <template class="sh-tile-case">
+      <p>Approach controllers read dozens of flight strips at a glance. Tower keeps the strips they trust and takes away the noise: alerts that matter rise, everything else stays still.</p>
+      <p>The motion is slow on purpose. Nothing on the board moves unless a controller needs to look at it.</p>
+      <dl class="sh-facts"><div><dt>Role</dt><dd>Interaction design</dd></div><div><dt>Year</dt><dd>2023</dd></div><div><dt>Outcome</dt><dd>In trial at two airports</dd></div></dl>
+    </template>
+  </article>
+</div>
+
+<dialog class="sh-lightbox" aria-labelledby="lb-title">
+  <button class="sh-lightbox-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  <div class="sh-lightbox-scroll">
+    <div class="sh-lightbox-art"></div>
+    <div class="sh-lightbox-body">
+      <p class="sh-lightbox-kicker">Case study</p>
+      <h2 class="sh-lightbox-title" id="lb-title"></h2>
+      <p class="sh-lightbox-sub"></p>
+      <div class="sh-lightbox-case"></div>
+      <nav class="sh-lightbox-pager" aria-label="More projects">
+        <button class="sh-lightbox-prev" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg><span><small>Previous</small><span class="sh-lightbox-pager-name"></span></span></button>
+        <button class="sh-lightbox-next" type="button"><span><small>Next</small><span class="sh-lightbox-pager-name"></span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
+      </nav>
+    </div>
+  </div>
+</dialog>
+<script type="module">
+  import { createLightbox } from "./lightbox.js";
+  const tiles = [...document.querySelectorAll(".sh-tile")];
+  const lightbox = createLightbox(document.querySelector(".sh-lightbox"), { tiles: () => tiles });
+  for (const t of tiles) t.querySelector(".sh-tile-open").addEventListener("click", () => lightbox.open(t));
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const scroller = document.querySelector(".sh-lightbox-scroll");
+  demoStage({
+    async play() { await lightbox.open(tiles[0]); await wait(1000); await lightbox.step(1); await wait(1000); await lightbox.close(); },
+    states: {
+      async rest() { await lightbox.close(); await wait(300); },
+      async open() { await lightbox.open(tiles[0]); await wait(900); },
+      async scrolled() { await lightbox.open(tiles[0]); await wait(900); scroller.scrollTop = scroller.scrollHeight; await wait(300); },
+      async paged() { await lightbox.open(tiles[0]); await wait(900); await lightbox.step(1); await wait(900); },
+    },
+  });
+</script>
+</body>
+</html>

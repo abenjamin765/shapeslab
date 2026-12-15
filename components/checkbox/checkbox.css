@@ -1,0 +1,23 @@
+/* Shapes · Checkbox · structure. No look and no motion personality: those come from the collection skin
+   (checkbox/lucent.css or checkbox/tactile.css) and the collection tokens.
+   The checkbox is the native input, drawn with its two pseudo-elements: ::before is the fill, ::after the
+   mark (a tick, or a dash when indeterminate). The mark is revealed left to right, the way both strokes run,
+   so it draws itself. It needs no script; only `indeterminate` has to be set from script, as everywhere. */
+/* ── Checkbox ───────────────────────────────────────────────────────────────────────────────────── */
+.sh-checkbox {
+  --size: 1.375rem;
+  appearance: none; -webkit-appearance: none; margin: 0; flex: none; font: inherit;
+  position: relative; display: inline-block; vertical-align: middle;
+  width: var(--size); height: var(--size); border-radius: 7px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sh-checkbox::before, .sh-checkbox::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.sh-checkbox::before { opacity: 0; }
+.sh-checkbox::after {
+  mask: var(--tick) center / 100% no-repeat; -webkit-mask: var(--tick) center / 100% no-repeat;
+  opacity: 0; clip-path: inset(0 calc(100% * var(--sh-move)) 0 0);
+}
+.sh-checkbox:indeterminate::after { mask-image: var(--dash); -webkit-mask-image: var(--dash); }
+.sh-checkbox:is(:checked, :indeterminate)::before { opacity: 1; }
+.sh-checkbox:is(:checked, :indeterminate)::after { opacity: 1; clip-path: inset(0); }
+.sh-checkbox:disabled { cursor: default; opacity: var(--sh-disabled); }

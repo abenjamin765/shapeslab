@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filter · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  body { align-content: start; justify-items: center; gap: 2rem; padding-top: 3rem; }
+  .demo-grid .demo-card { width: auto; }
+  .demo-grid h2 { font-size: 19px; }
+  .demo-grid .sh-art { aspect-ratio: 16 / 10; }
+</style>
+</head>
+<body>
+<div class="sh-segmented" role="radiogroup" aria-label="Show">
+  <span class="sh-segmented-thumb" aria-hidden="true"></span>
+  <button type="button" role="radio" aria-checked="true" data-value="all">All</button>
+  <button type="button" role="radio" aria-checked="false" data-value="product">Product</button>
+  <button type="button" role="radio" aria-checked="false" data-value="research">Research</button>
+</div>
+<div class="demo-grid">
+  <article class="demo-card" data-tags="product"><div class="sh-art sh-art-1"></div><h2>Harbourlight</h2><p>Berth planning for a container port</p></article>
+  <article class="demo-card" data-tags="research"><div class="sh-art sh-art-2"></div><h2>Ward Six</h2><p>Night-shift handover for nurses</p></article>
+  <article class="demo-card" data-tags="product"><div class="sh-art sh-art-3"></div><h2>Tower</h2><p>A calmer strip board for approach control</p></article>
+  <article class="demo-card" data-tags="product"><div class="sh-art sh-art-4"></div><h2>Fieldnote</h2><p>Offline notes for wildlife surveys</p></article>
+  <article class="demo-card" data-tags="research"><div class="sh-art sh-art-5"></div><h2>Night Desk</h2><p>A study of overnight emergency dispatch</p></article>
+  <article class="demo-card" data-tags="research"><div class="sh-art sh-art-6"></div><h2>Quiet Alarms</h2><p>Alarm fatigue on a cardiac ward</p></article>
+</div>
+<script type="module">
+  import { createFilter } from "./filter.js";
+  const filter = createFilter(document.querySelector(".sh-segmented"), [...document.querySelectorAll(".demo-grid > *")]);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  demoStage({
+    async play() { filter.select("research"); await wait(1300); filter.select("product"); await wait(1300); filter.select("all"); await wait(900); },
+    states: {
+      async all() { filter.select("all"); await wait(900); },
+      async product() { filter.select("product"); await wait(1000); },
+      async research() { filter.select("research"); await wait(1000); },
+      async disabled() { document.querySelector('[data-value="product"]').disabled = true; await wait(100); },
+      async disabledSelected() { document.querySelector('[data-value="all"]').setAttribute("aria-disabled", "true"); await wait(100); },
+    },
+  });
+</script>
+</body>
+</html>

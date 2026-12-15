@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en" data-collection="tactile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lightbox · Tactile · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/tactile.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../tactile/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/tactile.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Tactile">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Tactile</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab tactile</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html" aria-current="page">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Overlays</p>
+      <h1 class="sh-display">Lightbox</h1>
+      <p class="sh-lede">A tile opens into its full page, and closes back into the same tile.</p>
+      <p class="docs-md"><a href="../../components/lightbox/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/lightbox/demo.html?collection=tactile" title="Lightbox demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/lightbox/demo.html?collection=tactile" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>A tile opens into a large sheet. The tile becomes the sheet and its picture becomes the sheet's picture, so it is clear where the content came from. Use it for a case study, a product or a photo that deserves more room than its tile, in a set the reader may want to page through.</p>
+<p>Don't use it for a short confirmation or a form (use a dialog or a sheet without the morph), or for content that has its own URL the reader will want to share (give it a page).</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;article class=&quot;sh-tile&quot;&gt;
+  &lt;div class=&quot;sh-art sh-art-1&quot;&gt;&lt;/div&gt;
+  &lt;h3 class=&quot;sh-tile-title&quot;&gt;&lt;button class=&quot;sh-tile-open&quot; type=&quot;button&quot;&gt;Harbourlight&lt;/button&gt;&lt;/h3&gt;
+  &lt;p class=&quot;sh-tile-text&quot;&gt;Berth planning for a container port&lt;/p&gt;
+  &lt;template class=&quot;sh-tile-case&quot;&gt;
+    &lt;p&gt;Planners at the port juggled forty vessels a week across a whiteboard, three spreadsheets and the radio.&lt;/p&gt;
+    &lt;dl class=&quot;sh-facts&quot;&gt;&lt;div&gt;&lt;dt&gt;Role&lt;/dt&gt;&lt;dd&gt;Lead designer&lt;/dd&gt;&lt;/div&gt;&lt;div&gt;&lt;dt&gt;Year&lt;/dt&gt;&lt;dd&gt;2025&lt;/dd&gt;&lt;/div&gt;&lt;/dl&gt;
+  &lt;/template&gt;
+&lt;/article&gt;
+
+&lt;dialog class=&quot;sh-lightbox&quot; aria-labelledby=&quot;lb-title&quot;&gt;
+  &lt;button class=&quot;sh-lightbox-close&quot; type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 4l8 8M12 4l-8 8&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;div class=&quot;sh-lightbox-scroll&quot;&gt;
+    &lt;div class=&quot;sh-lightbox-art&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;sh-lightbox-body&quot;&gt;
+      &lt;p class=&quot;sh-lightbox-kicker&quot;&gt;Case study&lt;/p&gt;
+      &lt;h2 class=&quot;sh-lightbox-title&quot; id=&quot;lb-title&quot;&gt;&lt;/h2&gt;
+      &lt;p class=&quot;sh-lightbox-sub&quot;&gt;&lt;/p&gt;
+      &lt;div class=&quot;sh-lightbox-case&quot;&gt;&lt;/div&gt;
+      &lt;nav class=&quot;sh-lightbox-pager&quot; aria-label=&quot;More projects&quot;&gt;
+        &lt;button class=&quot;sh-lightbox-prev&quot; type=&quot;button&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M10 3.5L5.5 8l4.5 4.5&quot;/&gt;&lt;/svg&gt;&lt;span&gt;&lt;small&gt;Previous&lt;/small&gt;&lt;span class=&quot;sh-lightbox-pager-name&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;
+        &lt;button class=&quot;sh-lightbox-next&quot; type=&quot;button&quot;&gt;&lt;span&gt;&lt;small&gt;Next&lt;/small&gt;&lt;span class=&quot;sh-lightbox-pager-name&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 3.5L10.5 8 6 12.5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre></div>
+<ul><li>A tile has a <code>.sh-art</code> picture, a <code>.sh-tile-title</code> and a <code>.sh-tile-text</code> that become the sheet's title and subtitle (the tile itself is documented in <code>components/page/README.md</code>), and a <code>&lt;template class=&quot;sh-tile-case&quot;&gt;</code> holding the sheet's text. Put a <code>&lt;dl class=&quot;sh-facts&quot;&gt;</code> in it and it sits beside the text.</li><li>The sheet's picture is copied from the tile's <code>.sh-art</code>: an <code>&lt;img class=&quot;sh-art&quot;&gt;</code> by its URL, anything else (a placeholder such as <code>.sh-art-1</code>, or your own background) by its computed background. You don't need a class or a rule for the sheet's picture.</li><li><code>.sh-lightbox</code> is a native <code>&lt;dialog&gt;</code>. <code>.sh-lightbox-scroll</code> holds the content and scrolls, so the pane, its rim and the close button stay put.</li><li><code>.sh-lightbox-prev</code> and <code>.sh-lightbox-next</code> step through the tiles. <code>.sh-lightbox-pager-name</code> shows the neighbour's title. With fewer than two tiles the buttons are hidden.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createLightbox } from &quot;./shapes/components/lightbox/lightbox.js&quot;;
+
+const lightbox = createLightbox(document.querySelector(&quot;.sh-lightbox&quot;), {
+  tiles: () =&gt; [...document.querySelectorAll(&quot;.sh-tile&quot;)].filter(t =&gt; !t.hidden),   // the tiles the pager steps through
+});
+tile.querySelector(&quot;.sh-tile-open&quot;).addEventListener(&quot;click&quot;, () =&gt; lightbox.open(tile));
+await lightbox.open(tile);   // morph from the tile; resolves when the morph ends
+await lightbox.step(1);      // next tile; step(-1) for previous. Wraps at the ends
+await lightbox.close();      // morph back to the tile and focus its .sh-tile-open button
+lightbox.isOpen();</code></pre></div>
+<ul><li>The morph is a View Transition from the tile to the sheet, and from the sheet back to the tile. Without View Transitions the sheet fades.</li><li>The dialog is modal: it traps focus, makes the page inert and closes on Esc. Esc runs the same morph as the close button.</li><li>← and → page between tiles. A click on the dimmed area outside the sheet closes it.</li><li>Paging does not close the sheet and resets the scroll to the top.</li><li>On close the sheet scrolls its tile into view first, so it always lands on a tile you can see.</li><li>The sheet's content is cloned from the tile's <code>&lt;template&gt;</code> each time it opens or pages, so listeners on the template's content are lost. The dialog fires <code>sh-lightbox-fill</code> (it bubbles, <code>detail.tile</code> is the tile) each time the content is new. Wire live content there:</li></ul>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>dialog.addEventListener(&quot;sh-lightbox-fill&quot;, e =&gt; {
+  for (const b of dialog.querySelectorAll(&quot;.sh-lightbox-case .sh-menu-button&quot;)) createMenu(b, b.nextElementSibling);
+});</code></pre></div>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Opens</td><td>the tile grows into the sheet on the spring, the picture grows with it, then the words condense out of a blur, 120ms after</td><td>the tile grows into the sheet on the bounce, then the words pop in, 120ms after</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td></tr><tr><td>Page behind</td><td>dims and blurs 6px</td><td>covered by a deep blue wash</td></tr><tr><td>Pages</td><td>the old page slips 24px aside and blurs out over 140ms, the new one arrives 32px from the other side on the spring, picture first and text 40ms after</td><td>the same, without the blur</td></tr><tr><td>Closes</td><td>the sheet shrinks back into its tile on the same spring</td><td>the sheet shrinks back into its tile on the same spring</td></tr></tbody></table></div>
+<p>The sheet and the picture cross-fade for 220ms while they morph, and the rest of the page cross-fades for 0.6 times the spring (245ms in Lucent, 283ms in Tactile).</p>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>The dialog is labelled by its title. It is modal, so keyboard focus stays inside while it is open and the page behind is inert.</li><li>Opening focuses the first control (the close button). Closing returns focus to the <code>.sh-tile-open</code> button of the tile that was showing, even after paging.</li><li><strong>Esc</strong> closes. <strong>← / →</strong> page, except in an input or text area. <strong>Tab</strong> and <strong>Shift+Tab</strong> move between the close button and the pager.</li><li>Contrast, Tactile (all on paper, #f4f4f1): title and body #111 and #2a2a2e at 17.14:1 and 12.97:1, the subtitle and &quot;Case study&quot; #55555a at 6.73:1, and the facts' labels #6a6a70 on their white well at 5.37:1. The pager's small &quot;Previous&quot; and &quot;Next&quot; labels are #55555a on the pager's #e6e6e1 button, at 5.92:1.</li><li>Contrast, Lucent, measured on the rendered pane (22, 22, 32 at 64% over the blurred page): title 15.75:1, body text (<code>--ink-quiet</code>) at least 10.97:1, subtitle (<code>--ink-quiet</code>) 11.16:1, the facts' labels (<code>--ink-quiet</code>, raised from 60%) at least 10.83:1 and their values at least 14.32:1, the pager's &quot;Previous&quot; and &quot;Next&quot; (<code>--ink-quiet</code>, raised from 60%) at least 9.99:1 and its names at least 13.58:1. Over the brightest art (a6) behind the page the lowest quiet line is 7.03:1.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, there is no View Transition: the sheet fades in and out over 120ms in place, the words do not move, and paging swaps the content at once.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--reveal</code></td><td>whether the words condense (Lucent) or pop (Tactile)</td></tr><tr><td><code>--paper</code>, <code>--deep</code>, <code>--field</code></td><td>Tactile: the sheet, its shadow and the wash behind it</td></tr></tbody></table></div>
+<p>The sheet is <code>min(50rem, 100vw - 2rem)</code> wide and <code>100dvh - 2rem</code> tall at most. Under 40rem the facts move below the text.</p>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs <code>&lt;dialog&gt;</code> with <code>showModal()</code>, View Transitions (same-document), and <code>linear()</code> easing, which current Chrome, Edge, Safari and Firefox all have. Where View Transitions are missing the sheet fades instead of morphing. Checked with the Chromium, WebKit and Firefox engines in Playwright 1.62.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>tactile.css</code> and import from <code>components/lightbox/lightbox.js</code>. Each depends only on <code>components/motion.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>lightbox/<wbr>lightbox.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Lightbox. A project tile opens into its case study: the tile becomes the sheet and its picture
+   becomes the sheet's picture, on the collection's spring (a View Transition), then the words are revealed.
+   It closes back into the same tile. A modal &lt;dialog&gt; does the focus trap, Esc and the inert page; without
+   View Transitions, or with reduced motion, the sheet simply fades. */
+import { reduced, reveal, token, ms, instance } from &quot;../motion.js&quot;;
+
+/* tiles(): the tiles the pager steps through (the visible ones, in order). */
+export function createLightbox(dialog, { tiles = () =&gt; [] } = {}) {
+  const { on, destroy } = instance(dialog, createLightbox);
+  const art = dialog.querySelector(&quot;.sh-lightbox-art&quot;);
+  const body = dialog.querySelector(&quot;.sh-lightbox-body&quot;);
+  const scroller = dialog.querySelector(&quot;.sh-lightbox-scroll&quot;) ?? dialog;
+  let tile = null, busy = Promise.resolve();
+
+  const name = (el, n) =&gt; el &amp;&amp; (el.style.viewTransitionName = n || &quot;&quot;);
+  const fade = (frames, done) =&gt; dialog.animate(frames, { duration: 120, easing: &quot;ease-out&quot; }).finished.then(done, done);
+  const morph = (change, opening) =&gt; {
+    if (document.startViewTransition &amp;&amp; !reduced()) {
+      const root = document.documentElement;
+      root.dataset.shLightbox = &quot;&quot;;   // lightbox.css times the transition only while this is set
+      return document.startViewTransition(change).finished.catch(() =&gt; {}).finally(() =&gt; delete root.dataset.shLightbox);
+    }
+    if (opening) { change(); return fade([{ opacity: 0 }, { opacity: 1 }], () =&gt; {}); }
+    return fade([{ opacity: 1 }, { opacity: 0 }], change);
+  };
+
+  /* The sheet's picture is the tile's picture: an &lt;img&gt; is shown by its URL, anything else (a placeholder
+     .sh-art-1 … 6, or your own background) by its computed background. */
+  function paint(pic) {
+    art.style.background = &quot;&quot;;
+    if (!pic) return;
+    if (pic.tagName === &quot;IMG&quot;) return Object.assign(art.style, { backgroundImage: `url(&quot;${pic.currentSrc || pic.src}&quot;)`, backgroundSize: &quot;cover&quot;, backgroundPosition: getComputedStyle(pic).objectPosition });
+    const s = getComputedStyle(pic);
+    for (const p of [&quot;backgroundColor&quot;, &quot;backgroundImage&quot;, &quot;backgroundSize&quot;, &quot;backgroundPosition&quot;, &quot;backgroundRepeat&quot;]) art.style[p] = s[p];
+  }
+
+  function fill(from) {
+    paint(from.querySelector(&quot;.sh-art&quot;));
+    dialog.querySelector(&quot;.sh-lightbox-title&quot;).textContent = from.querySelector(&quot;.sh-tile-title&quot;).textContent.trim();
+    dialog.querySelector(&quot;.sh-lightbox-sub&quot;).textContent = from.querySelector(&quot;.sh-tile-text&quot;)?.textContent.trim() ?? &quot;&quot;;
+    const story = from.querySelector(&quot;template.sh-tile-case&quot;);   // optional: a tile can be just its picture
+    body.querySelector(&quot;.sh-lightbox-case&quot;).replaceChildren(...(story ? [story.content.cloneNode(true)] : []));
+    const list = tiles(), i = list.indexOf(from);
+    for (const [sel, d] of [[&quot;.sh-lightbox-prev&quot;, -1], [&quot;.sh-lightbox-next&quot;, 1]]) {
+      const b = dialog.querySelector(sel), to = list[(i + d + list.length) % list.length];
+      if (!b) continue;
+      b.hidden = list.length &lt; 2;
+      b.querySelector(&quot;.sh-lightbox-pager-name&quot;).textContent = to?.querySelector(&quot;.sh-tile-title&quot;).textContent.trim() ?? &quot;&quot;;
+    }
+    dialog.dispatchEvent(new CustomEvent(&quot;sh-lightbox-fill&quot;, { bubbles: true, detail: { tile: from } }));   // the content is new: wire it here
+  }
+
+  /* Next or previous project, without leaving the sheet: the old one slips out one way, the new one arrives
+     from the other on the spring (condensing out of a blur where the collection condenses). */
+  let queue = Promise.resolve();
+  const step = d =&gt; (queue = queue.then(() =&gt; stepNow(d)));   // presses in quick succession each count
+  async function stepNow(d) {
+    const list = tiles(), next = list[(list.indexOf(tile) + d + list.length) % list.length];
+    if (!dialog.open || !next || next === tile) return;
+    const parts = [art, body], blur = token(&quot;--reveal&quot;) === &quot;condense&quot;;
+    if (!reduced()) await Promise.allSettled(parts.map(p =&gt; p.animate(
+      [{ opacity: 1, translate: &quot;0 0&quot; }, { opacity: 0, translate: `${-d * 24}px 0`, ...(blur &amp;&amp; { filter: &quot;blur(6px)&quot; }) }],
+      { duration: 140, easing: &quot;cubic-bezier(.4, 0, 1, 1)&quot;, fill: &quot;forwards&quot; }).finished));
+    tile = next;
+    fill(next);
+    scroller.scrollTop = 0;
+    parts.forEach(p =&gt; p.getAnimations().forEach(a =&gt; a.cancel()));
+    if (!reduced()) parts.forEach((p, k) =&gt; p.animate(
+      [{ opacity: 0, translate: `${d * 32}px 0`, ...(blur &amp;&amp; { filter: &quot;blur(6px)&quot; }) }, { opacity: 1, translate: &quot;0 0&quot;, ...(blur &amp;&amp; { filter: &quot;blur(0)&quot; }) }],
+      { duration: ms(&quot;--morph-ms&quot;), delay: k * 40, easing: token(&quot;--morph-ease&quot;), fill: &quot;backwards&quot; }));
+    else parts.forEach(p =&gt; p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: &quot;ease-out&quot; }));   // reduced motion: the next project fades in; never a jump-cut
+  }
+
+  function open(from) {
+    if (dialog.open) return busy;
+    tile = from;
+    fill(tile);
+    name(tile, &quot;sh-lightbox&quot;); name(tile.querySelector(&quot;.sh-art&quot;), &quot;sh-lightbox-art&quot;);
+    busy = morph(() =&gt; {
+      name(tile, &quot;&quot;); name(tile.querySelector(&quot;.sh-art&quot;), &quot;&quot;);
+      name(dialog, &quot;sh-lightbox&quot;); name(art, &quot;sh-lightbox-art&quot;);
+      dialog.showModal();
+      scroller.scrollTop = 0;
+      if (!reduced()) reveal([...body.querySelectorAll(&quot;.sh-lightbox-body &gt; *, .sh-lightbox-case &gt; *&quot;)], 120);
+    }, true).then(() =&gt; { name(dialog, &quot;&quot;); name(art, &quot;&quot;); });
+    return busy;
+  }
+
+  function close() {
+    if (!dialog.open) return busy;
+    tile?.scrollIntoView({ block: &quot;nearest&quot; });                      // the sheet goes back to a tile you can see
+    name(dialog, &quot;sh-lightbox&quot;); name(art, &quot;sh-lightbox-art&quot;);
+    busy = morph(() =&gt; {
+      name(dialog, &quot;&quot;); name(art, &quot;&quot;);
+      dialog.close();
+      tile?.querySelector(&quot;.sh-tile-open&quot;)?.focus({ preventScroll: true });   // after close: the page is inert until then
+      name(tile, &quot;sh-lightbox&quot;); name(tile?.querySelector(&quot;.sh-art&quot;), &quot;sh-lightbox-art&quot;);
+    }).then(() =&gt; { name(tile, &quot;&quot;); name(tile?.querySelector(&quot;.sh-art&quot;), &quot;&quot;); });
+    return busy;
+  }
+
+  on(dialog, &quot;cancel&quot;, e =&gt; { e.preventDefault(); close(); });        // Esc plays the morph too
+  on(dialog, &quot;click&quot;, e =&gt; {
+    if (e.target === dialog || e.target.closest(&quot;.sh-lightbox-close&quot;)) close();
+    else if (e.target.closest(&quot;.sh-lightbox-prev&quot;)) step(-1);
+    else if (e.target.closest(&quot;.sh-lightbox-next&quot;)) step(1);
+  });
+  on(dialog, &quot;keydown&quot;, e =&gt; {
+    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (d &amp;&amp; !e.target.closest(&quot;input, textarea, [contenteditable]&quot;)) { e.preventDefault(); step(d); }
+  });
+  return { open, close, step, isOpen: () =&gt; dialog.open, destroy };
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>lightbox/<wbr>lightbox.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Lightbox · structure. No look and no motion personality: those come from the collection skin
+   (lightbox/lucent.css or lightbox/tactile.css) and the collection tokens. */
+/* ── Lightbox ───────────────────────────────────────────────────────────────────────────────────── */
+.sh-lightbox {
+  inset: 0; margin: auto; width: min(50rem, 100vw - 2rem); max-width: none; max-height: calc(100dvh - 2rem);
+  padding: 0; border: 0; overflow: hidden;
+}
+.sh-lightbox[open] { display: flex; flex-direction: column; }
+/* the content scrolls inside the pane, so the pane, its rim and its close button stay put */
+.sh-lightbox .sh-lightbox-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; border-radius: inherit; }
+.sh-lightbox .sh-lightbox-art { aspect-ratio: 2 / 1; }
+.sh-lightbox .sh-lightbox-body { display: grid; grid-template-columns: minmax(0, 1fr) 13rem; gap: 1rem 3rem; align-items: start; }
+.sh-lightbox .sh-lightbox-case { display: contents; }   /* its paragraphs and facts join the grid */
+.sh-lightbox .sh-lightbox-body :is(h2, p) { grid-column: 1; }
+.sh-lightbox .sh-facts { grid-column: 2; grid-row: 1 / span 6; margin: 0; align-self: start; }
+.sh-lightbox .sh-facts dd { margin: 0; }
+.sh-lightbox .sh-lightbox-close { position: absolute; top: 1rem; right: 1rem; z-index: 1; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; }
+.sh-lightbox-close svg { width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; fill: none; }
+@media (max-width: 40rem) {
+  .sh-lightbox .sh-lightbox-body { grid-template-columns: minmax(0, 1fr); }
+  .sh-lightbox .sh-facts { grid-column: 1; grid-row: auto; }
+  /* two titles side by side in a phone's width: give the words the room, not the gaps */
+  .sh-lightbox .sh-lightbox-pager { gap: .5rem; }
+  .sh-lightbox-pager button { gap: .5rem; padding-inline: .75rem; }
+}
+html:has(.sh-lightbox[open]) { overflow: hidden; }
+html { scrollbar-gutter: stable; }
+
+/* The tile becomes the sheet and its picture becomes the sheet's picture, on the collection's spring.
+   Only while the Lightbox runs its own transition (it sets data-sh-lightbox on &lt;html&gt; for that long):
+   a page's other View Transitions keep their own timing. */
+html[data-sh-lightbox]::view-transition-group(*) {
+  animation-duration: calc(var(--morph-ms) * 1ms);
+  animation-timing-function: var(--morph-ease);
+}
+::view-transition-old(sh-lightbox), ::view-transition-new(sh-lightbox) { animation-duration: 220ms; height: 100%; }
+::view-transition-old(sh-lightbox-art), ::view-transition-new(sh-lightbox-art) { height: 100%; object-fit: cover; animation-duration: 220ms; }
+html[data-sh-lightbox]::view-transition-old(root), html[data-sh-lightbox]::view-transition-new(root) { animation-duration: calc(var(--morph-ms) * .6ms); }
+
+/* ── Lightbox pager ─────────────────────────────────────────────────────────────────────────────── */
+.sh-lightbox .sh-lightbox-pager { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+.sh-lightbox-pager button { display: inline-flex; align-items: center; gap: .75rem; min-height: 3.25rem; padding: .5rem 1rem; text-align: start; }
+.sh-lightbox-pager .sh-lightbox-next { margin-left: auto; text-align: end; }
+.sh-lightbox-pager small { display: block; font-size: 12px; }
+.sh-lightbox-pager svg { flex: none; width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>lightbox/<wbr>tactile.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Lightbox · Tactile skin. */
+/* ── Lightbox: a sheet of paper laid on the field ───────────────────────────────────────────────── */
+.sh-lightbox { border-radius: 34px; font-size: 17px; line-height: 1.5; font-weight: 500; box-shadow: var(--bevel), 0 8px 0 var(--deep), 0 30px 60px rgb(0 0 30 / .35); }
+.sh-lightbox::backdrop { background: color-mix(in srgb, var(--deep) 78%, transparent); }
+.sh-lightbox .sh-lightbox-art { margin: .75rem; border-radius: 24px; }
+.sh-lightbox .sh-lightbox-close { color: #111; background: var(--paper); box-shadow: 0 3px 0 rgb(0 0 0 / .25); top: 1.75rem; right: 1.75rem; }
+/* over a picture the ring is two bands, paper then ink, and reads on any picture (ink alone measured 2.27:1 on a dusk photograph) */
+.sh-lightbox .sh-lightbox-close:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2.5px; box-shadow: 0 3px 0 rgb(0 0 0 / .25), 0 0 0 2.5px var(--paper); }
+.sh-lightbox .sh-lightbox-close:active { translate: 0 2px; box-shadow: 0 1px 0 rgb(0 0 0 / .25); }
+.sh-lightbox .sh-lightbox-body { padding: 1rem 2rem 2.25rem; }
+.sh-lightbox .sh-lightbox-kicker { color: #55555a; font-size: 15px; font-weight: 650; }
+.sh-lightbox .sh-lightbox-title { margin-top: .125rem; font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -.035em; }
+.sh-lightbox .sh-lightbox-sub { margin-top: .5rem; color: #55555a; font-size: 19px; }
+.sh-lightbox .sh-lightbox-case p { margin-top: 1rem; color: #2a2a2e; text-wrap: pretty; }
+.sh-lightbox .sh-facts { display: grid; gap: .875rem; padding: 1.125rem 1.25rem; border-radius: 22px; background: #fff; box-shadow: inset 0 2px 4px rgb(0 0 0 / .08), inset 0 0 0 1px rgb(0 0 0 / .06); }
+.sh-lightbox .sh-facts dt { color: #6a6a70; font-size: 13px; font-weight: 650; }
+.sh-lightbox .sh-facts dd { font-size: 16px; font-weight: 800; }
+
+.sh-lightbox-pager button { border-radius: 999px; background: #e6e6e1; font-weight: 800; transition: translate .08s; }
+.sh-lightbox-pager button:hover { background: #dcdcd6; }
+.sh-lightbox-pager button:active { translate: 0 2px; }
+.sh-lightbox-pager small { color: #55555a; font-weight: 650; }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

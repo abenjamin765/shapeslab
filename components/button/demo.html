@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; margin: 1.5rem .5rem 0; }
+  [data-collection="tactile"] .actions { margin-top: 1.25rem; }
+  .actions .sh-button { flex: 1 0 auto; }
+  body { gap: 2rem 3rem; align-content: center; }
+  @media (min-width: 60rem) { body { grid-auto-flow: column; justify-content: center; } }
+  /* the icon buttons: a small player on a surface, its "···" over the picture */
+  .player { width: min(26rem, 100%); padding: .75rem .75rem 1rem; }
+  .player .sh-art { position: relative; height: 9rem; }
+  .player .sh-art .sh-icon-button { position: absolute; top: .75rem; right: .75rem; }
+  .player-head { display: flex; align-items: center; gap: .5rem; margin: .875rem .5rem 0; }
+  .player-head div { flex: 1; min-width: 0; }
+  .player-head h2, .player-head p { margin: 0; }
+  .player-head h2 { font-size: 18px; }
+  .controls { display: flex; align-items: center; justify-content: space-between; margin: .75rem .25rem 0; }
+  .backdrop { position: fixed; inset: 0; z-index: -1; width: auto; aspect-ratio: auto; border-radius: 0; outline: 0; }
+</style>
+</head>
+<body>
+<div class="sh-art sh-art-6 backdrop" hidden></div>
+<article class="demo-card">
+  <div class="sh-art sh-art-3"></div>
+  <h2>Ward Six</h2>
+  <p>Night-shift handover for nurses</p>
+  <div class="actions">
+    <button class="sh-button" data-variant="secondary" type="button" data-success="Saved" data-error="Couldn’t save">Save draft</button>
+    <button class="sh-button" type="button" data-success="Published" data-error="Couldn’t publish">Publish</button>
+  </div>
+</article>
+<article class="demo-card sh-surface player" aria-label="Now playing">
+  <div class="sh-art sh-art-5">
+    <button class="sh-button sh-icon-button" data-variant="over" type="button" aria-label="More for Salt Season"><svg viewBox="0 0 20 20" aria-hidden="true"><circle fill="currentColor" cx="4.5" cy="10" r="1.6"/><circle fill="currentColor" cx="10" cy="10" r="1.6"/><circle fill="currentColor" cx="15.5" cy="10" r="1.6"/></svg></button>
+  </div>
+  <div class="player-head">
+    <div><h2>Salt Season</h2><p>Harbour Lights</p></div>
+    <button class="sh-button sh-icon-button" id="save" type="button" aria-label="Download Salt Season" data-success="Downloaded" data-error="Couldn’t download"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M5 7.5l3 3 3-3M3.5 13.5h9"/></svg></button>
+    <button class="sh-button sh-icon-button" data-size="s" type="button" aria-label="Close player"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="controls">
+    <button class="sh-button sh-icon-button side" data-variant="plain" type="button" aria-label="Share Salt Season"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M5 5.5l3-3 3 3M4.5 8.5H3.5v5h9v-5h-1"/></svg></button>
+    <button class="sh-button sh-icon-button" data-variant="plain" data-size="l" type="button" aria-label="Previous"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M16.5 5.2v9.6a.8.8 0 01-1.2.7l-7.2-4.8a.8.8 0 010-1.4l7.2-4.8a.8.8 0 011.2.7zM4 4.5h2.5v11H4z"/></svg></button>
+    <button class="sh-button sh-icon-button" id="play" data-variant="primary" data-size="l" type="button" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M6.5 4.6v10.8a.9.9 0 001.36.77l8.6-5.4a.9.9 0 000-1.54l-8.6-5.4A.9.9 0 006.5 4.6z"/></svg></button>
+    <button class="sh-button sh-icon-button" data-variant="plain" data-size="l" type="button" aria-label="Next"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3.5 5.2v9.6a.8.8 0 001.2.7l7.2-4.8a.8.8 0 000-1.4L4.7 4.5a.8.8 0 00-1.2.7zM13.5 4.5h2.5v11h-2.5z"/></svg></button>
+    <button class="sh-button sh-icon-button side" data-variant="plain" type="button" aria-label="Up next"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h7"/><path fill="currentColor" d="M13.5 12.2v4.6l3.7-2.3z"/></svg></button>
+  </div>
+</article>
+<script type="module">
+  import { createButton } from "./button.js";
+  const [draft, publish] = [...document.querySelectorAll(".actions .sh-button")].map(el => createButton(el));
+  const icons = new Map([...document.querySelectorAll(".sh-icon-button")].map(el => [el.id || el.getAttribute("aria-label"), createButton(el)]));
+  const save = icons.get("save");
+  document.getElementById("save").addEventListener("click", async () => { save.pending(); await wait(1200); save.success(); });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  // the demo's pretend server: Publish works, Save draft fails
+  document.querySelectorAll(".actions .sh-button")[1].addEventListener("click", async () => { publish.pending(); await wait(1200); publish.success(); });
+  document.querySelectorAll(".actions .sh-button")[0].addEventListener("click", async () => { draft.pending(); await wait(1200); draft.error(); });
+  // put the page in a state instantly (no transitions), so the next change plays from there
+  function from(fn) {
+    const s = document.createElement("style");
+    s.textContent = "*, *::before, *::after { transition: none !important; }";
+    document.head.append(s); fn(); getComputedStyle(document.body).opacity; s.remove();
+  }
+  const rest = async () => { document.querySelector(".backdrop").hidden = true; draft.reset(); publish.reset(); save.reset(); document.activeElement?.blur(); await wait(400); };
+  demoStage({
+    async play() { publish.pending(); await wait(900); publish.success(); await wait(1300); publish.reset(); },
+    states: {
+      rest,
+      async pending() { draft.pending(); publish.pending(); await wait(600); },
+      async success() { from(() => publish.pending()); publish.success(); await wait(800); },
+      async error() { from(() => draft.pending()); draft.error(); await wait(1000); },
+      async bright() { document.querySelector(".backdrop").hidden = false; await wait(200); },
+      async disabled() { for (const b of document.querySelectorAll(".actions .sh-button")) b.disabled = true; await wait(100); },
+      async focus() { document.querySelectorAll(".actions .sh-button")[1].focus({ focusVisible: true }); await wait(100); },
+      async "icon-pending"() { save.pending(); await wait(600); },
+      async "icon-success"() { from(() => save.pending()); save.success(); await wait(900); },
+      async "icon-focus"() { document.getElementById("play").focus({ focusVisible: true }); await wait(100); },
+      async "icon-focus-over"() { document.querySelector('[data-variant="over"]').focus({ focusVisible: true }); await wait(100); },
+      async "icon-focus-plain"() { document.querySelector('.side').focus({ focusVisible: true }); await wait(100); },
+    },
+  });
+</script>
+</body>
+</html>

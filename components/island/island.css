@@ -1,0 +1,32 @@
+/* Shapes · Island · structure. No look and no motion personality: those come from the collection skin
+   (island/lucent.css or island/tactile.css) and the collection tokens. */
+/* ── Island ─────────────────────────────────────────────────────────────────────────────────────── */
+.sh-island {
+  position: fixed; z-index: 10; top: 1.25rem; left: 50%; translate: -50% 0;
+  overflow: hidden; border-radius: var(--island-r);
+}
+.sh-island-bar { display: flex; align-items: center; gap: .125rem; height: var(--bar-h); padding: 0 var(--bar-pad-end) 0 var(--bar-pad-start); white-space: nowrap; }
+.sh-island-bar a, .sh-island-bar .sh-island-action { display: inline-flex; align-items: center; height: calc(var(--bar-h) - 2 * var(--bar-inset)); padding: 0 .875rem; border-radius: calc(var(--island-r) - var(--bar-inset)); }
+.sh-island-bar .sh-island-brand { gap: .5rem; padding-left: 0; margin-right: .625rem; }
+.sh-island-bar .sh-island-action { margin-left: .5rem; }
+.sh-island-panel { width: 23rem; padding: var(--panel-pad); }
+.sh-island-head { display: flex; align-items: center; justify-content: space-between; }
+.sh-island-close { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; }
+.sh-island-close svg { width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; fill: none; }
+.sh-island-note { margin-top: .5rem; }
+.sh-island-email { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1.25rem; padding: .375rem .375rem .375rem 1rem; }
+.sh-island-email .sh-island-copy { display: inline-flex; justify-content: center; align-items: center; height: 2.25rem; padding: 0 1rem; white-space: nowrap; overflow: hidden; }
+.sh-island-links { display: flex; gap: .5rem; margin-top: 1rem; }
+.sh-island-links a { display: inline-flex; align-items: center; height: 2rem; padding: 0 .75rem; }
+/* the menu button: only on narrow screens, where the links are hidden. It opens a Drawer holding the same links. */
+.sh-island-menu { display: none; }
+.sh-island-menu svg { width: 1.25rem; height: 1.25rem; stroke: currentColor; stroke-width: 2; stroke-linecap: round; fill: none; }
+/* Narrow screens: the bar keeps the brand, the call to action and the menu button. */
+@media (max-width: 40rem) {
+  .sh-island-bar .sh-island-menu { display: grid; place-items: center; flex: none; width: calc(var(--bar-h) - 2 * var(--bar-inset)); height: calc(var(--bar-h) - 2 * var(--bar-inset)); margin-left: .375rem; border-radius: 50%; }
+  .sh-island-bar > a:not(.sh-island-brand) { display: none; }
+  .sh-island-bar .sh-island-brand { margin-right: auto; }
+  .sh-island-bar { min-width: calc(100vw - 2rem); }
+  .sh-island-panel { width: calc(100vw - 2rem); }
+  .sh-island-links { flex-wrap: wrap; }
+}

@@ -1,0 +1,20 @@
+/* Shapes · Badge · Tactile skin. A stamp pressed into the paper: a grey well with heavy ink, a well of the field's
+   colour for the one that should be seen, green when it is done. A new value pops up out of the well. */
+.sh-badge { --pad: .5rem; --h: 1.625rem; font-family: var(--tactile-font); font-size: 13px; font-weight: 800; color: #111; background: #e6e6e1; box-shadow: inset 0 1.5px 0 rgb(0 0 0 / .07); }
+.sh-badge[data-tone="accent"] { color: #fff; background: var(--field); box-shadow: inset 0 2px 0 var(--deep); }
+.sh-badge[data-done] { color: #fff; background: #00884a; box-shadow: inset 0 2px 0 #00552e; }
+.sh-badge[data-dot] { --h: .625rem; background: #8c8c87; box-shadow: inset 0 1px 0 rgb(0 0 0 / .18); }
+.sh-badge[data-dot][data-tone="accent"] { background: var(--field); box-shadow: inset 0 1px 0 var(--deep); }
+/* done is a ring, not only another colour: nothing is waiting in it */
+.sh-badge[data-dot][data-done] { background: transparent; box-shadow: inset 0 0 0 2.5px #00884a; }
+.sh-badge { transition: background-color 90ms, color 90ms; }
+
+.sh-badge-value[data-arriving] { animation: sh-badge-pop max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease) both; }
+.sh-badge-value[data-leaving] { animation: sh-badge-drop var(--exit) both; }
+@keyframes sh-badge-pop { from { opacity: 0; scale: calc(1 - .55 * var(--sh-move)); translate: 0 calc(.35em * var(--dir, 1) * var(--sh-move)); } 30% { opacity: 1; } }
+@keyframes sh-badge-drop { to { opacity: 0; scale: calc(1 - .4 * var(--sh-move)); } }
+
+/* ── Tag: the key is a paper square of its tone with a fine edge: the tone mixed half with black, which is a darker shade of the same
+      hue and holds even a tone as pale as the paper at 3:1 (a flat 12% black edge measured 1.4:1 on it). --tag-ring is an optional
+      outer ring for a key straight on the field. ── */
+.sh-tag::before, .sh-tag-key { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone, currentColor) 50%, #000), 0 0 0 1.5px var(--tag-ring, transparent); }

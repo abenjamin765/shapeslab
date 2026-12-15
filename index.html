@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en" data-collection="lucent" data-home>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shapes UI · A UI kit in two design languages</title>
+<meta name="description" content="Shapes UI is a free, open-source UI kit in two complete design languages: Lucent, glass and light over rich content, and Tactile, bevelled paper you press. Plain HTML and CSS, no framework, no build step.">
+<link rel="icon" href="assets/shapes.svg">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<link rel="stylesheet" href="dist/lucent.css" data-collection-sheet="lucent">
+<link rel="stylesheet" href="dist/tactile.css" data-collection-sheet="tactile" disabled>
+<link rel="prefetch" as="style" href="dist/tactile.css">
+<link rel="stylesheet" href="site/landing.css">
+<link rel="stylesheet" href="site/specimens.css">
+<link rel="stylesheet" href="site/home.css">
+<script>
+  /* choose the collection before first paint, so a returning visitor never sees the other one flash */
+  try { if (localStorage.getItem("shapes-collection") === "tactile") {
+    document.documentElement.dataset.collection = "tactile";
+    for (const s of document.querySelectorAll("[data-collection-sheet]")) s.disabled = s.dataset.collectionSheet !== "tactile";
+  } } catch {}
+</script>
+<script type="module" src="site/landing.js"></script>
+</head>
+<body class="sh-page">
+
+<nav class="sh-island" aria-label="Shapes UI">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="./"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="#components">Components</a>
+    <a data-c-href="docs/" href="lucent/docs/">Docs</a>
+    <a href="lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get started</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and a skill for your coding assistant.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab <span data-c>lucent</span></code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="#components">Components</a></li>
+      <li><a data-c-href="docs/" href="lucent/docs/">Docs</a></li>
+      <li><a href="lab/">Lab</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite" data-copied="Command copied"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a data-c-href="docs/" href="lucent/docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<main class="sh-main">
+  <header class="sh-hero home-hero">
+    <div class="hero-words">
+      <div>
+        <p class="sh-kicker">Shapes UI · free and open source</p>
+        <h1 class="sh-display">Don't ship the <em>default</em>.</h1>
+      </div>
+      <div>
+        <p class="sh-lede">A UI kit in two complete design languages. Lucent is glass and light over rich content. Tactile is bevelled paper you press. Plain HTML, CSS and small scripts, with no framework and no build step.</p>
+        <p class="sh-actions"><a class="sh-button" href="#start">Start in five minutes</a><a class="sh-button" data-variant="secondary" href="#components">Browse the components</a></p>
+      </div>
+    </div>
+    <div class="hero-app">
+      <div class="app-head">
+        <div class="switch-row">
+          <span class="switch-label" id="switch-label">This page and this application, in</span>
+          <div class="sh-segmented collection-switch" role="radiogroup" aria-labelledby="switch-label">
+            <span class="sh-segmented-thumb" aria-hidden="true"></span>
+            <button type="button" role="radio" aria-checked="true" data-value="lucent">Lucent</button>
+            <button type="button" role="radio" aria-checked="false" data-value="tactile">Tactile</button>
+          </div>
+        </div>
+        <a class="skip-app" href="#languages">Skip the application</a>
+        <a class="app-open" data-app-href href="apps/afterglow/"><span>Open <span data-app>Afterglow</span> full size</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9"/></svg></a>
+      </div>
+      <div class="app-window"><iframe title="Afterglow, running"></iframe></div>
+      <p class="app-caption"><strong data-app>Afterglow</strong>, <span data-app-line>a listening room for a record label</span>. It is built with the components below and it is running: use it.</p>
+    </div>
+  </header>
+
+  <section id="languages" class="sh-section" aria-labelledby="languages-title">
+    <h2 class="sh-title" id="languages-title">Two languages, not two themes</h2>
+    <p class="sh-lede">A theme changes the colours. A language decides what things are made of, how they move and how they answer your hand. Shapes UI has two. They share one set of components and one way of writing them, and nothing else.</p>
+    <div class="collections">
+      <a class="collection-card is-lucent" href="lucent/">
+        <picture><source media="(max-width: 40rem)" srcset="assets/afterglow-narrow.jpg" width="780" height="880">
+        <img src="assets/afterglow.jpg" width="1600" height="1075" loading="lazy" alt="Afterglow, a listening room: a grid of album covers under glass controls, lit by the cover that is playing"></picture>
+        <span class="collection-name">Lucent</span>
+        <span class="collection-line">Interfaces made of light. Glass controls float over rich content, condense out of a blur and settle on a soft spring.</span>
+        <span class="collection-facts">For work where the content is the colour</span>
+      </a>
+      <a class="collection-card is-tactile" href="tactile/">
+        <picture><source media="(max-width: 40rem)" srcset="assets/tally-narrow.jpg" width="780" height="880">
+        <img src="assets/tally.jpg" width="1600" height="1075" loading="lazy" alt="Tally, a week planner: paper task slips on a blue field, with a pressed red button and hand-drawn tally marks"></picture>
+        <span class="collection-name">Tactile</span>
+        <span class="collection-line">Interfaces you can press. Bevelled paper on a field of colour that goes down under your finger and lands with a bounce.</span>
+        <span class="collection-facts">For tools people press all day</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="components" class="sh-section">
+<!-- catalog:start (generated by scripts/build-site.mjs) -->
+<div class="sh-section-head">
+  <h2 class="sh-title" id="components-title">The page and 23 components</h2>
+  <div class="sh-segmented" role="radiogroup" aria-label="Show">
+    <span class="sh-segmented-thumb" aria-hidden="true"></span>
+    <button type="button" role="radio" aria-checked="true" data-value="all">All</button>
+    <button type="button" role="radio" aria-checked="false" data-value="page">Page</button>
+    <button type="button" role="radio" aria-checked="false" data-value="navigation">Navigation</button>
+    <button type="button" role="radio" aria-checked="false" data-value="overlays">Overlays</button>
+    <button type="button" role="radio" aria-checked="false" data-value="forms">Forms</button>
+  </div>
+</div>
+<div class="sh-grid catalog">
+  <article class="sh-tile" data-tags="page" data-name="page">
+    <div class="sh-art spec-art"><div class="spec spec-page" data-spec="page" data-demo="components/page/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <div class="spec-sheet sh-page">
+    <div class="spec-scroll">
+      <p class="sh-kicker">Photographer · Lisbon</p>
+      <p class="sh-display">People at work, and the light <em>after</em>.</p>
+      <div class="spec-grid"><i class="sh-art-1"></i><i class="sh-art-2"></i><i class="sh-art-3"></i><i class="sh-art-4"></i><i class="sh-art-5"></i><i class="sh-art-6"></i></div>
+    </div>
+    <div class="sh-island"><div class="sh-island-bar"><a class="sh-island-brand"><span class="sh-island-mark"></span>Ines Vale</a><a>Work</a><span class="sh-island-action sh-button">Contact</span></div></div>
+  </div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Page</button></h3>
+    <p class="sh-tile-text">The page around the components: the ground, the type, the tile, the grid and the spacing of sections. Start every new page here.</p>
+    <template class="sh-tile-case">
+      <p>The page around the components: the language's ground on <code>&lt;body&gt;</code>, a type scale, the tile that the Filter sorts and the Lightbox opens, a grid, and the spacing of the hero and the sections, with room under the fixed Island. Start every new page from the markup below, so the page and the components look designed together.</p>
+<p>It is CSS only and comes with the language's stylesheet. Don't use it inside an app shell or a page that already has its own design system; there, use the components on their own.</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Page</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/page.html">Read the Page docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="page" data-name="list">
+    <div class="sh-art spec-art"><div class="spec spec-list" data-spec="list" data-demo="components/list/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <div class="spec-zoom">
+    <ul class="sh-list" data-variant="slips">
+      <li class="sh-list-row" data-pressed><span class="sh-list-lead"><input class="sh-checkbox" type="checkbox" tabindex="-1" aria-label="Done"></span><span class="sh-list-main"><span class="sh-list-title">Obs for bed 4</span><span class="sh-list-meta">22:00 · Ana</span></span></li>
+      <li class="sh-list-row"><span class="sh-list-lead"><input class="sh-checkbox" type="checkbox" tabindex="-1" aria-label="Done"></span><span class="sh-list-main"><span class="sh-list-title">Call pharmacy</span><span class="sh-list-meta">01:00 · Tomás</span></span></li>
+      <li class="sh-list-row" data-done><span class="sh-list-lead"><input class="sh-checkbox" type="checkbox" tabindex="-1" checked aria-label="Done"></span><span class="sh-list-main"><span class="sh-list-title">Handover</span><span class="sh-list-meta">19:30 · Everyone</span></span></li>
+    </ul>
+  </div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">List</button></h3>
+    <p class="sh-tile-text">Rows you can press, tick, reorder and remove, as separate slips or as ruled rows on a surface.</p>
+    <template class="sh-tile-case">
+      <p>Rows of things of one kind: tasks, songs, people, files. Each row has a lead (a checkbox, a number, a thumbnail or an avatar), a title with one line of meta under it, and trailing meta and actions. The whole row presses. Rows can be done, current, pressed, and can arrive, leave and move without losing the reader's place.</p>
+<p>Don't use it for a grid of pictures (use tiles), for navigation between pages (use links in a nav), or for a table with columns to compare (use a table).</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Page</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/list.html">Read the List docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="navigation" data-name="accordion">
+    <div class="sh-art spec-art"><div class="spec spec-accordion" data-spec="accordion" data-demo="components/accordion/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <div class="spec-zoom">
+    <div class="sh-accordion">
+      <details><summary tabindex="-1"><span>Small team, short loops</span><svg class="sh-accordion-icon" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></summary><div class="sh-accordion-body"><p>One or two of your engineers, and a working prototype every week.</p></div></details>
+      <details open data-open><summary tabindex="-1"><span>Two projects at a time</span><svg class="sh-accordion-icon" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></summary><div class="sh-accordion-body"><p>Never more. Engagements run eight to twelve weeks.</p></div></details>
+      <details><summary tabindex="-1"><span>What you get at the end</span><svg class="sh-accordion-icon" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></summary><div class="sh-accordion-body"><p>A design your team can build.</p></div></details>
+      <details><summary tabindex="-1"><span>Where the work happens</span><svg class="sh-accordion-icon" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></summary><div class="sh-accordion-body"><p>On site.</p></div></details>
+    </div>
+  </div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Accordion</button></h3>
+    <p class="sh-tile-text">A short list of questions or sections where one opens at a time, growing on the spring.</p>
+    <template class="sh-tile-case">
+      <p>A list of headings where each one opens to show its text. Use it for three to eight short answers or sections that most readers will only open one or two of, such as a FAQ or a &quot;how I work&quot; list.</p>
+<p>Don't use it for content every reader needs (just show it), for a long text that deserves its own page, or for navigation.</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Navigation</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/accordion.html">Read the Accordion docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="navigation" data-name="drawer">
+    <div class="sh-art spec-art"><div class="spec spec-drawer" data-spec="drawer" data-demo="components/drawer/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <p class="spec-headline">Quiet software for <em>loud</em> problems.</p>
+  <i class="spec-backdrop is-open"></i>
+  <div class="spec-zoom">
+    <div class="sh-drawer is-open">
+      <div class="sh-drawer-header"><h2>Menu</h2><span class="sh-drawer-close"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></div>
+      <div class="sh-drawer-body"><nav><a aria-current="page">Work <svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a><a>About <svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a><a>Journal <svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a><a>Contact <svg viewBox="0 0 16 16"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></nav></div>
+    </div>
+  </div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Drawer</button></h3>
+    <p class="sh-tile-text">A sheet that slides over the page, from the bottom on phones and from the side on wide screens: the mobile menu, or a short task.</p>
+    <template class="sh-tile-case">
+      <p>Don't use it for a question that needs an answer (use the Dialog), for anything people must compare with the page behind (lay it out on the page), or as a second page of content.</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Navigation</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/drawer.html">Read the Drawer docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="navigation" data-name="filter">
+    <div class="sh-art spec-art"><div class="spec spec-filter" data-spec="filter" data-demo="components/filter/demo.html" inert aria-hidden="true">
+<div class="spec-stage" data-show="product">
+  <div class="spec-zoom">
+    <div class="sh-segmented">
+      <span class="sh-segmented-thumb"></span>
+      <button type="button" role="radio" tabindex="-1" aria-checked="false" data-value="all">All</button>
+      <button type="button" role="radio" tabindex="-1" aria-checked="true" data-value="product">Product</button>
+      <button type="button" role="radio" tabindex="-1" aria-checked="false" data-value="research">Research</button>
+    </div>
+  </div>
+  <div class="spec-chips">
+    <i class="sh-art-1" data-tags="product"></i><i class="sh-art-2" data-tags="research"></i><i class="sh-art-3" data-tags="product"></i><i class="sh-art-5" data-tags="research"></i><i class="sh-art-4" data-tags="product"></i>
+  </div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Filter</button></h3>
+    <p class="sh-tile-text">A segmented control that filters a grid, with the selection sliding to its option.</p>
+    <template class="sh-tile-case">
+      <p>A segmented control that decides which items in a set are shown. Use it for two to five mutually exclusive categories over a grid or list, where every choice shows a different subset (All, Product, Research).</p>
+<p>It is also the control for <strong>a choice between two to five named options that changes the page at once</strong>, such as Monthly / Yearly prices: give it no items to filter and react in <code>onChange</code> (see &quot;A choice with nothing to filter&quot; below). That is a radio choice, not a Switch: a Switch is one setting that is on or off.</p>
+<p>Don't use it for choosing a value in a form that is sent later (use a select or radio buttons), for turning several filters on at once (use checkboxes or chips), or for more than about five options.</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Navigation</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/filter.html">Read the Filter docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="navigation" data-name="island">
+    <div class="sh-art spec-art"><div class="spec spec-island" data-spec="island" data-demo="components/island/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <div class="spec-zoom">
+    <div class="sh-island">
+      <div class="sh-island-bar" hidden><a class="sh-island-brand"><span class="sh-island-mark"></span>Mara Lind</a><a>Work</a><span class="sh-island-action sh-button">Contact</span></div>
+      <div class="sh-island-panel">
+        <div class="sh-island-head"><h2>Say hello</h2><span class="sh-island-close"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span></div>
+        <p class="sh-island-note">Booking two projects for spring.</p>
+        <div class="sh-island-email"><span class="sh-island-address">hello@maralind.studio</span><span class="sh-island-copy sh-button"><span class="sh-island-copy-label">Copy</span></span></div>
+      </div>
+    </div>
+  </div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Island</button></h3>
+    <p class="sh-tile-text">A floating navigation bar that changes shape into a contact card and back.</p>
+    <template class="sh-tile-case">
+      <p>Don't use it for a long menu or a form with many fields (give those a page or a sheet), or for navigation that has to stay visible and unchanged while the user works.</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Navigation</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/island.html">Read the Island docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="navigation" data-name="tabs">
+    <div class="sh-art spec-art"><div class="spec spec-tabs" data-spec="tabs" data-demo="components/tabs/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <i class="spec-sheet"></i><i class="spec-sheet"></i>
+  <div class="spec-zoom">
+    <div class="sh-tabs">
+      <div role="tablist">
+        <span class="sh-tabs-thumb"></span>
+        <button type="button" role="tab" tabindex="-1" aria-selected="false">Brief</button>
+        <button type="button" role="tab" tabindex="-1" aria-selected="true">Process</button>
+        <button type="button" role="tab" tabindex="-1" aria-selected="false">Result</button>
+      </div>
+      <div role="tabpanel" hidden><h3>Berth planning for a port</h3><p>Every berth on one tide-aware timeline, drawn to scale.</p></div>
+      <div role="tabpanel"><h3>A month on the quay</h3><p>Replanning happens after dark, so the research did too.</p></div>
+      <div role="tabpanel" hidden><h3>Replanning time down 38%</h3><p>Planners left the whiteboard behind within six weeks.</p></div>
+    </div>
+  </div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Tabs</button></h3>
+    <p class="sh-tile-text">A few views of one thing, side by side, with the selection gliding to the one you choose.</p>
+    <template class="sh-tile-case">
+      <p>Don't use it to filter a list (use the Filter), to move between pages (use links), or when people need to compare the views (put them on one page). If the labels don't fit on a phone in one row, there are too many.</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Navigation</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/tabs.html">Read the Tabs docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="overlays" data-name="dialog">
+    <div class="sh-art spec-art"><div class="spec spec-dialog" data-spec="dialog" data-demo="components/dialog/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <div class="spec-card"><i class="sh-art-6"></i><span>Delete…</span></div>
+  <i class="spec-backdrop is-open"></i>
+  <div class="spec-zoom">
+    <div class="sh-dialog is-open">
+      <div class="sh-dialog-body">
+        <h2>Delete “Harbourlight”?</h2>
+        <p>You can’t undo this.</p>
+        <div class="sh-dialog-actions"><button type="button" tabindex="-1">Cancel</button><button type="button" tabindex="-1" data-danger>Delete</button></div>
+      </div>
+    </div>
+  </div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Dialog</button></h3>
+    <p class="sh-tile-text">A modal question or small task that grows out of the button that asked for it.</p>
+    <template class="sh-tile-case">
+      <p>Don't use it for anything people need to compare with the page behind (use an inline panel), for long forms (give them a page), or for news that needs no answer (use a toast). Use the alert variant only for actions that can't be undone.</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Overlays</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/dialog.html">Read the Dialog docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="overlays" data-name="lightbox">
+    <div class="sh-art spec-art"><div class="spec spec-lightbox" data-spec="lightbox" data-demo="components/lightbox/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <i class="spec-thumb sh-art-1"></i><i class="spec-ring"></i><i class="spec-ring"></i>
+  <div class="spec-zoom">
+    <div class="sh-lightbox is-open">
+      <span class="sh-lightbox-close"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span>
+      <div class="sh-lightbox-scroll">
+        <div class="sh-lightbox-art sh-art-1"></div>
+        <div class="sh-lightbox-body"><p class="sh-lightbox-kicker">Case study</p><p class="sh-lightbox-title">Harbourlight</p><p class="sh-lightbox-sub">Berth planning for a container port</p></div>
+      </div>
+    </div>
+  </div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Lightbox</button></h3>
+    <p class="sh-tile-text">A tile opens into its full page, and closes back into the same tile.</p>
+    <template class="sh-tile-case">
+      <p>A tile opens into a large sheet. The tile becomes the sheet and its picture becomes the sheet's picture, so it is clear where the content came from. Use it for a case study, a product or a photo that deserves more room than its tile, in a set the reader may want to page through.</p>
+<p>Don't use it for a short confirmation or a form (use a dialog or a sheet without the morph), or for content that has its own URL the reader will want to share (give it a page).</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Overlays</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/lightbox.html">Read the Lightbox docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="overlays" data-name="menu">
+    <div class="sh-art spec-art"><div class="spec spec-menu" data-spec="menu" data-demo="components/menu/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <span class="spec-zoom spec-zoom-button"><span class="sh-menu-button" aria-expanded="true"><svg viewBox="0 0 20 20"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg></span></span>
+  <div class="spec-zoom spec-zoom-pane">
+    <div class="sh-menu is-open">
+      <button role="menuitem" type="button" tabindex="-1" style="--i:0"><span>Open case study</span><svg viewBox="0 0 16 16"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9"/></svg></button>
+      <button role="menuitem" type="button" tabindex="-1" style="--i:1" class="is-lit"><span>Copy link</span><svg viewBox="0 0 16 16"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 014 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 01-4-4L5 7.5"/></svg></button>
+      <button role="menuitem" type="button" tabindex="-1" style="--i:2"><span>Share…</span><svg viewBox="0 0 16 16"><path d="M8 2.5v8M5 5.5l3-3 3 3M4.5 8.5H3.5v5h9v-5h-1"/></svg></button>
+      <div role="separator" style="--i:3"></div>
+      <button role="menuitem" type="button" tabindex="-1" style="--i:4" data-danger><span>Remove</span><svg viewBox="0 0 16 16"><path d="M3.5 4.5h9M6.5 4.5V3h3v1.5M5 4.5l.5 8.5h5l.5-8.5"/></svg></button>
+    </div>
+  </div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Menu</button></h3>
+    <p class="sh-tile-text">A short list of actions that grows out of the button it belongs to.</p>
+    <template class="sh-tile-case">
+      <p>Don't use it for navigation between pages (use links), for choosing a value (use a select or a segmented control), or for more than about seven actions (give them their own view).</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Overlays</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/menu.html">Read the Menu docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="overlays" data-name="toast">
+    <div class="sh-art spec-art"><div class="spec spec-toast" data-spec="toast" data-demo="components/toast/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <i class="spec-under sh-art-4"></i>
+  <div class="spec-zoom">
+    <div class="sh-toast is-open"><svg viewBox="0 0 20 20"><path d="M5.5 10.5l3 3 6-7"/></svg><span>Link copied</span></div>
+  </div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Toast</button></h3>
+    <p class="sh-tile-text">A short confirmation that rises near the bottom of the screen and goes by itself.</p>
+    <template class="sh-tile-case">
+      <p>A short message that confirms something the reader just did (&quot;Link copied&quot;, &quot;Saved&quot;) and then leaves on its own. Use it for results that need no decision.</p>
+<p>It may carry one action, almost always <strong>Undo</strong>, for something the reader did that can be taken back (archived, moved, deleted). Then it stays longer, waits while the pointer or focus is on it, and answers ⌘Z / Ctrl+Z from anywhere.</p>
+<p>Don't use it for errors the reader must act on (put them where the problem is), for a choice that must be made (use a Dialog), for more than one action, or for anything longer than a few words.</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Overlays</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/toast.html">Read the Toast docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="overlays" data-name="tooltip">
+    <div class="sh-art spec-art"><div class="spec spec-tooltip" data-spec="tooltip" data-demo="components/tooltip/demo.html" inert aria-hidden="true">
+<div class="spec-stage" data-at="2">
+  <div class="spec-bar">
+    <span><svg viewBox="0 0 20 20"><path d="M10 16.5s-6-3.6-6-8a3.3 3.3 0 016-1.9 3.3 3.3 0 016 1.9c0 4.4-6 8-6 8z"/></svg></span>
+    <span><svg viewBox="0 0 20 20"><path d="M8.5 11.5l3-3M9 5.5l1.4-1.4a3 3 0 014.5 4.5L13.5 10M11 14.5l-1.4 1.4a3 3 0 01-4.5-4.5L6.5 10"/></svg></span>
+    <span><svg viewBox="0 0 20 20"><path d="M10 3v9M7 6l3-3 3 3M6 9H5v8h10V9h-1"/></svg></span>
+  </div>
+  <div class="spec-zoom spec-tip spec-tip-1"><div class="sh-tooltip">Like</div></div>
+  <div class="spec-zoom spec-tip spec-tip-2"><div class="sh-tooltip is-open">Copy link</div></div>
+  <svg class="spec-pointer" viewBox="0 0 24 24"><path d="M5 2.5v17l4.6-4.2 3 6.7 2.9-1.3-3-6.6h6.3z"/></svg>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Tooltip</button></h3>
+    <p class="sh-tile-text">A short label that appears next to a control when you point at it or move to it with the keyboard.</p>
+    <template class="sh-tile-case">
+      <p>Don't put anything in it people need to act on or read twice: no links, no buttons, nothing longer than a short phrase (use a popover or inline text). Don't hide essential information in it; touch screens never show it.</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Overlays</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/tooltip.html">Read the Tooltip docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="forms" data-name="avatar">
+    <div class="sh-art spec-art"><div class="spec spec-avatar" data-spec="avatar" data-demo="components/avatar/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <div class="spec-zoom spec-a-pos"><div class="spec-a-set">
+    <span class="sh-avatar" data-size="l" style="--tone:#ffd0a8" aria-hidden="true">AB</span>
+    <span class="sh-avatar" data-size="l" style="--tone:#a9cbff" aria-hidden="true">MO</span>
+    <span class="sh-avatar" data-size="l" style="--tone:#b9f0c8" aria-hidden="true">PS</span>
+    <ul class="sh-avatar-stack" aria-hidden="true">
+      <li class="sh-avatar" style="--tone:#d3c1ff">TA</li>
+      <li class="sh-avatar" style="--tone:#ffd23f">IV</li>
+      <li class="sh-avatar" style="--tone:#ffb4a6">JB</li>
+      <li class="sh-avatar sh-avatar-more">+3</li>
+    </ul>
+  </div></div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Avatar</button></h3>
+    <p class="sh-tile-text">A person's initials on their own colour, in a round disc, alone or overlapping in a stack.</p>
+    <template class="sh-tile-case">
+      <p>A person (or a team) in a small space: who a task is assigned to, who wrote a comment, who is in a call. The initials sit on the person's own colour, so each person is recognisable before their name is read. A photo, when there is one, lies over the initials. It is markup and CSS: no script, and nothing moves.</p>
+<p>Use something else when:</p>
+<ul><li><strong>It is not a person or a team</strong> (a project, a file, a category): a Tag key (the Badge family), or a List thumbnail.</li><li><strong>It is a count or a status</strong>: the Badge.</li><li><strong>You are choosing a person</strong>: put avatars inside a Radio group option's lead or a Menu item. The avatar is not a control and takes no focus.</li></ul>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Forms</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Preview</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/avatar.html">Read the Avatar docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="forms" data-name="badge">
+    <div class="sh-art spec-art"><div class="spec spec-badge" data-spec="badge" data-demo="components/badge/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <div class="spec-zoom spec-b-list">
+    <p><span>Inbox</span><span class="sh-badge" data-tone="accent">12</span></p>
+    <p><span>Harbour site</span><span class="sh-badge">7</span></p>
+    <p><span>Sampler</span><span class="sh-badge" data-done>0</span></p>
+    <p><span>Updates</span><span class="sh-badge" data-dot data-tone="accent">New</span></p>
+  </div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Badge</button></h3>
+    <p class="sh-tile-text">A count or a few words of status beside a label, which never moves its neighbours when the count changes.</p>
+    <template class="sh-tile-case">
+      <p>A count or a short status beside a label: the open tasks in a project, the unread messages in an inbox, a playlist that is &quot;Shared&quot;. A dot says only &quot;something new here&quot;. Use it next to the name of the thing it counts or describes.</p>
+<p>A <strong>Tag</strong> (below) is the same family: a name with a small colour key before it, for the category an item belongs to.</p>
+<p>Don't use it as a button or a filter (it is not interactive), for a sentence (use the hint of a Setting row, or text), or for a number that is the main content of the screen (set it in type).</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Forms</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/badge.html">Read the Badge docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="forms" data-name="button">
+    <div class="sh-art spec-art"><div class="spec spec-button" data-spec="button" data-demo="components/button/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <span class="spec-zoom spec-b1"><span class="sh-button"><span class="sh-button-label">Save draft</span><span class="sh-button-spinner"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="7" pathLength="1"/></svg></span><span class="sh-button-outcome" data-outcome="success"><svg viewBox="0 0 20 20"><path pathLength="1" d="M5 10.5l3.2 3.2L15 6.5"/></svg><span>Saved</span></span></span></span>
+  <span class="spec-zoom spec-b2"><span class="sh-button" data-state="pending"><span class="sh-button-label">Save draft</span><span class="sh-button-spinner"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="7" pathLength="1"/></svg></span><span class="sh-button-outcome" data-outcome="success"><svg viewBox="0 0 20 20"><path pathLength="1" d="M5 10.5l3.2 3.2L15 6.5"/></svg><span>Saved</span></span></span></span>
+  <span class="spec-zoom spec-b3"><span class="sh-button" data-state="success"><span class="sh-button-label">Save draft</span><span class="sh-button-spinner"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="7" pathLength="1"/></svg></span><span class="sh-button-outcome" data-outcome="success"><svg viewBox="0 0 20 20"><path pathLength="1" d="M5 10.5l3.2 3.2L15 6.5"/></svg><span>Saved</span></span></span></span>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Button</button></h3>
+    <p class="sh-tile-text">A primary or secondary button, or a round icon button, that can show the work it started, and how it went, without changing size.</p>
+    <template class="sh-tile-case">
+      <p>A primary or secondary button that can show the work it started, and how it went, without changing size. Use it for the one or two actions that finish a card, a form or a dialog: Publish, Send, Save draft. Give it <code>createButton()</code> when the action takes a moment and might fail.</p>
+<p>Don't use it for navigation (use a link), for a choice between values (use a segmented control or a switch), or for more than two actions side by side (put the rest in a menu). Don't use the pending state for work that finishes in under about 300ms; the ring would only flicker.</p>
+<p>The <strong>icon button</strong> is the same button, round, holding one icon: play, close, more, download. Use it where the icon is understood at a glance and space is short: a player's controls, a card's close, the &quot;···&quot; a menu hangs from. Give it a name (below), and a Tooltip when the icon alone might not say enough. Don't use it for an action people look for by its words (Publish, Delete account); write those out.</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Forms</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/button.html">Read the Button docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="forms" data-name="checkbox">
+    <div class="sh-art spec-art"><div class="spec spec-checkbox" data-spec="checkbox" data-demo="components/checkbox/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <i class="spec-slab"></i>
+  <input class="sh-checkbox spec-all" type="checkbox" tabindex="-1">
+  <i class="spec-link"></i>
+  <input class="sh-checkbox spec-one" type="checkbox" tabindex="-1" checked>
+  <input class="sh-checkbox spec-two" type="checkbox" tabindex="-1">
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Checkbox</button></h3>
+    <p class="sh-tile-text">A native checkbox whose mark draws itself, with a mixed state for &quot;some of these&quot;.</p>
+    <template class="sh-tile-case">
+      <p>Don't use it for a setting that takes effect at once (use a switch), or for choosing one option from several (use radio buttons or a segmented control).</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Forms</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/checkbox.html">Read the Checkbox docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="forms" data-name="confetti">
+    <div class="sh-art spec-art"><div class="spec spec-confetti" data-spec="confetti" data-demo="components/confetti/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <span class="spec-zoom spec-zoom-button"><span class="sh-button" data-state="success"><span class="sh-button-label">Publish</span><span class="sh-button-outcome" data-outcome="success"><svg viewBox="0 0 20 20"><path pathLength="1" d="M5 10.5l3.2 3.2L15 6.5"/></svg><span>Published</span></span></span></span>
+  <span class="spec-zoom spec-zoom-burst"><span class="sh-confetti"><i style="--t:0.006;--d:0.96;--r:104deg"></i><i style="--t:0.070;--d:0.86;--r:192deg"></i><i style="--t:0.131;--d:0.88;--r:272deg"></i><i style="--t:0.196;--d:0.84;--r:229deg"></i><i style="--t:0.264;--d:0.62;--r:135deg"></i><i style="--t:0.315;--d:0.85;--r:19deg"></i><i style="--t:0.369;--d:0.73;--r:332deg"></i><i style="--t:0.430;--d:0.56;--r:185deg"></i><i style="--t:0.491;--d:0.84;--r:232deg"></i><i style="--t:0.531;--d:0.96;--r:327deg"></i><i style="--t:0.578;--d:0.67;--r:301deg"></i><i style="--t:0.631;--d:0.58;--r:107deg"></i><i style="--t:0.691;--d:0.65;--r:337deg"></i><i style="--t:0.753;--d:0.86;--r:316deg"></i><i style="--t:0.786;--d:0.64;--r:202deg"></i><i style="--t:0.862;--d:0.71;--r:69deg"></i><i style="--t:0.935;--d:0.53;--r:132deg"></i><i style="--t:0.965;--d:0.83;--r:333deg"></i></span></span>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Confetti</button></h3>
+    <p class="sh-tile-text">A short burst out of a control, for the one moment in a flow that deserves it.</p>
+    <template class="sh-tile-case">
+      <p>Don't use it for routine changes (a setting toggled, a row saved), more than once in a flow, or as the only sign that something worked. The control still has to say what happened; the confetti only marks it.</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Forms</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/confetti.html">Read the Confetti docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="forms" data-name="field">
+    <div class="sh-art spec-art"><div class="spec spec-field" data-spec="field" data-demo="components/field/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <div class="spec-zoom">
+    <div class="sh-field" data-enhanced data-invalid>
+      <label>Email</label>
+      <div class="sh-field-hint">We’ll send you a copy</div>
+      <input tabindex="-1" readonly aria-label="Email" value="ana@wardsix">
+      <div class="sh-field-message"><span>Enter a full email address</span></div>
+    </div>
+  </div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Field</button></h3>
+    <p class="sh-tile-text">Any form control with its label, hint and message, that tells the user what is wrong only once they have finished with it.</p>
+    <template class="sh-tile-case">
+      <p>A form control with its label, hint and validation message. It tells the user what is wrong only once they have finished with the field (left it, or tried to submit), never while they are still typing it the first time. It is the one way every control in a form is labelled, described and judged: a text input or textarea, a select (see Select), a required checkbox or switch, a slider, and a group of radios or checkboxes.</p>
+<p>Don't use it for a control that is not part of a form's data (a Filter, Tabs, a setting that takes effect at once): there is nothing to judge. Not for search-as-you-type either.</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Forms</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/field.html">Read the Field docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="forms" data-name="progress">
+    <div class="sh-art spec-art"><div class="spec spec-progress" data-spec="progress" data-demo="components/progress/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <div class="spec-zoom spec-pr-panel"><div class="sh-surface spec-pr-card">
+    <p><span>Uploading photos</span><progress class="sh-progress" max="12" value="7"></progress></p>
+    <p><span>Importing your library</span><progress class="sh-progress"></progress></p>
+    <p><span>Backup</span><progress class="sh-progress" max="12" value="12" data-done></progress></p>
+  </div></div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Progress</button></h3>
+    <p class="sh-tile-text">A thin line that shows how far a task has got, measured or unknown, on a native progress element.</p>
+    <template class="sh-tile-case">
+      <p>Don't use it:</p>
+<ul><li>for a value someone can change (a scrubber, a volume): use a slider;</li><li>for a measurement that is not a task (disk space, a score): that is a <code>&lt;meter&gt;</code>;</li><li>on a button whose action is running: the Button has its own pending ring (see <code>components/button/README.md</code>);</li><li>for a wait shorter than about a second: show nothing.</li></ul>
+<p>It is the platform's <code>&lt;progress&gt;</code>, so it already has the <code>progressbar</code> role and works with no script at all. <code>createProgress()</code> adds the glide, the words for a screen reader and the done state.</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Forms</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/progress.html">Read the Progress docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="forms" data-name="radio">
+    <div class="sh-art spec-art"><div class="spec spec-radio" data-spec="radio" data-demo="components/radio/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <div class="spec-zoom spec-r-list">
+    <div class="sh-radio-group">
+      <label class="sh-radio-option"><span class="sh-radio-lead"><span class="sh-avatar" style="--tone:#ffd0a8" aria-hidden="true">AB</span></span><span class="sh-radio-text">Aaron <small class="sh-radio-hint">Design</small></span><input class="sh-radio" type="radio" name="spec-radio" tabindex="-1"></label>
+      <label class="sh-radio-option"><span class="sh-radio-lead"><span class="sh-avatar" style="--tone:#a9cbff" aria-hidden="true">MO</span></span><span class="sh-radio-text">Mira <small class="sh-radio-hint">Art direction</small></span><input class="sh-radio" type="radio" name="spec-radio" tabindex="-1" checked></label>
+      <label class="sh-radio-option"><span class="sh-radio-lead"><span class="sh-avatar" style="--tone:#b9f0c8" aria-hidden="true">PS</span></span><span class="sh-radio-text">Priya <small class="sh-radio-hint">Illustrator</small></span><input class="sh-radio" type="radio" name="spec-radio" tabindex="-1"></label>
+    </div>
+  </div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Radio group</button></h3>
+    <p class="sh-tile-text">One choice from a short list where each option needs more than a word: a person with a role, a plan with a price, a delivery with a date.</p>
+    <template class="sh-tile-case">
+      <p>Choose exactly one option from a short list. Each option is a whole row, so there is room for a lead (a person's initials, an icon), a name and a quieter line under it, and the whole row is the target. The chosen row is lit (Lucent) or pressed into the paper (Tactile), so the choice reads from across the screen.</p>
+<p>It is native radios, so it needs no script: the arrow keys, the form's value and <code>required</code> are the browser's.</p>
+<p>Use something else when:</p>
+<ul><li><strong>Two to five short labels that switch a view</strong>: the Filter (segmented).</li><li><strong>More than about seven options, or options that are only words</strong>: the Select.</li><li><strong>Any number of options at once</strong>: Checkboxes.</li><li><strong>An action rather than a value</strong>: a Menu.</li></ul>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Forms</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Preview</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/radio.html">Read the Radio group docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="forms" data-name="select">
+    <div class="sh-art spec-art"><div class="spec spec-select" data-spec="select" data-demo="components/select/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <div class="spec-zoom">
+    <div class="sh-field" data-enhanced>
+      <label>Shift</label>
+      <select tabindex="-1" aria-label="Shift"><option>Tue 15 Dec · Night</option></select>
+    </div>
+  </div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Select</button></h3>
+    <p class="sh-tile-text">A native select drawn as a Field's well, with the Field's label, hint and message.</p>
+    <template class="sh-tile-case">
+      <p>Choosing one value from a list the reader knows (a shift, a project, a person), when there are too many options for radios or a segmented control, usually more than five. It is the platform's own <code>&lt;select&gt;</code> inside a Field: the picker that opens is the system's, so it works with every keyboard, screen reader and touch screen, and only the closed control is drawn, as the Field's well with a chevron.</p>
+<p>Don't use it for two to five options that should all be seen (use radios or a segmented control), for choosing several (use checkboxes), or for search-as-you-type among hundreds (use a text Field with a datalist).</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Forms</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/select.html">Read the Select docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="forms" data-name="setting">
+    <div class="sh-art spec-art"><div class="spec spec-setting" data-spec="setting" data-demo="components/setting/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <div class="spec-zoom spec-panel"><div class="sh-settings sh-surface">
+    <div class="sh-setting"><span class="sh-setting-label">Tint the room</span><input class="sh-switch" type="checkbox" role="switch" checked tabindex="-1"></div>
+    <div class="sh-setting"><span class="sh-setting-label">Time remaining</span><input class="sh-switch" type="checkbox" role="switch" tabindex="-1"></div>
+    <div class="sh-setting"><span class="sh-setting-label">Moods</span><span class="sh-setting-value">4 of 6<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></span></div>
+  </div></div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Setting row</button></h3>
+    <p class="sh-tile-text">One setting on one row: its label and an optional hint, with its control at the end, grouped with hairlines.</p>
+    <template class="sh-tile-case">
+      <p>One setting on one row: a label, an optional hint under it, and the control at the end of the row. Rows sit in a group, divided by hairlines, the way every settings screen and preferences sheet is laid out. Use it for a screen or a dialog of options that take effect at once (a Switch), a choice from a few values (a select), a row that opens a deeper page (a value with a chevron), or an action about the setting (a button).</p>
+<p>Don't use it for a form someone fills in and sends (use Fields), or for a list of things (tasks, songs, files) that you act on.</p>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Forms</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/setting.html">Read the Setting row docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="forms" data-name="slider">
+    <div class="sh-art spec-art"><div class="spec spec-slider" data-spec="slider" data-demo="components/slider/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <div class="spec-zoom spec-sl-panel"><div class="sh-surface spec-sl-card">
+    <p><span>Volume</span><span class="sh-slider-row"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6.2h2L8 3.5v9l-3.5-2.7h-2z"/></svg><input class="sh-slider" type="range" min="0" max="100" step="5" value="60" aria-label="Volume" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6.2h2L8 3.5v9l-3.5-2.7h-2z"/><path d="M10.5 6a3 3 0 010 4M12.5 4.2a5.5 5.5 0 010 7.6"/></svg></span></p>
+    <p><span>Price ceiling</span><input class="sh-slider" type="range" min="40" max="400" step="10" value="240" aria-label="Price ceiling" tabindex="-1"></p>
+  </div></div>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Slider</button></h3>
+    <p class="sh-tile-text">Chooses a value from a continuous range where the feel matters more than the number: volume, a scrubber, brightness. A native range input.</p>
+    <template class="sh-tile-case">
+      <p>Don't use it:</p>
+<ul><li>when the exact number matters (a quantity, a year): use a number input;</li><li>when there are fewer than about six separate choices: use the Radio group or the Filter;</li><li>for a reading nobody can change (how far a task has got): use Progress, or a <code>&lt;meter&gt;</code>;</li><li>for a range with two thumbs (a minimum and a maximum). That is not here yet.</li></ul>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Forms</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/slider.html">Read the Slider docs</a></p>
+    </template>
+  </article>
+  <article class="sh-tile" data-tags="forms" data-name="switch">
+    <div class="sh-art spec-art"><div class="spec spec-switch" data-spec="switch" data-demo="components/switch/demo.html" inert aria-hidden="true">
+<div class="spec-stage">
+  <i class="spec-glow"></i>
+  <i class="spec-slab"></i>
+  <input class="sh-switch" type="checkbox" role="switch" checked tabindex="-1">
+  <span class="spec-trail"><i></i><i></i><i></i></span>
+</div></div></div>
+    <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Switch</button></h3>
+    <p class="sh-tile-text">An on/off setting that takes effect at once, drawn on a native checkbox and needing no script.</p>
+    <template class="sh-tile-case">
+      <p>Don't use it:</p>
+<ul><li><strong>for a choice between two named options</strong>, such as Monthly / Yearly, Map / List or Light / Dark. A switch says &quot;on&quot; or &quot;off&quot;, and neither name is &quot;on&quot;. Use the segmented control: the Filter with no items to filter (<code>createFilter(group, [], { onChange })</code>, in <code>components/filter/README.md</code> under &quot;A choice with nothing to filter&quot;).</li><li>when the choice only applies after the user presses Save (use a checkbox);</li><li>for an action (use a button).</li></ul>
+      <dl class="sh-facts"><div><dt>Group</dt><dd>Forms</dd></div><div><dt>Collections</dt><dd>Lucent, Tactile</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
+      <p><a class="docs-link" href="lucent/docs/switch.html">Read the Switch docs</a></p>
+    </template>
+  </article>
+</div>
+<!-- catalog:end -->
+  </section>
+
+  <section id="start" class="sh-section" aria-labelledby="start-title">
+    <h2 class="sh-title" id="start-title">Start in five minutes</h2>
+    <ol class="start-steps">
+      <li>
+        <h3>Add the files</h3>
+        <p>One command copies the language into a <code>shapes</code> folder in your project, as plain files that are yours to edit. It also adds a skill for your coding assistant, in <code>.claude</code> and <code>.agents</code>.</p>
+        <div class="code"><button class="code-copy" type="button">Copy</button><pre><code>npx shapeslab <span data-c>lucent</span></code></pre></div>
+      </li>
+      <li>
+        <h3>Make a page</h3>
+        <p>Save this as <code>index.html</code>, next to the <code>shapes</code> folder. The stylesheet brings the ground, the type and every component's styles. <code>sh-page</code> on the body gives you the language's page.</p>
+        <div class="code" id="starter"><button class="code-copy" type="button">Copy</button><pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width"&gt;
+&lt;title&gt;Hello&lt;/title&gt;
+&lt;link rel="stylesheet" href="shapes/collections/<span data-c>lucent</span>.css"&gt;
+
+&lt;body class="sh-page"&gt;
+&lt;main class="sh-main"&gt;
+  &lt;header class="sh-hero"&gt;
+    &lt;h1 class="sh-display"&gt;Hello, &lt;em&gt;world&lt;/em&gt;.&lt;/h1&gt;
+    &lt;p class="sh-actions"&gt;
+      &lt;button class="sh-button"&gt;Press me&lt;/button&gt;
+    &lt;/p&gt;
+  &lt;/header&gt;
+&lt;/main&gt;
+
+&lt;script type="module"&gt;
+  import { createToaster }
+    from "./shapes/components/toast/toast.js";
+  const toast = createToaster();
+  document.querySelector(".sh-button")
+    .onclick = () =&gt; toast("It works");
+&lt;/script&gt;</code></pre></div>
+      </li>
+      <li>
+        <h3>Serve it</h3>
+        <p>Open the page through a local server, because module scripts do not run from a file you double-click. Then press the button.</p>
+        <div class="code"><button class="code-copy" type="button">Copy</button><pre><code>npx serve</code></pre></div>
+      </li>
+    </ol>
+    <ul class="start-notes">
+      <li><strong>Then add components.</strong> Each one's docs have its markup, complete and ready to copy, and the one function that brings it to life. <a data-c-href="docs/" href="lucent/docs/">Go to the docs</a>.</li>
+      <li><strong>In React, Vue or Svelte.</strong> Every component that listens for input returns <code>destroy()</code>, so it fits an effect or a mount hook. <a data-c-href="docs/frameworks.html" href="lucent/docs/frameworks.html">The frameworks guide</a> has each one written out.</li>
+      <li><strong>With an assistant.</strong> The skill tells your coding assistant the markup and the rules. <a data-c-href="docs/assistants.html" href="lucent/docs/assistants.html">How that works</a>.</li>
+      <li><strong>From a finished page.</strong> <code>npx shapeslab <span data-c>lucent</span> --portfolio</code> also writes a working one-page site for you to change into yours.</li>
+      <li><strong>For production.</strong> Link <code>shapes/dist/<span data-c>lucent</span>.css</code> instead: the same styles in one file, about 29 KB compressed, plus one font file.</li>
+    </ul>
+  </section>
+
+  <section id="lab" class="sh-section sh-narrow" aria-labelledby="lab-title">
+    <h2 class="sh-title" id="lab-title">Where this comes from</h2>
+    <p class="sh-lede">Shapes UI is the product. Behind it is Shapes Lab, where we build instruments that measure colour, motion and layout, and run experiments on how software gets designed. The contrast ratios in these docs were measured with one of them. Most of the Lab is experimental, and none of it is needed to use the kit.</p>
+    <p class="sh-actions"><a class="sh-button" data-variant="secondary" href="lab/">See what is in the Lab</a></p>
+  </section>
+
+  <section id="faq" class="sh-section sh-narrow" aria-labelledby="faq-title">
+    <h2 class="sh-title" id="faq-title">Questions</h2>
+    <div class="sh-accordion">
+      <details>
+        <summary><span>Do I need React, or a build step?</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+        <div class="sh-accordion-body"><p>No. Shapes UI is plain HTML, CSS and ES modules. It works in a hand-written page, a static site generator or inside a framework; you call one function per component, and remove it with <code>destroy()</code>.</p></div>
+      </details>
+      <details>
+        <summary><span>Why two languages instead of themes?</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+        <div class="sh-accordion-body"><p>A theme changes colours. A language changes the material, the motion and the way things respond to you, and every decision in it was made together. Afterglow and Tally use the same components and could not be mistaken for each other.</p></div>
+      </details>
+      <details>
+        <summary><span>Can I switch language later?</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+        <div class="sh-accordion-body"><p>The components keep the same markup and class names in both, so they change with the stylesheet, as this page does. Anything you designed yourself for one language (your layout, your colours, your pictures) will need designing again for the other. Pick the one that suits the work.</p></div>
+      </details>
+      <details>
+        <summary><span>Which browsers does it support?</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+        <div class="sh-accordion-body"><p>Current Chrome, Edge, Safari and Firefox. Every component and both applications are tested in the Chromium, WebKit and Firefox engines. Where a newer feature is missing, the component falls back instead of breaking.</p></div>
+      </details>
+      <details>
+        <summary><span>What happens with reduced motion?</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+        <div class="sh-accordion-body"><p>Nothing travels or scales, and changes fade in place over 120 ms, so the page still shows what changed.</p></div>
+      </details>
+      <details>
+        <summary><span>Can I use it for client work?</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+        <div class="sh-accordion-body"><p>Yes. Shapes UI is MIT licensed, for personal and client work.</p></div>
+      </details>
+    </div>
+  </section>
+
+</main>
+<footer class="sh-foot">
+  <p>Shapes UI</p>
+  <p><a href="lucent/">Lucent</a> · <a href="tactile/">Tactile</a> · <a href="apps/afterglow/">Afterglow</a> · <a href="apps/tally/">Tally</a> · <a href="studio/">A portfolio page, with a spring tuner</a></p>
+  <p><a data-c-href="docs/" href="lucent/docs/">Docs</a> · <a href="lab/">Lab</a> · <a href="llms.txt">llms.txt</a></p>
+</footer>
+
+
+<template id="tile-menu">
+  <button class="sh-menu-button sh-tile-more" type="button" aria-label="More"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg></button>
+  <div class="sh-menu">
+    <button role="menuitem" type="button" data-action="docs"><span>Read the docs</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9"/></svg></button>
+    <button role="menuitem" type="button" data-action="demo"><span>Open the demo</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5l7 4.5-7 4.5z"/></svg></button>
+    <button role="menuitem" type="button" data-action="import"><span>Copy the import</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5V3.5h7v7h-2M3.5 5.5h7v7h-7z"/></svg></button>
+  </div>
+</template>
+
+<dialog class="sh-lightbox" aria-labelledby="lb-title">
+  <button class="sh-lightbox-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  <div class="sh-lightbox-scroll">
+  <div class="sh-lightbox-art"></div>
+  <div class="sh-lightbox-body">
+    <p class="sh-lightbox-kicker">Component</p>
+    <h2 class="sh-lightbox-title" id="lb-title"></h2>
+    <p class="sh-lightbox-sub"></p>
+    <div class="sh-lightbox-case"></div>
+    <nav class="sh-lightbox-pager" aria-label="More components">
+      <button class="sh-lightbox-prev" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg><span><small>Previous</small><span class="sh-lightbox-pager-name"></span></span></button>
+      <button class="sh-lightbox-next" type="button"><span><small>Next</small><span class="sh-lightbox-pager-name"></span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
+    </nav>
+  </div>
+  </div>
+</dialog>
+</body>
+</html>

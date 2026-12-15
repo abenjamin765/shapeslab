@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" data-collection="lucent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Badge · Lucent · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/lucent.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../lucent/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/lucent.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Lucent">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Lucent</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab lucent</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html" aria-current="page">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Forms</p>
+      <h1 class="sh-display">Badge</h1>
+      <p class="sh-lede">A count or a few words of status beside a label, which never moves its neighbours when the count changes.</p>
+      <p class="docs-md"><a href="../../components/badge/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/badge/demo.html?collection=lucent" title="Badge demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/badge/demo.html?collection=lucent" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>A count or a short status beside a label: the open tasks in a project, the unread messages in an inbox, a playlist that is &quot;Shared&quot;. A dot says only &quot;something new here&quot;. Use it next to the name of the thing it counts or describes.</p>
+<p>A <strong>Tag</strong> (below) is the same family: a name with a small colour key before it, for the category an item belongs to.</p>
+<p>Don't use it as a button or a filter (it is not interactive), for a sentence (use the hint of a Setting row, or text), or for a number that is the main content of the screen (set it in type).</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;span class=&quot;sh-badge&quot; data-count=&quot;7&quot;&gt;7&lt;span class=&quot;sh-sr-only&quot;&gt; open&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;sh-badge&quot; data-tone=&quot;accent&quot; data-count=&quot;12&quot;&gt;12&lt;span class=&quot;sh-sr-only&quot;&gt; unread&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;sh-badge&quot; data-count=&quot;0&quot; data-done&gt;0&lt;span class=&quot;sh-sr-only&quot;&gt; open&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;sh-badge&quot;&gt;Shared&lt;/span&gt;
+&lt;span class=&quot;sh-badge&quot; data-dot data-tone=&quot;accent&quot;&gt;New&lt;/span&gt;</code></pre></div>
+<ul><li><code>.sh-badge</code> is a neutral badge: a count or one or two words.</li><li><code>data-tone=&quot;accent&quot;</code>: the one that should be seen (unread, needs you). Lucent draws it white, Tactile in the field's colour.</li><li><code>data-done</code>: finished or at zero (a project with nothing open, a backup that is up to date). Lucent draws it mint, Tactile green. It is a state, not a tone, so it wins over <code>data-tone</code>.</li><li><code>data-dot</code>: only a dot (8px in Lucent, 10px in Tactile). Keep the words inside it: they are not drawn, but a screen reader still reads them.</li><li><code>data-count</code> is yours to set (or <code>createBadge</code> sets it); the badge does not read it, but it is handy for your own CSS.</li><li><strong>Say what the number means</strong> to a screen reader: a visually hidden word after the number (<code>&lt;span class=&quot;sh-sr-only&quot;&gt; open&lt;/span&gt;</code>), or words in the label beside it. A bare &quot;7&quot; next to &quot;Harbour site&quot; is ambiguous.</li><li>Numbers are tabular, and the badge keeps room for <code>--digits</code> of them (2 by default), so a count going from 9 to 10 does not push the words or buttons beside it. Set <code>style=&quot;--digits: 3&quot;</code> on one that can reach 100.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<p>A badge needs no script. To change a count while it is on screen, with the language's motion:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createBadge } from &quot;./shapes/components/badge/badge.js&quot;;
+
+const badge = createBadge(document.querySelector(&quot;#harbour&quot;));
+badge.set(8);                       // the 7 leaves, the 8 arrives; data-count=&quot;8&quot;
+badge.set(0, { done: true });       // and sets data-done; { done: false } removes it
+badge.set(&quot;Shared&quot;);                // words work too (data-count is removed)
+badge.value();                      // &quot;Shared&quot;
+badge.destroy();</code></pre></div>
+<ul><li><code>set(value, { done })</code> swaps the value with the language's motion. Counting up, the new number arrives from below; counting down, from above.</li><li>The value lives in a <code>.sh-badge-value</code> that <code>createBadge</code> wraps around the badge's text; other children, such as a visually hidden &quot; open&quot;, stay where they are.</li><li>While the old value leaves it is <code>aria-hidden</code>, so a screen reader that reads the badge then hears only the new value.</li><li>The badge is not a live region: a changing count is not announced. If a change matters (a message arrived), say it in your own polite live region.</li><li>Calling <code>set</code> with the value the badge already shows only updates <code>data-count</code> and <code>data-done</code>.</li></ul>
+<h2 id="tag">Tag</h2>
+<p>A tag names the category an item belongs to, with a small colour key before the name: the project on a task, the label on an email, the genre on a track. The colour lets the eye group items down a list; the name makes it readable without colour. It is a variant of the Badge, not a new piece, and needs no script.</p>
+<p>When another piece is better:</p>
+<ul><li><strong>A count or a status</strong> (&quot;7&quot;, &quot;Shared&quot;, &quot;Done&quot;): the Badge above.</li><li><strong>A tag the user can remove or type</strong>: a Token field.</li><li><strong>A tag that filters a list when pressed</strong>: the Filter.</li><li><strong>A person</strong>: an Avatar.</li></ul>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;span class=&quot;sh-tag&quot; style=&quot;--tone: #e0a400&quot;&gt;Northlight&lt;/span&gt;
+
+&lt;!-- a key on its own, as a list's lead; the name is next to it --&gt;
+&lt;li class=&quot;sh-list-row&quot;&gt;
+  &lt;span class=&quot;sh-list-lead&quot;&gt;&lt;span class=&quot;sh-tag-key&quot; style=&quot;--tone: #e0a400&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class=&quot;sh-list-main&quot;&gt;&lt;span class=&quot;sh-list-title&quot;&gt;Northlight&lt;/span&gt;&lt;/span&gt;
+&lt;/li&gt;</code></pre></div>
+<ul><li><strong><code>.sh-tag</code></strong> is inline, with no fill of its own. Its words inherit the surrounding ink, and the key is drawn before them by <code>::before</code>, so there is no extra element. It does not wrap (<code>white-space: nowrap</code>); in a narrow row, the row's own truncation applies (a List's meta ends in an ellipsis, in the tag's name too: it is plain inline text, not a flex box).</li><li><strong><code>--tone</code></strong> is the key's colour. The words never sit on it, so any colour works and the text's contrast never depends on the colour a user picks. With no <code>--tone</code> the key takes the text colour.</li><li><strong><code>.sh-tag-key</code></strong> is the same key standing alone, at 1rem where the key in a tag is .625rem: one rule draws both (<code>.sh-tag::before, .sh-tag-key</code>). Set <code>--tag-key</code> on the tag, the key, or any ancestor to change the size.</li><li><strong><code>--tag-ring</code></strong> (optional) adds a 1.5px outer ring in the colour you give it, for a key sitting straight on a ground it would otherwise melt into (Tally's projects list on the colour field).</li><li>It sits in a List row's meta, in a definition list, and in a Radio group option's lead. In a right-to-left page the key stays before the name.</li><li>The key is decorative: <code>::before</code> is not read, and a standalone key takes <code>aria-hidden=&quot;true&quot;</code>. Use a lone key only where the name is next to it, so colour is never the only signal.</li><li>It does not move: no hover, no focus, no transition.</li></ul>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>The key</td><td>a small square of light in the tone, with a white glass rim (<code>inset 0 0 0 1px rgb(255 255 255 / .8)</code>) and a soft glow of the tone</td><td>a paper square of the tone with a fine edge: the tone mixed half with black</td></tr><tr><td>The words</td><td><code>inherit</code></td><td><code>inherit</code></td></tr><tr><td>Motion</td><td>none</td><td>none</td></tr></tbody></table></div>
+<p>Edge contrast, measured on the rendered pixels (the key's own edge against the surface 3px outside it, with Shapes Color Lab; the demo's tones include one as pale as the paper and one nearly black):</p>
+<ul><li>Lucent, thick glass, the demo's panel: at least 9.89:1 (the nearly black tone, the lowest); over the brightest art (a6) 4.60:1 at lowest (the nearly black tone again), 5.63:1 for the palest. The rim started at .35 white as Tally's look suggested, and measured 2.68:1 for the nearly black tone there, so it is .8.</li><li>Tactile on paper: 3.90:1 for a tone as pale as the paper (#f4f4f1), and at least 6.58:1 for the three project tones, 18.36:1 for the nearly black one. A flat 12% black edge, Tally's look, would be 1.4:1 on a pale tone, so the edge is the tone's own darker shade.</li><li>Forced colours: the fill is lost, so the key is a square with a <code>CanvasText</code> edge.</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Idea</td><td>a bead of light; a new value condenses out of a blur from the side it counts towards</td><td>a stamp pressed into the paper; a new value pops up out of the well</td></tr><tr><td>Arrives</td><td>from 4px blur, 0.6em below (or above), on the spring</td><td>from scale 0.45 and 0.35em below, on the bounce</td></tr><tr><td>Leaves</td><td>into 4px blur, 0.6em the other way, in 160ms ease-in</td><td>shrinks to 0.6 and fades in 140ms ease-in</td></tr><tr><td>Done</td><td>fills with mint in 300ms</td><td>turns green in 90ms</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td></tr></tbody></table></div>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>It is text. It has no role and takes no focus.</li><li>The meaning of a number comes from the words after it or the label beside it (see Anatomy). A dot keeps its words for screen readers.</li><li>Done never relies on colour alone: a done count is a 0, and a done dot is a ring where the others are filled (and says &quot;Up to date&quot; to a screen reader). Accent is emphasis, not meaning: don't make it the only sign of anything.</li><li>Contrast, measured: - Lucent, sampled on thick glass over the brightest art (a6) with <code>scripts/contrast.mjs badge bright</code>: neutral #fff on its dark bead at least 5.08:1 (an earlier bead of white light measured 2.64:1 there, which is why the neutral bead is dark); accent #111 on #fff 18.88:1; done #0c2a17 on #c8ffd9 13.80:1. - Tactile: neutral #111 on #e6e6e1 15.08:1; accent #fff on #2433e6 7.80:1; done #fff on #00884a 4.54:1. If you change <code>--field</code>, keep white on it at 4.5:1.</li><li>Forced colours: the pill keeps a 1px outline in the text colour, an accent badge is the system highlight, a dot is drawn in the text colour (an accent dot in the highlight), and a done dot stays a ring.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, the new value does not travel, scale or blur: it fades in over 120ms where it lands, and the old one fades out.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--digits</code> (on <code>.sh-badge</code>)</td><td>how many figures of room the badge keeps (2)</td></tr><tr><td><code>--h</code>, <code>--pad</code> (on <code>.sh-badge</code>)</td><td>its height and its side padding</td></tr><tr><td><code>--morph-ms</code>, <code>--morph-ease</code>, <code>--exit</code></td><td>how a new value arrives and the old one leaves</td></tr><tr><td><code>--field</code>, <code>--deep</code></td><td>Tactile: the accent well and its shadow</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs CSS grid, <code>font-variant-numeric</code>, <code>linear()</code> easing and individual transform properties, which current Chrome, Edge, Safari and Firefox all have. Checked with the Chromium, WebKit and Firefox engines in Playwright.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>lucent.css</code> and import from <code>components/badge/badge.js</code>. Each depends only on <code>components/motion.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>badge/<wbr>badge.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Badge. A badge needs no script to show a count or a status. createBadge() is for one whose value
+   changes while it is on screen: set() swaps the value with the collection's motion (the new one arrives from the
+   side it counts towards), and keeps any other children, such as a visually hidden &quot; open&quot; after the number. */
+import { instance } from &quot;../motion.js&quot;;
+
+export function createBadge(el) {
+  const { signal, destroy } = instance(el, createBadge);
+  let value = el.querySelector(&quot;:scope &gt; .sh-badge-value&quot;);
+  if (!value) {
+    value = document.createElement(&quot;span&quot;);
+    value.className = &quot;sh-badge-value&quot;;
+    const own = [...el.childNodes].filter(n =&gt; n.nodeType === 3 ? n.data.trim() : !n.classList?.contains(&quot;sh-sr-only&quot;));
+    el.insertBefore(value, own[0] ?? el.firstChild);   // where the value stood, so hidden words before it stay before it
+    own.forEach(n =&gt; { if (n.nodeType === 3) n.data = n.data.trim(); });
+    value.append(...own);
+  }
+  signal.addEventListener(&quot;abort&quot;, () =&gt; el.querySelectorAll(&quot;:scope &gt; [data-leaving]&quot;).forEach(n =&gt; n.remove()));
+
+  function set(next, { done } = {}) {
+    const text = String(next), was = parseFloat(value.textContent);
+    if (typeof next === &quot;number&quot;) el.dataset.count = text; else delete el.dataset.count;
+    if (done !== undefined) el.toggleAttribute(&quot;data-done&quot;, done);
+    if (value.textContent === text) return;
+    const old = value;
+    value = old.cloneNode();
+    value.removeAttribute(&quot;data-leaving&quot;);
+    value.textContent = text;
+    // counting up, the new number rises into place from below; counting down, it comes from above
+    const dir = typeof next === &quot;number&quot; &amp;&amp; !Number.isNaN(was) &amp;&amp; next &lt; was ? -1 : 1;
+    el.style.setProperty(&quot;--dir&quot;, dir);
+    old.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+    old.setAttribute(&quot;data-leaving&quot;, &quot;&quot;);
+    old.removeAttribute(&quot;data-arriving&quot;);
+    old.after(value);
+    const fresh = value;
+    fresh.setAttribute(&quot;data-arriving&quot;, &quot;&quot;);
+    Promise.allSettled(old.getAnimations().map(a =&gt; a.finished)).then(() =&gt; old.remove());
+    Promise.allSettled(fresh.getAnimations().map(a =&gt; a.finished)).then(() =&gt; fresh.removeAttribute(&quot;data-arriving&quot;));
+  }
+
+  return { set, value: () =&gt; value.textContent, destroy };
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>badge/<wbr>badge.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Badge · structure. A count or a few words of status beside a label. Numbers use tabular figures and the
+   badge keeps room for --digits of them (2 by default), so a count that changes never moves what is next to it.
+   No look and no motion personality: those come from badge/lucent.css or badge/tactile.css. */
+.sh-badge {
+  --pad: .4375rem; --h: 1.375rem;
+  box-sizing: border-box; display: inline-grid; place-items: center; vertical-align: .0625em; flex: none;
+  min-width: max(var(--h), calc(var(--digits, 2) * 1ch + 2 * var(--pad))); height: var(--h); padding: 0 var(--pad); border-radius: 999px;
+  font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; text-align: center; overflow: hidden;
+  user-select: none; -webkit-user-select: none;
+}
+/* the value and the one it replaces share one cell (badge.js), so the badge is as wide as the wider of the two */
+.sh-badge &gt; .sh-badge-value { grid-area: 1 / 1; }
+/* a dot: the words are still there for a screen reader, but only the dot is drawn */
+.sh-badge[data-dot] { --h: .5rem; min-width: 0; width: var(--h); padding: 0; font-size: 0; }
+
+/* ── Tag: the Badge family's name with a colour key. The key carries the colour (--tone); the words stay in the surrounding ink, so
+   any tone works and the text's contrast never depends on it. Not interactive. One rule draws both the key before a name
+   (.sh-tag::before) and a key on its own (.sh-tag-key, a list's lead): the key is decorative, so keep a name beside a lone key. ── */
+.sh-tag { white-space: nowrap; }   /* plain inline text: the row's own text-overflow (a List's meta) reaches the name and ends it in an ellipsis */
+.sh-tag::before, .sh-tag-key {
+  content: &quot;&quot;; box-sizing: border-box; flex: none; display: block; width: var(--tag-key, .625rem); height: var(--tag-key, .625rem);
+  border-radius: calc(var(--tag-key, .625rem) * .3); background: var(--tone, currentColor); pointer-events: none;
+}
+.sh-tag::before { display: inline-block; vertical-align: .0625em; margin-inline-end: .375rem; }
+/* centred on the capitals at any text or key size (the flex box this replaced did the centring); a browser without cap keeps the line above */
+.sh-tag::before { vertical-align: calc((1cap - var(--tag-key, .625rem)) / 2); }
+.sh-tag-key { width: var(--tag-key, 1rem); height: var(--tag-key, 1rem); border-radius: calc(var(--tag-key, 1rem) * .3); }
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>badge/<wbr>lucent.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Badge · Lucent skin. A bead of light: a lighter pane of the glass it sits on, white for the one that
+   should be seen, mint when it is done. A new value condenses out of a blur from the side it counts towards. */
+/* neutral is a darker bead with a lit rim: a lighter one would wash its white figures out over bright art */
+.sh-badge { font-family: var(--lucent-font); font-size: 12px; font-weight: 600; letter-spacing: .01em; color: var(--ink); background: rgb(0 0 0 / .34); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .26); }
+.sh-badge[data-tone=&quot;accent&quot;] { color: #111; background: #fff; box-shadow: 0 1px 6px rgb(255 255 255 / .25); }
+.sh-badge[data-done] { color: #0c2a17; background: #c8ffd9; box-shadow: 0 0 10px rgb(200 255 217 / .3); }
+.sh-badge[data-dot] { background: rgb(255 255 255 / .62); box-shadow: none; }
+.sh-badge[data-dot][data-tone=&quot;accent&quot;] { background: #fff; box-shadow: 0 0 8px 1px rgb(255 255 255 / .6); }
+/* done is a ring, not only another colour: nothing is waiting in it */
+.sh-badge[data-dot][data-done] { background: transparent; box-shadow: inset 0 0 0 1.5px #8dffb4, 0 0 8px 1px rgb(141 255 180 / .45); }
+.sh-badge { transition: background-color .3s, color .3s, box-shadow .3s; }
+
+.sh-badge-value[data-arriving] { animation: sh-badge-condense max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease) both; }
+.sh-badge-value[data-leaving] { animation: sh-badge-dissolve var(--exit) both; }
+@keyframes sh-badge-condense { from { opacity: 0; filter: blur(calc(4px * var(--sh-move))); translate: 0 calc(.6em * var(--dir, 1) * var(--sh-move)); } }
+@keyframes sh-badge-dissolve { to { opacity: 0; filter: blur(calc(4px * var(--sh-move))); translate: 0 calc(-.6em * var(--dir, 1) * var(--sh-move)); } }
+
+/* ── Tag: the key is a small square of light in its tone, with a glass rim that holds a dark tone up off the glass: a .35 white rim
+      (the first idea) leaves the darkest demo tone at 2.7:1 over the brightest art, .8 holds 3:1. --tag-ring is an optional outer ring for a key
+      straight on the ground. ── */
+.sh-tag::before, .sh-tag-key { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8), 0 0 0 1.5px var(--tag-ring, transparent), 0 0 8px color-mix(in srgb, var(--tone, currentColor) 45%, transparent); }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#tag">Tag</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

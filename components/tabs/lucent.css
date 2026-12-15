@@ -1,0 +1,17 @@
+/* Shapes · Tabs · Lucent skin. */
+/* ── Tabs: a dark glass track; the selection is a lit glass pill that glides on the spring ────────── */
+.sh-tabs { border-radius: 28px; padding: 6px; font-size: 15px; }
+.sh-tabs [role="tablist"] { --tab-pad: 3px; padding: 3px; border-radius: 999px; background: rgb(0 0 0 / .55); box-shadow: inset 0 1px 2px rgb(0 0 0 / .25);   /* dark enough that the pill stands 3:1 off it */ }
+.sh-tabs [role="tab"] { border-radius: 999px; font-weight: 500; color: var(--ink-quiet); }
+.sh-tabs [role="tab"]:hover { color: var(--ink); }
+.sh-tabs [role="tab"][aria-selected="true"] { color: var(--ink); font-weight: 600; }
+.sh-tabs [role="tab"]:focus-visible { outline-offset: -2px; }
+/* lit from inside: a brighter pane with a rim that catches the light at the top */
+.sh-tabs .sh-tabs-thumb {
+  border-radius: 999px;
+  background: rgb(255 255 255 / .36);   /* flat: white text 5.03:1 on it, the pill 3.13:1 off the track (measured) */
+  box-shadow: inset 0 .5px 0 rgb(255 255 255 / .7), inset 0 0 0 .5px rgb(255 255 255 / .28), 0 0 16px rgb(255 255 255 / .2), 0 2px 8px rgb(0 0 0 / .2);
+}
+.sh-tabs [role="tabpanel"] { padding: 1.125rem 1rem 1rem; line-height: 1.5; color: var(--ink-quiet); }
+:where(.sh-tabs) [role="tabpanel"] :where(h3) { margin: 0 0 .375rem; font-size: 17px; font-weight: 600; color: var(--ink); }
+.sh-tabs [role="tabpanel"]:focus-visible { border-radius: 22px; }

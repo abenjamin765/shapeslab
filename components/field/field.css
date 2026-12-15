@@ -1,0 +1,42 @@
+/* Shapes · Field · structure. No look and no motion personality: those come from the collection skin
+   (field/lucent.css or field/tactile.css) and the collection tokens. */
+/* ── Field ──────────────────────────────────────────────────────────────────────────────────────── */
+.sh-field { display: flex; flex-direction: column; min-width: 0; }
+.sh-field > :is(label, legend) { align-self: flex-start; color: inherit; }   /* the field's own ink, also inside a Dialog, whose labels are quiet */
+/* a group of radios or checkboxes: a fieldset whose legend is the label */
+fieldset.sh-field { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.sh-field > legend { padding: 0; }
+.sh-field-hint { margin: .125rem 0 0; }
+.sh-field :is(input:not(:where([type="checkbox"], [type="radio"], [type="range"])), textarea) {
+  box-sizing: border-box; display: block; width: 100%; margin: .5rem 0 0; border: 0;
+  font: inherit; color: inherit; background: none; -webkit-appearance: none; appearance: none;
+}
+.sh-field input:not(:where([type="checkbox"], [type="radio"], [type="range"])) { height: 2.75rem; padding: 0 .875rem; }
+.sh-field > input:is([type="checkbox"], [type="range"]) { margin-top: .5rem; }   /* a single toggle or slider, under its label and hint */
+/* disabled: the whole field dims as one, label and hint with the control. The control is not dimmed a second time
+   (browsers dim a disabled select or input themselves: Chrome to 0.7, iOS Safari to 0.4). */
+/* a group (fieldset.sh-field) dims only when the fieldset itself is disabled: one disabled option is skipped, not the group */
+.sh-field:not(fieldset):has(:is(input, textarea, select):disabled), fieldset.sh-field:disabled { opacity: var(--sh-disabled); }
+:is(.sh-field:not(fieldset):has(:is(input, textarea, select):disabled), fieldset.sh-field:disabled) :is(input, textarea, select):disabled { opacity: 1; }
+.sh-field :is(input, textarea, select):disabled { cursor: default; }
+/* one disabled option in a group: its words dim with it, once (the option, not its control a second time) */
+fieldset.sh-field:not(:disabled) label:not(.sh-radio-option):has(> input:disabled) { opacity: var(--sh-disabled); }
+fieldset.sh-field:not(:disabled) label:not(.sh-radio-option):has(> input:disabled) > input:disabled { opacity: 1; }
+.sh-field textarea { min-height: 6.5rem; padding: .625rem .875rem; resize: vertical; }
+
+/* the message: folded away (and silent) until the field is judged invalid. It unfolds by its own height. */
+.sh-field-message {
+  display: grid; grid-template-rows: 0fr; margin: 0; visibility: hidden;
+  transition: grid-template-rows var(--exit), visibility var(--exit);
+}
+.sh-field-message > * { display: flex; align-items: flex-start; gap: .375rem; min-height: 0; overflow: hidden; }
+.sh-field-message > *::before { content: ""; flex: none; width: 1rem; height: 1rem; margin-top: calc((1lh - 1rem) / 2); background: currentColor; mask: var(--sh-alert) center / contain no-repeat; -webkit-mask: var(--sh-alert) center / contain no-repeat; }
+.sh-field-message > * { padding-top: .5rem; }
+.sh-field[data-invalid] .sh-field-message,
+.sh-field:not([data-enhanced]):has(:user-invalid) .sh-field-message {   /* without script: the browser's timing */
+  grid-template-rows: 1fr; visibility: visible;
+  transition: grid-template-rows max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease), visibility 0s;
+}
+.sh-field {
+  --sh-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.6'/%3E%3Cpath d='M8 4.7v3.9M8 11.2v.05'/%3E%3C/svg%3E");
+}

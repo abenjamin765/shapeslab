@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-collection="lucent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select · Lucent · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/lucent.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../lucent/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/lucent.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Lucent">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Lucent</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab lucent</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html" aria-current="page">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Forms</p>
+      <h1 class="sh-display">Select</h1>
+      <p class="sh-lede">A native select drawn as a Field's well, with the Field's label, hint and message.</p>
+      <p class="docs-md"><a href="../../components/select/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/select/demo.html?collection=lucent" title="Select demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/select/demo.html?collection=lucent" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>Choosing one value from a list the reader knows (a shift, a project, a person), when there are too many options for radios or a segmented control, usually more than five. It is the platform's own <code>&lt;select&gt;</code> inside a Field: the picker that opens is the system's, so it works with every keyboard, screen reader and touch screen, and only the closed control is drawn, as the Field's well with a chevron.</p>
+<p>Don't use it for two to five options that should all be seen (use radios or a segmented control), for choosing several (use checkboxes), or for search-as-you-type among hundreds (use a text Field with a datalist).</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;div class=&quot;sh-field&quot;&gt;
+  &lt;label for=&quot;shift&quot;&gt;Shift&lt;/label&gt;
+  &lt;div class=&quot;sh-field-hint&quot; id=&quot;shift-hint&quot;&gt;Only shifts in the next two weeks&lt;/div&gt;
+  &lt;select id=&quot;shift&quot; name=&quot;shift&quot; required&gt;
+    &lt;option value=&quot;&quot;&gt;Choose a shift&lt;/option&gt;
+    &lt;option&gt;Mon 14 Dec · Night&lt;/option&gt;
+    &lt;option&gt;Tue 15 Dec · Night&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;div class=&quot;sh-field-message&quot;&gt;&lt;span&gt;Choose the shift you need covered&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+<ul><li>It is a Field (<code>components/field/README.md</code>): one <code>&lt;label&gt;</code>, an optional <code>.sh-field-hint</code>, the <code>&lt;select&gt;</code>, and a <code>.sh-field-message</code>.</li><li><code>required</code> with a first option whose value is empty (&quot;Choose a shift&quot;) makes &quot;not chosen yet&quot; wrong. A select that always has a value needs no message and no script: leave out <code>.sh-field-message</code> and <code>required</code>.</li><li><code>disabled</code> dims it to half and it cannot be opened.</li><li>No <code>multiple</code> or <code>size</code>: those are list boxes, not this control.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createSelect } from &quot;./shapes/components/select/select.js&quot;;
+
+const shift = createSelect(element);   // element is the .sh-field
+shift.validate();   // judge it now; returns true when valid
+shift.reset();      // forget the choice's judgement and hide the message
+shift.isValid();
+shift.destroy();</code></pre></div>
+<ul><li>It behaves exactly like a Field, because it is one: not judged until the reader has chosen and left it, or a submit is tried; once judged, choosing a valid option clears the message at once; a submit with it wrong shows the message and puts focus on it. <code>data-invalid</code> on <code>.sh-field</code>, <code>aria-invalid</code> and the message in <code>aria-describedby</code> while it shows. It also fires <code>sh-field-validate</code>.</li><li><code>createSelect()</code> is <code>createField()</code> under another name: a Field looks for an input, a textarea or a select.</li><li>A field with no <code>.sh-field-message</code> is given an empty one, which shows the browser's own sentence.</li><li>Only call it on a select that can be wrong. An always-valid select is plain HTML.</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Rest</td><td>a well of thick glass, a 1px rim at 45% white, a white chevron</td><td>a white well pressed into the paper, a 2px #8c8c87 edge, an ink chevron</td></tr><tr><td>Hover</td><td>the rim brightens to 65%</td><td>the edge darkens to #6e6e69</td></tr><tr><td>Pressed</td><td>the glass darkens a little</td><td>the well's inner shade deepens</td></tr><tr><td>Wrong</td><td>the rim catches a warm light (#ff9fb2) and flickers over 700ms, then stays lit; the message condenses out of a blur</td><td>the well shakes its head (5, 4, 2, 1px over 380ms) and its edge turns red (<code>--press</code>); the message drops out on the bounce</td></tr><tr><td>Picker</td><td>the system's, dark (<code>color-scheme: dark</code>)</td><td>the system's, light</td></tr></tbody></table></div>
+<p>The message's motion and timing are the Field's, on each language's spring (Lucent k340 c26 m1 · 402ms; Tactile k440 c26 m1 · 471ms).</p>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>The <code>&lt;label&gt;</code> names it; the hint describes it from the start; the message joins the description only while it shows.</li><li>Keys are the platform's: Tab reaches it, Space, Enter or the arrow keys open the picker (or step through options, depending on the system), typing a letter jumps to an option.</li><li>The focus ring is the page's own: 2px white on glass in Lucent; in Tactile 2.5px ink <code>#111</code> on paper (17:1), or <code>--focus-field</code> where it stands straight on the field.</li><li>Forced colours: the system draws its own select and arrow.</li><li>Contrast, measured with Shapes Color Lab: - Lucent (sampled on the rendered backdrop, the form on thick glass): the value #fff on the well at least 17.42:1 (1100 and 375); the rim at 45% white 4.46:1 against the well; the wrong rim #ff9fb2 at least 8.94:1. - Tactile: the value #111 on #fff 18.88:1; the chevron #111 on #fff 18.88:1; the edge #8c8c87 3.07:1 on paper and 3.38:1 on white; the wrong edge #da3541 on white 4.60:1.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, the well does not shake and the message fades in place, as in a Field. Lucent's rim lights once softly instead of flickering.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, for the message</td></tr><tr><td><code>--exit</code></td><td>how quickly a cleared message folds away</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>Lucent: the glass of the well</td></tr><tr><td><code>--press</code>, <code>--press-deep</code></td><td>Tactile: the wrong edge and the message</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs <code>appearance: none</code> on <code>&lt;select&gt;</code>, constraint validation, <code>:user-invalid</code> and <code>:has()</code>, which current Chrome, Edge, Safari and Firefox all have. Checked with the Chromium, WebKit and Firefox engines in Playwright 1.62.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>lucent.css</code> and import from <code>components/select/select.js</code>. Each depends only on  and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>select/<wbr>select.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Select. A native &lt;select&gt; in a Field gets the Field's whole behaviour: judged only once left or on
+   submit, the message and aria-invalid / aria-describedby wired the same way. It is the Field's own function. */
+export { createField as createSelect } from &quot;../field/field.js&quot;;
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>select/<wbr>select.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Select · structure. A native &lt;select&gt; inside a Field (.sh-field), so it takes the Field's label, hint,
+   message and timing. The picker is the platform's own: no custom listbox. This draws the closed control as
+   the Field's well with a chevron at the end. */
+/* ── Select ─────────────────────────────────────────────────────────────────────────────────────── */
+.sh-field select {
+  box-sizing: border-box; display: block; width: 100%; height: 2.75rem; margin: .5rem 0 0; padding: 0 2.75rem 0 .875rem; border: 0;
+  font: inherit; color: inherit; text-overflow: ellipsis; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+  background-repeat: no-repeat; background-position: right .875rem center; background-size: 1rem;
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>select/<wbr>lucent.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Select · Lucent skin. */
+/* ── Select: the Field's well of thick glass, with a white chevron, and the system's dark picker. Judged wrong,
+      its rim catches the warm light and flickers, like any Field. ──────────────────────────────────────── */
+.sh-field select {
+  border-radius: 14px; font-size: 16px; color: var(--ink); color-scheme: dark;
+  background-color: var(--lucent-thick);
+  background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.25l4 4 4-4'/%3E%3C/svg%3E&quot;);
+  backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .45);   /* the Field's rim: 4.46:1 against the well */
+  transition: box-shadow .2s, background-color .2s;
+}
+.sh-field select:hover:not(:disabled) { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .65); }
+.sh-field select:active:not(:disabled) { background-color: rgb(40 40 56 / .6); }
+.sh-field select option { color: var(--ink); background: #1c1c26; }   /* where the picker takes the page's colours (Firefox, Windows) */
+.sh-field:is([data-invalid], :not([data-enhanced]):has(:user-invalid)) select {
+  box-shadow: inset 0 0 0 1.5px #ff9fb2;
+  animation: sh-field-flicker 700ms linear;
+}
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

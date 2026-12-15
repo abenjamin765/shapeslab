@@ -1,0 +1,18 @@
+/* Shapes · Tooltip · structure. No look and no motion personality: those come from the collection skin
+   (tooltip/lucent.css or tooltip/tactile.css) and the collection tokens. */
+/* ── Tooltip ────────────────────────────────────────────────────────────────────────────────────── */
+.sh-tooltip {
+  inset: auto; margin: 0; max-width: min(16rem, 100vw - 1rem); padding: .3125rem .625rem; border: 0;
+  overflow: visible; white-space: nowrap; text-overflow: ellipsis;
+  transform-origin: 50% calc(50% + 50% * var(--_dir, 1));   /* the edge nearest the trigger (tooltip.js) */
+}
+@supports (position-area: block-start) {
+  .sh-tooltip:not([data-placed]) {
+    margin: 10px;
+    position-area: block-start; justify-self: anchor-center;   /* above the trigger, centred on it */
+    position-try-fallbacks: flip-block;
+  }
+}
+.sh-tooltip[data-placed] { position: fixed; }
+/* a transparent bridge over the gap, so the pointer can cross from the trigger to the tooltip (WCAG 1.4.13) */
+.sh-tooltip::after { content: ""; position: absolute; inset: -10px 0; }

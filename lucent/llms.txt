@@ -1,0 +1,47 @@
+# Shapes UI · Lucent
+
+> Interfaces made of light. Animated interface components made of glass: controls float above rich content, condense out of a blur and settle on one spring (k340 c26 m1 · 402 ms · 4.4% overshoot). Plain HTML, CSS and ES modules; no build, no framework, no dependencies.
+
+Use one stylesheet (`collections/lucent.css`, which includes `shapes.css`) and import each component's `create…` function from `components/<name>/<name>.js`. Every motion honours `prefers-reduced-motion` and `html[data-motion="reduce"]`. Read a component's README before using it: it has the exact markup, the API, the keys and the tokens.
+
+## Guides
+
+- [Getting started](docs/getting-started.md)
+- [Tokens](docs/tokens.md)
+- [Motion](docs/motion.md)
+- [Icons](docs/icons.md)
+- [Frameworks](docs/frameworks.md)
+- [Assistants](docs/assistants.md)
+- [Agent skill](../skills/lucent/SKILL.md): rules for building with Lucent
+
+## Components
+
+- [Page](../components/page/README.md): The page around the components: the ground, the type, the tile, the grid and the spacing of sections. Start every new page here.
+- [List](../components/list/README.md): Rows you can press, tick, reorder and remove, as separate slips or as ruled rows on a surface.
+- [Accordion](../components/accordion/README.md): A short list of questions or sections where one opens at a time, growing on the spring.
+- [Drawer](../components/drawer/README.md): A sheet that slides over the page, from the bottom on phones and from the side on wide screens: the mobile menu, or a short task.
+- [Filter](../components/filter/README.md): A segmented control that filters a grid, with the selection sliding to its option.
+- [Island](../components/island/README.md): A floating navigation bar that changes shape into a contact card and back.
+- [Tabs](../components/tabs/README.md): A few views of one thing, side by side, with the selection gliding to the one you choose.
+- [Dialog](../components/dialog/README.md): A modal question or small task that grows out of the button that asked for it.
+- [Lightbox](../components/lightbox/README.md): A tile opens into its full page, and closes back into the same tile.
+- [Menu](../components/menu/README.md): A short list of actions that grows out of the button it belongs to.
+- [Toast](../components/toast/README.md): A short confirmation that rises near the bottom of the screen and goes by itself.
+- [Tooltip](../components/tooltip/README.md): A short label that appears next to a control when you point at it or move to it with the keyboard.
+- [Avatar](../components/avatar/README.md): A person's initials on their own colour, in a round disc, alone or overlapping in a stack.
+- [Badge](../components/badge/README.md): A count or a few words of status beside a label, which never moves its neighbours when the count changes.
+- [Button](../components/button/README.md): A primary or secondary button, or a round icon button, that can show the work it started, and how it went, without changing size.
+- [Checkbox](../components/checkbox/README.md): A native checkbox whose mark draws itself, with a mixed state for "some of these".
+- [Confetti](../components/confetti/README.md): A short burst out of a control, for the one moment in a flow that deserves it.
+- [Field](../components/field/README.md): Any form control with its label, hint and message, that tells the user what is wrong only once they have finished with it.
+- [Progress](../components/progress/README.md): A thin line that shows how far a task has got, measured or unknown, on a native progress element.
+- [Radio group](../components/radio/README.md): One choice from a short list where each option needs more than a word: a person with a role, a plan with a price, a delivery with a date.
+- [Select](../components/select/README.md): A native select drawn as a Field's well, with the Field's label, hint and message.
+- [Setting row](../components/setting/README.md): One setting on one row: its label and an optional hint, with its control at the end, grouped with hairlines.
+- [Slider](../components/slider/README.md): Chooses a value from a continuous range where the feel matters more than the number: volume, a scrubber, brightness. A native range input.
+- [Switch](../components/switch/README.md): An on/off setting that takes effect at once, drawn on a native checkbox and needing no script.
+
+## Optional
+
+- [Authoring contract](../COMPONENTS.md): how a component is made, for contributors
+- [Everything in one file](llms-full.txt)

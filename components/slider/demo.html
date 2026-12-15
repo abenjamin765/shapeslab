@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  #price-hint { text-wrap: balance; }
+  [data-collection] .demo-card.panel { display: grid; gap: 1.25rem; width: min(26rem, 100%); padding: 1.5rem 1.5rem 1.625rem; }
+  .row { display: grid; gap: .25rem; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 15px; font-weight: 600; }
+  .head small { font-size: 13px; font-weight: 500; color: var(--ink-quiet); font-variant-numeric: tabular-nums; }
+  [data-collection="tactile"] .head { font-weight: 800; }
+  [data-collection="tactile"] .head small { font-weight: 700; }
+  .sh-slider-row { color: var(--ink-quiet); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+</style>
+</head>
+<body>
+<section class="demo-card sh-surface panel" aria-label="Sliders">
+  <div class="row">
+    <div class="head"><label for="volume">Volume</label><small aria-hidden="true" id="volume-out"></small></div>
+    <div class="sh-slider-row">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6.2h2L8 3.5v9l-3.5-2.7h-2z"/></svg>
+      <input class="sh-slider" id="volume" type="range" min="0" max="100" step="5" value="60">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6.2h2L8 3.5v9l-3.5-2.7h-2z"/><path d="M10.5 6a3 3 0 010 4M12.5 4.2a5.5 5.5 0 010 7.6"/></svg>
+    </div>
+  </div>
+  <div class="row">
+    <div class="head"><span id="scrub-title">Salt Season</span><small id="scrub-time" aria-hidden="true">1:20 / 3:04</small></div>
+    <input class="sh-slider" id="scrub" type="range" min="0" max="184" step="1" value="80" aria-labelledby="scrub-title" data-continuous>
+  </div>
+  <div class="row">
+    <div class="head"><label for="bright">Brightness</label><small aria-hidden="true">with marks</small></div>
+    <input class="sh-slider" id="bright" type="range" min="0" max="100" step="5" value="50" list="marks">
+    <datalist id="marks"><option value="0"></option><option value="25"></option><option value="50"></option><option value="75"></option><option value="100"></option></datalist>
+  </div>
+  <div class="pair">
+    <div class="row"><div class="head"><label for="zero">At 0</label></div><input class="sh-slider" id="zero" type="range" min="0" max="100" value="0"></div>
+    <div class="row"><div class="head"><label for="full">At 100</label></div><input class="sh-slider" id="full" type="range" min="0" max="100" value="100"></div>
+  </div>
+  <div class="pair">
+    <div class="row"><div class="head"><label for="off">Disabled</label></div><input class="sh-slider" id="off" type="range" min="0" max="100" value="40" disabled></div>
+    <div class="row" dir="rtl" lang="he"><div class="head"><label for="rtl">עוצמה</label></div><input class="sh-slider" id="rtl" type="range" min="0" max="100" value="70"></div>
+  </div>
+  <div class="sh-settings" role="group" aria-label="Search">
+    <div class="sh-setting">
+      <label class="sh-setting-label" for="price">Price ceiling</label>
+      <span class="sh-setting-hint" id="price-hint">Up to $240 a night</span>
+      <input class="sh-slider" id="price" type="range" min="40" max="400" step="10" value="240" aria-describedby="price-hint">
+    </div>
+  </div>
+</section>
+<script type="module">
+  import { createSlider } from "./slider.js";
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const $ = id => document.getElementById(id);
+  const volume = createSlider($("volume"), { format: v => `${v} percent` });
+  const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const scrub = createSlider($("scrub"), { format: (v, max) => `${fmt(v)} of ${fmt(max)}` });
+  const bright = createSlider($("bright"), { format: v => `${v} percent` });
+  for (const id of ["zero", "full", "off", "rtl"]) createSlider($(id));
+  const price = createSlider($("price"), { format: v => `$${v} a night` });
+  const out = () => { $("volume-out").textContent = `${$("volume").value}%`; $("scrub-time").textContent = `${fmt(+$("scrub").value)} / 3:04`; $("price-hint").textContent = `Up to $${$("price").value} a night`; };
+  for (const id of ["volume", "scrub", "price"]) $(id).addEventListener("input", out);
+  out();
+  const reset = async () => {
+    $("volume").removeAttribute("data-held"); document.activeElement?.blur?.();
+    volume.set(60); scrub.set(80); bright.set(50); price.set(240); out(); await wait(600);
+  };
+  demoStage({
+    async play() { volume.set(15); out(); await wait(900); volume.set(85); out(); await wait(900); volume.set(60); out(); await wait(600); },
+    states: {
+      rest: reset,
+      async held() { await reset(); $("volume").dataset.held = ""; await wait(500); },
+      async focus() { await reset(); $("volume").focus({ focusVisible: true }); await wait(100); },
+      async glide() { await reset(); volume.set(20); out(); await wait(120); },
+      async tick() { await reset(); bright.set(75); await wait(30); },
+    },
+  });
+</script>
+</body>
+</html>

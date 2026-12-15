@@ -1,0 +1,21 @@
+/* Shapes · Badge · Lucent skin. A bead of light: a lighter pane of the glass it sits on, white for the one that
+   should be seen, mint when it is done. A new value condenses out of a blur from the side it counts towards. */
+/* neutral is a darker bead with a lit rim: a lighter one would wash its white figures out over bright art */
+.sh-badge { font-family: var(--lucent-font); font-size: 12px; font-weight: 600; letter-spacing: .01em; color: var(--ink); background: rgb(0 0 0 / .34); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .26); }
+.sh-badge[data-tone="accent"] { color: #111; background: #fff; box-shadow: 0 1px 6px rgb(255 255 255 / .25); }
+.sh-badge[data-done] { color: #0c2a17; background: #c8ffd9; box-shadow: 0 0 10px rgb(200 255 217 / .3); }
+.sh-badge[data-dot] { background: rgb(255 255 255 / .62); box-shadow: none; }
+.sh-badge[data-dot][data-tone="accent"] { background: #fff; box-shadow: 0 0 8px 1px rgb(255 255 255 / .6); }
+/* done is a ring, not only another colour: nothing is waiting in it */
+.sh-badge[data-dot][data-done] { background: transparent; box-shadow: inset 0 0 0 1.5px #8dffb4, 0 0 8px 1px rgb(141 255 180 / .45); }
+.sh-badge { transition: background-color .3s, color .3s, box-shadow .3s; }
+
+.sh-badge-value[data-arriving] { animation: sh-badge-condense max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease) both; }
+.sh-badge-value[data-leaving] { animation: sh-badge-dissolve var(--exit) both; }
+@keyframes sh-badge-condense { from { opacity: 0; filter: blur(calc(4px * var(--sh-move))); translate: 0 calc(.6em * var(--dir, 1) * var(--sh-move)); } }
+@keyframes sh-badge-dissolve { to { opacity: 0; filter: blur(calc(4px * var(--sh-move))); translate: 0 calc(-.6em * var(--dir, 1) * var(--sh-move)); } }
+
+/* ── Tag: the key is a small square of light in its tone, with a glass rim that holds a dark tone up off the glass: a .35 white rim
+      (the first idea) leaves the darkest demo tone at 2.7:1 over the brightest art, .8 holds 3:1. --tag-ring is an optional outer ring for a key
+      straight on the ground. ── */
+.sh-tag::before, .sh-tag-key { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8), 0 0 0 1.5px var(--tag-ring, transparent), 0 0 8px color-mix(in srgb, var(--tone, currentColor) 45%, transparent); }

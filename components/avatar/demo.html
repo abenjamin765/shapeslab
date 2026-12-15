@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  .panel { width: min(26rem, 100%); padding: 1rem 1.25rem; }
+  .rows { display: grid; margin: 0; padding: 0; list-style: none; }
+  .row { display: flex; align-items: center; flex-wrap: wrap; gap: .625rem; min-height: 3.5rem; font-size: 16px; }
+  .row + .row { border-top: .5px solid rgb(255 255 255 / .16); }
+  [data-collection="tactile"] .row + .row { border-top: 2px solid #e2e2dc; }
+  .row .label { flex: 0 0 5.5rem; font-weight: 500; }
+  [data-collection="tactile"] .row .label { font-weight: 750; }
+  .row .sh-list { flex: 1 1 100%; margin: 0 -.5rem .5rem; }
+  .backdrop { position: fixed; inset: 0; z-index: -1; width: auto; aspect-ratio: auto; border-radius: 0; outline: 0; }
+</style>
+</head>
+<body>
+<div class="sh-art sh-art-6 backdrop" hidden></div>
+<section class="demo-card sh-surface panel" id="people" aria-label="Avatars">
+  <ul class="rows">
+    <li class="row"><span class="label">Initials</span>
+      <span class="sh-avatar" style="--tone:#ffd0a8" role="img" aria-label="Aaron Benjamin">AB</span>
+      <span class="sh-avatar" style="--tone:#a9cbff" role="img" aria-label="Bo Okafor">BO</span>
+      <span class="sh-avatar" style="--tone:#b9f0c8" role="img" aria-label="Priya Sethi">PS</span></li>
+    <li class="row"><span class="label">Photo</span>
+      <span class="sh-avatar" id="photo" style="--tone:#ffd0a8" role="img" aria-label="Aaron Benjamin">AB<img src="sample.svg" alt=""></span>
+      <span class="sh-avatar" id="failed" style="--tone:#a9cbff" role="img" aria-label="Bo Okafor">BO<img src="data:image/png;base64,AAAA" alt="" onerror="this.hidden = true"></span>
+      <span class="sh-avatar" id="plain" style="--tone:#a9cbff" role="img" aria-label="Bo Okafor">BO</span></li>
+    <li class="row"><span class="label">Sizes</span>
+      <span class="sh-avatar" data-size="s" style="--tone:#ffb4a6" role="img" aria-label="Mira Okafor">MO</span>
+      <span class="sh-avatar" style="--tone:#ffb4a6" role="img" aria-label="Mira Okafor">MO</span>
+      <span class="sh-avatar" data-size="l" style="--tone:#ffb4a6" role="img" aria-label="Mira Okafor">MO</span></li>
+    <li class="row"><span class="label">Stack</span>
+      <ul class="sh-avatar-stack" id="stack" role="img" aria-label="In this call: Aaron, Bo, Priya and 3 more">
+        <li class="sh-avatar" style="--tone:#ffd0a8" aria-hidden="true">AB</li>
+        <li class="sh-avatar" style="--tone:#a9cbff" aria-hidden="true">BO</li>
+        <li class="sh-avatar" style="--tone:#b9f0c8" aria-hidden="true">PS</li>
+        <li class="sh-avatar sh-avatar-more" aria-hidden="true">+3</li>
+      </ul></li>
+    <li class="row"><span class="label">Small stack</span>
+      <ul class="sh-avatar-stack" data-size="s" id="stack-s" role="img" aria-label="Shared with Aaron, Bo and Priya">
+        <li class="sh-avatar" style="--tone:#ffd0a8" aria-hidden="true">AB</li>
+        <li class="sh-avatar" style="--tone:#a9cbff" aria-hidden="true">BO</li>
+        <li class="sh-avatar" style="--tone:#b9f0c8" aria-hidden="true">PS</li>
+      </ul></li>
+    <li class="row"><ul class="sh-list" data-variant="rows" id="rowlist">
+      <li class="sh-list-row"><span class="sh-list-lead"><span class="sh-avatar" style="--tone:#d3c1ff" aria-hidden="true">TA</span></span>
+        <span class="sh-list-main"><span class="sh-list-title">Teo Alvarez</span><span class="sh-list-meta">Developer</span></span></li>
+      <li class="sh-list-row"><span class="sh-list-lead"><span class="sh-avatar" style="--tone:#ffd23f" aria-hidden="true">MO</span></span>
+        <span class="sh-list-main"><span class="sh-list-title">Mira Okafor</span><span class="sh-list-meta">Design director</span></span></li>
+    </ul></li>
+  </ul>
+</section>
+<script type="module">
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const $ = s => document.querySelector(s);
+  const rest = async () => { document.documentElement.dir = "ltr"; $(".backdrop").hidden = true; await wait(200); };
+  demoStage({
+    async play() {},   // an avatar has nothing to say with motion
+    states: {
+      rest,
+      async bright() { await rest(); $(".backdrop").hidden = false; await wait(300); },
+      async rtl() { await rest(); document.documentElement.dir = "rtl"; await wait(200); },
+    },
+  });
+</script>
+</body>
+</html>

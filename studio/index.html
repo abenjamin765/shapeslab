@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-collection="lucent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio · Shapes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23ff7a4d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../collections/lucent.css" data-collection-sheet="lucent">
+<!-- studio-only:start -->
+<link rel="stylesheet" href="../collections/tactile.css" data-collection-sheet="tactile" disabled>
+<link rel="stylesheet" href="studio.css">
+<!-- studio-only:end -->
+<script type="module" src="studio.js"></script>
+</head>
+<body class="sh-page">
+
+<nav class="sh-island" aria-label="Site">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="#"><span class="sh-island-mark" aria-hidden="true"></span>Mara Lind</a>
+    <a href="#">Work</a>
+    <a href="#">About</a>
+    <a href="#">Journal</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="contact">Contact</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="contact" aria-labelledby="contact-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="contact-title">Say hello</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Booking two projects for spring. I reply within a day.</p>
+    <div class="sh-island-email">
+      <span class="sh-island-address">hello@maralind.studio</span>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="#">Read.cv</a></li>
+      <li><a href="#">LinkedIn</a></li>
+      <li><a href="#">Instagram</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#">Work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="#">About <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="#">Journal <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<main class="sh-main">
+  <header class="sh-hero">
+    <p class="sh-kicker">Independent product designer · Copenhagen</p>
+    <h1 class="sh-display">Quiet software for <em>loud</em> problems.</h1>
+    <p class="sh-lede">I design tools for people who work under pressure: dispatchers, nurses, air traffic. Currently booking two projects for spring.</p>
+  </header>
+
+  <section class="sh-section" id="work" aria-labelledby="work-title">
+  <div class="sh-section-head">
+    <h2 class="sh-title" id="work-title">Selected work</h2>
+    <div class="sh-segmented" role="radiogroup" aria-label="Show">
+      <span class="sh-segmented-thumb" aria-hidden="true"></span>
+      <button type="button" role="radio" aria-checked="true" data-value="all">All</button>
+      <button type="button" role="radio" aria-checked="false" data-value="product">Product</button>
+      <button type="button" role="radio" aria-checked="false" data-value="research">Research</button>
+    </div>
+  </div>
+  <div class="sh-grid">
+    <article class="sh-tile" data-tags="product">
+      <div class="sh-art sh-art-1"></div>
+      <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Harbourlight</button></h3>
+      <p class="sh-tile-text">Berth planning for a container port</p>
+      <template class="sh-tile-case">
+        <p>Planners at the port juggled forty vessels a week across a whiteboard, three spreadsheets and the radio. Harbourlight puts every berth on one tide-aware timeline, so a late ship becomes a drag rather than a morning of phone calls.</p>
+        <p>I spent the first month on the quay at night, when most of the replanning happens, and designed for gloves, glare and interruption.</p>
+        <dl class="sh-facts"><div><dt>Role</dt><dd>Lead designer</dd></div><div><dt>Year</dt><dd>2025</dd></div><div><dt>Outcome</dt><dd>Replanning time down 38%</dd></div></dl>
+      </template>
+    </article>
+    <article class="sh-tile" data-tags="research">
+      <div class="sh-art sh-art-2"></div>
+      <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Ward Six</button></h3>
+      <p class="sh-tile-text">Night-shift handover for nurses</p>
+      <template class="sh-tile-case">
+        <p>Handover happened in a corridor, from memory, at seven in the morning. Ward Six gives each patient a single card that the night nurse fills in through the shift and the day nurse reads in under a minute.</p>
+        <p>Every field was tested at the bedside. Anything that took two hands or a second look was removed.</p>
+        <dl class="sh-facts"><div><dt>Role</dt><dd>Design and research</dd></div><div><dt>Year</dt><dd>2024</dd></div><div><dt>Outcome</dt><dd>Missed handover items halved</dd></div></dl>
+      </template>
+    </article>
+    <article class="sh-tile" data-tags="product">
+      <div class="sh-art sh-art-3"></div>
+      <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Tower</button></h3>
+      <p class="sh-tile-text">A calmer strip board for approach control</p>
+      <template class="sh-tile-case">
+        <p>Approach controllers read dozens of flight strips at a glance. Tower keeps the strips they trust and takes away the noise: alerts that matter rise, everything else stays still.</p>
+        <p>The motion is slow on purpose. Nothing on the board moves unless a controller needs to look at it.</p>
+        <dl class="sh-facts"><div><dt>Role</dt><dd>Interaction design</dd></div><div><dt>Year</dt><dd>2023</dd></div><div><dt>Outcome</dt><dd>In trial at two airports</dd></div></dl>
+      </template>
+    </article>
+    <article class="sh-tile" data-tags="product">
+      <div class="sh-art sh-art-4"></div>
+      <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Fieldnote</button></h3>
+      <p class="sh-tile-text">Offline notes for wildlife surveys</p>
+      <template class="sh-tile-case">
+        <p>Survey teams spend days out of signal. Fieldnote records sightings with one thumb, keeps everything on the phone and syncs quietly when the team gets back to the car.</p>
+        <p>Designed with rangers in the rain, which is why every target is large and nothing needs a second tap.</p>
+        <dl class="sh-facts"><div><dt>Role</dt><dd>Product designer</dd></div><div><dt>Year</dt><dd>2023</dd></div><div><dt>Outcome</dt><dd>Used on 300 surveys</dd></div></dl>
+      </template>
+    </article>
+    <article class="sh-tile" data-tags="research">
+      <div class="sh-art sh-art-5"></div>
+      <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Night Desk</button></h3>
+      <p class="sh-tile-text">A study of overnight emergency dispatch</p>
+      <template class="sh-tile-case">
+        <p>Six weeks of nights in two dispatch centres, watching how call-takers hand a caller to a crew. The study found that most delay came from re-asking questions already answered, not from the software being slow.</p>
+        <p>The findings became the brief for a calmer call screen, now in procurement.</p>
+        <dl class="sh-facts"><div><dt>Role</dt><dd>Field research</dd></div><div><dt>Year</dt><dd>2024</dd></div><div><dt>Outcome</dt><dd>Brief adopted by the region</dd></div></dl>
+      </template>
+    </article>
+    <article class="sh-tile" data-tags="research">
+      <div class="sh-art sh-art-6"></div>
+      <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Quiet Alarms</button></h3>
+      <p class="sh-tile-text">Alarm fatigue on a cardiac ward</p>
+      <template class="sh-tile-case">
+        <p>A ward was hearing over three hundred alarms a shift, and nurses had learned to tune most of them out. I logged every alarm for a month with the nursing team and sorted them by what anyone did next.</p>
+        <p>Two thirds needed no action at all. Changing their defaults made the remaining third heard again.</p>
+        <dl class="sh-facts"><div><dt>Role</dt><dd>Research lead</dd></div><div><dt>Year</dt><dd>2022</dd></div><div><dt>Outcome</dt><dd>Alarms per shift down 61%</dd></div></dl>
+      </template>
+    </article>
+  </div>
+  </section>
+
+  <section class="sh-section sh-narrow" id="about" aria-labelledby="how-title">
+    <h2 class="sh-title" id="how-title">How I work</h2>
+    <div class="sh-accordion">
+      <details>
+        <summary><span>I start where the work happens</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+        <div class="sh-accordion-body"><p>The first two weeks of every project are spent on site: on the quay, at the bedside, in the tower. Nothing gets drawn until I have watched the work at its busiest.</p></div>
+      </details>
+      <details>
+        <summary><span>Small team, short loops</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+        <div class="sh-accordion-body"><p>I work directly with one or two of your engineers and put a working prototype in front of the people who will use it every week, never a slide deck.</p></div>
+      </details>
+      <details>
+        <summary><span>Two projects at a time</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+        <div class="sh-accordion-body"><p>Never more. Engagements usually run eight to twelve weeks. I am booking spring now; write to me with a sentence about the problem and I will reply within a day.</p></div>
+      </details>
+      <details>
+        <summary><span>What you get at the end</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+        <div class="sh-accordion-body"><p>A design your team can build, the research behind every decision, and a prototype tested with real users. Plus a month of answers after handover.</p></div>
+      </details>
+    </div>
+  </section>
+</main>
+<footer class="sh-foot"><span>© 2026 Mara Lind</span><span><a href="https://shapeslab.dev">Made with Shapes</a></span></footer>
+
+<!-- Island: the navigation that becomes the contact card -->
+
+<!-- Menu: one per tile, cloned from here -->
+<template id="tile-menu">
+  <button class="sh-menu-button sh-tile-more" type="button" aria-label="More"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg></button>
+  <div class="sh-menu">
+    <button role="menuitem" type="button" data-action="open"><span>Open case study</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5h7v7M12.5 3.5l-9 9"/></svg></button>
+    <button role="menuitem" type="button" data-action="copy"><span>Copy link</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 014 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 01-4-4L5 7.5"/></svg></button>
+    <button role="menuitem" type="button" data-action="share"><span>Share…</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M5 5.5l3-3 3 3M4.5 8.5H3.5v5h9v-5h-1"/></svg></button>
+  </div>
+</template>
+
+<!-- Lightbox: the case study a tile opens into -->
+<dialog class="sh-lightbox" aria-labelledby="lb-title">
+  <button class="sh-lightbox-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  <div class="sh-lightbox-scroll">
+  <div class="sh-lightbox-art"></div>
+  <div class="sh-lightbox-body">
+    <p class="sh-lightbox-kicker">Case study</p>
+    <h2 class="sh-lightbox-title" id="lb-title"></h2>
+    <p class="sh-lightbox-sub"></p>
+    <div class="sh-lightbox-case"></div>
+    <nav class="sh-lightbox-pager" aria-label="More projects">
+      <button class="sh-lightbox-prev" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg><span><small>Previous</small><span class="sh-lightbox-pager-name"></span></span></button>
+      <button class="sh-lightbox-next" type="button"><span><small>Next</small><span class="sh-lightbox-pager-name"></span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
+    </nav>
+  </div>
+  </div>
+</dialog>
+
+<!-- studio-only:start -->
+<!-- Studio chrome: not part of any collection -->
+<aside class="studio" data-study aria-label="Studio">
+  <div class="studio-row" role="group" aria-label="Collection">
+    <button type="button" data-pick="lucent" aria-pressed="true">Lucent</button>
+    <button type="button" data-pick="tactile" aria-pressed="false">Tactile</button>
+  </div>
+  <button type="button" class="studio-toggle" aria-expanded="true" aria-controls="studio-body">Tune the spring</button>
+  <div class="studio-body" id="studio-body">
+  <fieldset class="tune">
+    <legend>Spring</legend>
+    <label>Stiffness <input type="range" name="k" min="100" max="900" step="10"><output></output></label>
+    <label>Damping <input type="range" name="c" min="6" max="60" step="1"><output></output></label>
+    <label>Mass <input type="range" name="m" min="0.4" max="3" step="0.1"><output></output></label>
+    <svg class="curve" viewBox="0 0 240 72" aria-hidden="true"><path class="target" d="M0 18H240"/><path class="line"/></svg>
+    <p class="readout" aria-live="polite"></p>
+    <button type="button" id="reset" disabled>Reset to the collection's spring</button>
+  </fieldset>
+  <div class="studio-row" role="group" aria-label="Play">
+    <button type="button" data-play="island">Island</button>
+    <button type="button" data-play="menu">Menu</button>
+    <button type="button" data-play="lightbox">Lightbox</button>
+  </div>
+  <div class="studio-row" role="group" aria-label="Play">
+    <button type="button" data-play="filter">Filter</button>
+    <button type="button" data-play="toast">Toast</button>
+    <button type="button" data-play="accordion">Accordion</button>
+  </div>
+  <div class="studio-row">
+    <button type="button" id="motion" aria-pressed="false">Reduce motion</button>
+  </div>
+  </div>
+</aside>
+<!-- studio-only:end -->
+</body>
+</html>

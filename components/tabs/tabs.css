@@ -1,0 +1,15 @@
+/* Shapes · Tabs · structure. No look and no motion personality: those come from the collection skin
+   (tabs/lucent.css or tabs/tactile.css) and the collection tokens. */
+/* ── Tabs ───────────────────────────────────────────────────────────────────────────────────────── */
+.sh-tabs { position: relative; overflow: clip; }
+.sh-tabs [role="tablist"] { position: relative; display: flex; isolation: isolate; }
+.sh-tabs [role="tab"] { position: relative; flex: 1 1 0; min-width: 0; height: 2.5rem; padding: 0 .875rem; white-space: nowrap; transition: color .2s; }
+/* disabled: dimmed, and nothing under the pointer (no hover light, no click). Selected as well, the thumb dims and the
+   words on it don't: dimmed twice they measured 1.0–1.4:1 on the dimmed thumb. */
+.sh-tabs [role="tab"]:is(:disabled, [aria-disabled="true"]) { pointer-events: none; }
+.sh-tabs [role="tab"]:is(:disabled, [aria-disabled="true"]):not([aria-selected="true"]) { opacity: var(--sh-disabled); }
+.sh-tabs:has([aria-selected="true"]:is(:disabled, [aria-disabled="true"])) .sh-tabs-thumb { opacity: var(--sh-disabled); }
+.sh-tabs .sh-tabs-thumb { position: absolute; z-index: -1; top: var(--tab-pad, 4px); bottom: var(--tab-pad, 4px); left: 0; pointer-events: none; }
+.sh-tabs [role="tabpanel"] { outline-offset: -2px; }
+/* Content defaults weigh one attribute: they beat a page reset (h3, p { margin: 0 }) and lose to any class of yours. */
+:where(.sh-tabs) [role="tabpanel"] > :where(* + *) { margin-top: .5rem; }

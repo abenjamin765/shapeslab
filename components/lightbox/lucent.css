@@ -1,0 +1,21 @@
+/* Shapes · Lightbox · Lucent skin. */
+/* ── Lightbox: a large pane over the dimmed, softened page ────────────────────────────────────────── */
+.sh-lightbox { border-radius: 32px; background: rgb(22 22 32 / .64); font-size: 17px; line-height: 1.5; }
+.sh-lightbox::backdrop { background: rgb(8 8 16 / .45); backdrop-filter: blur(6px); }
+.sh-lightbox .sh-lightbox-art { margin: 10px; border-radius: 24px; }
+.sh-lightbox .sh-lightbox-close { color: var(--ink); transition: background-color .2s, scale .2s; background: rgb(0 0 0 / .28); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); top: 1.5rem; right: 1.5rem; }
+.sh-lightbox .sh-lightbox-close:hover { background: rgb(0 0 0 / .42); }
+.sh-lightbox .sh-lightbox-close:active { scale: .96; }
+.sh-lightbox .sh-lightbox-body { padding: 1.5rem 2.25rem 2.5rem; }
+.sh-lightbox .sh-lightbox-kicker { color: var(--ink-quiet); font-size: 14px; font-weight: 500; }
+.sh-lightbox .sh-lightbox-title { margin-top: .25rem; font-size: 40px; font-weight: 700; line-height: 1.05; letter-spacing: -.03em; }
+.sh-lightbox .sh-lightbox-sub { margin-top: .5rem; color: var(--ink-quiet); font-size: 19px; }
+.sh-lightbox .sh-lightbox-case p { margin-top: 1rem; color: var(--ink-quiet); text-wrap: pretty; }
+.sh-lightbox .sh-facts { display: grid; gap: .875rem; padding: 1rem 1.125rem; border-radius: 18px; background: rgb(0 0 0 / .18); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .14); }
+.sh-lightbox .sh-facts dt { color: var(--ink-quiet); font-size: 13px; font-weight: 500; }
+.sh-lightbox .sh-facts dd { font-size: 15px; font-weight: 600; }
+
+.sh-lightbox-pager button { border-radius: 18px; background: rgb(255 255 255 / .08); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .14); font-weight: 600; transition: background-color .2s, scale .2s; }
+.sh-lightbox-pager button:hover { background: rgb(255 255 255 / .14); }
+.sh-lightbox-pager button:active { scale: .97; }
+.sh-lightbox-pager small { color: var(--ink-quiet); font-weight: 500; }

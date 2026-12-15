@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rove.js · test fixture · Shapes</title>
+<script src="demo.js"></script>
+<style>
+  body { align-content: start; justify-items: start; gap: 1rem; }
+  .group { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .group > * { padding: .25rem .75rem; border: 1px solid; border-radius: 8px; }
+  .group > [aria-disabled="true"], .group > :disabled { opacity: .45; }
+</style>
+</head>
+<body>
+<p>The fixture for <code>components/rove.test.mjs</code>. Each test builds its own group here.</p>
+<script type="module">
+  import { rove, unavailable } from "./rove.js";
+  /* group("a b- c~ d!", options): a group of buttons named by the words, roved with these options.
+     A word ending in - is disabled, in ~ aria-disabled, in ! hidden; underscores are spaces. Moves are logged. */
+  window.member = word => {
+    const b = Object.assign(document.createElement("button"), { type: "button", textContent: word.replace(/[-~!]$/, "").replaceAll("_", " ") });
+    if (word.endsWith("-")) b.disabled = true;
+    if (word.endsWith("~")) b.setAttribute("aria-disabled", "true");
+    if (word.endsWith("!")) b.hidden = true;
+    b.addEventListener("click", () => window.clicks.push(b.textContent));
+    return b;
+  };
+  window.group = (words, options = {}, attrs = {}) => {
+    document.querySelector(".group")?.remove();
+    const el = Object.assign(document.createElement("div"), { className: "group" });
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    el.append(...words.split(" ").map(window.member));
+    document.body.append(el);
+    window.moves = []; window.clicks = [];
+    window.owner = new AbortController();
+    window.roving = rove(el, { items: () => [...el.children], onMove: (item, e) => window.moves.push(`${item.textContent}:${e.key}:${document.activeElement === item}`), signal: window.owner.signal, ...options });
+    return el;
+  };
+  window.rove = rove; window.unavailable = unavailable;
+  demoStage();
+</script>
+</body>
+</html>

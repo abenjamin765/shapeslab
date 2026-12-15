@@ -1,0 +1,18 @@
+/* Shapes · Progress · Lucent skin. A thin line of light on glass: the fill glides on the spring and settles to mint
+   when it is done. Unknown, a soft band of light sweeps along the track. */
+.sh-progress {
+  --sh-progress-track: rgb(255 255 255 / .2); --sh-progress-fill: #fff;
+  transition: --sh-progress calc(var(--morph-ms) * 1ms * var(--sh-move)) var(--morph-ease), --sh-progress-fill max(var(--sh-fade), calc(300ms * var(--sh-move)));
+}
+.sh-progress[data-continuous] { transition: --sh-progress-fill max(var(--sh-fade), calc(300ms * var(--sh-move))); }   /* the fill follows the sound at once */
+.sh-progress[data-done] { --sh-progress-fill: #c8ffd9; }
+
+/* the band rides on an image two and a half tracks wide and slides clear across, so it is off the track at each end;
+   under reduced motion that width is 0 and a steady wash of light breathes in its place */
+.sh-progress:indeterminate {
+  background-image:
+    linear-gradient(90deg, transparent 40%, var(--sh-progress-fill) 50%, transparent 60%),
+    linear-gradient(color-mix(in srgb, var(--sh-progress-fill) calc(55% * (1 - var(--sh-move))), transparent), color-mix(in srgb, var(--sh-progress-fill) calc(55% * (1 - var(--sh-move))), transparent));
+  background-repeat: no-repeat; background-size: calc(250% * var(--sh-move)) 100%, 100% 100%;
+  animation: sh-progress-sweep 1.6s ease-in-out infinite, sh-progress-breathe .6s ease-in-out infinite alternate;
+}

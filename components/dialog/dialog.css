@@ -1,0 +1,17 @@
+/* Shapes · Dialog · structure. No look and no motion personality: those come from the collection skin
+   (dialog/lucent.css or dialog/tactile.css) and the collection tokens. */
+/* ── Dialog ─────────────────────────────────────────────────────────────────────────────────────── */
+.sh-dialog {
+  inset: 0; margin: auto; width: min(24rem, 100vw - 2rem); max-width: none; max-height: calc(100dvh - 2rem);
+  padding: 0; border: 0; overflow: visible;
+  transform-origin: calc(50% + var(--_dx, 0px)) calc(50% + var(--_dy, 0px));   /* the invoker (dialog.js) */
+}
+.sh-dialog form, .sh-dialog > .sh-dialog-body { display: grid; gap: .5rem; max-height: inherit; overflow: auto; overscroll-behavior: contain; border-radius: inherit; }
+.sh-dialog h2 { margin: 0; text-wrap: balance; }
+.sh-dialog p { margin: 0; text-wrap: pretty; }
+.sh-dialog :where(label) { display: grid; gap: .375rem; margin-top: .5rem; }
+.sh-dialog :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])) { font: inherit; color: inherit; min-width: 0; height: 2.75rem; padding: 0 .875rem; border: 0; }
+.sh-dialog-actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .625rem; margin-top: 1rem; }
+.sh-dialog-actions button:not(.sh-button) { height: 2.75rem; padding: 0 1rem; white-space: nowrap; }
+@media (max-width: 22rem) { .sh-dialog-actions { grid-auto-flow: row; } }
+html:has(.sh-dialog[open]) { overflow: hidden; }

@@ -1,0 +1,32 @@
+/* Shapes · Drawer · structure. No look and no motion personality: those come from the collection skin
+   (drawer/lucent.css or drawer/tactile.css) and the collection tokens. */
+/* ── Drawer ─────────────────────────────────────────────────────────────────────────────────────── */
+/* A bottom sheet. It reaches 64px below the window (and pads that back), so the spring's overshoot never
+   lifts its bottom edge into view. --_fx/--_fy say where it comes from; --_side tells drawer.js which it is. */
+.sh-drawer {
+  --_side: 0; --_fx: 0px; --_fy: 100%;
+  inset: auto 0 0; margin: 0 auto -64px; width: min(100%, 36rem); max-width: none;
+  max-height: calc(100dvh - 2.5rem + 64px); padding: 0 0 calc(64px + .75rem + env(safe-area-inset-bottom)); border: 0;
+  overflow: visible;
+}
+.sh-drawer[open] { display: flex; flex-direction: column; }
+.sh-drawer[data-dragging] { transition: none !important; user-select: none; }
+.sh-drawer-handle { flex: none; display: grid; place-items: center; height: 1.375rem; touch-action: none; cursor: grab; }
+.sh-drawer-handle::before { content: ""; width: 2.25rem; height: 5px; border-radius: 3px; }
+.sh-drawer-header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 .75rem 0 1.5rem; min-height: 3rem; touch-action: none; }
+.sh-drawer-header h2 { margin: 0; }
+.sh-drawer-close { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; }
+.sh-drawer-close svg { width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 2; stroke-linecap: round; fill: none; }
+.sh-drawer-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: .5rem .75rem 0; }
+.sh-drawer nav a { display: flex; align-items: center; justify-content: space-between; min-height: 3.25rem; padding: 0 .875rem; }
+.sh-drawer nav svg { width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+/* wide: a panel floating at the inline end, full height */
+@media (min-width: 40rem) {
+  .sh-drawer:not([data-sheet="bottom"]) {
+    --_side: 1; --_fx: calc(100% + 1rem); --_fy: 0px;
+    inset: auto; inset-block: .5rem; inset-inline: auto .5rem; margin: 0; width: min(22rem, 100vw - 1rem); height: auto; max-height: none; padding: .75rem 0;
+  }
+  .sh-drawer:not([data-sheet="bottom"]) .sh-drawer-handle { display: none; }
+  :dir(rtl) .sh-drawer:not([data-sheet="bottom"]) { --_fx: calc(-100% - 1rem); }
+}
+html:has(.sh-drawer[open]) { overflow: hidden; }

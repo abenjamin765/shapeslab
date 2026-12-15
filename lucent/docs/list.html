@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en" data-collection="lucent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>List · Lucent · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/lucent.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../lucent/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/lucent.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Lucent">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Lucent</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab lucent</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html" aria-current="page">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Page</p>
+      <h1 class="sh-display">List</h1>
+      <p class="sh-lede">Rows you can press, tick, reorder and remove, as separate slips or as ruled rows on a surface.</p>
+      <p class="docs-md"><a href="../../components/list/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/list/demo.html?collection=lucent" title="List demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/list/demo.html?collection=lucent" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>Rows of things of one kind: tasks, songs, people, files. Each row has a lead (a checkbox, a number, a thumbnail or an avatar), a title with one line of meta under it, and trailing meta and actions. The whole row presses. Rows can be done, current, pressed, and can arrive, leave and move without losing the reader's place.</p>
+<p>Don't use it for a grid of pictures (use tiles), for navigation between pages (use links in a nav), or for a table with columns to compare (use a table).</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;ul class=&quot;sh-list&quot;&gt;
+  &lt;li class=&quot;sh-list-row&quot;&gt;
+    &lt;span class=&quot;sh-list-lead&quot;&gt;&lt;input class=&quot;sh-checkbox&quot; type=&quot;checkbox&quot; aria-label=&quot;Done: Obs for bed 4&quot;&gt;&lt;/span&gt;
+    &lt;button class=&quot;sh-list-main&quot; type=&quot;button&quot;&gt;
+      &lt;span class=&quot;sh-list-title&quot;&gt;Obs for bed 4&lt;/span&gt;
+      &lt;span class=&quot;sh-list-meta&quot;&gt;22:00 · Ana&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;span class=&quot;sh-list-trail&quot;&gt;3:42&lt;/span&gt;
+    &lt;span class=&quot;sh-avatar&quot; style=&quot;--tone: #ffd0a8&quot; aria-hidden=&quot;true&quot;&gt;AN&lt;/span&gt;
+    &lt;button class=&quot;sh-list-action&quot; type=&quot;button&quot; aria-label=&quot;More for Obs for bed 4&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;4.5&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;circle cx=&quot;15.5&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;sh-list-row&quot; data-done&gt;
+    &lt;span class=&quot;sh-list-lead&quot;&gt;&lt;input class=&quot;sh-checkbox&quot; type=&quot;checkbox&quot; id=&quot;t2&quot; checked&gt;&lt;/span&gt;
+    &lt;label class=&quot;sh-list-main&quot; for=&quot;t2&quot;&gt;&lt;span class=&quot;sh-list-title&quot;&gt;Handover from the day shift&lt;/span&gt;&lt;span class=&quot;sh-list-meta&quot;&gt;19:30 · Everyone&lt;/span&gt;&lt;/label&gt;
+  &lt;/li&gt;
+  &lt;li class=&quot;sh-list-row&quot; aria-current=&quot;true&quot;&gt;
+    &lt;button class=&quot;sh-list-main&quot; type=&quot;button&quot;&gt;&lt;span class=&quot;sh-list-title&quot;&gt;Restock the drug trolley&lt;/span&gt;&lt;span class=&quot;sh-list-meta&quot;&gt;23:30 · Tomás&lt;/span&gt;&lt;/button&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+<ul><li><code>.sh-list</code> is a <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code>. Each <code>.sh-list-row</code> is an <code>&lt;li&gt;</code>.</li><li><code>.sh-list-lead</code> (optional) holds one of: - a checkbox (<code>.sh-checkbox</code>), labelled with <code>aria-label</code> because the title is in another control (in a lead it is at least 24 px, a tap target in both languages); - a number, as text; - a thumbnail: an <code>&lt;img&gt;</code> or an element with class <code>.sh-list-thumb</code>, drawn 2.5rem square; - an avatar: an Avatar (<code>.sh-avatar</code>, <code>components/avatar/</code>), which is round and 2rem. Name it with <code>aria-hidden=&quot;true&quot;</code> when the person's name is in the row's words, as in the demo.</li><li><code>.sh-list-main</code> is the row's own action: a <code>&lt;button&gt;</code> (open it, play it), an <code>&lt;a href&gt;</code> (go to it), or a <code>&lt;label for&gt;</code> the lead's checkbox when ticking is what the row is for (a to-do list: press the slip anywhere and it is done; the checkbox keeps its own name and focus ring). A row without one is a row of facts: it does not light under the pointer. It holds <code>.sh-list-title</code> and, optionally, <code>.sh-list-meta</code>. It is stretched over the whole row, so the row presses anywhere. Its words are its accessible name, so keep the meta short.</li><li><code>.sh-list-trail</code> (optional) is short trailing meta: a duration, a count, a time. An Avatar can sit here too, after it and before the actions (Tally's owner of a slip).</li><li>Trailing controls (<code>.sh-list-action</code> for a quiet icon button, a <code>.sh-menu-button</code>, a link) and the lead's control sit above the stretched main control and stay their own.</li><li>The title is clamped (Lucent: 1 line, Tactile: 2 lines) and ends in an ellipsis; the meta is one line. Give the full title somewhere the row opens (a drawer, a page).</li></ul>
+<h3 id="variants">Variants</h3>
+<p>Each language has its own natural list, and the other is one attribute away:</p>
+<div class="table"><table><thead><tr><th><code>data-variant</code></th><th>What it is</th><th>Natural in</th></tr></thead><tbody><tr><td><code>slips</code></td><td>separate pieces, with space between them</td><td>Tactile (the default there)</td></tr><tr><td><code>rows</code></td><td>rows ruled by hairlines, inside a surface (<code>.sh-surface</code>, a dialog, a drawer)</td><td>Lucent (the default there)</td></tr></tbody></table></div>
+<p>Without <code>data-variant</code> the list takes the language's default. Name it when the same markup must look the same kind in both languages.</p>
+<h3 id="states">States</h3>
+<ul><li><strong>Pressed</strong> while the main control is held (<code>:active</code>), or when the page sets <code>data-pressed</code> on the row (for example while the lead's checkbox is held, if ticking is the row's main act).</li><li><strong>Done</strong>: <code>data-done</code> on the row. The row goes quiet; pair it with a ticked checkbox.</li><li><strong>Disabled</strong>: <code>aria-disabled=&quot;true&quot;</code> (or <code>disabled</code>) on the main control. Its words dim to <code>--sh-disabled</code>, the row does not light or press under the pointer, and the pointer is the arrow. With <code>aria-disabled</code> it stays in the Tab order, so a Tooltip or the row's meta can say why; you ignore its clicks. A row's trailing controls are their own and stay as they are.</li><li><strong>Current</strong>: <code>aria-current=&quot;true&quot;</code> (or <code>&quot;page&quot;</code>, <code>&quot;step&quot;</code> …) on the row, for the one that is playing, open or selected.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<p>The rows need no script. <code>createList()</code> adds the motion of rows that come, go and move, and keeps the keyboard's place:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createList } from &quot;./shapes/components/list/list.js&quot;;
+
+const list = createList(document.querySelector(&quot;.sh-list&quot;));
+list.add(row, before);        // insert row before `before` (null: at the end); it arrives, the rows after make room
+await list.remove(row);       // it leaves, the rows after close the gap; resolves with the element that took focus
+list.move(row, before);       // it glides to its new place, and so does every row that shifts
+list.destroy();</code></pre></div>
+<ul><li><code>remove()</code>: if focus is in the row, focus goes to the next row's main control. If that control is disabled (or the row has none), it goes to the row's next control that isn't; a row with nothing that can take focus is passed over. With no row after that can take it, focus goes back to the nearest row before. A row that is already leaving is never chosen. With no rows left it goes to <code>remove(row, { fallback })</code> if you pass one (an &quot;Add&quot; button, the list's heading with <code>tabindex=&quot;-1&quot;</code>). Focus moves before the row leaves, so it is never lost to the page.</li><li><code>move()</code>: a moved row keeps focus (moving an element in the DOM drops focus in most browsers; this puts it back).</li><li>For a change the list's methods don't cover (sorting, filtering, moving rows between two lists), use the same motion from <code>components/motion.js</code>:</li></ul>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { flip, arrive, leave } from &quot;./shapes/components/motion.js&quot;;
+
+flip(() =&gt; [...document.querySelectorAll(&quot;.sh-list-row&quot;)], () =&gt; { /* move, hide or insert rows here */ });
+arrive([row]);            // the language's entrance; a fade in place under reduced motion
+await leave([row]);       // the language's exit; a fade under reduced motion. Remove the row afterwards</code></pre></div>
+<p><code>flip(items, change)</code> measures <code>items()</code> before and after <code>change()</code>. Rows that stay glide from where they were on screen, mid-glide too, on the language's spring; rows that were not there before arrive. It is plain FLIP rather than a View Transition, so nothing paints above a fixed header or a glass layer. The Filter uses the same function.</p>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Idea</td><td>rows of light: they light under the pointer and brighten as they are pressed</td><td>slips of paper: pressed, a slip goes down onto its ledge; done, it lies flat</td></tr><tr><td>Pressed</td><td>rows: light rises to 16% white; slips: the pane gives, scale 0.985</td><td>slips: down 3px onto the ledge in 120ms; rows: pushed into the paper (inset shade)</td></tr><tr><td>Done</td><td>the words dim to <code>--ink-quiet</code>; a slip loses its rim and shadow</td><td>the slip lies flat in the paper (#ebebe5, an inset shade) and its title goes quiet</td></tr><tr><td>Current</td><td>lit at 8% white with a hairline rim, title at 600</td><td>a slip: still paper at its edge and on its ledge, with a well of the field's colour and white words. A row: the field's colour, pushed in</td></tr><tr><td>Arrives</td><td>condenses out of a 10px blur, scale 0.94 → 1</td><td>pops in, scale 0.86 → 1, rising 8px, on the bounce</td></tr><tr><td>Leaves</td><td>160ms, ease-in, into a blur</td><td>140ms, ease-in, dropping away</td></tr><tr><td>Moves, closes a gap</td><td>glides on the spring: k340 c26 m1 · 402ms · 4.4% overshoot</td><td>glides on the bounce: k440 c26 m1 · 471ms · 8.4% overshoot</td></tr></tbody></table></div>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>It is a real list (<code>&lt;ul&gt;</code>/<code>&lt;ol&gt;</code>), so screen readers say how many rows there are.</li><li>The main control is a <code>&lt;button&gt;</code> or <code>&lt;a&gt;</code>, named by its title and meta. Trailing buttons need their own <code>aria-label</code> that names the row (&quot;More for Obs for bed 4&quot;).</li><li>Keys are the platform's: Tab reaches the lead's control, the main control and each trailing control in order; Space ticks a checkbox; Enter or Space presses the main control.</li><li>The focus ring of the main control is drawn round the whole row: 2px white in Lucent (inside the row), 2.5px in Tactile, ink <code>#111</code> (17:1) on paper and <code>--focus-field</code> (#ffd23f, 5.4:1 on #2433e6) where a slip stands straight on the field.</li><li><code>aria-current</code> marks the current row; <code>data-done</code> is visual only, so pair it with a checked checkbox, or say &quot;done&quot; in the meta.</li><li>A row that leaves with focus in it hands focus on (see Behaviour).</li><li>Disabled title, measured with <code>scripts/contrast.mjs</code> (exempt from 1.4.3; the aim is 3:1): Lucent 3.70:1 (the current row) to 4.20:1, Tactile 3.03:1 on a slip and 2.68:1 on the current slip.</li><li>Contrast, measured with Shapes Color Lab (on glass, sampled from the rendered backdrop at 1100 and 375, over the demo's ground and over lit art, <code>.sh-art-6</code>, behind the glass): - Lucent: title #fff on thick glass at least 4.92:1 over lit art (the current row included); meta, trailing meta and numbers at <code>--ink-quiet</code> (84% white) at least 4.60:1 over lit art (a6, <code>--bright</code>) and 9.95:1 over the ground (it was 88%; 80% white fell to 4.36:1 over lit art, and 84% is the lowest shared quiet strength that holds); a done slip on thin glass fell to 2.80:1, so done slips keep the thick glass; the current row lit at 14% fell to 4.38:1 even for white words, so it is lit at 8%. - Tactile: title #111 on the slip #fdfdfb 18.6:1; meta #55555a on the slip 7.2:1 and on a done slip #ebebe5 6.03:1; white on the current row's <code>--field</code> #2433e6 7.6:1 (measure your own field: white needs 4.5:1).</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, nothing travels: a moved row takes its new place at once, a new row fades in over 120ms, a leaving row fades out over 120ms, and a pressed slip does not go down (it still shows its pressed shade).</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring: rows gliding and closing gaps</td></tr><tr><td><code>--exit</code>, <code>--reveal</code></td><td>how rows leave and arrive</td></tr><tr><td><code>--list-lines</code> (on <code>.sh-list</code>)</td><td>how many lines a title may take before its ellipsis (Lucent 1, Tactile 2)</td></tr><tr><td><code>--list-r</code> (on <code>.sh-list</code>)</td><td>the corner radius of a row</td></tr><tr><td><code>--list-rule</code> (on <code>.sh-list</code>)</td><td>the hairline between rows (Lucent 18% white, Tactile #e4e4de); on a coloured ground, with <code>--ink</code> and <code>--ink-quiet</code> set to <code>--on-ground</code> and <code>--on-ground-quiet</code>, a list of facts sits straight on the ground</td></tr><tr><td><code>--ink</code>, <code>--ink-quiet</code></td><td>Tactile: the words and the quiet words</td></tr><tr><td><code>--field</code>, <code>--deep</code></td><td>Tactile: the current row</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>Lucent: the glass of slips</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs <code>:has()</code>, <code>line-clamp</code> (with its <code>-webkit-</code> form), the Web Animations API and <code>linear()</code> easing, which current Chrome, Edge, Safari and Firefox all have. Checked with the Chromium, WebKit and Firefox engines in Playwright 1.62.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>lucent.css</code> and import from <code>components/list/list.js</code>. Each depends only on <code>components/motion.js</code>, <code>components/rove.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>list/<wbr>list.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · List. The motion of a list whose rows come, go and move: a row arriving takes the collection's
+   entrance, a row leaving takes its exit and the rows after it close the gap on the spring, and a moved row
+   glides to its new place (motion.js: arrive, leave, flip). It also keeps the keyboard's place: a row that
+   leaves with focus in it hands focus to the next row (or the one before), and a moved row keeps focus.
+   The rows themselves need no script: pressed, done and current are attributes and CSS. */
+import { leave, flip, instance } from &quot;../motion.js&quot;;
+import { unavailable } from &quot;../rove.js&quot;;
+
+export function createList(list) {
+  const { destroy } = instance(list, createList);
+  const rows = () =&gt; [...list.querySelectorAll(&quot;:scope &gt; .sh-list-row:not([hidden], [data-leaving])&quot;)];
+  const focusIn = row =&gt; row.contains(document.activeElement) ? document.activeElement : null;
+  // where focus goes in a row: its main control, or if that is unavailable (or missing) its next control that is not
+  const target = row =&gt; [row.querySelector(&quot;.sh-list-main&quot;), ...row.querySelectorAll(&quot;a[href], button, input, select, [tabindex]&quot;)].find(el =&gt; el &amp;&amp; !unavailable(el));
+
+  return {
+    /** Insert `row` before `before` (or at the end) and let it arrive; the rows after it make room. */
+    add(row, before = null) { flip(rows, () =&gt; list.insertBefore(row, before)); return row; },
+    /** Take `row` away. Focus inside it goes to the next row that can take it (its main control, or another of its
+        controls if the main one is disabled), or failing that the nearest row before, or `fallback`.
+        Resolves when it has gone, with the element that took focus (if focus was in the row). */
+    async remove(row, { fallback } = {}) {
+      let to = null;
+      const all = rows(), i = all.indexOf(row);
+      row.setAttribute(&quot;data-leaving&quot;, &quot;&quot;);   // out of rows() from here: a second remove or a move must not hand focus to it or cut its exit short
+      if (focusIn(row)) {
+        to = [...all.slice(i + 1), ...all.slice(0, i).reverse()].map(target).find(Boolean) ?? fallback ?? null;
+        to?.focus({ preventScroll: true });
+      }
+      await leave([row]);
+      flip(rows, () =&gt; row.remove());
+      return to;
+    },
+    /** Move `row` before `before` (or to the end of `list`), gliding every row that shifts. Focus stays in it. */
+    move(row, before = null) {
+      const had = focusIn(row);
+      flip(rows, () =&gt; list.insertBefore(row, before));
+      had?.focus({ preventScroll: true });
+    },
+    destroy,
+  };
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>list/<wbr>list.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · List · structure. No look and no motion personality: those come from the collection skin
+   (list/lucent.css or list/tactile.css) and the collection tokens.
+   A row is a lead (checkbox, number, thumbnail, avatar), a main button or link holding a title and one line of
+   meta, and trailing meta and actions. The main control is stretched over the whole row, so the row presses
+   anywhere; trailing controls and the lead's control sit above it and stay their own.
+   Two variants: separate slips, and rows inside a surface split by hairlines. Each language's own one is the
+   default; data-variant=&quot;slips&quot; or &quot;rows&quot; asks for the other. */
+/* ── List ───────────────────────────────────────────────────────────────────────────────────────── */
+.sh-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.sh-list-row { position: relative; display: flex; align-items: center; gap: .75rem; min-width: 0; margin: 0; border-radius: var(--list-r); }
+.sh-list-row[hidden] { display: none; }
+
+.sh-list-lead { flex: none; display: grid; place-items: center; min-width: 1.75rem; font-variant-numeric: tabular-nums; }
+.sh-list-lead &gt; :is(img, .sh-list-thumb) { display: block; width: 2.5rem; height: 2.5rem; aspect-ratio: 1; object-fit: cover; border-radius: calc(var(--list-r) * .45); }
+.sh-list-lead &gt; .sh-checkbox { --size: max(1.5rem, 24px); }   /* a lead control is a tap target: 24 px at least */
+
+.sh-list-main {
+  flex: 1 1 auto; min-width: 0; display: grid; gap: .0625rem; align-content: center; margin: 0; padding: 0; border: 0;
+  background: none; color: inherit; font: inherit; text-align: start; text-decoration: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* disabled: its words dim (not the control itself, which would dim its focus ring), and the row is not a pointer's target */
+.sh-list-main:is(:disabled, [aria-disabled=&quot;true&quot;]) { cursor: default; }
+.sh-list-main:is(:disabled, [aria-disabled=&quot;true&quot;]) &gt; * { opacity: var(--sh-disabled); }
+.sh-list-main::after { content: &quot;&quot;; position: absolute; inset: 0; border-radius: inherit; }   /* the whole row presses */
+/* the ring goes round the row: the main control's own ring colour (which knows paper from field) drawn on its overlay */
+.sh-list-main:focus-visible { outline-style: none; }
+.sh-list-main:focus-visible::after { outline-style: solid; outline-color: inherit; outline-offset: 2px; border-radius: var(--list-r); }
+/* anything else that can be pressed sits above the stretched main control */
+.sh-list-row :is(button, a, input, label, select, [tabindex]):not(.sh-list-main) { position: relative; z-index: 1; }
+
+.sh-list-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--list-lines); line-clamp: var(--list-lines); overflow: hidden; overflow-wrap: anywhere; text-wrap: pretty; }
+.sh-list-meta { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sh-list-trail { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sh-list-trail:last-child { margin-inline-end: .5rem; }   /* the row's end padding is sized for an action; bare words need more room */
+.sh-list-action { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.sh-list-action svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>list/<wbr>lucent.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · List · Lucent skin. */
+/* ── List: rows of light on a glass surface, split by hairlines. A row lights under the pointer and brightens
+      as it is pressed; the current row stays lit with a rim; a done row's words dim. Slips
+      (data-variant=&quot;slips&quot;) are separate panes of thick glass that give a little as they are pressed. ─── */
+.sh-list { --list-r: 14px; --list-lines: 1; font-family: var(--lucent-font); color: var(--ink); }
+.sh-list-title { font-size: 16px; font-weight: 500; line-height: 1.35; }
+.sh-list-meta, .sh-list-trail { color: var(--ink-quiet); font-size: 13.5px; }
+.sh-list-lead { color: var(--ink-quiet); font-size: 14px; }
+.sh-list-main:focus-visible::after { outline-width: 2px; outline-offset: -2px; }
+.sh-list-action { opacity: .8; transition: opacity .2s, background-color .2s, scale .2s; }
+.sh-list-row:is(:hover, :has(:focus-visible)) .sh-list-action, .sh-list-action[aria-expanded=&quot;true&quot;] { opacity: 1; }
+.sh-list-action:hover, .sh-list-action[aria-expanded=&quot;true&quot;] { background: rgb(255 255 255 / .14); }
+.sh-list-action:active { scale: calc(1 - .08 * var(--sh-move)); }
+
+/* rows, the default */
+.sh-list:not([data-variant=&quot;slips&quot;]) { --list-rule: rgb(255 255 255 / .18); }
+.sh-list:not([data-variant=&quot;slips&quot;]) &gt; .sh-list-row { min-height: 3.25rem; padding: .375rem .25rem .375rem .75rem; transition: background-color .2s, box-shadow .2s; }
+.sh-list:not([data-variant=&quot;slips&quot;]) &gt; .sh-list-row + .sh-list-row::before {
+  content: &quot;&quot;; position: absolute; top: 0; inset-inline: .75rem; height: .5px; background: var(--list-rule); transition: opacity .2s;
+}
+.sh-list:not([data-variant=&quot;slips&quot;]) &gt; .sh-list-row:is(:has(&gt; .sh-list-main:not(:disabled, [aria-disabled=&quot;true&quot;])):hover, :has(:focus-visible)) { background: rgb(255 255 255 / .07); }
+.sh-list:not([data-variant=&quot;slips&quot;]) &gt; .sh-list-row:is([data-pressed], :has(&gt; .sh-list-main:active:not(:disabled, [aria-disabled=&quot;true&quot;]))) { background: rgb(255 255 255 / .16); }
+.sh-list:not([data-variant=&quot;slips&quot;]) &gt; .sh-list-row[aria-current]:not([aria-current=&quot;false&quot;]) { background: rgb(255 255 255 / .08); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .4); }   /* lit, but not so much that white words on it fall under 4.5:1 over lit art */
+.sh-list:not([data-variant=&quot;slips&quot;]) &gt; :is(.sh-list-row:has(&gt; .sh-list-main:not(:disabled, [aria-disabled=&quot;true&quot;])):hover, .sh-list-row:has(:focus-visible), .sh-list-row[data-pressed], .sh-list-row:has(&gt; .sh-list-main:active:not(:disabled, [aria-disabled=&quot;true&quot;])), .sh-list-row[aria-current]:not([aria-current=&quot;false&quot;]))::before,
+.sh-list:not([data-variant=&quot;slips&quot;]) &gt; :is(.sh-list-row:has(&gt; .sh-list-main:not(:disabled, [aria-disabled=&quot;true&quot;])):hover, .sh-list-row:has(:focus-visible), .sh-list-row[data-pressed], .sh-list-row:has(&gt; .sh-list-main:active:not(:disabled, [aria-disabled=&quot;true&quot;])), .sh-list-row[aria-current]:not([aria-current=&quot;false&quot;])) + .sh-list-row::before { opacity: 0; }
+
+/* slips: separate panes of thick glass */
+.sh-list[data-variant=&quot;slips&quot;] { --list-r: 20px; gap: .5rem; }
+.sh-list[data-variant=&quot;slips&quot;] &gt; .sh-list-row {
+  min-height: 3.75rem; padding: .5rem .375rem .5rem 1rem;
+  background: var(--lucent-thick); backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter);
+  box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .32), 0 8px 24px rgb(0 0 0 / .22);
+  transition: scale calc(var(--morph-ms) * 1ms) var(--morph-ease), background-color .2s, box-shadow .2s;
+}
+.sh-list[data-variant=&quot;slips&quot;] &gt; .sh-list-row:hover:not(:has(&gt; .sh-list-main:is(:disabled, [aria-disabled=&quot;true&quot;]))) { box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .5), 0 8px 24px rgb(0 0 0 / .22); }
+.sh-list[data-variant=&quot;slips&quot;] &gt; .sh-list-row:is([data-pressed], :has(&gt; .sh-list-main:active:not(:disabled, [aria-disabled=&quot;true&quot;]))) { scale: calc(1 - .015 * var(--sh-move)); transition-duration: .1s; }
+.sh-list[data-variant=&quot;slips&quot;] &gt; .sh-list-row[data-done] { box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .16); }   /* done: the same thick glass (thin fails over lit art), its rim and shadow gone */
+.sh-list[data-variant=&quot;slips&quot;] &gt; .sh-list-row[aria-current]:not([aria-current=&quot;false&quot;]) { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .85), 0 8px 24px rgb(0 0 0 / .22); }
+
+/* current: a heavier title. Done: quiet words. Quiet is 88% white: over lit art on thick glass it holds 4.5:1 (80% fell to 4.4) */
+.sh-list-row[aria-current]:not([aria-current=&quot;false&quot;]) .sh-list-title { font-weight: 600; }
+.sh-list-row[data-done] .sh-list-title { color: var(--ink-quiet); }
+.sh-list-row[aria-current]:not([aria-current=&quot;false&quot;]) :is(.sh-list-meta, .sh-list-trail, .sh-list-lead) { color: var(--ink); }   /* the lit row is brighter glass: 88% fell to 3.85:1 there */
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

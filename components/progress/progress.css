@@ -1,0 +1,40 @@
+/* Shapes · Progress · structure. A native <progress> drawn by the platform's pseudo-elements until
+   createProgress() runs; then (data-enhanced) the element draws its own fill from --sh-progress, so a change can
+   glide. The colours, the glide and the indeterminate look come from the collection skin (progress/lucent.css or
+   progress/tactile.css), which sets --sh-progress-track and --sh-progress-fill. */
+@property --sh-progress { syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --sh-progress-fill { syntax: "<color>"; inherits: true; initial-value: transparent; }   /* inherits: the platform's fill is a pseudo-element inside the element */
+
+.sh-progress {
+  -webkit-appearance: none; appearance: none;
+  display: block; box-sizing: border-box; inline-size: 100%; block-size: var(--h, 4px);
+  margin: 0; padding: 0; border: 0; border-radius: 999px; overflow: hidden; vertical-align: middle;
+  background-color: var(--sh-progress-track);
+}
+.sh-progress[data-size="s"] { --h: 2px; }
+
+/* without script: the platform's own fill, in the skin's colour, with a square leading edge like the scripted one */
+.sh-progress::-webkit-progress-bar { background: transparent; }
+.sh-progress::-webkit-progress-value { background: var(--sh-progress-fill); border-radius: 0; }
+.sh-progress::-moz-progress-bar { background: var(--sh-progress-fill); border-radius: 0; }
+
+/* with script: the element draws the fill, sized by --sh-progress (0 to 1) from the start edge */
+.sh-progress[data-enhanced]::-webkit-progress-value { background: transparent; }
+.sh-progress[data-enhanced]::-moz-progress-bar { background: transparent; }
+.sh-progress[data-enhanced]:not(:indeterminate) {
+  background-image: linear-gradient(var(--sh-progress-fill), var(--sh-progress-fill));
+  background-repeat: no-repeat; background-position: left top;
+  background-size: calc(var(--sh-progress) * 100%) 100%;
+}
+.sh-progress[data-enhanced]:not(:indeterminate):dir(rtl) { background-position: right top; }
+
+/* unknown: the platform draws nothing of its own, the skin draws the sweep on the element */
+.sh-progress:indeterminate::-webkit-progress-value { background: transparent; }
+.sh-progress:indeterminate::-moz-progress-bar { background: transparent; }
+.sh-progress:indeterminate:dir(rtl) { animation-direction: reverse, alternate; }
+
+/* the three keyframes the skins use: a band crossing, a stripe marching one period, and the breath that is all that
+   is left of them under reduced motion (the same breath as the Button's ring) */
+@keyframes sh-progress-sweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes sh-progress-march { to { background-position: calc(var(--period) * var(--sh-move)) 0; } }
+@keyframes sh-progress-breathe { to { opacity: calc(1 - .6 * (1 - var(--sh-move))); } }

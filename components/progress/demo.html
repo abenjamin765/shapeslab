@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  [data-collection] .demo-card.panel { display: grid; gap: 1.5rem; width: min(26rem, 100%); padding: 1.5rem 1.5rem 1.625rem; }
+  .row { display: grid; gap: .5rem; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 15px; font-weight: 600; }
+  .head small { font-size: 13px; font-weight: 500; color: var(--ink-quiet); font-variant-numeric: tabular-nums; }
+  [data-collection="tactile"] .head { font-weight: 800; }
+  [data-collection="tactile"] .head small { font-weight: 700; }
+  /* the mini player's strip: the progress sits in the bar, set by the page */
+  .strip { position: relative; display: flex; align-items: center; gap: .75rem; height: 3.5rem; padding: 0 .875rem 0 .75rem; border-radius: 16px; font-size: 15px; font-weight: 600; }
+  .strip .art { flex: none; width: 2rem; height: 2rem; border-radius: 8px; outline: 0; aspect-ratio: auto; }
+  .strip .sh-progress { position: absolute; inset-inline: calc(.75rem + 2rem + .75rem) .875rem; bottom: 7px; inline-size: auto; }
+  [data-collection="lucent"] .strip { background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .2); }
+  [data-collection="tactile"] .strip { background: #fff; box-shadow: inset 0 0 0 2px #e2e2dc; font-weight: 800; }
+  .backdrop { position: fixed; inset: 0; z-index: -1; width: auto; aspect-ratio: auto; border-radius: 0; outline: 0; }
+</style>
+</head>
+<body>
+<div class="sh-art sh-art-6 backdrop" hidden></div>
+<section class="demo-card sh-surface panel" aria-label="Tasks in progress">
+  <div class="row">
+    <div class="head"><label for="upload">Uploading photos</label><small aria-hidden="true" id="upload-count">5 of 12</small></div>
+    <progress class="sh-progress" id="upload" max="12" value="5">5 of 12</progress>
+  </div>
+  <div class="row">
+    <div class="head"><label for="import">Importing your library</label></div>
+    <progress class="sh-progress" id="import">Working…</progress>
+  </div>
+  <div class="row">
+    <div class="head"><span id="clock-title">Now playing</span><small id="clock-time" aria-hidden="true">1:20</small></div>
+    <div class="strip"><span class="sh-art sh-art-3 art" aria-hidden="true"></span><span>Salt Season</span>
+      <progress class="sh-progress" id="clock" data-size="s" data-continuous max="214" value="80" aria-hidden="true"></progress></div>
+  </div>
+  <div class="row" dir="rtl" lang="he">
+    <div class="head"><label for="rtl">מעלה תמונות</label></div>
+    <progress class="sh-progress" id="rtl" max="100" value="40">40%</progress>
+  </div>
+</section>
+<script type="module">
+  import { createProgress } from "./progress.js";
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const upload = createProgress(document.getElementById("upload"), { format: v => `${v} of 12 photos` });
+  createProgress(document.getElementById("import"));
+  const clock = createProgress(document.getElementById("clock"));
+  createProgress(document.getElementById("rtl"), { format: v => `${v}%` });
+  const count = document.getElementById("upload-count"), time = document.getElementById("clock-time");
+  const show = v => { count.textContent = v == null ? "" : `${v} of 12`; };
+  const put = v => { upload.set(v); show(v); };
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  const tick = s => { clock.set(s); time.textContent = fmt(s); };
+  let timer;
+  const rest = async () => { clearInterval(timer); document.querySelector(".backdrop").hidden = true; put(5); tick(80); await wait(500); };   // at rest it is under way, as a page shows it: 5 of 12, and 1:20 into the track
+  demoStage({
+    async play() { for (const v of [3, 5, 9, 12]) { put(v); await wait(650); } await wait(500); put(0); await wait(700); },
+    states: {
+      rest,
+      async partway() { await rest(); put(5); await wait(700); },
+      async done() { await rest(); put(12); await wait(700); },
+      async indeterminate() { await rest(); upload.set(null); count.textContent = ""; await wait(500); },
+      async continuous() {
+        await rest(); put(5);
+        let s = 84; tick(s); timer = setInterval(() => tick(s += .25), 250);
+        await wait(700);
+      },
+      async bright() { await rest(); put(5); document.querySelector(".backdrop").hidden = false; await wait(700); },
+    },
+  });
+</script>
+</body>
+</html>

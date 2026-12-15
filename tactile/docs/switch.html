@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-collection="tactile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switch · Tactile · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/tactile.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../tactile/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/tactile.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Tactile">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Tactile</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab tactile</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html" aria-current="page">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Forms</p>
+      <h1 class="sh-display">Switch</h1>
+      <p class="sh-lede">An on/off setting that takes effect at once, drawn on a native checkbox and needing no script.</p>
+      <p class="docs-md"><a href="../../components/switch/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/switch/demo.html?collection=tactile" title="Switch demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/switch/demo.html?collection=tactile" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>An on/off setting that takes effect at once: notifications, a quiet mode, sharing. It is the native checkbox with <code>role=&quot;switch&quot;</code>, drawn in CSS, so it works with no script at all.</p>
+<p>Don't use it:</p>
+<ul><li><strong>for a choice between two named options</strong>, such as Monthly / Yearly, Map / List or Light / Dark. A switch says &quot;on&quot; or &quot;off&quot;, and neither name is &quot;on&quot;. Use the segmented control: the Filter with no items to filter (<code>createFilter(group, [], { onChange })</code>, in <code>components/filter/README.md</code> under &quot;A choice with nothing to filter&quot;).</li><li>when the choice only applies after the user presses Save (use a checkbox);</li><li>for an action (use a button).</li></ul>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;label for=&quot;quiet&quot;&gt;Quiet alarms at night&lt;/label&gt;
+&lt;input class=&quot;sh-switch&quot; id=&quot;quiet&quot; type=&quot;checkbox&quot; role=&quot;switch&quot;&gt;</code></pre></div>
+<ul><li><code>.sh-switch</code> is an <code>&lt;input type=&quot;checkbox&quot; role=&quot;switch&quot;&gt;</code>. Its <code>::before</code> is the thumb and its <code>::after</code> is a fill the language may use (Lucent's light).</li><li>Give it a visible <code>&lt;label&gt;</code>. Put the label first and the switch at the end of the row.</li><li><code>checked</code> and <code>disabled</code> are the native attributes. State is <code>:checked</code>, nothing else.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<p>There is no script. Click, tap, the label, and Space all toggle it, and it sends the native <code>input</code> and <code>change</code> events and submits with its form like any checkbox:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>document.querySelector(&quot;#quiet&quot;).addEventListener(&quot;change&quot;, e =&gt; save(e.target.checked));</code></pre></div>
+<ul><li>The size is set by <code>--w</code> and <code>--h</code> on <code>.sh-switch</code> (52 × 32 in Lucent, 54 × 32 in Tactile).</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Idea</td><td>pressed, the thumb swells into a clear lens; let go, it glides and condenses back into a solid bead while the track fills with light</td><td>a paper knob in a slot: pressed, it squashes into the slot; let go, it bounces across and lands</td></tr><tr><td>Press</td><td>thumb scales to 1.32 × 1.12 in 180ms and turns to clear glass with a bright rim</td><td>knob squashes to 1.12 × 0.86 from its base in 80ms; its 2px shadow goes</td></tr><tr><td>Travel</td><td>thumb glides 20px on the spring and condenses back to white in 240ms</td><td>knob travels 22px on the bounce and springs back to its shape</td></tr><tr><td>On</td><td>white fill condenses out of a 5px blur, scale 0.7 → 1, on the spring</td><td>slot turns blue (#2433e6) in 70ms</td></tr><tr><td>Off</td><td>fill leaves in 160ms, ease-in</td><td>slot turns grey in 70ms</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td></tr></tbody></table></div>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>It is a native checkbox with <code>role=&quot;switch&quot;</code>, so screen readers announce &quot;switch, on&quot; or &quot;off&quot;. Space toggles it; it is in the tab order; its label names it.</li><li>The 2px (Lucent) or 2.5px (Tactile) focus ring sits 3px outside the track.</li><li>On and off differ by the thumb's position and the track's lightness, not by hue alone.</li><li>Contrast (non-text, 3:1 needed), measured with Shapes Color Lab: - Lucent: white thumb on the off track at least 6.34:1; the lit on track (#ededee) against the glass around it at least 5.31:1. Both sampled on the rendered backdrop with the switch over the brightest parts of art a1, a4 and a6. - Tactile: paper knob (#f4f4f1) on the off slot (#8c8c87) 3.07:1 (Color Lab fix from #c9c9c2); knob on the on slot (#2433e6) 7.08:1; the on slot against the paper card 7.08:1. - The demo's hint text: Lucent rgb(255 255 255 / .82) on thick glass at least 5.07:1 over the art; Tactile #55555a on paper 6.73:1.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, the thumb does not travel, swell or squash. It goes straight to its new end and fades in there over 120ms (<code>--sh-fade</code>); Lucent's fill fades in place without its blur.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--w</code>, <code>--h</code>, <code>--gap</code> (on <code>.sh-switch</code>)</td><td>the track size and the space around the thumb</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>Lucent: the glass of the track</td></tr><tr><td><code>--field</code>, <code>--paper</code></td><td>Tactile: the on slot and the knob</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs <code>appearance: none</code> with pseudo-elements on a checkbox, individual transform properties and <code>linear()</code> easing, which current Chrome, Edge, Safari and Firefox all have. Checked with the Chromium, WebKit and Firefox engines in Playwright.</p>
+<h2 id="source">Source</h2>
+<p>CSS only: linking <code>tactile.css</code> brings it in. It depends only on the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>switch/<wbr>switch.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Switch · structure. No look and no motion personality: those come from the collection skin
+   (switch/lucent.css or switch/tactile.css) and the collection tokens.
+   The switch is the native checkbox itself (role=&quot;switch&quot;), drawn with its two pseudo-elements: ::before is
+   the thumb, ::after is a fill the skin may use. It needs no script. */
+/* ── Switch ─────────────────────────────────────────────────────────────────────────────────────── */
+.sh-switch {
+  --w: 3.25rem; --h: 2rem; --gap: 3px; --thumb: calc(var(--h) - 2 * var(--gap));
+  appearance: none; -webkit-appearance: none; margin: 0; flex: none; font: inherit;
+  position: relative; display: inline-block; vertical-align: middle;
+  width: var(--w); height: var(--h); border-radius: 999px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sh-switch::before, .sh-switch::after { content: &quot;&quot;; position: absolute; border-radius: 999px; pointer-events: none; }
+.sh-switch::after { inset: 0; }
+.sh-switch::before {
+  z-index: 1; top: var(--gap); left: var(--gap); width: var(--thumb); height: var(--thumb);
+  /* the thumb travels on the spring; under reduced motion it does not travel at all, it fades in where it lands */
+  transition: translate calc(var(--morph-ms) * 1ms * var(--sh-move)) var(--morph-ease);
+  animation: sh-switch-land-off var(--sh-fade) ease-out;
+}
+.sh-switch:checked::before { translate: calc(var(--w) - var(--thumb) - 2 * var(--gap)) 0; animation-name: sh-switch-land-on; }
+/* two names, so the animation restarts on every change; it only shows when --sh-move is 0 */
+@keyframes sh-switch-land-on { from { opacity: var(--sh-move); } }
+@keyframes sh-switch-land-off { from { opacity: var(--sh-move); } }
+.sh-switch:disabled { cursor: default; opacity: var(--sh-disabled); }
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>switch/<wbr>tactile.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Switch · Tactile skin. */
+/* ── Switch: a slot with a paper knob in it. Pressed, the knob squashes into the slot; let go, it bounces
+      across and lands ─────────────────────────────────────────────────────────────────────────────────── */
+.sh-switch {
+  --w: 3.375rem; --h: 2rem; --gap: 3px;
+  background: #8c8c87;   /* the knob reads 3.07:1 on it (Shapes Color Lab fix from #c9c9c2) */
+  box-shadow: inset 0 2px 0 rgb(0 0 0 / .16), inset 0 0 0 1px rgb(0 0 0 / .06);
+  transition: background-color 70ms;
+}
+.sh-switch:checked { background: var(--field); }
+.sh-switch::before {
+  background: var(--paper);
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / .08), 0 2px 0 rgb(0 0 30 / .35);
+  transform-origin: 50% 100%;
+  transition: translate calc(var(--morph-ms) * 1ms * var(--sh-move)) var(--morph-ease),
+    scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease), box-shadow .08s;
+}
+/* pressed: the knob squashes down into the slot, wider and lower, and its shadow goes */
+.sh-switch:active:not(:disabled)::before {
+  scale: calc(1 + .12 * var(--sh-move)) calc(1 - .14 * var(--sh-move));
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / .08), 0 0 0 rgb(0 0 30 / .35);
+  transition: translate calc(var(--morph-ms) * 1ms * var(--sh-move)) var(--morph-ease), scale .08s ease-out, box-shadow .08s;
+}
+.sh-switch:focus-visible { outline-offset: 3px; }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

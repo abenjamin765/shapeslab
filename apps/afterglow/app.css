@@ -1,0 +1,184 @@
+/* Afterglow · the application's own layout. Kit pieces keep their look; this places them, and paints the room.
+   Reusable pieces it needed are in gaps.css. */
+:root {
+  --rail: 4.75rem;
+  --edge: 1.25rem;                       /* the floating glass sits this far from the window's edges */
+  --room-ms: 1600ms;                     /* the room changes colour slowly: a new album is a new light, not a cut */
+  --player-h: 64px;
+  --gutter: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+/* ── The room ─────────────────────────────────────────────────────────────────────────────────────── */
+.ag-room { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; transition: opacity var(--room-ms) ease; }
+.ag-room-light {
+  position: absolute; inset: -18%; background: center / cover no-repeat;
+  filter: blur(56px) saturate(1.8) brightness(.95); opacity: 0; transition: opacity var(--room-ms) ease;
+}
+.ag-room-light[data-on] { opacity: 1; }
+/* the dark that keeps white text readable: deepest at the edges and the foot, where the player floats */
+.ag-room::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 90% at 55% 35%, rgb(8 8 14 / .12), rgb(8 8 14 / .58) 85%),
+    linear-gradient(rgb(8 8 14 / .34), rgb(8 8 14 / .1) 35%, rgb(8 8 14 / .1) 65%, rgb(8 8 14 / .5));
+}
+/* a bright cover makes a bright room: it dims itself by how light the cover is (app.js measures it), so white
+   text keeps 4.5:1 whatever is playing */
+.ag-room-dim { position: absolute; inset: 0; background: rgb(8 8 14); opacity: var(--room-dim, .3); transition: opacity var(--room-ms) ease; }
+html[data-tint="off"] .ag-room { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { :root { --room-ms: 600ms; } }
+html[data-motion="reduce"] { --room-ms: 600ms; }
+
+/* the cover of what's playing, wherever it's shown small: a pearl that takes the album's light */
+.ag-cover { background: var(--ag-cover) center / cover no-repeat; }
+.ag-np-art.ag-cover { background-image: var(--ag-thumb); }   /* at 44px, the cover without its lettering and grain */
+[data-cover] { background-position: center; background-size: cover; background-repeat: no-repeat; }
+.ag-mark { position: relative; display: block; width: 1.75rem; height: 1.75rem; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 .5px rgb(255 255 255 / .45), 0 0 18px rgb(255 255 255 / .18); }
+.ag-mark::before { content: ""; position: absolute; inset: -40%; background: var(--ag-cover) center / cover; filter: blur(4px) saturate(1.6) brightness(1.15); transition: background-image var(--room-ms); }
+.ag-mark::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 34% 28%, rgb(255 255 255 / .85), rgb(255 255 255 / 0) 42%); }
+
+/* ── Frame ────────────────────────────────────────────────────────────────────────────────────────── */
+.ag-main { max-width: 74rem; margin: 0 auto; padding: 3.25rem var(--gutter) calc(var(--player-h) + 6rem) calc(var(--edge) + var(--rail) + var(--gutter)); box-sizing: content-box; }
+.ag-view[hidden] { display: none; }
+.ag-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.25rem 2rem; margin-bottom: 2.25rem; }
+.ag-kicker { color: var(--on-ground-quiet); font-size: 14px; font-weight: 600; letter-spacing: .01em; }
+.ag-title { margin-top: .125rem; font: 700 clamp(34px, 3.6vw, 44px)/1.05 -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, system-ui, sans-serif; letter-spacing: -.032em; }
+.ag-title:focus { outline: none; }
+.ag-top { display: none; }
+
+/* ── Library ──────────────────────────────────────────────────────────────────────────────────────── */
+.ag-grid { --sh-columns: 4; --sh-grid-min: 11.5rem; --sh-gap: 1.75rem; row-gap: 2.25rem; }
+.ag-grid .sh-tile { border-radius: 10px; }
+.ag-grid .sh-art { aspect-ratio: 1; border-radius: 10px; outline-color: rgb(255 255 255 / .14); box-shadow: 0 22px 44px -18px rgb(0 0 0 / .7), 0 2px 6px rgb(0 0 0 / .2); }
+.ag-grid .sh-tile-title { margin-top: .875rem; font-size: 16px; line-height: 1.3; }
+.ag-grid .sh-tile-text { font-size: 14.5px; }
+html:not([data-years="on"]) .ag-year { display: none; }
+/* the album that's playing carries a small mark beside its artist */
+.ag-album-tile .ag-artist::before {
+  content: ""; display: inline-block; width: 0; height: .75em; margin-right: 0; vertical-align: -.05em;
+  background: #fff; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2.5' y='6.5' width='2.6' height='7' rx='1'/%3E%3Crect x='6.7' y='2.5' width='2.6' height='11' rx='1'/%3E%3Crect x='10.9' y='5' width='2.6' height='8.5' rx='1'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: width .3s, margin-right .3s;
+}
+.ag-album-tile[data-playing] .ag-artist::before { width: .8em; margin-right: .4em; }
+/* the mark follows the volume: its bars flatten as it goes down, and lie flat when muted */
+.ag-album-tile .ag-artist::before { transform-origin: 50% 90%; scale: 1 max(.22, var(--vol, 1)); transition: width .3s, margin-right .3s, scale .3s; }
+.ag-album-tile[data-playing] .sh-tile-text { color: #fff; }
+
+/* ── Album: the Lightbox, laid out as an album — the cover beside its songs ───────────────────────────── */
+.ag-album.sh-lightbox { width: min(60rem, 100vw - 2rem); }
+.ag-album .sh-lightbox-scroll { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); align-items: start; }
+.ag-album .sh-lightbox-art { position: sticky; top: 0; aspect-ratio: 1; margin: 1.25rem 0 1.25rem 1.25rem; border-radius: 14px; box-shadow: 0 24px 50px -20px rgb(0 0 0 / .7); }
+.ag-album .sh-lightbox-body { display: block; padding: 2.25rem 2rem 2rem 2.25rem; }
+.ag-album .sh-lightbox-title { margin-top: .375rem; font-size: clamp(30px, 3.4vw, 38px); padding-right: 2.5rem; text-wrap: balance; }
+.ag-album .sh-lightbox-sub { margin-top: .25rem; color: rgb(255 255 255 / .8); font-size: 19px; font-weight: 500; }
+.ag-album .ag-about { margin-top: 1rem; max-width: 34rem; color: rgb(255 255 255 / .8); font-size: 15.5px; line-height: 1.55; }
+.ag-album .ag-album-actions { margin-top: 1.5rem; }
+.ag-album .ag-album-actions .sh-button { min-width: 7.5rem; }
+.ag-tracks { margin: 1.75rem -.75rem 0; counter-reset: none; }
+.ag-tracks .sh-list-lead { position: relative; }
+.ag-tracks .ag-eq { position: absolute; inset: 0; width: 1rem; height: 1rem; margin: auto; fill: currentColor; opacity: 0; }
+.ag-tracks .sh-list-row[aria-current] .ag-n { opacity: 0; }
+.ag-tracks .sh-list-row[aria-current] .ag-eq { opacity: 1; color: #fff; }
+.ag-album .sh-facts { grid-column: auto; grid-row: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875rem 1.5rem; margin-top: 2rem; }
+.ag-album .sh-lightbox-pager { margin-top: 1.75rem; }
+.ag-album .gap-empty { margin-top: 1rem; }
+@media (max-width: 46rem) {
+  .ag-album .sh-lightbox-scroll { grid-template-columns: minmax(0, 1fr); }
+  /* the cover stands clear of the close button: narrow enough to leave the corner to it */
+  .ag-album .sh-lightbox-art { position: static; width: min(16rem, 100% - 7.5rem); margin: 1.25rem auto 0; }
+  .ag-album .sh-lightbox-close { top: 1.25rem; right: 1rem; }
+  .ag-album .sh-lightbox-body { padding: 1.5rem 1.25rem 1.5rem; text-align: start; }
+  .ag-album .sh-lightbox-title { padding-right: 0; }
+  .ag-tracks { margin-inline: -.5rem; }
+}
+
+/* ── Now playing: the Island at the foot of the window ────────────────────────────────────────────── */
+.ag-player.sh-island { --bar-h: var(--player-h); --island-r: 32px; top: auto; bottom: var(--edge); left: calc(50% + (var(--rail) + var(--edge)) / 2); }
+/* always thick: it floats over the covers, never over a dark page top (the kit thickens it with scroll) */
+.ag .ag-player.sh-island { animation: none; background: var(--lucent-thick); backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter); }
+.ag-player .sh-island-bar { position: relative; gap: .125rem; width: 25rem; padding: 0 .5rem 0 .625rem; }
+.ag-player .sh-island-bar .ag-np {
+  flex: 1; min-width: 0; gap: .75rem; height: calc(var(--player-h) - 16px); margin: 0; padding: 0 .75rem 0 0;
+  border-radius: 12px; background: none; color: #fff; font-weight: 400; text-align: start;
+}
+.ag-player .sh-island-bar .ag-np:hover { background: rgb(255 255 255 / .08); }
+.ag-np-art { flex: none; width: 44px; height: 44px; border-radius: 8px; box-shadow: 0 0 0 .5px rgb(255 255 255 / .2), 0 4px 12px rgb(0 0 0 / .3); }
+.ag-np-text { display: grid; min-width: 0; line-height: 1.25; }
+.ag-np-title { overflow: hidden; text-overflow: ellipsis; font-size: 15px; font-weight: 600; }
+.ag-np-artist { overflow: hidden; text-overflow: ellipsis; font-size: 13px; color: rgb(255 255 255 / .74); }
+.ag-np-progress { position: absolute; left: calc(.625rem + 44px + .75rem); right: 1.5rem; bottom: 7px; width: auto; }
+html:not([data-playing]) .ag-i-pause, html[data-playing] .ag-i-play { display: none; }
+
+.ag-player .sh-island-panel { width: 22rem; padding: 1.125rem 1.25rem 1.25rem; }
+.ag-player-from { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: rgb(255 255 255 / .72); }
+.ag-player-album { color: #fff; font-weight: 600; }
+.ag-player-art { width: min(100%, 38vh); aspect-ratio: 1; margin: .875rem auto 0; border-radius: 14px; box-shadow: 0 0 0 .5px rgb(255 255 255 / .2), 0 18px 40px -14px rgb(0 0 0 / .7); }
+.ag-player-title { margin-top: 1.125rem; font-size: 21px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
+.ag-player-artist { margin-top: .125rem; color: rgb(255 255 255 / .76); font-size: 15px; }
+.ag-scrub { margin-top: .875rem; }
+.ag-times { display: flex; justify-content: space-between; margin-top: .125rem; color: rgb(255 255 255 / .7); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ag-controls { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: .375rem; }
+.ag-player-foot { display: flex; align-items: center; gap: .625rem; margin-top: 1rem; }
+.ag-vol-icon { flex: none; width: 1rem; height: 1rem; overflow: visible; color: rgb(255 255 255 / .84); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.ag-vol-body { fill: currentColor; stroke: none; }
+.ag-vol-icon :is(.ag-vol-w1, .ag-vol-w2, .ag-vol-mute) { transition: opacity .2s; }
+.ag-vol-icon:not([data-level="2"]) .ag-vol-w2, .ag-vol-icon[data-level="0"] .ag-vol-w1, .ag-vol-icon:not([data-level="0"]) .ag-vol-mute { opacity: 0; }
+.ag-player-foot .sh-slider { flex: 1; min-inline-size: 0; }
+.ag-player-foot .sh-icon-button { margin-left: .5rem; }
+
+/* notices rise above the player, not under it */
+:root { --toast-bottom: calc(var(--edge) + var(--player-h) + .75rem); }
+html:has(.ag-player .sh-island-panel:not([hidden])) body > .sh-toast { inset-block-end: auto; inset-block-start: var(--edge); }
+
+/* ── Up Next ──────────────────────────────────────────────────────────────────────────────────────── */
+.ag-q-label { margin: 1.25rem .75rem .375rem; color: rgb(255 255 255 / .72); font-size: 13px; font-weight: 600; letter-spacing: .01em; }
+.ag-q-label:first-child { margin-top: .25rem; }
+.sh-list-thumb { background: rgb(255 255 255 / .1) center / cover; box-shadow: 0 0 0 .5px rgb(255 255 255 / .18); }
+
+/* ── Playlists ────────────────────────────────────────────────────────────────────────────────────── */
+.ag-mosaic { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; background: rgb(255 255 255 / .08); }
+.ag-mosaic span { background: center / cover; }
+.ag-mosaic[data-count="1"] { grid-template-columns: 1fr; }
+.ag-mosaic[data-count="1"] span { grid-area: 1 / 1; }
+.ag-mosaic[data-count="2"] span, .ag-mosaic[data-count="3"] span:first-child { grid-row: span 2; }
+.ag-mosaic[data-count="0"] { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); background: rgb(255 255 255 / .06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-opacity='.5' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M10 6v8M6 10h8'/%3E%3C/svg%3E") center / 3rem no-repeat; }
+.ag-playlist .sh-badge { margin-left: .375rem; }
+
+/* ── Settings ─────────────────────────────────────────────────────────────────────────────────────── */
+.ag-settings.sh-tabs { max-width: 40rem; }
+.ag-settings [role="tablist"] { max-width: 18rem; }
+.ag-settings [role="tabpanel"] { padding: .5rem 1.25rem 1.25rem; }
+.ag-moods { margin-top: .5rem; padding-top: 1.25rem; box-shadow: inset 0 .5px 0 rgb(255 255 255 / .14); }
+.ag-moods fieldset { margin: 0; padding: 0; border: 0; }
+.ag-moods legend { padding: 0; color: #fff; font-size: 16px; font-weight: 500; }
+.ag-moods-hint { margin-top: .125rem; color: rgb(255 255 255 / .84); font-size: 14px; line-height: 1.4; }
+.ag-check { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; color: rgb(255 255 255 / .92); font-size: 16px; cursor: pointer; }
+.ag-check-all { margin-top: .75rem; color: #fff; font-weight: 500; }
+.ag-check-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-left: 2.125rem; }
+.ag-moods .sh-actions { margin-top: 1.25rem; }
+
+/* ── Dialogs ──────────────────────────────────────────────────────────────────────────────────────── */
+.ag-dialog-note { color: rgb(255 255 255 / .78); }
+.ag-dialog-settings { margin-top: .25rem; }
+.ag-choose { margin: .75rem -.5rem .25rem; }
+
+/* ── Phone: the rail becomes a Drawer behind a menu button; the player spans the width ─────────────────── */
+@media (max-width: 40rem) {
+  :root { --rail: 0px; --edge: .75rem; --gutter: 1.25rem; --player-h: 60px; }
+  .ag-top { display: flex; align-items: center; gap: .75rem; padding: .875rem var(--gutter) 0; }
+  .ag-wordmark { display: inline-flex; align-items: center; gap: .5rem; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
+  .ag-wordmark .ag-mark { width: 1.375rem; height: 1.375rem; }
+  .ag-main { padding: 1.5rem var(--gutter) calc(var(--player-h) + 5rem); }
+  .ag-head { margin-bottom: 1.5rem; }
+  .ag-head .sh-segmented { width: 100%; }
+  .ag-head .sh-segmented [role="radio"] { flex: 1; }
+  .ag-grid { --sh-grid-min: 8.5rem; --sh-columns: 2; --sh-gap: 1rem; row-gap: 1.5rem; }
+  .ag-grid .sh-tile-title { margin-top: .625rem; font-size: 15px; }
+  .ag-grid .sh-tile-text { font-size: 13.5px; }
+  .ag-player.sh-island { left: 50%; }
+  .ag-player .sh-island-bar { width: calc(100vw - 2 * var(--edge)); min-width: 0; }
+  .ag-player .sh-island-panel { width: calc(100vw - 2 * var(--edge)); }
+  .ag-np-art { width: 40px; height: 40px; }
+  .ag-np-progress { left: calc(.625rem + 40px + .75rem); }
+  .ag-check-group { grid-template-columns: 1fr; }
+}

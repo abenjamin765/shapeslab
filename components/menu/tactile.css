@@ -1,0 +1,32 @@
+/* Shapes · Menu · Tactile skin. */
+/* ── Menu: pops out of the corner nearest its button and lands with the bounce ────────────────────── */
+.sh-menu {
+  border-radius: 22px; font-size: 16px; font-weight: 650;
+  box-shadow: var(--bevel), 0 5px 0 var(--deep), 0 18px 36px rgb(0 0 30 / .3);
+  opacity: 0; scale: calc(1 - .45 * var(--sh-move));
+  transition: opacity var(--exit), scale var(--exit);
+}
+.sh-menu:popover-open:not([data-closing]) {
+  opacity: 1; scale: 1;
+  transition: opacity 90ms linear, scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+  @starting-style { opacity: 0; scale: calc(1 - .45 * var(--sh-move)); }
+}
+.sh-menu [role="menuitem"] { border-radius: 16px; }
+.sh-menu [role="menuitem"] svg { stroke-width: 2; }
+.sh-menu [role="menuitem"]:focus { background: var(--field); color: #fff; }
+.sh-menu [role="menuitem"]:focus-visible { box-shadow: inset 0 0 0 2px #111; }
+.sh-menu [role="menuitem"][data-danger] { color: #d6262c; }
+.sh-menu [role="menuitem"][data-danger]:focus { background: var(--press); color: #fff; }
+.sh-menu [role="separator"] { height: 2px; border-radius: 1px; background: #e2e2dc; }
+/* the items drop into place one after another, on the same bounce */
+.sh-menu:popover-open:not([data-closing]) > * {
+  transition: opacity 120ms linear, translate max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+  transition-delay: calc(30ms + var(--i, 0) * 30ms);
+  @starting-style { opacity: 0; translate: 0 calc(-8px * var(--sh-move)); }
+}
+
+/* the "···" button: a paper button that presses down */
+.sh-menu-button { background: var(--paper); color: #111; box-shadow: 0 3px 0 rgb(0 0 0 / .22); transition: translate .08s, box-shadow .08s; }
+.sh-menu-button:active, .sh-menu-button[aria-expanded="true"] { translate: 0 2px; box-shadow: 0 1px 0 rgb(0 0 0 / .22); }
+/* It often sits on a picture, so its ring is two bands, paper then ink, and reads on any ground. */
+.sh-menu-button:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2.5px; box-shadow: 0 0 0 2.5px var(--paper), 0 3px 0 rgb(0 0 0 / .22); }

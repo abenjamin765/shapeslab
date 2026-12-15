@@ -1,0 +1,35 @@
+/* Shapes · Setting row · structure. A label (and an optional hint) with its control at the end, rows grouped with
+   hairlines. No look and no motion personality: those come from setting/lucent.css or setting/tactile.css. */
+.sh-settings { display: grid; margin: 0; padding: 0; list-style: none; }
+.sh-settings.sh-surface { padding: .25rem 1.25rem; }
+.sh-setting {
+  --pad: .75rem;
+  position: relative; box-sizing: border-box; display: grid; grid-template-columns: minmax(40%, 1fr) minmax(0, auto); align-items: center; align-content: center; column-gap: 1.25rem;
+  min-height: 3.25rem; margin: 0 calc(-1 * var(--pad)); padding: .75rem var(--pad); list-style: none;
+  color: var(--ink); text-align: start; text-decoration: none;
+}
+/* the hairline between rows, from the text's edge to the row's end */
+.sh-setting + .sh-setting::before { content: ""; position: absolute; top: 0; inset-inline: var(--pad); pointer-events: none; }
+.sh-setting > .sh-setting-label { grid-column: 1; margin: 0; padding: 0; color: var(--ink); }   /* the ink, also where a Dialog greys its labels */
+.sh-setting > .sh-setting-hint { display: block; grid-column: 1; margin: .125rem 0 0; padding: 0; }
+/* the control sits at the end, centred on the label and hint together */
+.sh-setting > :not(.sh-setting-label, .sh-setting-hint) { grid-column: 2; grid-row: 1; justify-self: end; min-width: 0; max-width: 100%; }   /* a long value gives way; the label keeps at least 40% */
+.sh-setting:has(> .sh-setting-hint) > :not(.sh-setting-label, .sh-setting-hint) { grid-row: 1 / span 2; }
+/* the label stretches over the whole row, so the row is the target; the control stays above it */
+label.sh-setting-label { cursor: pointer; }
+label.sh-setting-label::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.sh-setting > :not(.sh-setting-label, .sh-setting-hint, .sh-setting-value) { position: relative; z-index: 1; }
+.sh-setting:is(:disabled, :has(:disabled:not(option, optgroup))) :is(.sh-setting-label, .sh-setting-hint, .sh-setting-value) { opacity: var(--sh-disabled); }
+.sh-setting:has(:disabled:not(option, optgroup)) label.sh-setting-label, :is(a, button).sh-setting:disabled { cursor: default; pointer-events: none; }
+
+/* a row that is itself a link or a button: it shows a value and a chevron, and opens what it names */
+:is(a, button).sh-setting { width: calc(100% + 2 * var(--pad)); border: 0; background: none; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sh-setting-value { position: relative; display: block; box-sizing: border-box; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-setting-value:has(> svg) { padding-inline-end: 1.25rem; }   /* the chevron keeps its place when the words are cut short */
+.sh-setting-value svg { position: absolute; inset-inline-end: -.125rem; top: calc(50% - .5rem); width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+:is(a, button).sh-setting:focus-visible { outline-offset: -2px; }
+/* a bare <select> at the end is the value with a chevron: the platform's own picker opens from it */
+.sh-setting select:not([class]) {
+  -webkit-appearance: none; appearance: none; max-width: min(14rem, 100%); margin: 0; text-overflow: ellipsis; padding: .25rem 1.25rem .25rem .5rem; border: 0; border-radius: 10px;
+  background: transparent no-repeat right -.125rem center / 1rem; font: inherit; text-align: end; cursor: pointer;
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialog · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  /* demo chrome: the card's two buttons */
+  .card-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem .5rem 0; }
+  .card-actions button { height: 2.5rem; padding: 0 1.125rem; border-radius: 999px; font-weight: 600; font-size: 15px; }
+  [data-collection="lucent"] .card-actions button { color: #fff; background: rgb(255 255 255 / .14); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .25); }
+  [data-collection="lucent"] .card-actions button:hover { background: rgb(255 255 255 / .22); }
+  [data-collection="tactile"] .card-actions button { font-weight: 800; color: #111; background: #e6e6e1; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .7), 0 3px 0 #c9c9c1; translate: 0 -1px; }
+  [data-collection="tactile"] .card-actions button:active { translate: 0 2px; box-shadow: none; }
+</style>
+</head>
+<body>
+<article class="demo-card">
+  <div class="sh-art sh-art-6"></div>
+  <h2 class="name">Harbourlight</h2>
+  <p>Berth planning for a container port</p>
+  <div class="card-actions">
+    <button type="button" id="rename-open" commandfor="rename" command="show-modal">Rename…</button>
+    <button type="button" id="delete-open" commandfor="delete" command="show-modal">Delete…</button>
+    <button type="button" id="signup-open" commandfor="signup" command="show-modal">Early access…</button>
+  </div>
+</article>
+
+<dialog class="sh-dialog" id="rename" closedby="any" aria-labelledby="rename-title">
+  <form method="dialog">
+    <h2 id="rename-title">Rename project</h2>
+    <label>Name <input name="name" value="Harbourlight" required autocomplete="off"></label>
+    <div class="sh-dialog-actions">
+      <button type="button" commandfor="rename" command="close" value="cancel">Cancel</button>
+      <button type="submit" value="save" data-primary>Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="sh-dialog" id="delete" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-desc">
+  <form method="dialog">
+    <h2 id="delete-title">Delete “Harbourlight”?</h2>
+    <p id="delete-desc">The case study and its images will be removed from your portfolio. You can’t undo this.</p>
+    <div class="sh-dialog-actions">
+      <button type="button" commandfor="delete" command="close" value="cancel" autofocus>Cancel</button>
+      <button type="submit" value="delete" data-danger>Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="sh-dialog" id="signup" aria-labelledby="signup-title">
+  <form method="dialog" novalidate>
+    <h2 id="signup-title">Get early access</h2>
+    <p>We’ll write once, on launch day.</p>
+    <div class="sh-field">
+      <label for="signup-name">Name</label>
+      <input id="signup-name" name="name" autocomplete="name" required>
+      <div class="sh-field-message"><span>Tell us what to call you</span></div>
+    </div>
+    <div class="sh-field">
+      <label for="signup-email">Email</label>
+      <input id="signup-email" name="email" type="email" autocomplete="email" required>
+      <div class="sh-field-message"><span>Enter an email address, like ana@fieldwork.org</span></div>
+    </div>
+    <div class="sh-dialog-actions">
+      <button type="button" commandfor="signup" command="close" value="cancel">Cancel</button>
+      <button class="sh-button" type="submit" value="signup" data-success="You’re in" data-error="Try again">Sign up</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module">
+  import { createDialog } from "./dialog.js";
+  import { createField } from "../field/field.js";
+  import { createButton } from "../button/button.js";
+
+  /* the recipe in the README: a form in a dialog that shows its work */
+  const signupEl = document.getElementById("signup"), signup = createDialog(signupEl);
+  const form = signupEl.querySelector("form");
+  form.querySelectorAll(".sh-field").forEach(createField);
+  const submit = createButton(form.querySelector(".sh-button"), { hold: 0 });
+  const send = data => new Promise(r => setTimeout(r, window.sendMs ?? 1200));   // stands in for fetch("/signup", { method: "POST", body: data })
+  form.addEventListener("submit", async e => {
+    e.preventDefault();                                   // the page handles this submit, so the dialog stays open
+    if (submit.state() !== "rest") return;
+    submit.pending();
+    try { await send(new FormData(form)); } catch { return submit.error(); }
+    submit.success();
+    setTimeout(() => signup.close("signup"), 1000);       // let the tick be seen, then close
+  });
+  signupEl.addEventListener("close", () => { form.reset(); submit.reset(); });
+
+  const $ = s => document.querySelector(s);
+  const rename = createDialog($("#rename")), del = createDialog($("#delete"));
+  $("#rename").addEventListener("close", e => { if (e.target.returnValue === "save") $(".name").textContent = e.target.querySelector("input").value; });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const fill = () => { $("#signup-name").value = "Ana Lima"; $("#signup-email").value = "ana@fieldwork.org"; };
+  demoStage({
+    async play() { del.open($("#delete-open")); await wait(1500); del.close("cancel"); },
+    states: {
+      async rest() { await wait(100); },
+      async open() { rename.open($("#rename-open")); await wait(700); },
+      async alert() { del.open($("#delete-open")); await wait(700); },
+      async signup() { signup.open($("#signup-open")); await wait(700); },
+      async "signup-invalid"() { signup.open($("#signup-open")); await wait(500); form.requestSubmit(); await wait(800); },
+      async "signup-pending"() { window.sendMs = 1e6; signup.open($("#signup-open")); await wait(500); fill(); form.requestSubmit(); await wait(600); },
+      async "signup-success"() { window.sendMs = 0; signup.open($("#signup-open")); await wait(500); fill(); form.requestSubmit(); await wait(700); },
+      async leaving() { del.open($("#delete-open")); document.getAnimations().forEach(a => a.finish()); del.close("cancel"); await wait(400); },
+    },
+  });
+</script>
+</body>
+</html>

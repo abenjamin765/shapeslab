@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" data-collection="tactile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu · Tactile · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/tactile.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../tactile/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/tactile.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Tactile">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Tactile</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab tactile</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html" aria-current="page">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Overlays</p>
+      <h1 class="sh-display">Menu</h1>
+      <p class="sh-lede">A short list of actions that grows out of the button it belongs to.</p>
+      <p class="docs-md"><a href="../../components/menu/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/menu/demo.html?collection=tactile" title="Menu demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/menu/demo.html?collection=tactile" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>A short list of actions that grows out of the button it belongs to. Use it for the three to six things you can do to one object, such as a project, a file or a post.</p>
+<p>Don't use it for navigation between pages (use links), for choosing a value (use a select or a segmented control), or for more than about seven actions (give them their own view).</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;button class=&quot;sh-menu-button&quot; type=&quot;button&quot; aria-label=&quot;More for Ward Six&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;4.5&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;circle cx=&quot;15.5&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;div class=&quot;sh-menu&quot;&gt;
+  &lt;button role=&quot;menuitem&quot; type=&quot;button&quot;&gt;&lt;span&gt;Open case study&lt;/span&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5.5 3.5h7v7M12.5 3.5l-9 9&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;button role=&quot;menuitem&quot; type=&quot;button&quot;&gt;&lt;span&gt;Copy link&lt;/span&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 014 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 01-4-4L5 7.5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;div role=&quot;separator&quot;&gt;&lt;/div&gt;
+  &lt;button role=&quot;menuitem&quot; type=&quot;button&quot; data-danger&gt;&lt;span&gt;Remove&lt;/span&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3.5 4.5h9M6.5 4.5V3h3v1.5M5 4.5l.5 8.5h5l.5-8.5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre></div>
+<ul><li><code>.sh-menu-button</code> is the optional round &quot;···&quot; trigger. Any button works as the trigger.</li><li><code>.sh-menu</code> holds <code>[role=&quot;menuitem&quot;]</code> buttons and optional <code>[role=&quot;separator&quot;]</code> dividers.</li><li>Icons go after the label (trailing), at 16 × 16.</li><li><code>data-danger</code> marks a destructive item.</li></ul>
+<p>On a tile that also opens a Lightbox, the menu button also takes <code>.sh-tile-more</code>, which places it above the tile's click target. The whole pattern is in <code>components/page/README.md</code>, under &quot;A tile with a menu and a lightbox&quot;.</p>
+<h2 id="behaviour">Behaviour</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createMenu } from &quot;./shapes/components/menu/menu.js&quot;;
+
+const menu = createMenu(button, menuElement);
+menu.open();        // open and focus the first item (open(true) focuses the last)
+menu.close();       // close and return focus to the button (close(false) leaves focus alone)
+menu.isOpen();      // true while open
+
+menuElement.addEventListener(&quot;sh-menu-select&quot;, e =&gt; {
+  e.detail.item;    // the chosen [role=&quot;menuitem&quot;]
+  e.detail.button;  // the button the menu belongs to
+});</code></pre></div>
+<ul><li>The menu is a native <code>popover=&quot;manual&quot;</code> element, so it sits in the top layer above everything, including fixed headers.</li><li>It is placed under the button, right edges level, with CSS anchor positioning. It flips above or to the other side when it would leave the window. Where anchor positioning is missing, the script places it.</li><li>A click outside, Esc, Tab, or choosing an item closes it.</li></ul>
+<h2 id="motion">Motion</h2>
+<p>Both languages grow the menu out of the corner nearest its button, so it is clear where it came from.</p>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Arrives</td><td>condenses out of a 6px blur, scale 0.86 → 1 on the spring</td><td>pops from scale 0.55 → 1 on the bounce</td></tr><tr><td>Items</td><td>fade out of a blur, 22ms apart, after 40ms</td><td>drop 8px into place, 30ms apart, on the bounce</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td></tr><tr><td>Leaves</td><td>160ms, ease-in, back toward the button</td><td>140ms, ease-in</td></tr></tbody></table></div>
+<p>The exit is held with <code>data-closing</code> until its transition ends, so it plays in every browser before the popover is hidden.</p>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>The button gets <code>aria-haspopup=&quot;menu&quot;</code>, <code>aria-controls</code> and <code>aria-expanded</code>. The menu gets <code>role=&quot;menu&quot;</code>.</li><li><strong>↓ / ↑</strong> move between items and wrap at the ends. <strong>Home / End</strong> jump to the first or last item. <strong>↓</strong> or <strong>↑</strong> on the button opens the menu at the first or last item.</li><li>Typing moves to the next item whose words start with what was typed, whatever the case: &quot;co&quot; finds &quot;Copy link&quot;. Typing the same letter again walks through the items that start with it. The letters are forgotten after half a second. Set <code>data-text</code> on an item whose words are not what people would type (an icon and a label, say). The keys come from <code>rove()</code> in <code>components/rove.js</code>.</li><li><strong>Esc</strong> closes it and returns focus to the button. <strong>Tab</strong> closes it and moves on.</li><li>Choosing an item closes the menu and leaves focus to you. Put it back on the button, or, when the action removed the thing the button belonged to (delete, move), on its neighbour: the next row, else the previous, else the list's heading. The Dialog does the same: if its opener is gone when it closes, focus is yours to place.</li><li>A disabled item (<code>disabled</code>, or <code>aria-disabled=&quot;true&quot;</code>) is dimmed to <code>--sh-disabled</code> and skipped by the arrow keys, Home, End and typing. The pointer does not focus it and a click on it does nothing.</li><li>Moving the pointer over an item focuses it, so keyboard and pointer never show two highlights.</li><li>Give an icon-only trigger an <code>aria-label</code> that names the object: &quot;More for Ward Six&quot;, not &quot;More&quot;.</li><li>Contrast: Lucent menus use thick glass, so item text measures at least 5.16:1 over the brightest art (measured on the rendered backdrop). Tactile item text is #111 on paper.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, nothing travels or scales. The menu and its items fade in place over 120ms.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--exit</code></td><td>how quickly things leave</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>Lucent: the glass behind the items</td></tr><tr><td><code>--paper</code>, <code>--deep</code>, <code>--field</code></td><td>Tactile: the paper, its shadow and the selected item</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs popover, <code>@starting-style</code> and <code>linear()</code> easing, which current Chrome, Edge, Safari and Firefox all have. Checked with the Chromium, WebKit and Firefox engines in Playwright 1.62. Where CSS anchor positioning exists the browser places the menu; elsewhere the script does.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>tactile.css</code> and import from <code>components/menu/menu.js</code>. Each depends only on <code>components/motion.js</code>, <code>components/rove.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>menu/<wbr>menu.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Menu. A popover menu that belongs to one button.
+   Native popover does the top layer; this adds what a menu needs on top of it: arrow keys between items and
+   typing to find one (rove.js), Esc back to the button, and an exit that plays in every browser (the menu is held open with data-closing
+   until its transitions finish, then really hidden). Where CSS anchor positioning is missing it places the
+   menu itself. Items get --i (their index) so a collection can stagger them. */
+let uid = 0;
+
+import { instance } from &quot;../motion.js&quot;;
+import { rove, unavailable } from &quot;../rove.js&quot;;
+
+export function createMenu(button, menu) {
+  const { on, signal, destroy } = instance(menu, createMenu);
+  const anchored = CSS.supports(&quot;position-area&quot;, &quot;block-end&quot;);
+  const roving = rove(menu, { items: () =&gt; [...menu.querySelectorAll('[role=&quot;menuitem&quot;]')], axis: &quot;block&quot;, typeahead: true, tabstop: false, signal });
+  const isOpen = () =&gt; menu.matches(&quot;:popover-open&quot;) &amp;&amp; !menu.hasAttribute(&quot;data-closing&quot;);
+  const gap = 6, edge = 8;
+
+  menu.setAttribute(&quot;popover&quot;, &quot;manual&quot;);   // we own dismissal, so that the exit can play
+  menu.setAttribute(&quot;role&quot;, &quot;menu&quot;);
+  menu.id ||= `sh-menu-${++uid}`;
+  button.setAttribute(&quot;aria-haspopup&quot;, &quot;menu&quot;);
+  button.setAttribute(&quot;aria-controls&quot;, menu.id);
+  button.setAttribute(&quot;aria-expanded&quot;, &quot;false&quot;);
+  [...menu.children].forEach((el, i) =&gt; el.style.setProperty(&quot;--i&quot;, i));   // for a staggered arrival
+  if (anchored) {
+    button.style.anchorName = `--${menu.id}`;
+    menu.style.positionAnchor = `--${menu.id}`;
+  } else menu.setAttribute(&quot;data-placed&quot;, &quot;&quot;);
+
+  /* Under the button (or above, or flush left, if it would leave the window); then point the grow origin at
+     the button, so the menu comes out of the corner nearest it. */
+  function place() {
+    const b = button.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = innerHeight;
+    if (!anchored) {
+      Object.assign(menu.style, { left: &quot;auto&quot;, right: `${vw - b.right}px`, top: `${b.bottom + gap}px` });
+      const m = menu.getBoundingClientRect();
+      if (m.bottom &gt; vh - edge &amp;&amp; b.top &gt; vh - b.bottom) menu.style.top = `${Math.max(edge, b.top - gap - m.height)}px`;
+      if (m.left &lt; edge) Object.assign(menu.style, { right: &quot;auto&quot;, left: `${b.left}px` });
+    }
+    const m = menu.getBoundingClientRect();
+    const below = m.top &gt;= b.bottom - 1, toRight = Math.abs(m.right - b.right) &lt;= Math.abs(m.left - b.left);
+    menu.style.setProperty(&quot;--_oy&quot;, below ? &quot;0%&quot; : &quot;100%&quot;);
+    menu.style.setProperty(&quot;--_ox&quot;, toRight ? &quot;100%&quot; : &quot;0%&quot;);
+    menu.style.setProperty(&quot;--_dir&quot;, below ? &quot;-1&quot; : &quot;1&quot;);
+  }
+
+  function open(last = false) {
+    menu.removeAttribute(&quot;data-closing&quot;);
+    if (!menu.matches(&quot;:popover-open&quot;)) menu.showPopover();
+    button.setAttribute(&quot;aria-expanded&quot;, &quot;true&quot;);
+    place();
+    roving.focus(last ? &quot;last&quot; : &quot;first&quot;, { preventScroll: true });
+    on(document, &quot;pointerdown&quot;, outside, true);
+  }
+
+  function close(returnFocus = true) {
+    if (!isOpen()) return;
+    document.removeEventListener(&quot;pointerdown&quot;, outside, true);
+    menu.setAttribute(&quot;data-closing&quot;, &quot;&quot;);
+    button.setAttribute(&quot;aria-expanded&quot;, &quot;false&quot;);
+    if (returnFocus) button.focus({ preventScroll: true });
+    getComputedStyle(menu).opacity;                         // start the exit transition now
+    Promise.allSettled(menu.getAnimations({ subtree: true }).map(a =&gt; a.finished)).then(() =&gt; {
+      if (!menu.hasAttribute(&quot;data-closing&quot;)) return;       // reopened meanwhile
+      menu.removeAttribute(&quot;data-closing&quot;);
+      menu.hidePopover();
+    });
+  }
+
+  function outside(e) { if (!menu.contains(e.target) &amp;&amp; !button.contains(e.target)) close(false); }
+
+  on(button, &quot;click&quot;, () =&gt; (isOpen() ? close() : open()));
+  on(button, &quot;keydown&quot;, e =&gt; {
+    if (e.key === &quot;ArrowDown&quot; || e.key === &quot;ArrowUp&quot;) { e.preventDefault(); open(e.key === &quot;ArrowUp&quot;); }
+  });
+  on(menu, &quot;keydown&quot;, e =&gt; {
+    if (e.key === &quot;Escape&quot;) { e.preventDefault(); e.stopPropagation(); close(); }
+    else if (e.key === &quot;Tab&quot;) close(false);
+  });
+  // a press on an unavailable item, a separator or the padding keeps focus where it is: no light, no blur to the page
+  on(menu, &quot;mousedown&quot;, e =&gt; { const item = e.target.closest('[role=&quot;menuitem&quot;]'); if (!item || unavailable(item)) e.preventDefault(); });
+  on(menu, &quot;pointermove&quot;, e =&gt; { const item = e.target.closest('[role=&quot;menuitem&quot;]'); if (item &amp;&amp; !unavailable(item) &amp;&amp; item !== document.activeElement) item.focus({ preventScroll: true }); });
+  on(menu, &quot;click&quot;, e =&gt; {
+    const item = e.target.closest('[role=&quot;menuitem&quot;]');
+    if (!item || unavailable(item)) return;
+    close(false);
+    menu.dispatchEvent(new CustomEvent(&quot;sh-menu-select&quot;, { bubbles: true, detail: { item, button } }));
+  });
+
+  return { open, close, isOpen, destroy };
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>menu/<wbr>menu.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Menu · structure. No look and no motion personality: those come from the collection skin
+   (menu/lucent.css or menu/tactile.css) and the collection tokens. */
+/* ── Menu ───────────────────────────────────────────────────────────────────────────────────────── */
+.sh-menu {
+  inset: auto; margin: 0; min-width: 13.5rem; padding: 6px; border: 0;
+  overflow: visible; transform-origin: var(--_ox, 100%) var(--_oy, 0%);
+}
+@supports (position-area: block-end) {
+  .sh-menu:not([data-placed]) {
+    margin: 6px 0;
+    position-area: block-end span-inline-start;   /* under the button, right edges level */
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+.sh-menu[data-placed] { position: fixed; }
+.sh-menu [role=&quot;menuitem&quot;] {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%;
+  min-height: 2.25rem; padding: 0 .75rem; text-align: start; cursor: default; outline: none;
+}
+.sh-menu [role=&quot;menuitem&quot;] svg { flex: none; width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.sh-menu [role=&quot;separator&quot;] { height: 1px; margin: 6px .75rem; }
+
+/* the round &quot;···&quot; button a menu usually hangs from */
+.sh-menu-button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; }
+.sh-menu-button svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
+.sh-menu [role=&quot;menuitem&quot;]:is(:disabled, [aria-disabled=&quot;true&quot;]) { opacity: var(--sh-disabled); }
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>menu/<wbr>tactile.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Menu · Tactile skin. */
+/* ── Menu: pops out of the corner nearest its button and lands with the bounce ────────────────────── */
+.sh-menu {
+  border-radius: 22px; font-size: 16px; font-weight: 650;
+  box-shadow: var(--bevel), 0 5px 0 var(--deep), 0 18px 36px rgb(0 0 30 / .3);
+  opacity: 0; scale: calc(1 - .45 * var(--sh-move));
+  transition: opacity var(--exit), scale var(--exit);
+}
+.sh-menu:popover-open:not([data-closing]) {
+  opacity: 1; scale: 1;
+  transition: opacity 90ms linear, scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+  @starting-style { opacity: 0; scale: calc(1 - .45 * var(--sh-move)); }
+}
+.sh-menu [role=&quot;menuitem&quot;] { border-radius: 16px; }
+.sh-menu [role=&quot;menuitem&quot;] svg { stroke-width: 2; }
+.sh-menu [role=&quot;menuitem&quot;]:focus { background: var(--field); color: #fff; }
+.sh-menu [role=&quot;menuitem&quot;]:focus-visible { box-shadow: inset 0 0 0 2px #111; }
+.sh-menu [role=&quot;menuitem&quot;][data-danger] { color: #d6262c; }
+.sh-menu [role=&quot;menuitem&quot;][data-danger]:focus { background: var(--press); color: #fff; }
+.sh-menu [role=&quot;separator&quot;] { height: 2px; border-radius: 1px; background: #e2e2dc; }
+/* the items drop into place one after another, on the same bounce */
+.sh-menu:popover-open:not([data-closing]) &gt; * {
+  transition: opacity 120ms linear, translate max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+  transition-delay: calc(30ms + var(--i, 0) * 30ms);
+  @starting-style { opacity: 0; translate: 0 calc(-8px * var(--sh-move)); }
+}
+
+/* the &quot;···&quot; button: a paper button that presses down */
+.sh-menu-button { background: var(--paper); color: #111; box-shadow: 0 3px 0 rgb(0 0 0 / .22); transition: translate .08s, box-shadow .08s; }
+.sh-menu-button:active, .sh-menu-button[aria-expanded=&quot;true&quot;] { translate: 0 2px; box-shadow: 0 1px 0 rgb(0 0 0 / .22); }
+/* It often sits on a picture, so its ring is two bands, paper then ink, and reads on any ground. */
+.sh-menu-button:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2.5px; box-shadow: 0 0 0 2.5px var(--paper), 0 3px 0 rgb(0 0 0 / .22); }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

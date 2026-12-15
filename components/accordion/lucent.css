@@ -1,0 +1,8 @@
+/* Shapes · Accordion · Lucent skin. */
+/* ── Accordion: one glass card, rows divided by hairlines ────────────────────────────────────────── */
+.sh-accordion { border-radius: 24px; padding: 0 1.25rem; font-size: 17px; }
+.sh-accordion details + details { border-top: .5px solid rgb(255 255 255 / .18); }
+.sh-accordion summary { font-weight: 600; }
+.sh-accordion .sh-accordion-icon { opacity: .75; }
+.sh-accordion .sh-accordion-body { padding: 0 2.5rem 1.25rem 0; color: var(--ink-quiet); }
+.sh-accordion summary:focus-visible { outline-offset: -2px; border-radius: 12px; }

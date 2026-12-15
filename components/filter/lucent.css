@@ -1,0 +1,10 @@
+/* Shapes · Filter · Lucent skin. */
+/* ── Filter: a glass track; the selection is a bright lozenge that glides on the spring ───────────── */
+.sh-segmented { --seg-pad: 4px; padding: 4px; border-radius: 999px; font-size: 15px; font-weight: 500; box-shadow: 0 6px 20px rgb(0 0 0 / .18); }
+.sh-segmented [role="radio"] { color: var(--ink-quiet); }
+.sh-segmented [role="radio"]:hover { color: var(--ink); }
+.sh-segmented [role="radio"][aria-checked="true"] { color: #111; font-weight: 600; }
+.sh-segmented .sh-segmented-thumb { border-radius: 999px; background: #fff; box-shadow: 0 2px 8px rgb(0 0 0 / .2); }
+.sh-segmented [role="radio"]:focus-visible { outline-offset: -2px; border-radius: 999px; }
+/* the selected option sits on the white lozenge, where a white ring cannot be seen: its ring is ink, inside the lozenge */
+.sh-segmented [role="radio"][aria-checked="true"]:focus-visible { outline-color: #111; outline-offset: -4px; }

@@ -1,0 +1,37 @@
+/* Shapes · List · structure. No look and no motion personality: those come from the collection skin
+   (list/lucent.css or list/tactile.css) and the collection tokens.
+   A row is a lead (checkbox, number, thumbnail, avatar), a main button or link holding a title and one line of
+   meta, and trailing meta and actions. The main control is stretched over the whole row, so the row presses
+   anywhere; trailing controls and the lead's control sit above it and stay their own.
+   Two variants: separate slips, and rows inside a surface split by hairlines. Each language's own one is the
+   default; data-variant="slips" or "rows" asks for the other. */
+/* ── List ───────────────────────────────────────────────────────────────────────────────────────── */
+.sh-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.sh-list-row { position: relative; display: flex; align-items: center; gap: .75rem; min-width: 0; margin: 0; border-radius: var(--list-r); }
+.sh-list-row[hidden] { display: none; }
+
+.sh-list-lead { flex: none; display: grid; place-items: center; min-width: 1.75rem; font-variant-numeric: tabular-nums; }
+.sh-list-lead > :is(img, .sh-list-thumb) { display: block; width: 2.5rem; height: 2.5rem; aspect-ratio: 1; object-fit: cover; border-radius: calc(var(--list-r) * .45); }
+.sh-list-lead > .sh-checkbox { --size: max(1.5rem, 24px); }   /* a lead control is a tap target: 24 px at least */
+
+.sh-list-main {
+  flex: 1 1 auto; min-width: 0; display: grid; gap: .0625rem; align-content: center; margin: 0; padding: 0; border: 0;
+  background: none; color: inherit; font: inherit; text-align: start; text-decoration: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* disabled: its words dim (not the control itself, which would dim its focus ring), and the row is not a pointer's target */
+.sh-list-main:is(:disabled, [aria-disabled="true"]) { cursor: default; }
+.sh-list-main:is(:disabled, [aria-disabled="true"]) > * { opacity: var(--sh-disabled); }
+.sh-list-main::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }   /* the whole row presses */
+/* the ring goes round the row: the main control's own ring colour (which knows paper from field) drawn on its overlay */
+.sh-list-main:focus-visible { outline-style: none; }
+.sh-list-main:focus-visible::after { outline-style: solid; outline-color: inherit; outline-offset: 2px; border-radius: var(--list-r); }
+/* anything else that can be pressed sits above the stretched main control */
+.sh-list-row :is(button, a, input, label, select, [tabindex]):not(.sh-list-main) { position: relative; z-index: 1; }
+
+.sh-list-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--list-lines); line-clamp: var(--list-lines); overflow: hidden; overflow-wrap: anywhere; text-wrap: pretty; }
+.sh-list-meta { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sh-list-trail { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sh-list-trail:last-child { margin-inline-end: .5rem; }   /* the row's end padding is sized for an action; bare words need more room */
+.sh-list-action { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.sh-list-action svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }

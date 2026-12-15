@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-collection="tactile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistants · Tactile · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/tactile.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../tactile/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/tactile.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Tactile">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Tactile</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab tactile</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html" aria-current="page">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Guide</p>
+      <h1 class="sh-display">Assistants</h1>
+      <p class="sh-lede">Give your AI coding assistant the docs and the rules, and it will use Tactile the way it was designed.</p>
+      <p class="docs-md"><a href="assistants.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<p>Tactile is written to be used by an AI coding assistant as well as by a person. Every component's documentation is a Markdown file next to its code. The site also publishes an <code>llms.txt</code> index and a skill for coding assistants that holds its rules.</p>
+<h2 id="the-skill">The skill</h2>
+<p>The Tactile skill (<code>.agents/skills/tactile/SKILL.md</code> once installed) is a skill in the open format that Claude Code and other assistants load. It tells the assistant:</p>
+<ul><li>to start every new page from the page layer, so it has the language's ground, type and tiles;</li><li>when to reach for which component;</li><li>the markup and API conventions;</li><li>the rules an assistant is most likely to break: thick glass under text, never hard-coding timings, and keeping reduced motion intact.</li></ul>
+<p><code>npx shapeslab tactile</code> installs it in <code>.agents/skills/tactile/</code> (Cursor, Codex and others) and in <code>.claude/skills/tactile/</code> (Claude Code). Its pointers (<code>components/…/README.md</code>, <code>docs/…</code>, <code>llms-full.txt</code>) are paths inside the installed <code>shapes/</code> folder.</p>
+<p>Other assistants that read <code>AGENTS.md</code> can be pointed at the file instead:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="md"><code>When building UI, follow .agents/skills/tactile/SKILL.md, start new pages from shapes/components/page/README.md, and read each component's README before using it.</code></pre></div>
+<h2 id="llms-txt">llms.txt</h2>
+<p>On the site, <code>shapeslab.dev/tactile/llms.txt</code> lists every guide and component README with a one-line summary. <code>llms-full.txt</code>, on the site and in the installed <code>shapes/</code> folder, holds all of the language's documentation in one file, which is useful when you paste context into a chat.</p>
+<h2 id="what-to-ask-for">What to ask for</h2>
+<p>Name the intent and the component, and let the docs do the rest:</p>
+<ul><li>&quot;Build a portfolio page with Tactile: a hero, six projects in a grid, and a FAQ.&quot;</li><li>&quot;Add a Tactile menu to each project card with Open, Copy link and Remove.&quot;</li><li>&quot;Make the site's navigation a Tactile island that opens into a contact card.&quot;</li><li>&quot;Use the Tactile filter to switch the grid between Product and Research.&quot;</li></ul>
+<p>Ask the assistant to check its work the way we check ours: keyboard first, then with reduced motion on, then at a 375 px width.</p>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#the-skill">The skill</a></li><li><a href="#llms-txt">llms.txt</a></li><li><a href="#what-to-ask-for">What to ask for</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

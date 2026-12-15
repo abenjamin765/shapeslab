@@ -1,0 +1,76 @@
+/* Shapes · Button · Tactile skin. */
+/* ── Button: a key on a ledge. It stays held down while it works, and pops back up with the answer ──── */
+.sh-button {
+  --lip: inset 0 1.5px 0 rgb(255 255 255 / .45); --ledge: var(--press-deep);
+  font-family: var(--tactile-font); font-size: 16px; font-weight: 800;
+  color: #fff; background: var(--press);
+  box-shadow: var(--lip), 0 4px 0 var(--ledge);
+  translate: 0 -2px;
+  transition: translate .08s, box-shadow .08s, background-color 70ms;
+}
+.sh-button:active, .sh-button[data-state="pending"] { translate: 0 2px; box-shadow: var(--lip), 0 0 0 var(--ledge); }
+/* coming back up from a held press is the pop: on the bounce */
+.sh-button:is([data-state="success"], [data-state="error"]) {
+  transition: translate max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease),
+    box-shadow max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease), background-color 70ms;
+}
+.sh-button[data-state="success"] { --ledge: #00552e; background: #00884a; color: #fff; }
+
+/* secondary: a paper key, one shade down from the card it sits on */
+.sh-button[data-variant="secondary"] { --lip: inset 0 1.5px 0 rgb(255 255 255 / .9); --ledge: #c4c4bc; background: #e6e6e1; color: #111; }
+.sh-button[data-variant="secondary"]:hover { background: #ecece8; }
+.sh-button[data-variant="secondary"][data-state="success"] { --lip: inset 0 1.5px 0 rgb(255 255 255 / .45); --ledge: #00552e; background: #00884a; color: #fff; }
+
+.sh-button svg { stroke-width: 2.75; }
+.sh-button-spinner circle { stroke-width: 2.75; }
+
+/* leaving: drops away */
+.sh-button :is(.sh-button-label, .sh-button-spinner, .sh-button-outcome) {
+  scale: calc(1 - .4 * var(--sh-move));
+  transition: opacity var(--exit), scale var(--exit);
+}
+/* arriving: pops in on the bounce */
+.sh-button:not([data-state]) .sh-button-label,
+.sh-button[data-state="pending"] .sh-button-spinner,
+.sh-button[data-state="success"] [data-outcome="success"],
+.sh-button[data-state="error"] [data-outcome="error"] {
+  scale: 1;
+  transition: opacity 90ms linear 40ms, scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease) 40ms;
+}
+.sh-button-outcome path { transition: stroke-dashoffset 0s var(--exit); }
+.sh-button[data-state] [data-outcome] path { transition: stroke-dashoffset 260ms cubic-bezier(.3, .7, .3, 1) 110ms; }
+
+/* error: it comes back up shaking its head */
+.sh-button[data-state="error"] { animation: sh-button-shake 440ms cubic-bezier(.3, .6, .4, 1); }
+@keyframes sh-button-shake {
+  0% { translate: 0 2px; }
+  100% { translate: 0 -2px; }
+  16% { translate: calc(-7px * var(--sh-move)) -2px; }
+  36% { translate: calc(6px * var(--sh-move)) -2px; }
+  56% { translate: calc(-4px * var(--sh-move)) -2px; }
+  76% { translate: calc(2px * var(--sh-move)) -2px; }
+}
+
+/* ── Icon button: a round key. On a surface it is a key one shade down from the paper, on its own ledge; over a
+      picture it is a paper key with a dark ledge and a two-band ring; plain, the glyph alone, and pressing it
+      sinks a dimple into whatever it sits on; primary, the red key. Every one goes down when pressed. ──────── */
+.sh-button.sh-icon-button {
+  --lip: inset 0 1.5px 0 rgb(255 255 255 / .7); --ledge: #c9c9c1;
+  color: #111; background: #e6e6e1; box-shadow: var(--lip), 0 3px 0 var(--ledge); translate: 0 -1px;
+}
+.sh-button.sh-icon-button:hover { background: #ecece8; }
+.sh-button.sh-icon-button:is(:active, [data-state="pending"], [aria-expanded="true"]):not(:disabled) { --drop: 0px; translate: 0 2px; box-shadow: var(--lip), 0 0 0 var(--ledge); }
+.sh-button.sh-icon-button[data-variant="plain"] { color: inherit; background: transparent; box-shadow: none; translate: none; transition: background-color .12s, box-shadow .08s; }
+.sh-button.sh-icon-button[data-variant="plain"]:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.sh-button.sh-icon-button[data-variant="plain"]:is(:active, [data-state="pending"], [aria-expanded="true"]):not(:disabled) {
+  translate: none; background: color-mix(in srgb, currentColor 12%, transparent); box-shadow: inset 0 2px 0 color-mix(in srgb, currentColor 14%, transparent);
+}
+.sh-button.sh-icon-button[data-variant="over"] { --lip: inset 0 1.5px 0 #fff; --ledge: rgb(0 0 0 / .22); background: var(--paper); translate: 0 -1px; }
+.sh-button.sh-icon-button[data-variant="over"]:hover { background: #fff; }
+/* over a picture the ring is two bands, paper then ink, and reads on any ground */
+.sh-button.sh-icon-button[data-variant="over"]:focus-visible { outline: 2.5px solid var(--focus); outline-offset: 2.5px; box-shadow: var(--lip), 0 var(--drop, 3px) 0 var(--ledge), 0 0 0 2.5px var(--paper); }
+.sh-button.sh-icon-button[data-variant="primary"] { --lip: inset 0 1.5px 0 rgb(255 255 255 / .45); --ledge: var(--press-deep); color: #fff; background: var(--press); }
+.sh-button.sh-icon-button[data-variant="primary"]:hover { background: var(--press); }
+.sh-button.sh-icon-button[data-state="success"] { --lip: inset 0 1.5px 0 rgb(255 255 255 / .45); --ledge: #00552e; color: #fff; background: #00884a; }
+.sh-icon-button svg { stroke-width: 2.6; }
+.sh-icon-button[data-size="s"] svg { stroke-width: 2.3; }

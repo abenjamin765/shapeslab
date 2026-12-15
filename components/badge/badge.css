@@ -1,0 +1,27 @@
+/* Shapes · Badge · structure. A count or a few words of status beside a label. Numbers use tabular figures and the
+   badge keeps room for --digits of them (2 by default), so a count that changes never moves what is next to it.
+   No look and no motion personality: those come from badge/lucent.css or badge/tactile.css. */
+.sh-badge {
+  --pad: .4375rem; --h: 1.375rem;
+  box-sizing: border-box; display: inline-grid; place-items: center; vertical-align: .0625em; flex: none;
+  min-width: max(var(--h), calc(var(--digits, 2) * 1ch + 2 * var(--pad))); height: var(--h); padding: 0 var(--pad); border-radius: 999px;
+  font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; text-align: center; overflow: hidden;
+  user-select: none; -webkit-user-select: none;
+}
+/* the value and the one it replaces share one cell (badge.js), so the badge is as wide as the wider of the two */
+.sh-badge > .sh-badge-value { grid-area: 1 / 1; }
+/* a dot: the words are still there for a screen reader, but only the dot is drawn */
+.sh-badge[data-dot] { --h: .5rem; min-width: 0; width: var(--h); padding: 0; font-size: 0; }
+
+/* ── Tag: the Badge family's name with a colour key. The key carries the colour (--tone); the words stay in the surrounding ink, so
+   any tone works and the text's contrast never depends on it. Not interactive. One rule draws both the key before a name
+   (.sh-tag::before) and a key on its own (.sh-tag-key, a list's lead): the key is decorative, so keep a name beside a lone key. ── */
+.sh-tag { white-space: nowrap; }   /* plain inline text: the row's own text-overflow (a List's meta) reaches the name and ends it in an ellipsis */
+.sh-tag::before, .sh-tag-key {
+  content: ""; box-sizing: border-box; flex: none; display: block; width: var(--tag-key, .625rem); height: var(--tag-key, .625rem);
+  border-radius: calc(var(--tag-key, .625rem) * .3); background: var(--tone, currentColor); pointer-events: none;
+}
+.sh-tag::before { display: inline-block; vertical-align: .0625em; margin-inline-end: .375rem; }
+/* centred on the capitals at any text or key size (the flex box this replaced did the centring); a browser without cap keeps the line above */
+.sh-tag::before { vertical-align: calc((1cap - var(--tag-key, .625rem)) / 2); }
+.sh-tag-key { width: var(--tag-key, 1rem); height: var(--tag-key, 1rem); border-radius: calc(var(--tag-key, 1rem) * .3); }

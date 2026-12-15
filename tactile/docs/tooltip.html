@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-collection="tactile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tooltip · Tactile · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/tactile.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../tactile/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/tactile.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Tactile">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Tactile</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab tactile</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html" aria-current="page">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Overlays</p>
+      <h1 class="sh-display">Tooltip</h1>
+      <p class="sh-lede">A short label that appears next to a control when you point at it or move to it with the keyboard.</p>
+      <p class="docs-md"><a href="../../components/tooltip/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/tooltip/demo.html?collection=tactile" title="Tooltip demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/tooltip/demo.html?collection=tactile" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>A short label that appears next to a control when you point at it or move to it with the keyboard. Use it to name icon-only buttons (&quot;Copy link&quot;) or to add a few words about a control (&quot;Visible to anyone with the link&quot;).</p>
+<p>Don't put anything in it people need to act on or read twice: no links, no buttons, nothing longer than a short phrase (use a popover or inline text). Don't hide essential information in it; touch screens never show it.</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;button type=&quot;button&quot; aria-labelledby=&quot;tip-copy&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 014 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 01-4-4L5 7.5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;div class=&quot;sh-tooltip&quot; id=&quot;tip-copy&quot;&gt;Copy link&lt;/div&gt;</code></pre></div>
+<ul><li><code>.sh-tooltip</code> is the label: plain text only, one line.</li><li>For an icon-only button the tooltip <em>is</em> the name: point <code>aria-labelledby</code> at it. For a button that already has a name, leave it alone and the script adds <code>aria-describedby</code>.</li><li>It can live anywhere in the page; it is shown in the top layer and placed against its trigger.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createTooltip } from &quot;./shapes/components/tooltip/tooltip.js&quot;;
+
+const tip = createTooltip(button, tipElement, { delay: 500 });
+tip.show();        // show now (show(true) skips the arrival)
+tip.hide();        // play the exit and hide (hide(true) hides this frame)
+tip.isOpen();</code></pre></div>
+<ul><li>Pointing at the trigger shows it after <code>delay</code> (500ms). Keyboard focus (<code>:focus-visible</code>) shows it at once. Touch never shows it.</li><li><strong>Warm-up.</strong> While one tooltip is showing, and for 600ms after it goes, the next trigger shows its tooltip at once and without travel, so sweeping along a toolbar reads every label without waiting each time.</li><li>It stays up while the pointer is over the tooltip itself; a transparent bridge covers the gap so the pointer can cross to it.</li><li>Pressing the trigger, leaving it, blurring it or pressing <strong>Esc</strong> hides it. Esc hides only the tooltip: focus stays where it is, and a dialog the trigger sits in stays open.</li><li>It is a <code>popover=&quot;hint&quot;</code> where the browser has one, so showing it never closes an open menu; <code>popover=&quot;manual&quot;</code> elsewhere. Only one tooltip shows at a time.</li><li>CSS anchor positioning puts it 10px above its trigger, centred, kept inside the window; it flips below when there is no room above. Where anchor positioning is missing the script places it the same way.</li></ul>
+<h2 id="motion">Motion</h2>
+<p>Both grow out of the edge nearest the trigger, so it is clear which control the label belongs to.</p>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Arrives</td><td>condenses out of a 4px blur, scale 0.88 → 1, 4px toward its place, on the spring</td><td>pops from scale 0.5 → 1 on the bounce</td></tr><tr><td>Warm</td><td>fades in place, 80ms, no travel</td><td>fades in place, 80ms, no travel</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td></tr><tr><td>Leaves</td><td>160ms ease-in, back into a blur</td><td>140ms ease-in, shrinking toward the trigger</td></tr></tbody></table></div>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li><code>role=&quot;tooltip&quot;</code>, named or described by its trigger through <code>aria-labelledby</code> or <code>aria-describedby</code>.</li><li>Shown on keyboard focus as well as hover; dismissible with <strong>Esc</strong> without moving focus; hoverable; it stays until the pointer or focus leaves (WCAG 1.4.13).</li><li>Never contains interactive content, so nothing in it needs to be reachable by keyboard.</li><li>Contrast, measured with Shapes Color Lab: Lucent 13px white on thick glass is at least 5.74:1 over the brightest band of <code>.sh-art-6</code> (sampled on the rendered backdrop) and 6.82:1 in the demo's place; Tactile #111 on paper is 17.14:1.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, nothing scales, blurs or travels. The tooltip fades in place over 120ms.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--exit</code></td><td>how quickly it leaves</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>Lucent: the glass behind the label</td></tr><tr><td><code>--paper</code>, <code>--deep</code></td><td>Tactile: the tag and its ledge</td></tr></tbody></table></div>
+<p>The delay is the <code>delay</code> option; the warm-up window is <code>WARM</code> in <code>tooltip.js</code>.</p>
+<h2 id="browser-support">Browser support</h2>
+<p>Uses <code>popover=&quot;hint&quot;</code> where it exists and <code>popover=&quot;manual&quot;</code> elsewhere, CSS anchor positioning (<code>position-area</code>, <code>anchor-center</code>, <code>position-try-fallbacks</code>) with a script fallback, <code>@starting-style</code> and <code>linear()</code> easing. Checked with the Chromium, WebKit and Firefox engines in Playwright.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>tactile.css</code> and import from <code>components/tooltip/tooltip.js</code>. Each depends only on <code>components/motion.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>tooltip/<wbr>tooltip.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Tooltip. A short label for a control, shown on hover after a delay and at once on keyboard focus.
+   It is a popover=&quot;hint&quot; where the browser has one (it then never closes a menu or other open popover), and
+   popover=&quot;manual&quot; elsewhere. CSS anchor positioning puts it above its trigger, or below when there is no room;
+   where anchor positioning is missing the script places it.
+   Warm-up: once one tooltip has shown, the next trigger shows its own at once and without travel, for as long as
+   a tooltip is up and WARM ms after it goes, so sweeping along a toolbar reads every label without waiting.
+   It stays up while the pointer is over it (WCAG 1.4.13), Esc dismisses it without moving focus, and it never
+   holds anything interactive. */
+import { settled, instance } from &quot;../motion.js&quot;;
+
+const WARM = 600;                                   // ms after a tooltip goes in which the next one skips the delay
+const GRACE = 120;                                  // ms to cross the gap from trigger to tooltip
+const hint = (() =&gt; { const el = document.createElement(&quot;div&quot;); el.popover = &quot;hint&quot;; return el.popover === &quot;hint&quot;; })();
+let current = null, warmUntil = 0, uid = 0;
+
+export function createTooltip(trigger, tip, { delay = 500 } = {}) {
+  const { on, signal, destroy } = instance(tip, createTooltip);
+  const anchored = CSS.supports(&quot;position-area&quot;, &quot;block-start&quot;);
+  const gap = 10, edge = 8;
+  let showTimer, hideTimer;
+
+  tip.setAttribute(&quot;popover&quot;, hint ? &quot;hint&quot; : &quot;manual&quot;);
+  tip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+  tip.id ||= `sh-tooltip-${++uid}`;
+  const refs = (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;).split(&quot; &quot;).filter(Boolean);
+  if (!refs.includes(tip.id) &amp;&amp; trigger.getAttribute(&quot;aria-labelledby&quot;) !== tip.id) trigger.setAttribute(&quot;aria-describedby&quot;, [...refs, tip.id].join(&quot; &quot;));
+  if (anchored) {
+    trigger.style.anchorName = `--${tip.id}`;
+    tip.style.positionAnchor = `--${tip.id}`;
+  } else tip.setAttribute(&quot;data-placed&quot;, &quot;&quot;);
+
+  /* Above the trigger, centred, kept inside the window; below when there is no room above. Then say which way
+     it came from (--_dir), so it grows out of the edge nearest the trigger. */
+  function place() {
+    const b = trigger.getBoundingClientRect();
+    if (!anchored) {
+      const t = tip.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+      const above = b.top - gap - t.height &gt;= edge;
+      tip.style.left = `${Math.min(Math.max(edge, b.left + b.width / 2 - t.width / 2), vw - edge - t.width)}px`;
+      tip.style.top = `${above ? b.top - gap - t.height : b.bottom + gap}px`;
+    }
+    const t = tip.getBoundingClientRect();
+    tip.style.setProperty(&quot;--_dir&quot;, t.top + t.height / 2 &lt; b.top + b.height / 2 ? &quot;1&quot; : &quot;-1&quot;);
+  }
+
+  function show(instant = false) {
+    clearTimeout(showTimer); clearTimeout(hideTimer);
+    if (current &amp;&amp; current !== api) current.hide(true);
+    current = api;
+    tip.toggleAttribute(&quot;data-instant&quot;, instant);
+    tip.removeAttribute(&quot;data-closing&quot;);
+    if (!tip.matches(&quot;:popover-open&quot;)) tip.showPopover();
+    place();
+    on(document, &quot;keydown&quot;, escape, true);
+  }
+
+  /* now: gone this frame (another tooltip is taking over); otherwise the exit plays first. */
+  function hide(now = false) {
+    clearTimeout(showTimer); clearTimeout(hideTimer);
+    document.removeEventListener(&quot;keydown&quot;, escape, true);
+    if (!tip.matches(&quot;:popover-open&quot;)) return;
+    if (current === api) { current = null; warmUntil = performance.now() + WARM; }
+    if (now) { tip.removeAttribute(&quot;data-closing&quot;); tip.hidePopover(); return; }
+    if (tip.hasAttribute(&quot;data-closing&quot;)) return;
+    tip.setAttribute(&quot;data-closing&quot;, &quot;&quot;);
+    getComputedStyle(tip).opacity;                          // start the exit transition now
+    settled(tip).then(() =&gt; {
+      if (!tip.hasAttribute(&quot;data-closing&quot;)) return;        // shown again meanwhile
+      tip.removeAttribute(&quot;data-closing&quot;);
+      tip.hidePopover();
+    });
+  }
+
+  const warm = () =&gt; current !== null || performance.now() &lt; warmUntil;
+  function escape(e) {
+    if (e.key !== &quot;Escape&quot;) return;
+    e.preventDefault(); e.stopPropagation();                // only the tooltip goes, not the dialog it sits in
+    hide();
+  }
+  function intend(e) {
+    if (e.pointerType === &quot;touch&quot;) return;
+    clearTimeout(hideTimer);
+    if (current === api) return;
+    if (warm()) show(true);
+    else { clearTimeout(showTimer); showTimer = setTimeout(show, delay); }
+  }
+  function leave() { clearTimeout(showTimer); clearTimeout(hideTimer); hideTimer = setTimeout(hide, GRACE); }
+
+  on(trigger, &quot;pointerenter&quot;, intend);
+  on(trigger, &quot;pointerleave&quot;, leave);
+  on(trigger, &quot;pointerdown&quot;, () =&gt; hide());   // pressing the control answers the question
+  on(trigger, &quot;focus&quot;, () =&gt; { if (trigger.matches(&quot;:focus-visible&quot;)) show(warm()); });
+  on(trigger, &quot;blur&quot;, () =&gt; hide());
+  on(tip, &quot;pointerenter&quot;, () =&gt; clearTimeout(hideTimer));
+  on(tip, &quot;pointerleave&quot;, leave);
+  /* Anything may close the popover (a modal opening does): the Esc listener must go with it, or it swallows every later Esc. */
+  on(tip, &quot;toggle&quot;, e =&gt; { if (e.newState === &quot;closed&quot;) { document.removeEventListener(&quot;keydown&quot;, escape, true); tip.removeAttribute(&quot;data-closing&quot;); if (current === api) current = null; } });
+
+  signal.addEventListener(&quot;abort&quot;, () =&gt; { clearTimeout(showTimer); clearTimeout(hideTimer); });
+  const api = { show, hide, destroy, isOpen: () =&gt; tip.matches(&quot;:popover-open&quot;) &amp;&amp; !tip.hasAttribute(&quot;data-closing&quot;) };
+  return api;
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>tooltip/<wbr>tooltip.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Tooltip · structure. No look and no motion personality: those come from the collection skin
+   (tooltip/lucent.css or tooltip/tactile.css) and the collection tokens. */
+/* ── Tooltip ────────────────────────────────────────────────────────────────────────────────────── */
+.sh-tooltip {
+  inset: auto; margin: 0; max-width: min(16rem, 100vw - 1rem); padding: .3125rem .625rem; border: 0;
+  overflow: visible; white-space: nowrap; text-overflow: ellipsis;
+  transform-origin: 50% calc(50% + 50% * var(--_dir, 1));   /* the edge nearest the trigger (tooltip.js) */
+}
+@supports (position-area: block-start) {
+  .sh-tooltip:not([data-placed]) {
+    margin: 10px;
+    position-area: block-start; justify-self: anchor-center;   /* above the trigger, centred on it */
+    position-try-fallbacks: flip-block;
+  }
+}
+.sh-tooltip[data-placed] { position: fixed; }
+/* a transparent bridge over the gap, so the pointer can cross from the trigger to the tooltip (WCAG 1.4.13) */
+.sh-tooltip::after { content: &quot;&quot;; position: absolute; inset: -10px 0; }
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>tooltip/<wbr>tactile.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Tooltip · Tactile skin. */
+/* ── Tooltip: a paper tag that pops up out of its trigger and lands with the bounce ──────────────────── */
+.sh-tooltip {
+  padding: .375rem .75rem; border-radius: 12px; font-size: 14px; font-weight: 750; line-height: 1.3;
+  box-shadow: var(--bevel), 0 3px 0 var(--deep), 0 10px 20px rgb(0 0 30 / .25);
+  opacity: 0; scale: calc(1 - .5 * var(--sh-move));
+  transition: opacity var(--exit), scale var(--exit);
+}
+.sh-tooltip:popover-open:not([data-closing]) {
+  opacity: 1; scale: 1;
+  transition: opacity 90ms linear, scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+  @starting-style { opacity: 0; scale: calc(1 - .5 * var(--sh-move)); }
+}
+/* warm: the next tag is already there */
+.sh-tooltip[data-instant]:popover-open:not([data-closing]) {
+  transition: opacity 80ms linear;
+  @starting-style { opacity: 0; scale: 1; }
+}
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

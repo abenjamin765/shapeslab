@@ -1,0 +1,107 @@
+/* The collection landing pages. Structure first, then each collection's look. Not part of a collection. */
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+
+/* hero: the words, and a live card that performs once */
+.landing-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4rem; align-items: center; max-width: 76rem; }
+.hero-stage { position: relative; margin: 0; }
+.hero-tile { max-width: 26rem; margin-inline: auto; }
+.hero-stage figcaption { display: flex; justify-content: center; margin-top: 1.25rem; }
+.replay { font-size: 14px; padding: .375rem .75rem; border-radius: 999px; }
+@media (max-width: 60rem) { .landing-hero { grid-template-columns: minmax(0, 1fr); gap: 3rem; } }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
+@media (max-width: 60rem) { .split { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } }
+.points { display: grid; gap: .875rem; margin-top: 2rem; max-width: 34rem; }
+.points strong { font-weight: 600; }
+
+/* the catalog: tiles three across. Each tile's picture is the component itself: its demo, held in one state,
+   in a 4:3 frame --frame pixels wide, scaled to the tile's width (landing.js sets --tile-w). The frame is inert: a picture. */
+.catalog { --sh-columns: 3; --sh-grid-min: 15rem; }
+.catalog .sh-art { position: relative; overflow: hidden; }
+/* opened, the picture is the demo itself, live */
+.sh-lightbox .sh-lightbox-art:has(iframe) { aspect-ratio: auto; height: min(36rem, 68dvh); overflow: hidden; }
+.sh-lightbox-art iframe { display: block; width: 100%; height: 100%; border: 0; }
+.docs-link { display: inline-flex; align-items: center; height: 2.75rem; padding: 0 1.125rem; border-radius: 999px; font-weight: 600; }
+
+/* the spring */
+.spring-card { margin: 0; padding: 1.75rem; }
+.spring-curve { display: block; width: 100%; height: auto; overflow: visible; }
+.spring-curve path { fill: none; stroke-linecap: round; }
+.spring-curve .target { stroke-dasharray: 2 6; stroke-width: 1.5; }
+.spring-curve .line { stroke-width: 3; }
+.spring-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0 0; }
+.spring-facts dt { font-size: 13px; }
+.spring-facts dd { margin: .125rem 0 0; font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+.spring-card .code { margin-top: 1.5rem; }
+
+.code { position: relative; }
+.code pre { margin: 0; padding: 1.125rem 5rem 1.125rem 1.25rem; overflow: auto; font-size: 13.5px; line-height: 1.6; }
+.code-copy { position: absolute; top: .625rem; right: .625rem; height: 1.875rem; padding: 0 .75rem; border-radius: 999px; font-size: 13px; font-weight: 600; }
+@media (max-width: 40rem) { .code pre { padding: 3.25rem 1.25rem 1.125rem; } }   /* on a phone Copy sits above the code, not over it */
+
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+.principles > * { margin-top: 0; }   /* the section's own rhythm is for stacked children, not columns */
+.principles h3 { font-size: 19px; }
+.principles p { margin-top: .5rem; }
+@media (max-width: 52rem) { .principles { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } }
+
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: 1.75rem; max-width: 56rem; }
+@media (max-width: 44rem) { .plans { grid-template-columns: minmax(0, 1fr); } }
+.plan { display: flex; flex-direction: column; align-items: start; gap: .75rem; padding: 2rem; }
+.plan h3 { font-size: 17px; }
+.plan .price { font-size: 34px; font-weight: 700; letter-spacing: -.03em; line-height: 1.1; }
+.plan .sh-button { margin-top: auto; }
+.plan .sh-button[aria-disabled="true"] { cursor: default; }
+.plan p:not(.price) { margin-bottom: 1rem; }
+.sh-island .sh-island-address { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ══ Lucent ══════════════════════════════════════════════════════════════════════════════════════════ */
+[data-collection="lucent"] :is(.docs-link, .replay, .code-copy):active { scale: .96; }
+[data-collection="lucent"] .replay { color: rgb(255 255 255 / .8); }
+[data-collection="lucent"] .replay:hover { color: #fff; background: rgb(255 255 255 / .1); }
+[data-collection="lucent"] .principles p, [data-collection="lucent"] .points li, [data-collection="lucent"] .plan p:not(.price) { color: rgb(255 255 255 / .78); }
+[data-collection="lucent"] .points strong, [data-collection="lucent"] .principles h3 { color: #fff; font-weight: 600; }
+[data-collection="lucent"] .hero-tile .is-shown { background: rgb(255 255 255 / .16); color: #fff; }
+[data-collection="lucent"] :is(.spring-card, .plan) {
+  border-radius: 28px; background: var(--lucent-thick); backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter);
+  box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .28), inset 0 1px 0 rgb(255 255 255 / .22), 0 12px 40px rgb(0 0 0 / .28);
+}
+[data-collection="lucent"] .plan.featured { background: linear-gradient(160deg, rgb(255 138 195 / .22), rgb(42 60 255 / .18)), var(--lucent-thick); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .45), inset 0 1px 0 rgb(255 255 255 / .4), 0 20px 60px rgb(42 60 255 / .3); }
+[data-collection="lucent"] .spring-curve .target { stroke: rgb(255 255 255 / .35); }
+[data-collection="lucent"] .spring-curve .line { stroke: #fff; filter: drop-shadow(0 0 8px rgb(255 210 154 / .7)); }
+[data-collection="lucent"] .spring-facts dt { color: rgb(255 255 255 / .7); }
+[data-collection="lucent"] .code pre { border-radius: 18px; background: rgb(0 0 0 / .32); color: rgb(255 255 255 / .92); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .14); }
+[data-collection="lucent"] .agent-code pre { padding-block: 1.75rem; font-size: 15px; }
+[data-collection="lucent"] .code-copy { background: rgb(255 255 255 / .14); color: #fff; backdrop-filter: blur(10px); }   /* a long first line blurs out under it */
+[data-collection="lucent"] .code-copy:hover { background: rgb(255 255 255 / .24); }
+[data-collection="lucent"] .sh-lede code { font-size: .9em; color: #fff; }
+[data-collection="lucent"] .docs-link { background: #fff; color: #111; }
+[data-collection="lucent"] .sh-island .sh-island-address { color: #fff; }
+
+/* ══ Tactile ═════════════════════════════════════════════════════════════════════════════════════════ */
+[data-collection="tactile"] .replay { color: var(--paper); font-weight: 700; }
+[data-collection="tactile"] .replay:hover { background: rgb(255 255 255 / .12); }
+[data-collection="tactile"] .principles p, [data-collection="tactile"] .points li { opacity: .88; }
+[data-collection="tactile"] .points strong, [data-collection="tactile"] .principles h3 { font-weight: 800; }
+[data-collection="tactile"] .principles h3 { font-size: 21px; }
+[data-collection="tactile"] .hero-tile .is-shown { background: var(--field); color: #fff; }
+[data-collection="tactile"] :is(.spring-card, .plan) { border-radius: 30px; background: var(--paper); color: #111; box-shadow: var(--bevel), 0 6px 0 var(--deep), 0 22px 44px rgb(0 0 30 / .3); }
+[data-collection="tactile"] .plan p:not(.price) { color: #55555a; }
+[data-collection="tactile"] .plan.featured { background: #ffd23f; }
+[data-collection="tactile"] .plan.featured p:not(.price) { color: #3a3200; }
+[data-collection="tactile"] .plan .price { font-weight: 800; }
+[data-collection="tactile"] .spring-curve .target { stroke: #b9b9b2; }
+[data-collection="tactile"] .spring-curve .line { stroke: var(--field); stroke-width: 5; }
+[data-collection="tactile"] .spring-facts dt { color: #55555a; }
+[data-collection="tactile"] .spring-facts dd { font-weight: 800; }
+[data-collection="tactile"] .code pre { border-radius: 20px; background: #fff; color: #111; box-shadow: inset 0 2px 4px rgb(0 0 0 / .08), inset 0 0 0 1px rgb(0 0 0 / .06); }
+[data-collection="tactile"] .agent-code pre { padding-block: 1.75rem; font-size: 15px; box-shadow: var(--bevel), 0 6px 0 var(--deep), 0 22px 44px rgb(0 0 30 / .3); background: var(--paper); }
+[data-collection="tactile"] .code-copy { background: #e6e6e1; color: #111; font-weight: 700; }
+[data-collection="tactile"] .code-copy:hover { background: #dcdcd6; }
+[data-collection="tactile"] .docs-link { background: var(--field); color: #fff; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .35), 0 4px 0 var(--deep); }
+[data-collection="tactile"] .sh-island .sh-island-address { color: #111; }
+.agent-code pre { white-space: pre-wrap; }
+/* the catalog's filter has one option per group, wider than a phone: it scrolls sideways inside its own track
+   rather than widening the page */
+.sh-section-head:has(#components-title) .sh-segmented { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+@media (max-width: 30rem) { .sh-section-head:has(#components-title) .sh-segmented [role="radio"] { padding: 0 .5625rem; font-size: 14px; } }

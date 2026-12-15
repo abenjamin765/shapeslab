@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Island · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  /* the island is position: fixed, so the page needs content to scroll under it */
+  body { display: block; padding: 0; }
+  .page { padding: 8rem 1.5rem 4rem; display: grid; gap: 1.5rem; justify-items: center; }
+  .page .demo-card { width: min(34rem, 100%); }
+</style>
+</head>
+<body>
+<nav class="sh-island" aria-label="Site">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="#"><span class="sh-island-mark" aria-hidden="true"></span>Mara Lind</a>
+    <a href="#">Work</a>
+    <a href="#">About</a>
+    <a href="#">Journal</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="contact">Contact</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="contact" aria-labelledby="contact-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="contact-title">Say hello</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Booking two projects for spring. I reply within a day.</p>
+    <div class="sh-island-email">
+      <span class="sh-island-address">hello@maralind.studio</span>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="#">Read.cv</a></li>
+      <li><a href="#">LinkedIn</a></li>
+      <li><a href="#">Instagram</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="#about">About <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="#journal">Journal <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+
+<main class="page">
+  <article class="demo-card"><div class="sh-art sh-art-1"></div><h2>Harbourlight</h2><p>Berth planning for a container port</p></article>
+  <article class="demo-card"><div class="sh-art sh-art-2"></div><h2>Ward Six</h2><p>Night-shift handover for nurses</p></article>
+  <article class="demo-card"><div class="sh-art sh-art-3"></div><h2>Tower</h2><p>A calmer strip board for approach control</p></article>
+  <article class="demo-card"><div class="sh-art sh-art-6"></div><h2>Quiet Alarms</h2><p>Alarm fatigue on a cardiac ward</p></article>
+</main>
+<script type="module">
+  import { createIsland } from "./island.js";
+  import { createDrawer } from "../drawer/drawer.js";
+  const island = createIsland(document.querySelector(".sh-island"));
+  const menu = createDrawer(document.getElementById("site-menu"));
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const top = async () => { island.setOpen(false, { focus: false }); scrollTo(0, 0); await wait(400); };
+  demoStage({
+    async play() { await top(); island.setOpen(true, { focus: false }); await wait(1200); island.copy(); await wait(1400); island.setOpen(false, { focus: false }); await wait(600); },
+    states: {
+      async rest() { await top(); },
+      async scrolled() { await top(); scrollTo(0, 360); await wait(500); },
+      async open() { await top(); island.setOpen(true, { focus: false }); await wait(900); },
+      async "open-scrolled"() { await top(); scrollTo(0, 360); await wait(300); island.setOpen(true, { focus: false }); await wait(900); },
+      async menu() { await top(); menu.open(document.querySelector(".sh-island-menu")); await wait(800); },
+      async copied() { await top(); island.setOpen(true, { focus: false }); await wait(700); island.copy(); await wait(700); },
+    },
+  });
+</script>
+</body>
+</html>

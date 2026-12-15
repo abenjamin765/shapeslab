@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally · Oxbow</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%232433e6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../dist/tactile.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body class="sh-page">
+
+<nav class="sh-island" aria-label="Studio">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="#week"><span class="sh-island-mark" aria-hidden="true"></span>Oxbow</a>
+    <span class="island-week"></span>
+    <button class="sh-island-action sh-button" type="button" id="new-task-button" commandfor="new-task" command="show-modal">New task</button>
+    <button class="sh-island-menu" type="button" commandfor="projects-drawer" command="show-modal" aria-labelledby="tip-projects"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+    <div class="sh-tooltip" id="tip-projects">Projects</div>
+  </div>
+</nav>
+
+<main class="sh-main tally" id="week">
+  <h1 class="sh-sr-only">Oxbow’s week</h1>
+
+  <div class="who" role="group" aria-labelledby="who-label">
+    <h2 class="side-label" id="who-label">Who</h2>
+    <div class="sh-segmented" id="who" role="radiogroup" aria-labelledby="who-label">
+      <span class="sh-segmented-thumb" aria-hidden="true"></span>
+      <button type="button" role="radio" aria-checked="true" data-value="all">Everyone</button>
+      <!-- one option per person, from the data (app.js) -->
+    </div>
+  </div>
+
+  <div class="sh-tabs sheet">
+    <div role="tablist" aria-label="Days">
+      <span class="sh-tabs-thumb" aria-hidden="true"></span>
+      <!-- a tab per day, and its panel, from the data (app.js) -->
+    </div>
+  </div>
+
+  <aside class="projects" aria-labelledby="projects-label">
+    <h2 class="side-label" id="projects-label">Projects</h2>
+    <div class="projects-home">
+      <ul class="sh-list" id="project-list" data-variant="rows"></ul>
+    </div>
+  </aside>
+
+  <p class="sh-sr-only" id="status" role="status"></p>
+</main>
+
+<!-- on a phone the projects move into this Drawer, opened from the island -->
+<dialog class="sh-drawer" id="projects-drawer" closedby="any" aria-labelledby="projects-drawer-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="projects-drawer-title">Projects</h2>
+    <button class="sh-drawer-close" type="button" commandfor="projects-drawer" command="close" aria-label="Close projects"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body projects-away"></div>
+</dialog>
+
+<!-- a slip's detail -->
+<dialog class="sh-drawer detail" id="detail" closedby="any" aria-labelledby="detail-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="detail-title"></h2>
+    <button class="sh-drawer-close" type="button" commandfor="detail" command="close" aria-label="Close details"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <dl class="detail-facts"></dl>
+    <div class="sh-field detail-notes">
+      <label for="detail-notes">Notes</label>
+      <textarea id="detail-notes" rows="3" maxlength="400"></textarea>
+      <div class="sh-field-message"><span>Keep notes under 400 characters</span></div>
+    </div>
+    <fieldset class="detail-steps">
+      <legend>Steps <span class="detail-steps-count"></span></legend>
+      <ul></ul>
+    </fieldset>
+    <section class="detail-history" aria-labelledby="history-title">
+      <h3 id="history-title">History</h3>
+      <ol></ol>
+    </section>
+  </div>
+</dialog>
+
+<!-- new task -->
+<dialog class="sh-dialog new-task" id="new-task" aria-labelledby="new-task-title" aria-describedby="new-task-day">
+  <form method="dialog" novalidate>
+    <h2 id="new-task-title">New task</h2>
+    <p id="new-task-day"></p>
+    <div class="sh-field">
+      <label for="nt-what">What</label>
+      <input id="nt-what" name="what" required maxlength="80" autocomplete="off">
+      <div class="sh-field-message"><span>Say what needs doing, like “Proofread the cover”</span></div>
+    </div>
+    <div class="sh-field">
+      <label for="nt-est">Estimate</label>
+      <div class="sh-field-hint" id="nt-est-hint">Minutes or hours, like 45m or 1h 30m</div>
+      <input id="nt-est" name="est" inputmode="text" autocomplete="off" pattern="\s*(\d+(\.\d+)?\s*h(ours?)?)?\s*(\d+\s*m(in(utes?)?)?)?\s*">
+      <div class="sh-field-message"><span>Write it as hours and minutes, like 45m or 1h 30m</span></div>
+    </div>
+    <div class="new-task-pair">
+      <div class="sh-field">
+        <label for="nt-project">Project</label>
+        <select id="nt-project" name="project"></select>
+      </div>
+      <div class="sh-field">
+        <label for="nt-who">Who</label>
+        <select id="nt-who" name="who"></select>
+      </div>
+    </div>
+    <div class="sh-settings">
+      <div class="sh-setting">
+        <label class="sh-setting-label" for="nt-remind">Remind me the day before</label>
+        <input class="sh-switch" id="nt-remind" name="remind" type="checkbox" role="switch">
+      </div>
+    </div>
+    <div class="sh-dialog-actions">
+      <button type="button" commandfor="new-task" command="close" value="cancel">Cancel</button>
+      <button class="sh-button" type="submit" value="add" data-success="Added">Add task</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- delete, asked first -->
+<dialog class="sh-dialog" id="delete" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-desc">
+  <form method="dialog">
+    <h2 id="delete-title"></h2>
+    <p id="delete-desc"></p>
+    <div class="sh-dialog-actions">
+      <button type="button" commandfor="delete" command="close" value="cancel" autofocus>Keep it</button>
+      <button value="delete" data-danger>Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- assign to… -->
+<dialog class="sh-dialog" id="assign" closedby="any" aria-labelledby="assign-title">
+  <form method="dialog">
+    <h2 id="assign-title"></h2>
+    <fieldset class="sh-field">
+      <legend class="sh-sr-only">Person</legend>
+      <div class="sh-radio-group"></div>
+    </fieldset>
+    <div class="sh-dialog-actions">
+      <button type="button" commandfor="assign" command="close" value="cancel">Cancel</button>
+      <button value="assign" data-primary>Assign</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- one slip; app.js clones it per task -->
+<template id="slip">
+  <li class="sh-list-row slip">
+    <span class="sh-list-lead"><input class="sh-checkbox slip-check" type="checkbox"></span>
+    <label class="sh-list-main"><span class="sh-list-title slip-title"></span><span class="sh-list-meta"><span class="sh-tag"></span><span class="slip-est"></span></span></label>
+    <span class="sh-avatar slip-who" role="img"></span>
+    <div class="sh-tooltip slip-who-tip"></div>
+    <button class="sh-menu-button sh-list-action slip-more" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg></button>
+    <div class="sh-menu">
+      <button role="menuitem" type="button" data-action="open"><span>Details</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4h9M3.5 8h9M3.5 12h5.5"/></svg></button>
+      <button role="menuitem" type="button" data-action="tomorrow"><span>Move to tomorrow</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
+      <button role="menuitem" type="button" data-action="duplicate"><span>Duplicate</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5h7v7h-7zM3.5 10.5v-7h7"/></svg></button>
+      <button role="menuitem" type="button" data-action="assign"><span>Assign to…</span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3.5 13c.6-2.4 2.3-3.5 4.5-3.5s3.9 1.1 4.5 3.5"/></svg></button>
+      <div role="separator"></div>
+      <button role="menuitem" type="button" data-action="delete" data-danger><span>Delete</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4.5h9M6.5 4.5V3h3v1.5M5 4.5l.5 8.5h5l.5-8.5"/></svg></button>
+    </div>
+  </li>
+</template>
+
+</body>
+</html>

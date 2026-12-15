@@ -1,0 +1,7 @@
+/* Shapes · Confetti · structure. A zero-size point in the top layer; the pieces are thrown from it by
+   confetti.js. No look here: colours, shapes and the numbers come from the collection skin. */
+.sh-confetti {
+  position: fixed; inset: auto; width: 0; height: 0; margin: 0; padding: 0; border: 0;
+  overflow: visible; background: none; pointer-events: none;
+}
+.sh-confetti i { position: absolute; left: calc(var(--size) / -2); top: calc(var(--size) / -2); width: var(--size); height: var(--size); }

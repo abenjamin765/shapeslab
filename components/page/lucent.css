@@ -1,0 +1,44 @@
+/* Shapes · Page · Lucent skin. White type on a dark ground lit by four soft lights; the content carries the
+   colour and the glass floats above it. Ground colours are tokens (collections/lucent/tokens.css). */
+.sh-page {
+  color: var(--on-ground); font: 400 17px/1.5 var(--lucent-font);
+  background:
+    radial-gradient(60rem 40rem at 12% -5%, var(--lucent-aurora-1) 0%, transparent 60%),
+    radial-gradient(50rem 45rem at 95% 10%, var(--lucent-aurora-2) 0%, transparent 62%),
+    radial-gradient(60rem 50rem at 60% 70%, var(--lucent-aurora-3) 0%, transparent 60%),
+    radial-gradient(40rem 40rem at 0% 90%, var(--lucent-aurora-4) 0%, transparent 60%),
+    var(--lucent-ground);
+  background-attachment: fixed;
+}
+
+/* ── Type ───────────────────────────────────────────────────────────────────────────────────────── */
+.sh-kicker { color: var(--on-ground-quiet); font-size: 15px; font-weight: 500; }
+.sh-display { font: 700 clamp(3rem, 7vw, 6rem)/1 -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, system-ui, sans-serif; letter-spacing: -.035em; }
+.sh-display em { background: var(--lucent-accent); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sh-title { font-size: clamp(26px, 3.2vw, 32px); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
+.sh-lede { color: var(--on-ground-quiet); font-size: clamp(18px, 1.8vw, 20px); }
+.sh-foot { color: var(--on-ground-quiet); font-size: 15px; }
+.sh-muted { color: var(--on-ground-quiet); }
+
+/* ── Tile: the picture is the card; the words sit under it on the ground ──────────────────────────── */
+.sh-tile { border-radius: 24px; }
+.sh-art { border-radius: 24px; outline: .5px solid rgb(255 255 255 / .2); outline-offset: -.5px; }
+.sh-tile-title { margin-top: 1rem; font-size: 19px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.sh-tile-text { margin-top: .125rem; color: var(--on-ground-quiet); font-size: 15px; }
+.sh-art { transition: filter .3s; }
+.sh-tile:has(.sh-tile-open:hover) .sh-art { filter: brightness(1.08) saturate(1.08); }
+
+/* ── Card: thick glass, because lines of text are read on it ─────────────────────────────────────────── */
+.sh-card { border-radius: 28px; color: var(--ink-quiet); font-size: 16px; }
+.sh-card-title { color: var(--ink); font-size: 21px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; }
+.sh-price { color: var(--ink); font: 700 46px/1.05 -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, system-ui, sans-serif; letter-spacing: -.035em; }
+.sh-price small { font: 500 15px/1.4 var(--lucent-font); letter-spacing: 0; color: var(--ink-quiet); }
+.sh-checks { --sh-check-color: var(--ink); }
+
+/* ── Six placeholder pictures, for before the real ones exist ─────────────────────────────────────── */
+.sh-art-1 { background: radial-gradient(circle at 30% 30%, #ffd29a, #ff6a3d 45%, #7a1f4a); }
+.sh-art-2 { background: linear-gradient(160deg, #9be7ff, #2a3cff 60%, #160d4a); }
+.sh-art-3 { background: conic-gradient(from 200deg at 60% 40%, #ff8ac3, #6a4bff, #19c6b5, #ff8ac3); }
+.sh-art-4 { background: radial-gradient(circle at 70% 70%, #c8ff9b, #0d8a8a 50%, #06243a); }
+.sh-art-5 { background: radial-gradient(circle at 50% 120%, #ffb36b, #b3246e 40%, #1a0b3a 75%); }
+.sh-art-6 { background: linear-gradient(200deg, #ff8ac3, #ffd29a 30%, #19c6b5 70%, #0a3a5a); }

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Afterglow · Larkspur Tapes</title>
+<link rel="stylesheet" href="../../dist/lucent.css" id="collection">
+<link rel="stylesheet" href="gaps.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="sh-page ag">
+
+<!-- the room: the cover of what is playing, blown up into light behind everything. Two layers cross-fade. -->
+<div class="ag-room" aria-hidden="true"><div class="ag-room-light"></div><div class="ag-room-light"></div><div class="ag-room-dim"></div></div>
+
+<!-- on a phone: the menu button and the name; the rail's places are in the Drawer #nav -->
+<header class="ag-top">
+  <button class="sh-button sh-icon-button" data-variant="plain" type="button" commandfor="nav" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  <span class="ag-wordmark"><span class="ag-mark" aria-hidden="true"></span>Afterglow</span>
+</header>
+
+<nav class="gap-rail" aria-label="Afterglow">
+  <a class="gap-rail-brand" href="#library" aria-label="Afterglow, Library"><span class="ag-mark" aria-hidden="true"></span></a>
+  <a href="#library" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5h8M4.5 6h11M3.5 8.5h13v8h-13z"/></svg><span>Library</span></a>
+  <a href="#playlists"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h9M3.5 10h9M3.5 14.5h5.5M16.5 15a1.75 1.75 0 1 1-3.5 0 1.75 1.75 0 0 1 3.5 0zM16.5 15V6.5l-2.25.75"/></svg><span>Playlists</span></a>
+  <a href="#settings"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 6.5h7M14.5 6.5h2M3.5 13.5h2M9.5 13.5h7M14.5 6.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM9.5 13.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"/></svg><span>Settings</span></a>
+</nav>
+
+<dialog class="sh-drawer" id="nav" closedby="any" aria-labelledby="nav-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="nav-title">Afterglow</h2>
+    <button class="sh-button sh-icon-button" type="button" commandfor="nav" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#library" aria-current="page">Library <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="#playlists">Playlists <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="#settings">Settings <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+    <p class="sh-drawer-note">Larkspur Tapes · 12 albums</p>
+  </div>
+</dialog>
+
+<main class="ag-main">
+
+  <section class="ag-view" id="library" aria-labelledby="library-title">
+    <header class="ag-head">
+      <div>
+        <p class="ag-kicker">Larkspur Tapes</p>
+        <h1 class="ag-title" id="library-title">Library</h1>
+      </div>
+      <div class="sh-segmented" id="moods" role="radiogroup" aria-label="Mood">
+        <span class="sh-segmented-thumb" aria-hidden="true"></span>
+        <button type="button" role="radio" aria-checked="true" data-value="all">All</button>
+      </div>
+    </header>
+    <p class="sh-sr-only" id="library-status" role="status"></p>
+    <div class="sh-grid ag-grid" id="albums"></div>
+  </section>
+
+  <section class="ag-view" id="playlists" aria-labelledby="playlists-title" hidden>
+    <header class="ag-head">
+      <div>
+        <p class="ag-kicker">Larkspur Tapes</p>
+        <h1 class="ag-title" id="playlists-title">Playlists</h1>
+      </div>
+      <button class="sh-button" data-variant="secondary" type="button" commandfor="new-playlist" command="show-modal">New playlist</button>
+    </header>
+    <div class="sh-grid ag-grid" id="playlist-grid"></div>
+  </section>
+
+  <section class="ag-view" id="settings" aria-labelledby="settings-title" hidden>
+    <header class="ag-head">
+      <div>
+        <p class="ag-kicker">Afterglow</p>
+        <h1 class="ag-title" id="settings-title">Settings</h1>
+      </div>
+    </header>
+    <div class="sh-tabs ag-settings">
+      <div role="tablist" aria-label="Settings">
+        <span class="sh-tabs-thumb" aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="true" aria-controls="set-playback">Playback</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="set-library">Library</button>
+      </div>
+      <div role="tabpanel" id="set-playback">
+        <div class="sh-settings">
+          <div class="sh-setting">
+            <label class="sh-setting-label" for="s-tint">Tint the room with the artwork</label>
+            <span class="sh-setting-hint" id="s-tint-hint">The cover of what’s playing lights everything behind the glass.</span>
+            <input class="sh-switch" id="s-tint" type="checkbox" role="switch" checked aria-describedby="s-tint-hint">
+          </div>
+          <div class="sh-setting">
+            <label class="sh-setting-label" for="s-remaining">Show time remaining</label>
+            <span class="sh-setting-hint" id="s-remaining-hint">The player counts down to the end of the song instead of showing its length.</span>
+            <input class="sh-switch" id="s-remaining" type="checkbox" role="switch" checked aria-describedby="s-remaining-hint">
+          </div>
+          <div class="sh-setting">
+            <label class="sh-setting-label" for="s-motion">Reduce motion</label>
+            <span class="sh-setting-hint" id="s-motion-hint">Things fade in place instead of growing and gliding.</span>
+            <input class="sh-switch" id="s-motion" type="checkbox" role="switch" aria-describedby="s-motion-hint">
+          </div>
+        </div>
+      </div>
+      <div role="tabpanel" id="set-library">
+        <div class="sh-settings">
+          <div class="sh-setting">
+            <label class="sh-setting-label" for="s-year">Show the year under each album</label>
+            <span class="sh-setting-hint" id="s-year-hint">Beside the artist’s name in the library.</span>
+            <input class="sh-switch" id="s-year" type="checkbox" role="switch" aria-describedby="s-year-hint">
+          </div>
+        </div>
+        <form class="ag-moods" id="moods-form">
+          <fieldset>
+            <legend>Moods in the filter</legend>
+            <p class="ag-moods-hint">Choose which moods sit beside All at the top of the library.</p>
+            <label class="ag-check ag-check-all"><input class="sh-checkbox" type="checkbox" id="mood-all"> Every mood</label>
+            <div class="ag-check-group" id="mood-checks"></div>
+          </fieldset>
+          <p class="sh-actions"><button class="sh-button" type="submit" data-success="Saved" data-error="Try again">Save moods</button></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- one menu per track: the script clones this into each row -->
+<template id="track-menu">
+  <button class="sh-list-action" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle fill="currentColor" cx="4.5" cy="10" r="1.6"/><circle fill="currentColor" cx="10" cy="10" r="1.6"/><circle fill="currentColor" cx="15.5" cy="10" r="1.6"/></svg></button>
+  <div class="sh-menu">
+    <button role="menuitem" type="button" data-action="next"><span>Play next</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h8M2.5 8h8M2.5 12h4.5M11.5 10.5v4l3.2-2z"/></svg></button>
+    <button role="menuitem" type="button" data-action="add"><span>Add to playlist…</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></button>
+    <button role="menuitem" type="button" data-action="copy"><span>Copy link</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 014 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 01-4-4L5 7.5"/></svg></button>
+    <div role="separator"></div>
+    <button role="menuitem" type="button" data-action="remove" data-danger><span>Remove from library</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4.5h9M6.5 4.5V3h3v1.5M5 4.5l.5 8.5h5l.5-8.5"/></svg></button>
+  </div>
+</template>
+
+<!-- the album: a tile opens into this sheet, and closes back into it -->
+<dialog class="sh-lightbox ag-album" aria-labelledby="album-title">
+  <button class="sh-lightbox-close" type="button" aria-label="Close album"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  <div class="sh-lightbox-scroll">
+    <div class="sh-lightbox-art"></div>
+    <div class="sh-lightbox-body">
+      <p class="sh-lightbox-kicker">Album</p>
+      <h2 class="sh-lightbox-title" id="album-title"></h2>
+      <p class="sh-lightbox-sub"></p>
+      <div class="sh-lightbox-case"></div>
+      <nav class="sh-lightbox-pager" aria-label="More albums">
+        <button class="sh-lightbox-prev" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg><span><small>Previous</small><span class="sh-lightbox-pager-name"></span></span></button>
+        <button class="sh-lightbox-next" type="button"><span><small>Next</small><span class="sh-lightbox-pager-name"></span></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
+      </nav>
+    </div>
+  </div>
+</dialog>
+
+<!-- now playing: the Island, at the foot of the window. Its bar is the mini player; its card is the player. -->
+<section class="sh-island ag-player" aria-label="Player">
+  <div class="sh-island-bar">
+    <button class="sh-island-action ag-np" type="button" aria-expanded="false" aria-controls="player-card">
+      <span class="ag-np-art ag-cover" aria-hidden="true"></span>
+      <span class="ag-np-text"><span class="ag-np-title"></span><span class="ag-np-artist"></span></span>
+    </button>
+    <button class="sh-button sh-icon-button ag-toggle" type="button" data-variant="plain" aria-labelledby="tip-toggle-bar"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" class="ag-i-play" d="M6.5 4.6v10.8a.9.9 0 001.36.77l8.6-5.4a.9.9 0 000-1.54l-8.6-5.4A.9.9 0 006.5 4.6z"/><path fill="currentColor" class="ag-i-pause" d="M5.5 4.5h3v11h-3zM11.5 4.5h3v11h-3z"/></svg></button>
+    <button class="sh-button sh-icon-button ag-next" type="button" data-variant="plain" aria-labelledby="tip-next-bar"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3.5 5.2v9.6a.8.8 0 001.2.7l7.2-4.8a.8.8 0 000-1.4L4.7 4.5a.8.8 0 00-1.2.7zM13.5 4.5h2.5v11h-2.5z"/></svg></button>
+    <progress class="sh-progress ag-np-progress" data-size="s" data-continuous max="1" value="0" aria-hidden="true"></progress>
+  </div>
+  <section class="sh-island-panel" id="player-card" aria-labelledby="player-title" hidden>
+    <div class="sh-island-head">
+      <p class="ag-player-from">Playing from <span class="ag-player-album"></span></p>
+      <button class="sh-island-close" type="button" aria-labelledby="tip-close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <div class="ag-player-art ag-cover" aria-hidden="true"></div>
+    <h2 class="ag-player-title" id="player-title"></h2>
+    <p class="ag-player-artist"></p>
+    <div class="ag-scrub">
+      <input class="sh-slider" id="scrub" type="range" min="0" max="100" step="1" value="0" aria-label="Position in song" data-continuous>
+      <div class="ag-times" aria-hidden="true"><span class="ag-elapsed">0:00</span><span class="ag-left">0:00</span></div>
+    </div>
+    <div class="ag-controls">
+      <button class="sh-button sh-icon-button ag-prev" type="button" data-variant="plain" data-size="l" aria-labelledby="tip-prev"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M16.5 5.2v9.6a.8.8 0 01-1.2.7l-7.2-4.8a.8.8 0 010-1.4l7.2-4.8a.8.8 0 011.2.7zM4 4.5h2.5v11H4z"/></svg></button>
+      <button class="sh-button sh-icon-button ag-toggle" type="button" data-variant="primary" data-size="l" aria-labelledby="tip-toggle" data-autofocus><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" class="ag-i-play" d="M6.5 4.6v10.8a.9.9 0 001.36.77l8.6-5.4a.9.9 0 000-1.54l-8.6-5.4A.9.9 0 006.5 4.6z"/><path fill="currentColor" class="ag-i-pause" d="M5.5 4.5h3v11h-3zM11.5 4.5h3v11h-3z"/></svg></button>
+      <button class="sh-button sh-icon-button ag-next" type="button" data-variant="plain" data-size="l" aria-labelledby="tip-next"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M3.5 5.2v9.6a.8.8 0 001.2.7l7.2-4.8a.8.8 0 000-1.4L4.7 4.5a.8.8 0 00-1.2.7zM13.5 4.5h2.5v11h-2.5z"/></svg></button>
+    </div>
+    <div class="ag-player-foot">
+      <svg class="ag-vol-icon" viewBox="0 0 16 16" aria-hidden="true"><path class="ag-vol-body" d="M2 6h2.2L7.5 3.2v9.6L4.2 10H2z"/><path class="ag-vol-w1" d="M10 6.2a2.6 2.6 0 010 3.6"/><path class="ag-vol-w2" d="M12 4.4a5.2 5.2 0 010 7.2"/><path class="ag-vol-mute" d="M10.25 6.25l3.5 3.5m0-3.5l-3.5 3.5"/></svg>
+      <input class="sh-slider" id="volume" type="range" min="0" max="100" step="5" value="70" aria-label="Volume">
+      <button class="sh-button sh-icon-button ag-upnext-open" type="button" commandfor="upnext" command="show-modal" aria-labelledby="tip-upnext"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h7"/><path fill="currentColor" d="M13.5 12.2v4.6l3.7-2.3z"/></svg></button>
+    </div>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite" id="np-status"></p>
+</section>
+
+<div class="sh-tooltip" id="tip-toggle-bar">Play</div>
+<div class="sh-tooltip" id="tip-next-bar">Next song</div>
+<div class="sh-tooltip" id="tip-toggle">Play</div>
+<div class="sh-tooltip" id="tip-next">Next song</div>
+<div class="sh-tooltip" id="tip-prev">Previous song</div>
+<div class="sh-tooltip" id="tip-upnext">Up Next</div>
+<div class="sh-tooltip" id="tip-close">Close player</div>
+<div class="sh-tooltip" id="tip-expand">Open the player</div>
+
+<!-- Up Next: the queue, in a Drawer. data-study keeps the Island's card open behind it (see GAPS.md). -->
+<dialog class="sh-drawer" id="upnext" closedby="any" aria-labelledby="upnext-title" data-study>
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="upnext-title">Up Next</h2>
+    <button class="sh-button sh-icon-button" type="button" commandfor="upnext" command="close" aria-label="Close Up Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <h3 class="ag-q-label">Now playing</h3>
+    <ul class="sh-list" id="q-now"></ul>
+    <h3 class="ag-q-label" id="q-next-label">Next</h3>
+    <ul class="sh-list" id="q-next" aria-labelledby="q-next-label"></ul>
+    <p class="gap-empty" id="q-empty" hidden>Nothing else is queued. When this song ends, the room goes quiet.</p>
+  </div>
+</dialog>
+
+<!-- a new playlist: a Field, a Switch, and a Button that shows its work -->
+<dialog class="sh-dialog" id="new-playlist" aria-labelledby="np-title">
+  <form method="dialog" novalidate>
+    <h2 id="np-title">New playlist</h2>
+    <p class="ag-dialog-note" id="np-note">Give it a name you’ll recognise from across the room.</p>
+    <div class="sh-field">
+      <label for="np-name">Name</label>
+      <input id="np-name" name="name" autocomplete="off" required maxlength="40" pattern=".*\S.*">
+      <div class="sh-field-message" data-value-missing="Give the playlist a name" data-pattern-mismatch="Give the playlist a name"><span></span></div>   <!-- a name in use speaks through setCustomValidity -->
+    </div>
+    <div class="sh-settings ag-dialog-settings">
+      <div class="sh-setting">
+        <label class="sh-setting-label" for="np-shared">Shared with the label</label>
+        <span class="sh-setting-hint" id="np-shared-hint">Everyone at Larkspur Tapes can see it and add to it.</span>
+        <input class="sh-switch" id="np-shared" name="shared" type="checkbox" role="switch" aria-describedby="np-shared-hint">
+      </div>
+    </div>
+    <div class="sh-dialog-actions">
+      <button type="button" commandfor="new-playlist" command="close" value="cancel">Cancel</button>
+      <button class="sh-button" type="submit" value="create" data-success="Created" data-error="Try again">Create</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- add a song to a playlist: the Menu has no submenu, so the choice is a small Dialog -->
+<dialog class="sh-dialog" id="add-to" closedby="any" aria-labelledby="add-to-title">
+  <form method="dialog">
+    <h2 id="add-to-title">Add to playlist</h2>
+    <p class="ag-dialog-note" id="add-to-song"></p>
+    <ul class="sh-list ag-choose" id="add-to-list"></ul>
+    <div class="sh-dialog-actions">
+      <button type="button" commandfor="add-to" command="close" value="cancel">Cancel</button>
+      <button type="submit" value="new">New playlist…</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

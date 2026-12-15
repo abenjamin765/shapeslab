@@ -1,0 +1,39 @@
+/* Shapes · Field · Lucent skin. */
+/* ── Field: a well of thick glass. Judged wrong, its rim flickers and stays lit, and the message condenses
+      out of a blur beneath it ─────────────────────────────────────────────────────────────────────────── */
+.sh-field { font-family: var(--lucent-font); color: var(--ink); }
+.sh-field > :is(label, legend) { font-size: 15px; font-weight: 600; }
+.sh-field-hint { font-size: 14px; color: var(--ink-quiet); }
+.sh-field :is(input:not(:where([type="checkbox"], [type="radio"], [type="range"])), textarea) {
+  border-radius: 14px; font-size: 16px; font-weight: 500; caret-color: var(--ink);
+  background: var(--lucent-thick);
+  backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .45);   /* 4.46:1 against the well, measured */
+  transition: box-shadow .2s;
+}
+.sh-field :is(input:not(:where([type="checkbox"], [type="radio"], [type="range"])), textarea):hover:not(:disabled) { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .65); }
+.sh-field :is(input:not(:where([type="checkbox"], [type="radio"], [type="range"])), textarea)::placeholder { color: var(--ink-placeholder); font-weight: 400; }   /* a typed value is --ink at 500; an example is --ink-placeholder at 400 */
+
+/* judged wrong: the rim catches a warm light, flickers, and stays lit */
+.sh-field:is([data-invalid], :not([data-enhanced]):has(:user-invalid)) :is(input:not(:where([type="checkbox"], [type="radio"], [type="range"])), textarea) {
+  box-shadow: inset 0 0 0 1.5px #ff9fb2;
+  animation: sh-field-flicker 700ms linear;
+}
+@keyframes sh-field-flicker {
+  0% { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .45); }
+  10% { box-shadow: inset 0 0 0 1.5px #ffd6de, 0 0 16px 1px rgb(255 140 165 / .7); }
+  24% { box-shadow: inset 0 0 0 1.5px rgb(255 159 178 / calc(1 - .7 * var(--sh-move))), 0 0 16px 1px rgb(255 140 165 / calc(.7 - .6 * var(--sh-move))); }
+  40% { box-shadow: inset 0 0 0 1.5px #ffd6de, 0 0 16px 1px rgb(255 140 165 / .6); }
+  100% { box-shadow: inset 0 0 0 1.5px #ff9fb2, 0 0 16px 1px rgb(255 140 165 / 0); }
+}
+
+/* the message: condenses out of a blur under the field, as the space for it opens on the spring */
+.sh-field-message { font-size: 14px; font-weight: 500; color: #ffc2cd; }
+.sh-field-message > * {
+  opacity: 0; filter: blur(calc(4px * var(--sh-move)));
+  transition: opacity var(--exit), filter var(--exit);
+}
+.sh-field:is([data-invalid], :not([data-enhanced]):has(:user-invalid)) .sh-field-message > * {
+  opacity: 1; filter: blur(0);
+  transition: opacity 220ms ease-out 60ms, filter 300ms ease-out 60ms;
+}

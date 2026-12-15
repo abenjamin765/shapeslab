@@ -1,0 +1,38 @@
+/* Shapes · Dialog · Tactile skin. */
+/* ── Dialog: the field darkens and a sheet of paper pops out of the button, landing with the bounce ── */
+.sh-dialog {
+  border-radius: 30px; font-size: 16px; line-height: 1.45; font-weight: 500;
+  box-shadow: var(--bevel), 0 7px 0 var(--deep), 0 30px 60px rgb(0 0 30 / .4);
+  opacity: 0; scale: calc(1 - .5 * var(--sh-move));
+  transition: opacity var(--exit), scale var(--exit);
+}
+.sh-dialog[open]:not([data-closing]) {
+  opacity: 1; scale: 1;
+  transition: opacity 90ms linear, scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+  @starting-style { opacity: 0; scale: calc(1 - .5 * var(--sh-move)); }
+}
+.sh-dialog::backdrop { background: color-mix(in srgb, color-mix(in srgb, var(--deep), #000 22%) 72%, transparent); opacity: 0; transition: opacity var(--exit); }
+.sh-dialog[open]:not([data-closing])::backdrop { opacity: 1; transition: opacity 200ms ease-out; }
+@starting-style { .sh-dialog[open]:not([data-closing])::backdrop { opacity: 0; } }
+
+.sh-dialog :is(form, .sh-dialog-body) { padding: 1.5rem 1.5rem 1.625rem; }
+.sh-dialog h2 { font-size: 22px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.sh-dialog p { color: #55555a; }
+.sh-dialog :where(label) { font-size: 14px; font-weight: 700; color: #55555a; }
+.sh-dialog :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])) { border-radius: 16px; font-size: 17px; font-weight: 650; color: #111; background: #fff; box-shadow: inset 0 2px 3px rgb(0 0 0 / .1), inset 0 0 0 1.5px rgb(0 0 0 / .08); }
+.sh-dialog :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])):focus-visible { outline-offset: 0; }
+/* buttons sit up on a ledge and go down when pressed. The focus ring is drawn under the ledge as two shadows
+   (a paper gap, then #111), so it goes round button and ledge together instead of cutting through the ledge. */
+.sh-dialog-actions button:not(.sh-button) {
+  --ledge: #c9c9c1; --shine: rgb(255 255 255 / .7); --ring: 0 0 transparent, 0 0 transparent;
+  border-radius: 999px; font-weight: 800; color: #111; background: #e6e6e1;
+  box-shadow: inset 0 1.5px 0 var(--shine), 0 4px 0 var(--ledge), var(--ring);
+  translate: 0 -2px; transition: translate .08s, box-shadow .08s;
+}
+.sh-dialog-actions button:not(.sh-button)[data-primary] { --ledge: var(--deep); --shine: rgb(255 255 255 / .3); background: var(--field); color: #fff; }
+.sh-dialog-actions button:not(.sh-button)[data-danger] { --ledge: var(--press-deep); --shine: rgb(255 255 255 / .45); background: var(--press); color: #fff; }
+.sh-dialog-actions button:not(.sh-button):focus-visible { outline: none; --ring: 0 2px 0 3.5px var(--paper), 0 2px 0 6px #111; }
+.sh-dialog-actions button:not(.sh-button):active { translate: 0 2px; box-shadow: inset 0 1.5px 0 var(--shine), 0 0 0 var(--ledge), var(--ring); }
+/* a Shapes Button (.sh-button, for an action that shows its progress) is the dialog's primary key: the field's
+   blue on its deep ledge, as data-primary is. Its success and error states are the Button's own. */
+.sh-dialog-actions .sh-button:not([data-variant], [data-state="success"]) { --ledge: var(--deep); --lip: inset 0 1.5px 0 rgb(255 255 255 / .3); background: var(--field); }

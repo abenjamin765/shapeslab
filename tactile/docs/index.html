@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-collection="tactile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · Tactile · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/tactile.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../tactile/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/tactile.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Tactile">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Tactile</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab tactile</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./" aria-current="page">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Guide</p>
+      <h1 class="sh-display">Getting started</h1>
+      <p class="sh-lede">Install the kit, start the page from the page layer, then add the components you need.</p>
+      <p class="docs-md"><a href="getting-started.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<p>Tactile is one of the two design languages of Shapes UI. In file names a language is still called a collection (<code>collections/tactile.css</code>). It is plain HTML, CSS and a little JavaScript. There is no build step and no framework. One command copies the kit into your project; you link one stylesheet and import the components you use.</p>
+<h2 id="1-add-the-files">1. Add the files</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="sh"><code>npx shapeslab tactile</code></pre></div>
+<p>This puts the kit in <code>shapes/</code> (<code>shapes.css</code>, <code>collections/</code>, <code>components/</code>, these guides and <code>llms-full.txt</code>) and the skill for coding assistants in <code>.agents/skills/tactile/</code> and <code>.claude/skills/tactile/</code>. Paths in these docs (<code>./shapes/…</code>) are written for a page at the site's root, next to the <code>shapes/</code> folder; from a page or script in a subfolder, go up (<code>../shapes/…</code>). Open the page through a local server (<code>npx serve</code>, or <code>python3 -m http.server</code>), not by double-clicking it: module scripts do not run from a <code>file://</code> address. Then link the language once, in the <code>&lt;head&gt;</code>. It brings the foundation, the page layer and every component's styles:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;./shapes/collections/tactile.css&quot;&gt;</code></pre></div>
+<p>That stylesheet imports each component's own file, which is the easiest form to read and edit. For production, link <code>./shapes/dist/tactile.css</code> instead: the same styles in one file and one request (about 29 KB compressed).</p>
+<p>A whole application stays small. The two on our site, measured with everything they load (page, kit, their own styles and scripts, text compressed): Afterglow sends 73 KB and Tally 60 KB. The font stack starts with the system's font, so Apple devices fetch no font file; elsewhere the language's one font file is fetched (39 to 48 KB).</p>
+<p><code>dist/tactile.css</code> is built when we release. If you change a component's CSS, keep linking <code>collections/tactile.css</code>, which reads the files you changed.</p>
+<h3 id="or-start-from-a-finished-site">Or start from a finished site</h3>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="sh"><code>npx shapeslab tactile --portfolio</code></pre></div>
+<p>This also writes a one-page portfolio into the folder: <code>index.html</code> (the page) and <code>portfolio.js</code> (its wiring). It has the navigation that opens into a contact card, a filtered grid of projects, a menu on each card, a case study per project and an FAQ. Change the words and pictures and it is yours. It never overwrites an existing <code>index.html</code>.</p>
+<h2 id="2-start-from-the-page-layer">2. Start from the page layer</h2>
+<p>A new page starts from the page layer, not from a blank <code>&lt;body&gt;</code>. It gives you the language's ground, the type, the tile, the grid and the spacing, so the page looks designed before the first component is added. <code>components/page/README.md</code> has a whole page to copy; this is its skeleton:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;body class=&quot;sh-page&quot;&gt;
+  &lt;main class=&quot;sh-main&quot;&gt;
+    &lt;header class=&quot;sh-hero&quot;&gt;
+      &lt;p class=&quot;sh-kicker&quot;&gt;Photographer · Lisbon&lt;/p&gt;
+      &lt;h1 class=&quot;sh-display&quot;&gt;People at work, and the light &lt;em&gt;after&lt;/em&gt;.&lt;/h1&gt;
+      &lt;p class=&quot;sh-lede&quot;&gt;Portraits for magazines and small cultural institutions.&lt;/p&gt;
+    &lt;/header&gt;
+    &lt;section class=&quot;sh-section&quot; id=&quot;work&quot; aria-labelledby=&quot;work-title&quot;&gt;
+      &lt;h2 class=&quot;sh-title&quot; id=&quot;work-title&quot;&gt;Selected work&lt;/h2&gt;
+      &lt;div class=&quot;sh-grid&quot;&gt;
+        &lt;article class=&quot;sh-tile&quot;&gt;
+          &lt;img class=&quot;sh-art&quot; src=&quot;photos/salt-season.jpg&quot; alt=&quot;A salt raker at dusk&quot;&gt;
+          &lt;h3 class=&quot;sh-tile-title&quot;&gt;&lt;button class=&quot;sh-tile-open&quot; type=&quot;button&quot;&gt;Salt Season&lt;/button&gt;&lt;/h3&gt;
+          &lt;p class=&quot;sh-tile-text&quot;&gt;Portrait · Faro, 2024&lt;/p&gt;
+        &lt;/article&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;footer class=&quot;sh-foot&quot;&gt;&lt;p&gt;© 2026 Ines Vale&lt;/p&gt;&lt;/footer&gt;
+  &lt;/main&gt;
+&lt;/body&gt;</code></pre></div>
+<p>No pictures yet? Use <code>&lt;div class=&quot;sh-art sh-art-1&quot;&gt;&lt;/div&gt;</code> to <code>sh-art-6</code>, six placeholders drawn in the language's colours.</p>
+<h2 id="3-add-a-component">3. Add a component</h2>
+<p>Every component documents its markup under <strong>Anatomy</strong>, complete and ready to copy. Here is the menu:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;button class=&quot;sh-menu-button&quot; type=&quot;button&quot; aria-label=&quot;More for Ward Six&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;4.5&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;circle cx=&quot;15.5&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;div class=&quot;sh-menu&quot;&gt;
+  &lt;button role=&quot;menuitem&quot; type=&quot;button&quot;&gt;&lt;span&gt;Copy link&lt;/span&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 014 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 01-4-4L5 7.5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;button role=&quot;menuitem&quot; type=&quot;button&quot;&gt;&lt;span&gt;Share…&lt;/span&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 2.5v8M5 5.5l3-3 3 3M4.5 8.5H3.5v5h9v-5h-1&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;/div&gt;</code></pre></div>
+<p>The icons are listed in <a href="icons.html">Icons</a>.</p>
+<h2 id="4-bring-it-to-life">4. Bring it to life</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;script type=&quot;module&quot;&gt;
+  import { createMenu } from &quot;./shapes/components/menu/menu.js&quot;;
+  createMenu(document.querySelector(&quot;.sh-menu-button&quot;), document.querySelector(&quot;.sh-menu&quot;));
+&lt;/script&gt;</code></pre></div>
+<p>Each component exports one <code>create…</code> function. It takes the element (or elements) and returns a small handle such as <code>open()</code>, <code>close()</code> or <code>select()</code>. Components that work without script, such as the switch and the page layer, say so in their docs.</p>
+<h2 id="the-ground">The ground</h2>
+<p>Tactile is designed to sit on a particular kind of page, and <code>.sh-page</code> gives it that page:</p>
+<ul><li><strong>Lucent</strong> wants rich, dark, colourful content underneath it: photography, gradients, artwork. Its glass takes its colour from whatever is behind it, so a plain white page gives it nothing to work with. The ground's four lights are tokens (<code>--lucent-aurora-1</code> to <code>4</code>), so the site can be its own colour.</li><li><strong>Tactile</strong> wants a saturated colour field. Its paper objects cast a hard shadow onto it. <code>--field</code> sets the colour.</li></ul>
+<p>Use one language per site. Each was designed as a whole. The components keep the same markup and class names in both, but anything you designed yourself for one (your layout, your colours, your pictures) will need designing again for the other.</p>
+<h2 id="class-names">Class names</h2>
+<p>Every class starts with <code>sh-</code>, so none of them collide with yours. Anything with an <code>sh-</code> class, and everything inside it, gets a small reset of its own, so components look right on a page that has no reset. With <code>.sh-page</code> on <code>&lt;body&gt;</code>, that reset covers the whole page.</p>
+<h2 id="respecting-reduced-motion">Respecting reduced motion</h2>
+<p>You don't need to do anything. Under <code>prefers-reduced-motion: reduce</code>, every component keeps its end state and its information and drops the travel: things fade in place over 120 ms instead of moving. To let visitors choose for themselves, set <code>data-motion=&quot;reduce&quot;</code> or <code>data-motion=&quot;full&quot;</code> on <code>&lt;html&gt;</code>.</p>
+<h2 id="next">Next</h2>
+<ul><li><a href="tokens.html">Tokens</a>: the handful of values you can change.</li><li><a href="motion.html">Motion</a>: the spring, and how each component uses it.</li><li><a href="icons.html">Icons</a>: every icon the components use, as inline SVG.</li><li><a href="assistants.html">Assistants</a>: using Tactile with an AI coding assistant.</li></ul>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#1-add-the-files">1. Add the files</a></li><li><a href="#2-start-from-the-page-layer">2. Start from the page layer</a></li><li><a href="#3-add-a-component">3. Add a component</a></li><li><a href="#4-bring-it-to-life">4. Bring it to life</a></li><li><a href="#the-ground">The ground</a></li><li><a href="#class-names">Class names</a></li><li><a href="#respecting-reduced-motion">Respecting reduced motion</a></li><li><a href="#next">Next</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

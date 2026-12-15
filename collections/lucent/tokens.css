@@ -1,0 +1,68 @@
+/* Shapes · Lucent.
+   Opinion: the controls are a luminous layer above rich content. The content is colour; the chrome is light.
+   Material: a blurred, saturated pane with a hairline rim that is brightest where light would strike it, and a
+   soft light that follows the pointer. Motion: one spring with a little overshoot (k340 c26 m1, 4.4%, 402 ms);
+   what arrives condenses out of a blur; what leaves goes quickly and quietly. */
+/* Where the system has no San Francisco, Inter (SIL Open Font License, fonts/OFL-inter.txt) keeps the collection's voice.
+   Latin only; a browser fetches it only when the faces before it in the stack are missing. */
+@font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: swap; src: url("fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+:root {
+  --spring-k: 340; --spring-c: 26; --spring-m: 1;
+  --morph-ms: 402;
+  --morph-ease: linear(0 0%, 0.021 2.9%, 0.077 5.9%, 0.156 8.8%, 0.248 11.8%, 0.346 14.7%, 0.445 17.6%, 0.541 20.6%, 0.63 23.5%, 0.71 26.5%, 0.781 29.4%, 0.842 32.4%, 0.894 35.3%, 0.936 38.2%, 0.969 41.2%, 0.995 44.1%, 1.015 47.1%, 1.028 50%, 1.037 52.9%, 1.042 55.9%, 1.044 58.8%, 1.044 61.8%, 1.042 64.7%, 1.038 67.6%, 1.034 70.6%, 1.03 73.5%, 1.026 76.5%, 1.022 79.4%, 1.017 82.4%, 1.014 85.3%, 1.011 88.2%, 1.008 91.2%, 1.005 94.1%, 1.003 97.1%, 1 100%);
+  --pop-ms: var(--morph-ms); --pop-ease: var(--morph-ease);
+  --reveal: condense;
+  --exit: 160ms cubic-bezier(.4, 0, 1, 1);
+  --island-r: 28px; --bar-h: 56px; --bar-inset: 8px; --bar-pad-start: 1.25rem; --bar-pad-end: 8px; --panel-pad: 1.25rem;
+  --lucent-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+  --focus: #fff;
+  /* the same four names in every language, for your own text; Lucent text never writes its own white.
+     --ink, --ink-quiet: text on a surface (glass). Quiet is 84%: .72 measured 3.99:1 on glass over the brightest
+       art (a6), .84 measures 4.77:1 at lowest (scripts/contrast.mjs <c> <state> <sel> lucent --bright).
+       Hierarchy below quiet comes from size and weight, never a fainter white.
+     --on-ground, --on-ground-quiet: text straight on the page's ground. Quiet is 78%, the lowest that passes:
+       4.56:1 on the brightest tile of the page demo (.72 measured 4.14:1). On a brighter ground set it once on your root. */
+  --ink: #fff; --ink-quiet: rgb(255 255 255 / .84);
+  --on-ground: #fff; --on-ground-quiet: rgb(255 255 255 / .78);
+  /* a placeholder is an example, not a value: fainter than typed text (--ink at 500) by colour as well as weight.
+     Used only for ::placeholder in a field's well; measured there (see the Field README). */
+  --ink-placeholder: rgb(255 255 255 / .6);
+  /* two thicknesses of the same glass. Thin over the page; thick wherever lines of text sit on it (menus,
+     toasts), so 92% white stays above 4.5:1 over the brightest art (measured on the rendered backdrop). */
+  --lucent-thin: rgb(30 30 40 / .22);
+  --lucent-thin-filter: blur(32px) saturate(190%) brightness(1.05);
+  --lucent-thick: rgb(22 22 32 / .5);
+  --lucent-thick-filter: blur(32px) saturate(150%) brightness(.85);
+  /* the ground the glass floats over (the page layer's .sh-page): four soft lights on near-black. Change these
+     and the whole site takes your colours; keep the ground dark so white text and the glass still read. */
+  --lucent-ground: #0a0a12;
+  --lucent-aurora-1: #ff7a3d; --lucent-aurora-2: #b3246e; --lucent-aurora-3: #2a3cff; --lucent-aurora-4: #0d8a8a;
+  --lucent-accent: linear-gradient(90deg, #ffd29a, #ff8ac3);   /* the <em> in a display heading */
+}
+
+/* ── the material, shared by everything that floats ─────────────────────────────────────────────── */
+:is(.sh-island, .sh-menu, .sh-lightbox, .sh-toast, .sh-segmented, .sh-accordion, .sh-dialog, .sh-tooltip, .sh-tabs, .sh-drawer, .sh-card, .sh-surface) {
+  color: var(--ink); font-family: var(--lucent-font);
+  background: var(--lucent-thin);
+  backdrop-filter: var(--lucent-thin-filter);
+  -webkit-backdrop-filter: var(--lucent-thin-filter);
+  box-shadow: 0 12px 40px rgb(0 0 0 / .28), 0 2px 6px rgb(0 0 0 / .12);
+  isolation: isolate;
+}
+:is(.sh-island, .sh-menu, .sh-lightbox, .sh-toast, .sh-segmented, .sh-accordion, .sh-dialog, .sh-tooltip, .sh-tabs, .sh-drawer, .sh-card, .sh-surface)::before {     /* the rim */
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(140deg, rgb(255 255 255 / .75), rgb(255 255 255 / .12) 35%, rgb(255 255 255 / .06) 65%, rgb(255 255 255 / .35));
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.sh-island::after {                                  /* light under the pointer */
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(10rem circle at var(--px, 50%) var(--py, 0%), rgb(255 255 255 / .16), transparent 70%);
+  opacity: 0; transition: opacity .3s;
+}
+.sh-island:hover::after { opacity: 1; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* thick glass where text is read on it */
+:is(.sh-menu, .sh-toast, .sh-dialog, .sh-tooltip, .sh-tabs, .sh-drawer, .sh-card, .sh-surface, .sh-accordion, .sh-segmented) { background: var(--lucent-thick); backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter); }
+/* .sh-surface: the material on an element of your own. */
+.sh-surface { position: relative; border-radius: var(--island-r); }

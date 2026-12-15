@@ -1,0 +1,44 @@
+/* Afterglow · gaps. Pieces this application needed that Shapes UI does not have yet, written the way a kit
+   component would be: structure first, then the Lucent look, motion from the collection's tokens, a reduced-motion
+   path, keyboard support. Each is logged in GAPS.md. Class prefix gap-. */
+
+/* ── Glass. The kit's material is a closed selector list in collections/lucent/tokens.css, so a new floating
+   thing cannot join it without editing the kit. This is the same material, opt-in by class. ─────────── */
+:is(.gap-glass, .gap-rail) {
+  position: relative; color: #fff; font-family: var(--lucent-font);
+  background: var(--lucent-thick); backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter);
+  box-shadow: 0 12px 40px rgb(0 0 0 / .28), 0 2px 6px rgb(0 0 0 / .12); isolation: isolate;
+}
+:is(.gap-glass, .gap-rail)::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(140deg, rgb(255 255 255 / .75), rgb(255 255 255 / .12) 35%, rgb(255 255 255 / .06) 65%, rgb(255 255 255 / .35));
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+/* ── Rail: an application's few top-level places, in a slim column of glass at the inline start. Below 40rem
+   it hides; the page puts the same links in a Drawer (as the Island does with its links). ──────────── */
+.gap-rail {
+  position: fixed; z-index: 9; inset-block-start: 1.25rem; inset-inline-start: 1.25rem;
+  display: flex; flex-direction: column; gap: .25rem; width: 4.75rem; padding: .5rem; border-radius: 28px;
+}
+.gap-rail a {
+  position: relative; display: grid; justify-items: center; gap: .3125rem; padding: .6875rem 0 .5625rem; border-radius: 20px;
+  color: rgb(255 255 255 / .74); font-size: 11.5px; font-weight: 500; letter-spacing: .01em; line-height: 1;
+  transition: color .2s;
+}
+.gap-rail a:hover, .gap-rail a[aria-current="page"] { color: #fff; }
+.gap-rail a svg { width: 1.375rem; height: 1.375rem; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.gap-rail a:focus-visible { outline-offset: -2px; }
+.gap-rail .gap-rail-brand { padding: .75rem 0 1rem; }
+/* the selection: the same lit glass as the Tabs' pill, gliding between places on the spring (gaps.js) */
+.gap-rail-thumb {
+  position: absolute; z-index: -1; inset-inline: .5rem; top: 0; height: 0; border-radius: 20px; pointer-events: none;
+  background: rgb(255 255 255 / .16); box-shadow: inset 0 .5px 0 rgb(255 255 255 / .55), inset 0 0 0 .5px rgb(255 255 255 / .18);
+}
+@media (max-width: 40rem) { .gap-rail { display: none; } }
+
+/* ── Empty: what a list says when there is nothing in it. ───────────────────────────────────────────── */
+.gap-empty { padding: 1.5rem .75rem; color: rgb(255 255 255 / .7); font-size: 15px; text-align: center; text-wrap: balance; }
+
+/* hidden always hides, for these as for the kit's sh- pieces */
+[class^="gap-"][hidden], [class*=" gap-"][hidden] { display: none !important; }

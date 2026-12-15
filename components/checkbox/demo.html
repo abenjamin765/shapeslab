@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkbox · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  .checklist { margin-top: 1rem; padding: .5rem 0; }
+  .checklist legend { padding: 0; }
+  .checklist label { display: flex; align-items: center; gap: .875rem; padding: .625rem 1rem; cursor: pointer; font-size: 16px; }
+  .checklist label:has(:disabled) { cursor: default; opacity: .55; }
+  .checklist .all { font-weight: 650; }
+  .checklist ul label { padding-left: 2.25rem; }
+  fieldset { margin: 0; border: 0; min-width: 0; }
+  [data-collection="lucent"] .checklist {
+    position: relative; margin: -4.5rem .75rem 0; border-radius: 22px;
+    background: var(--lucent-thick); backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter);
+    box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .3), 0 12px 40px rgb(0 0 0 / .28);
+  }
+  [data-collection="tactile"] .checklist { margin: .25rem 0 -.75rem; }
+  [data-collection="tactile"] .checklist label { padding-inline: .5rem; font-weight: 600; }
+  [data-collection="tactile"] .checklist .all { font-weight: 800; }
+  [data-collection="tactile"] .checklist ul label { padding-left: 2.5rem; }
+</style>
+</head>
+<body>
+<article class="demo-card">
+  <div class="sh-art sh-art-1"></div>
+  <fieldset class="checklist">
+    <legend class="visually-hidden" style="position:absolute;clip-path:inset(50%)">Handover checklist</legend>
+    <label class="all"><input class="sh-checkbox" type="checkbox" id="all"> Handover checklist</label>
+    <ul>
+      <li><label><input class="sh-checkbox" type="checkbox" checked> Medication chart signed</label></li>
+      <li><label><input class="sh-checkbox" type="checkbox"> Fluids checked for bed 4</label></li>
+      <li><label><input class="sh-checkbox" type="checkbox"> Family call logged</label></li>
+      <li><label><input class="sh-checkbox" type="checkbox" disabled> Discharge letter (pharmacy)</label></li>
+    </ul>
+  </fieldset>
+</article>
+<script type="module">
+  // Demo logic only: a "select all" box that is checked, unchecked or mixed. The checkbox itself needs no script.
+  const all = document.querySelector("#all");
+  const items = [...document.querySelectorAll(".checklist ul .sh-checkbox:not(:disabled)")];
+  const sync = () => {
+    const n = items.filter(i => i.checked).length;
+    all.checked = n === items.length;
+    all.indeterminate = n > 0 && n < items.length;
+  };
+  all.addEventListener("change", () => { items.forEach(i => (i.checked = all.checked)); sync(); });
+  items.forEach(i => i.addEventListener("change", sync));
+  sync();
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const set = (i, v) => { items[i].checked = v; sync(); };
+  demoStage({
+    async play() { set(1, true); await wait(500); set(2, true); await wait(900); set(1, false); set(2, false); await wait(500); },
+    states: {
+      async rest() { set(1, false); set(2, false); await wait(500); },
+      async check() { set(1, true); await wait(700); },
+      async all() { set(1, true); set(2, true); await wait(700); },
+      async none() { set(0, false); await wait(700); },
+      async focus() { items[1].focus({ focusVisible: true }); await wait(100); },
+    },
+  });
+</script>
+</body>
+</html>

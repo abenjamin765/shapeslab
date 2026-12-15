@@ -1,0 +1,43 @@
+/* Shapes · List · Lucent skin. */
+/* ── List: rows of light on a glass surface, split by hairlines. A row lights under the pointer and brightens
+      as it is pressed; the current row stays lit with a rim; a done row's words dim. Slips
+      (data-variant="slips") are separate panes of thick glass that give a little as they are pressed. ─── */
+.sh-list { --list-r: 14px; --list-lines: 1; font-family: var(--lucent-font); color: var(--ink); }
+.sh-list-title { font-size: 16px; font-weight: 500; line-height: 1.35; }
+.sh-list-meta, .sh-list-trail { color: var(--ink-quiet); font-size: 13.5px; }
+.sh-list-lead { color: var(--ink-quiet); font-size: 14px; }
+.sh-list-main:focus-visible::after { outline-width: 2px; outline-offset: -2px; }
+.sh-list-action { opacity: .8; transition: opacity .2s, background-color .2s, scale .2s; }
+.sh-list-row:is(:hover, :has(:focus-visible)) .sh-list-action, .sh-list-action[aria-expanded="true"] { opacity: 1; }
+.sh-list-action:hover, .sh-list-action[aria-expanded="true"] { background: rgb(255 255 255 / .14); }
+.sh-list-action:active { scale: calc(1 - .08 * var(--sh-move)); }
+
+/* rows, the default */
+.sh-list:not([data-variant="slips"]) { --list-rule: rgb(255 255 255 / .18); }
+.sh-list:not([data-variant="slips"]) > .sh-list-row { min-height: 3.25rem; padding: .375rem .25rem .375rem .75rem; transition: background-color .2s, box-shadow .2s; }
+.sh-list:not([data-variant="slips"]) > .sh-list-row + .sh-list-row::before {
+  content: ""; position: absolute; top: 0; inset-inline: .75rem; height: .5px; background: var(--list-rule); transition: opacity .2s;
+}
+.sh-list:not([data-variant="slips"]) > .sh-list-row:is(:has(> .sh-list-main:not(:disabled, [aria-disabled="true"])):hover, :has(:focus-visible)) { background: rgb(255 255 255 / .07); }
+.sh-list:not([data-variant="slips"]) > .sh-list-row:is([data-pressed], :has(> .sh-list-main:active:not(:disabled, [aria-disabled="true"]))) { background: rgb(255 255 255 / .16); }
+.sh-list:not([data-variant="slips"]) > .sh-list-row[aria-current]:not([aria-current="false"]) { background: rgb(255 255 255 / .08); box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .4); }   /* lit, but not so much that white words on it fall under 4.5:1 over lit art */
+.sh-list:not([data-variant="slips"]) > :is(.sh-list-row:has(> .sh-list-main:not(:disabled, [aria-disabled="true"])):hover, .sh-list-row:has(:focus-visible), .sh-list-row[data-pressed], .sh-list-row:has(> .sh-list-main:active:not(:disabled, [aria-disabled="true"])), .sh-list-row[aria-current]:not([aria-current="false"]))::before,
+.sh-list:not([data-variant="slips"]) > :is(.sh-list-row:has(> .sh-list-main:not(:disabled, [aria-disabled="true"])):hover, .sh-list-row:has(:focus-visible), .sh-list-row[data-pressed], .sh-list-row:has(> .sh-list-main:active:not(:disabled, [aria-disabled="true"])), .sh-list-row[aria-current]:not([aria-current="false"])) + .sh-list-row::before { opacity: 0; }
+
+/* slips: separate panes of thick glass */
+.sh-list[data-variant="slips"] { --list-r: 20px; gap: .5rem; }
+.sh-list[data-variant="slips"] > .sh-list-row {
+  min-height: 3.75rem; padding: .5rem .375rem .5rem 1rem;
+  background: var(--lucent-thick); backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter);
+  box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .32), 0 8px 24px rgb(0 0 0 / .22);
+  transition: scale calc(var(--morph-ms) * 1ms) var(--morph-ease), background-color .2s, box-shadow .2s;
+}
+.sh-list[data-variant="slips"] > .sh-list-row:hover:not(:has(> .sh-list-main:is(:disabled, [aria-disabled="true"]))) { box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .5), 0 8px 24px rgb(0 0 0 / .22); }
+.sh-list[data-variant="slips"] > .sh-list-row:is([data-pressed], :has(> .sh-list-main:active:not(:disabled, [aria-disabled="true"]))) { scale: calc(1 - .015 * var(--sh-move)); transition-duration: .1s; }
+.sh-list[data-variant="slips"] > .sh-list-row[data-done] { box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .16); }   /* done: the same thick glass (thin fails over lit art), its rim and shadow gone */
+.sh-list[data-variant="slips"] > .sh-list-row[aria-current]:not([aria-current="false"]) { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .85), 0 8px 24px rgb(0 0 0 / .22); }
+
+/* current: a heavier title. Done: quiet words. Quiet is 88% white: over lit art on thick glass it holds 4.5:1 (80% fell to 4.4) */
+.sh-list-row[aria-current]:not([aria-current="false"]) .sh-list-title { font-weight: 600; }
+.sh-list-row[data-done] .sh-list-title { color: var(--ink-quiet); }
+.sh-list-row[aria-current]:not([aria-current="false"]) :is(.sh-list-meta, .sh-list-trail, .sh-list-lead) { color: var(--ink); }   /* the lit row is brighter glass: 88% fell to 3.85:1 there */

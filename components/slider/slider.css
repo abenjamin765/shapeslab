@@ -1,0 +1,69 @@
+/* Shapes · Slider · structure. A native <input type="range"> drawn by its own pseudo-elements, so the keys, the form
+   value, `step`, `list` and the screen-reader output stay the platform's. No look and no motion personality here:
+   those come from the collection skin (slider/lucent.css or slider/tactile.css), which sets the thumb's size and the
+   colours. createSlider() keeps --sh-slider-value (the fraction 0 to 1) in step and glides the thumb with
+   --sh-slider-lag (how far behind the value it still is). The fill is the track's own background, ending at the
+   thumb's centre; the thumb travels from half its width to the track's width less half. */
+@property --sh-slider-value { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --sh-slider-lag { syntax: "<number>"; inherits: true; initial-value: 0; }
+/* how far the fill runs on past the thumb's centre: 0 at rest; a skin whose held thumb is see-through sets it to the thumb's radius so the fill has no end to show */
+@property --sh-slider-reach { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+.sh-slider {
+  --sh-slider-thumb: 20px; --sh-slider-track-h: 6px; --sh-slider-dir: 1;
+  /* where the thumb is drawn: the value plus what is left of the glide, kept on the track (a spring may overshoot) */
+  --sh-slider-pos: clamp(0, calc(var(--sh-slider-value) + var(--sh-slider-lag)), 1);
+  --sh-slider-fill-end: calc(var(--sh-slider-thumb) / 2 + var(--sh-slider-reach) + var(--sh-slider-pos) * (100% - var(--sh-slider-thumb)));
+  -webkit-appearance: none; appearance: none; box-sizing: border-box; display: block; inline-size: 100%;
+  block-size: max(1.5rem, var(--sh-slider-thumb)); margin: 0; padding: 0; border: 0; background: none;
+  cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; vertical-align: middle;
+}
+.sh-slider:dir(rtl) { --sh-slider-dir: -1; }
+@media (pointer: coarse) { .sh-slider { block-size: 2.75rem; } }   /* the whole row is the target: pressing it anywhere takes the thumb there */
+
+/* the room for the ticks, under the track */
+.sh-slider[data-ticks] { block-size: calc(max(1.5rem, var(--sh-slider-thumb)) + 8px); padding-block-end: 8px;
+  background-image: var(--sh-slider-tick-images); background-position: var(--sh-slider-tick-pos); background-size: 2px 5px; background-repeat: no-repeat; }
+@media (pointer: coarse) { .sh-slider[data-ticks] { block-size: calc(2.75rem + 8px); } }
+.sh-slider::-webkit-slider-runnable-track {
+  box-sizing: border-box; block-size: var(--sh-slider-track-h); border-radius: 999px;
+  background: linear-gradient(var(--sh-slider-fill), var(--sh-slider-fill)) left top / var(--sh-slider-fill-end) 100% no-repeat, var(--sh-slider-track);
+}
+.sh-slider::-moz-range-track {
+  box-sizing: border-box; block-size: var(--sh-slider-track-h); border-radius: 999px;
+  background: linear-gradient(var(--sh-slider-fill), var(--sh-slider-fill)) left top / var(--sh-slider-fill-end) 100% no-repeat, var(--sh-slider-track);
+}
+.sh-slider:dir(rtl)::-webkit-slider-runnable-track {
+  background: linear-gradient(var(--sh-slider-fill), var(--sh-slider-fill)) right top / var(--sh-slider-fill-end) 100% no-repeat, var(--sh-slider-track);
+}
+.sh-slider:dir(rtl)::-moz-range-track {
+  background: linear-gradient(var(--sh-slider-fill), var(--sh-slider-fill)) right top / var(--sh-slider-fill-end) 100% no-repeat, var(--sh-slider-track);
+}
+/* without script (no data-enhanced) Firefox still fills its own track */
+.sh-slider:not([data-enhanced])::-moz-range-progress { block-size: var(--sh-slider-track-h); border-radius: 999px; background: var(--sh-slider-fill); }
+.sh-slider::-webkit-slider-thumb {
+  box-sizing: border-box; inline-size: var(--sh-slider-thumb); block-size: var(--sh-slider-thumb); border: 0; border-radius: 50%;
+  /* behind its value by --sh-slider-lag of the track, and on its way */
+  translate: calc(clamp(0 - var(--sh-slider-value), var(--sh-slider-lag), 1 - var(--sh-slider-value)) * var(--sh-slider-span, 0px) * var(--sh-slider-dir)) 0;
+}
+.sh-slider::-moz-range-thumb {
+  box-sizing: border-box; inline-size: var(--sh-slider-thumb); block-size: var(--sh-slider-thumb); border: 0; border-radius: 50%;
+  /* behind its value by --sh-slider-lag of the track, and on its way */
+  translate: calc(clamp(0 - var(--sh-slider-value), var(--sh-slider-lag), 1 - var(--sh-slider-value)) * var(--sh-slider-span, 0px) * var(--sh-slider-dir)) 0;
+}
+.sh-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; margin-block-start: calc((var(--sh-slider-track-h) - var(--sh-slider-thumb)) / 2); }
+
+.sh-slider:focus-visible { outline: none; }
+.sh-slider:focus-visible::-webkit-slider-thumb { outline: var(--sh-slider-ring); outline-offset: 3px; }
+.sh-slider:focus-visible::-moz-range-thumb { outline: var(--sh-slider-ring); outline-offset: 3px; }
+
+/* disabled is the one look; a range with nothing to choose (min = max) looks the same and has no travel to offer */
+.sh-slider:is(:disabled, [data-empty]) { cursor: default; opacity: var(--sh-disabled); }
+.sh-slider[data-empty] { pointer-events: none; }
+
+/* inside a Setting row the slider sits at the end and needs a width of its own */
+.sh-setting > .sh-slider { inline-size: min(11rem, 100%); }
+/* leading and trailing icons: decorative, so the row is a flex line and the slider takes what is left */
+.sh-slider-row { display: flex; align-items: center; gap: .625rem; }
+.sh-slider-row > .sh-slider { flex: 1; min-inline-size: 0; }
+.sh-slider-row > svg { flex: none; inline-size: 1rem; block-size: 1rem; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }

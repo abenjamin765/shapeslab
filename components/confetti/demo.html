@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confetti · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  .actions { display: flex; justify-content: flex-end; margin: 1.5rem .5rem 0; }
+  [data-collection="tactile"] .actions { margin-top: 1.25rem; }
+  .actions .sh-button { flex: 1 0 auto; }
+</style>
+</head>
+<body>
+<article class="demo-card">
+  <div class="sh-art sh-art-3"></div>
+  <h2>Ward Six</h2>
+  <p>Night-shift handover for nurses</p>
+  <div class="actions">
+    <button class="sh-button" type="button" data-success="Published">Publish</button>
+  </div>
+</article>
+<script type="module">
+  import { createButton } from "../button/button.js";
+  import { createConfetti } from "./confetti.js";
+  const el = document.querySelector(".sh-button");
+  const button = createButton(el), confetti = createConfetti(el);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  // the one moment worth marking: the work is published
+  el.addEventListener("sh-button-state", e => e.detail.state === "success" && confetti.fire());
+  el.addEventListener("click", async () => { button.pending(); await wait(1200); button.success(); });
+  demoStage({
+    async play() { button.pending(); await wait(900); button.success(); await wait(1500); button.reset(); },
+    states: {
+      async rest() { button.reset(); await wait(400); },
+      async burst() { button.success(); await wait(260); },
+      async landing() { button.success(); await wait(600); },
+    },
+  });
+</script>
+</body>
+</html>

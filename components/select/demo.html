@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Select · Shapes</title>
+<script src="../demo.js"></script>
+<style>
+  .note { display: grid; gap: 1.125rem; }
+  .note h2, .note > p { margin-inline: 0; }
+  .note h2 { margin-top: 0; }
+  .note > p { margin-top: -.875rem; }
+  .note .sh-button { justify-self: end; margin-top: .25rem; }
+  [data-collection="lucent"] .note {
+    padding: 1.5rem; border-radius: 28px;
+    background: var(--lucent-thick); backdrop-filter: var(--lucent-thick-filter); -webkit-backdrop-filter: var(--lucent-thick-filter);
+    box-shadow: inset 0 0 0 .5px rgb(255 255 255 / .3), 0 12px 40px rgb(0 0 0 / .28);
+  }
+  [data-collection="lucent"] .note > p { color: rgb(255 255 255 / .82); opacity: 1; }
+  [data-collection="tactile"] .note { padding: 1.5rem 1.25rem 1.75rem; }
+</style>
+</head>
+<body>
+<form class="demo-card note sh-surface">
+  <h2>Cover a shift</h2>
+  <p>Swap with someone on Ward Six</p>
+  <div class="sh-field">
+    <label for="shift">Shift</label>
+    <div class="sh-field-hint" id="shift-hint">Only shifts in the next two weeks</div>
+    <select id="shift" name="shift" required>
+      <option value="">Choose a shift</option>
+      <option>Mon 14 Dec · Night</option>
+      <option>Tue 15 Dec · Night</option>
+      <option>Fri 18 Dec · Late</option>
+    </select>
+    <div class="sh-field-message"><span>Choose the shift you need covered</span></div>
+  </div>
+  <div class="sh-field">
+    <label for="ward">Ward</label>
+    <select id="ward" name="ward">
+      <option>Ward Six</option>
+      <option>Ward Seven</option>
+      <option>Children’s ward</option>
+    </select>
+  </div>
+  <div class="sh-field">
+    <label for="grade">Grade</label>
+    <select id="grade" name="grade" disabled>
+      <option>Band 5 nurse</option>
+    </select>
+  </div>
+  <button class="sh-button" type="submit" data-success="Asked" data-error="Not sent">Ask for cover</button>
+</form>
+<script type="module">
+  import { createSelect } from "./select.js";
+  import { createButton } from "../button/button.js";
+  const form = document.querySelector("form");
+  createSelect(form.querySelector(".sh-field"));   // the shift: it can be wrong, so it is judged; the others are always valid
+  const send = createButton(form.querySelector(".sh-button"));
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  form.addEventListener("submit", async e => { e.preventDefault(); send.pending(); await wait(1000); send.success(); await wait(1600); form.reset(); });
+  const $ = s => document.querySelector(s);
+  const pick = (el, i) => { el.focus(); el.selectedIndex = i; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); };
+  demoStage({
+    async play() { form.requestSubmit(); await wait(1200); pick($("#shift"), 2); await wait(900); form.reset(); },
+    states: {
+      async rest() { form.reset(); document.activeElement?.blur(); await wait(400); },
+      async chosen() { pick($("#shift"), 2); $("#shift").blur(); await wait(300); },
+      async focus() { $("#shift").focus({ focusVisible: true }); await wait(100); },
+      async invalid() { form.requestSubmit(); await wait(800); },
+      async fixed() { form.requestSubmit(); await wait(400); pick($("#shift"), 1); await wait(600); },
+    },
+  });
+</script>
+</body>
+</html>
