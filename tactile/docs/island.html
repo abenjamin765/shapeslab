@@ -248,7 +248,8 @@ export function createIsland(island, { onChange } = {}) {
 }
 .sh-island-bar { display: flex; align-items: center; gap: .125rem; height: var(--bar-h); padding: 0 var(--bar-pad-end) 0 var(--bar-pad-start); white-space: nowrap; }
 .sh-island-bar a, .sh-island-bar .sh-island-action { display: inline-flex; align-items: center; height: calc(var(--bar-h) - 2 * var(--bar-inset)); padding: 0 .875rem; border-radius: calc(var(--island-r) - var(--bar-inset)); }
-.sh-island-bar .sh-island-brand { gap: .5rem; padding-left: 0; margin-right: .625rem; }
+/* the brand's highlight sits --bar-inset in from the island's edge, and the mark is centred in its rounded end */
+.sh-island-bar .sh-island-brand { gap: .5rem; padding-left: calc((var(--bar-h) - 2 * var(--bar-inset) - var(--mark, 1.375rem)) / 2); margin-left: calc(var(--bar-inset) - var(--bar-pad-start)); margin-right: .625rem; }
 .sh-island-bar .sh-island-action { margin-left: .5rem; }
 .sh-island-panel { width: 23rem; padding: var(--panel-pad); }
 .sh-island-head { display: flex; align-items: center; justify-content: space-between; }
@@ -280,8 +281,8 @@ export function createIsland(island, { onChange } = {}) {
 .sh-island { font-size: 16px; font-weight: 650; }
 .sh-island-bar a { color: #55555a; transition: background-color .15s, color .15s; }
 .sh-island-bar a:hover { background: #e6e6e1; color: #111; }
-.sh-island-bar .sh-island-brand { color: #111; font-weight: 800; }
-.sh-island-brand .sh-island-mark { width: 1.75rem; height: 1.75rem; border-radius: 50%; background: radial-gradient(circle at 50% 100%, var(--field) 0 50%, #ffd23f 50.5%); box-shadow: inset 0 0 0 2px #111; }
+.sh-island-bar .sh-island-brand { --mark: 1.75rem; color: #111; font-weight: 800; }
+.sh-island-brand .sh-island-mark { width: var(--mark); height: var(--mark); border-radius: 50%; background: radial-gradient(circle at 50% 100%, var(--field) 0 50%, #ffd23f 50.5%); box-shadow: inset 0 0 0 2px #111; }
 .sh-island-bar .sh-island-action { height: 42px; }
 .sh-island-copy { border-radius: 999px; }
 .sh-island-copy[data-done] { background: #00884a; box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .45), 0 4px 0 #00552e; }
