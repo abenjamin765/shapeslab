@@ -39,8 +39,8 @@ document.querySelector("#quiet").addEventListener("change", e => save(e.target.c
 
 | | Lucent | Tactile |
 |---|---|---|
-| Idea | pressed, the thumb swells into a clear lens; let go, it glides and condenses back into a solid bead while the track fills with light | a paper knob in a slot: pressed, it squashes into the slot; let go, it bounces across and lands |
-| Press | thumb scales to 1.32 × 1.12 in 180ms and turns to clear glass with a bright rim | knob squashes to 1.12 × 0.86 from its base in 80ms; its 2px shadow goes |
+| Idea | pressed, the thumb swells into a clear lens; let go, it glides and condenses back into a solid bead while the track fills with light | a paper knob in a slot: pressed, it sinks into the slot; let go, it bounces across and lands |
+| Press | thumb swells evenly to 1.12 (it stays round, clear of the track edge) in 180ms and turns to clear glass with a bright rim | knob sinks evenly to 0.92 toward its base in 80ms (it stays round); its 2px shadow goes |
 | Travel | thumb glides 20px on the spring and condenses back to white in 240ms | knob travels 22px on the bounce and springs back to its shape |
 | On | white fill condenses out of a 5px blur, scale 0.7 → 1, on the spring | slot turns blue (#2433e6) in 70ms |
 | Off | fill leaves in 160ms, ease-in | slot turns grey in 70ms |
