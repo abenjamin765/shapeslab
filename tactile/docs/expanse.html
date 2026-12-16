@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en" data-collection="tactile">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expanse · Tactile · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/tactile.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="alternate" type="text/plain" href="../../tactile/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/tactile.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Tactile">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Tactile</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab tactile</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="expanse.html" aria-current="page">Expanse</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Page · experiment</p>
+      <h1 class="sh-display">Expanse</h1>
+      <p class="sh-lede">Experiment. A page wider than its window. A few places side by side, with a backdrop that moves more slowly behind them.</p>
+      <p class="docs-md"><a href="../../components/expanse/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/expanse/demo.html?collection=tactile" title="Expanse demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/expanse/demo.html?collection=tactile" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>Experiment. A page wider than its window. A few places side by side, with a backdrop that moves more slowly behind them, and you travel between them sideways. Use it for the front of something with three to five parts of equal standing, where a glimpse of the next part is an invitation: Tonight, Tides, Crew.</p>
+<p><strong>This is an experiment.</strong> It works and it is tested, but nobody has been watched using it yet, and sideways travel is less familiar with a mouse than with a finger. Its markup and its name may change. Tell us what you find.</p>
+<p>Don't use it for a sequence people must finish (use steps), for long reading, or for more than about five places. Each place's heading is a link to its own place, as below: the next one peeks in at the edge, and pressing it travels there.</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;main class=&quot;sh-expanse&quot;&gt;
+  &lt;div class=&quot;sh-expanse-field&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;h1 class=&quot;sh-expanse-title&quot;&gt;Harbourlight&lt;/h1&gt;
+  &lt;div class=&quot;sh-expanse-view&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Harbourlight: two places, side by side&quot;&gt;
+    &lt;div class=&quot;sh-expanse-world&quot;&gt;
+      &lt;section class=&quot;sh-expanse-place&quot; id=&quot;tonight&quot; aria-labelledby=&quot;h-tonight&quot;&gt;
+        &lt;h2 id=&quot;h-tonight&quot;&gt;&lt;a href=&quot;#tonight&quot;&gt;Tonight&lt;/a&gt;&lt;/h2&gt;
+        &lt;p&gt;MV Tern is alongside until the 04:10 tide.&lt;/p&gt;
+      &lt;/section&gt;
+      &lt;section class=&quot;sh-expanse-place&quot; id=&quot;tides&quot; aria-labelledby=&quot;h-tides&quot;&gt;
+        &lt;h2 id=&quot;h-tides&quot;&gt;&lt;a href=&quot;#tides&quot;&gt;Tides&lt;/a&gt;&lt;/h2&gt;
+        &lt;p&gt;High water 04:10, 5.2 metres.&lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre></div>
+<ul><li><code>.sh-expanse-field</code> is the backdrop. Give it a background, or put a picture in it. It is optional.</li><li><code>.sh-expanse-title</code> names the whole, small and still above the places. It is optional. The big type is each place's heading.</li><li>Each place's <code>&lt;h2&gt;</code> holds a link to its own place (<code>&lt;a href=&quot;#tonight&quot;&gt;</code>): the headings are the navigation, so there is no separate row of links repeating them. A link to <code>#&lt;place id&gt;</code> anywhere else inside the Expanse works the same way.</li><li><code>.sh-expanse-view</code> is the window onto the places. It needs <code>tabindex=&quot;0&quot;</code>, <code>role=&quot;region&quot;</code> and a name, so the keyboard can reach it and a screen reader can say what it is.</li><li><code>.sh-expanse-place</code> is a place. Each needs an <code>id</code> and a heading.</li><li>Without the script the places stack down the page, in order, and the links are ordinary links.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<p>An experiment is not part of the language's stylesheet, so nobody pays for one they do not use. Add its two files after the language's, structure then skin:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;./shapes/components/expanse/expanse.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;./shapes/components/expanse/lucent.css&quot;&gt;   &lt;!-- or tactile.css --&gt;</code></pre></div>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createExpanse } from &quot;./shapes/components/expanse/expanse.js&quot;;
+
+const expanse = createExpanse(element);          // createExpanse(element, { depth: 0.38 })
+expanse.go(&quot;tides&quot;);                             // by id, index or the place itself; { animate: false } to arrive at once
+expanse.current();                               // the current place
+expanse.destroy();
+
+element.addEventListener(&quot;sh-expanse-change&quot;, e =&gt; { e.detail.place; });</code></pre></div>
+<ul><li><strong>Touch and trackpad.</strong> The browser's own scrolling, snapping to the start of each place. Each place stops short of the window's edge, so the next one shows.</li><li><strong>Mouse.</strong> Drag the page sideways. A drag of more than 30px always moves on to the next place; a throw lands on the place it was heading for.</li><li><strong>Wheel.</strong> A notch of a wheel is one place.</li><li><strong>Keyboard.</strong> With the window focused, <strong>← / →</strong> move one place and <strong>Home / End</strong> go to the first and last.</li><li><strong>Links.</strong> A link to a place travels there sideways, hands focus to the place's heading, and carries <code>aria-current=&quot;location&quot;</code> while its place is the current one.</li><li><code>depth</code> is how far the backdrop travels, as a part of the journey: 0 is still, 1 moves with the places. The default is 0.38.</li></ul>
+<h2 id="motion">Motion</h2>
+<p>The backdrop rides the scroll position itself, as a scroll-driven animation: the browser moves them in the same frame as the scroll, with no script between. Where a browser has no scroll-driven animation it stays still, and nothing else changes.</p>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Place heading</td><td>up to 112px, semibold, on the backdrop</td><td>up to 112px, extra bold, paper on the colour field</td></tr><tr><td>Title</td><td>15px, quiet, on the backdrop</td><td>15px, bold, paper on the colour field</td></tr><tr><td>Places</td><td>headings on the backdrop; what is read at length goes on glass (<code>.sh-card</code>)</td><td>headings on the field; what is read at length goes on paper (<code>.sh-card</code>)</td></tr></tbody></table></div>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>The window is a named region that takes focus, so it can be scrolled from the keyboard.</li><li>Each place is a section named by its heading. A link moves focus to that heading, so reading carries on from the place you went to.</li><li>The headings are links, so they are in the Tab order; the current place's carries <code>aria-current=&quot;location&quot;</code>.</li><li>Everything a drag does, a link or a key does too.</li><li>Not yet done: contrast measured with Shapes Color Lab over your own backdrop (type sits directly on it), and a pass with a screen reader.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, the backdrop stays still, and a link or a key arrives at once with the places fading in over 120ms. Scrolling by hand is unchanged: it is the person's own movement.</p>
+<h2 id="limits">Limits</h2>
+<ul><li>Type sits on the backdrop, so a busy or bright picture needs a scrim of your own.</li><li>Some mice report a wheel as a stream of small steps. Those are treated as a trackpad, and in Chromium a short roll snaps back.</li><li>The browser's back button does not step through places.</li></ul>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--expanse-peek</code></td><td>how much of the next place shows at the edge</td></tr><tr><td><code>--expanse-pad</code></td><td>the space around each place, and beside the title</td></tr><tr><td><code>--expanse-place-width</code></td><td>a fixed width for every place, in place of the window's width less the peek</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Scroll snap everywhere. Scroll-driven animation for the backdrop: Chrome and Edge 115, Safari 26, Firefox 159; elsewhere they stay still. Checked with the Chromium, WebKit and Firefox engines in Playwright; not yet on a phone in the hand.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>tactile.css</code> and import from <code>components/expanse/expanse.js</code>. Each depends only on <code>components/motion.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>expanse/<wbr>expanse.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Expanse (experiment). A page wider than its window: a few places side by side that you travel between
+   sideways, with a backdrop that moves more slowly behind them. The scrolling is the browser's own (touch,
+   trackpad, scroll snap); the script adds dragging with a mouse, whole steps for a notched wheel and the arrow
+   keys, links that travel, and keeps track of the current place.
+   Markup: .sh-expanse &gt; .sh-expanse-field (the backdrop, optional) + .sh-expanse-title (optional)
+           + .sh-expanse-view[tabindex=0][role=region][aria-label] &gt; .sh-expanse-world &gt; .sh-expanse-place#id,
+           each place with a heading. A link inside .sh-expanse to &quot;#&lt;place id&gt;&quot; travels there and carries
+           aria-current=&quot;location&quot; while its place is the current one. Without the script the places stack down the page.
+   The wheel and drag handling began in NeoMetro's Panorama. */
+import { reduced, instance } from &quot;../motion.js&quot;;
+
+const nearest = (regions, x) =&gt; regions.reduce((a, b) =&gt; (Math.abs(a.x - x) &lt;= Math.abs(b.x - x) ? a : b));
+
+export function createExpanse(root, { depth = 0.38 } = {}) {
+  const { on, signal, destroy } = instance(root, createExpanse);
+  const viewport = root.querySelector(&quot;.sh-expanse-view&quot;), world = viewport.querySelector(&quot;.sh-expanse-world&quot;);
+  const places = [...world.children].filter(el =&gt; el.classList.contains(&quot;sh-expanse-place&quot;));
+  const links = [...root.querySelectorAll('a[href^=&quot;#&quot;]')].filter(a =&gt; places.some(p =&gt; `#${p.id}` === a.getAttribute(&quot;href&quot;)));
+  const focusable = places.map(p =&gt; p.querySelector(&quot;h1, h2, h3, h4, h5, h6&quot;)).filter(h =&gt; h &amp;&amp; !h.hasAttribute(&quot;tabindex&quot;));
+  for (const h of focusable) h.tabIndex = -1;   // so a link to the place can hand focus to its heading
+  let regions = [], current, aperture = 0, extent = 0, frame;
+  root.toggleAttribute(&quot;data-sh-expanse&quot;, true);
+
+  // The scrollable length from layout alone. scrollWidth also counts transforms, so it is wrong for as long as
+  // anything inside is animating into place.
+  function span() {
+    const s = getComputedStyle(viewport);
+    return Math.max(viewport.clientWidth, world.offsetWidth + parseFloat(s.paddingLeft) + parseFloat(s.paddingRight));
+  }
+  function sync() {
+    if (!regions.length || viewport.clientWidth !== aperture) return;   // layout can scroll before the resize is measured
+    const id = nearest(regions, viewport.scrollLeft).id;
+    if (id === current) return;
+    current = id;
+    for (const a of links) a.getAttribute(&quot;href&quot;) === `#${id}` ? a.setAttribute(&quot;aria-current&quot;, &quot;location&quot;) : a.removeAttribute(&quot;aria-current&quot;);
+    root.dispatchEvent(new CustomEvent(&quot;sh-expanse-change&quot;, { bubbles: true, detail: { place: document.getElementById(id) } }));
+  }
+  function measure() {
+    const width = viewport.clientWidth;
+    if (width &lt;= 0) return;
+    const keep = current;
+    aperture = width;
+    root.style.setProperty(&quot;--expanse-aperture&quot;, `${width}px`);
+    root.style.setProperty(&quot;--expanse-tail&quot;, `${Math.max(0, width - places.at(-1).getBoundingClientRect().width)}px`);
+    const origin = places[0].getBoundingClientRect().left;
+    extent = span();
+    regions = places.map(el =&gt; ({ id: el.id, x: Math.min(extent - width, el.getBoundingClientRect().left - origin), slack: Math.max(0, el.getBoundingClientRect().width - width) }));
+    // the backdrop is as much wider than the window as `depth` of the journey, so it arrives when the places do
+    root.style.setProperty(&quot;--expanse-field-width&quot;, `${width + (extent - width) * depth}px`);
+    root.style.setProperty(&quot;--expanse-range&quot;, `${extent - width}px`);   // the length of the journey, for layers that travel at their own rate
+    if (!go(keep, { animate: false })) sync();
+  }
+  function go(place, { animate = true } = {}) {
+    const id = typeof place === &quot;number&quot; ? places[place]?.id : place?.id ?? place;
+    const target = regions.find(r =&gt; r.id === id);
+    if (!target) return false;
+    const still = reduced();
+    viewport.scrollTo({ left: target.x, behavior: animate &amp;&amp; !still ? &quot;smooth&quot; : &quot;instant&quot; });
+    if (animate &amp;&amp; still &amp;&amp; id !== current) world.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: &quot;ease-out&quot; });   // a fade, never a jump-cut
+    sync();
+    return true;
+  }
+
+  measure();
+  if (places.some(p =&gt; `#${p.id}` === location.hash)) go(location.hash.slice(1), { animate: false });   // the page opened on a place, before the places stood side by side
+  // The world can change length without the window changing width (fonts, content, a place resizing).
+  const resized = new ResizeObserver(() =&gt; {
+    if (aperture !== viewport.clientWidth || extent !== span()) { cancelAnimationFrame(frame); frame = requestAnimationFrame(measure); }
+  });
+  resized.observe(viewport);
+  resized.observe(world);
+  on(viewport, &quot;scroll&quot;, sync);
+  // A link to a place travels sideways only. Left to the browser, it would also pull the place to the top of
+  // the window and take the title away.
+  on(root, &quot;click&quot;, e =&gt; {
+    const a = e.target.closest(&quot;a&quot;);
+    if (!links.includes(a) || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    const place = document.getElementById(a.getAttribute(&quot;href&quot;).slice(1));
+    if (!go(place)) return;
+    e.preventDefault();
+    const h = place.querySelector(&quot;h1, h2, h3, h4, h5, h6&quot;);
+    (h?.querySelector(`a[href=&quot;#${place.id}&quot;]`) ?? h)?.focus({ preventScroll: true });   // a heading that is its place's link takes focus on the link
+  });
+
+  /* ── a mouse can drag the page; keyboard, touch and trackpad stay the browser's ─────────────────── */
+  let drag, suppressClick = false, held = null, timer;
+  const hold = () =&gt; {   // while the hand has it, the page does not snap
+    clearTimeout(timer);
+    viewport.removeEventListener(&quot;scrollend&quot;, release);
+    held ??= { snap: viewport.style.scrollSnapType };
+    viewport.style.scrollSnapType = &quot;none&quot;;
+  };
+  function release() {
+    clearTimeout(timer);
+    viewport.removeEventListener(&quot;scrollend&quot;, release);
+    if (held) viewport.style.scrollSnapType = held.snap;
+    held = null;
+  }
+  // Come to rest where the throw was heading: anywhere inside a place wider than the window, otherwise on the
+  // nearest entrance. A deliberate drag always moves on; what counts is how far the hand went, not how far the
+  // throw would carry.
+  function landing(start, end, released) {
+    if (regions.some(r =&gt; end &gt; r.x &amp;&amp; end &lt; r.x + r.slack)) return end;
+    const from = nearest(regions, start), to = nearest(regions, end);
+    if (to !== from || Math.abs(released - start) &lt; 30) return to.x;
+    return regions[regions.indexOf(from) + Math.sign(end - start)]?.x ?? from.x;
+  }
+  on(viewport, &quot;pointerdown&quot;, e =&gt; {
+    // Something inside that has its own sideways gesture keeps it: another Expanse, a field, or anything marked.
+    if (e.pointerType !== &quot;mouse&quot; || e.button !== 0 || e.target.closest(&quot;.sh-expanse-view&quot;) !== viewport) return;
+    if (e.target.closest('input, textarea, select, [contenteditable], [data-sh-expanse-ignore]')) return;
+    drag = { id: e.pointerId, x: e.clientX, left: viewport.scrollLeft, time: e.timeStamp, lastX: e.clientX, velocity: 0, moved: false };
+  });
+  on(viewport, &quot;pointermove&quot;, e =&gt; {
+    if (drag?.id !== e.pointerId || !e.buttons) return;
+    if (!drag.moved &amp;&amp; Math.abs(e.clientX - drag.x) &lt; 6) return;
+    if (!drag.moved) { viewport.setPointerCapture(e.pointerId); hold(); }
+    drag.moved = true;
+    drag.velocity = (drag.lastX - e.clientX) / Math.max(1, e.timeStamp - drag.time);
+    drag.lastX = e.clientX;
+    drag.time = e.timeStamp;
+    viewport.scrollLeft = drag.left + drag.x - e.clientX;
+  });
+  const finish = e =&gt; {
+    if (drag?.id !== e.pointerId) return;
+    if (drag.moved) {
+      suppressClick = true;
+      setTimeout(() =&gt; (suppressClick = false), 0);
+      const still = reduced(), coast = e.type === &quot;pointerup&quot; &amp;&amp; !still &amp;&amp; e.timeStamp - drag.time &lt; 100;
+      const end = viewport.scrollLeft + (coast ? Math.max(-2, Math.min(2, drag.velocity)) * 180 : 0);
+      const target = e.type === &quot;pointercancel&quot; ? drag.left : landing(drag.left, end, viewport.scrollLeft);
+      const smooth = !still &amp;&amp; target !== viewport.scrollLeft;
+      viewport.scrollTo({ left: target, behavior: smooth ? &quot;smooth&quot; : &quot;instant&quot; });
+      // Snapping comes back once the page has arrived. Any sooner and the browser snaps from where the hand let
+      // go before the glide starts, and the page jumps.
+      if (smooth) {
+        viewport.addEventListener(&quot;scrollend&quot;, release, { once: true, signal });
+        timer = setTimeout(release, 1500);   // ponytail: for browsers without scrollend; drop when Safari 26.2 is the floor
+      } else release();
+    }
+    drag = null;
+  };
+  on(window, &quot;pointerup&quot;, finish);
+  on(window, &quot;pointercancel&quot;, finish);
+  on(viewport, &quot;dragstart&quot;, e =&gt; e.preventDefault());
+  on(viewport, &quot;click&quot;, e =&gt; { if (suppressClick) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);   // the click that ends a drag is not a press
+
+  /* ── a notched wheel and the arrow keys move a place at a time ──────────────────────────────────── */
+  // A notched wheel arrives as whole steps, not as a stream that starts small. Chromium scrolls each step and
+  // snaps straight back, so no step ever reaches the next place. Here a step is a place, as it already is in
+  // Firefox and Safari. Streams (trackpads) stay entirely native.
+  // ponytail: wheels that report small accelerated deltas (some mice on macOS) are not recognised and keep the
+  // snap-back; telling them from a trackpad needs a device signal.
+  const step = { time: -Infinity };
+  viewport.addEventListener(&quot;wheel&quot;, e =&gt; {
+    const fresh = e.timeStamp - step.time &gt; 150;
+    step.time = e.timeStamp;
+    if (fresh) { step.on = e.deltaMode !== 0 || Math.abs(e.deltaX) &gt;= 50; step.x = viewport.scrollLeft; }
+    if (!step.on || e.defaultPrevented || Math.abs(e.deltaX) &lt;= Math.abs(e.deltaY)) return;
+    const dir = Math.sign(e.deltaX);
+    // Something scrollable under the pointer, between here and the target, takes the step first.
+    for (let el = e.target; el &amp;&amp; el !== viewport; el = el.parentElement) {
+      const room = el.scrollWidth - el.clientWidth;
+      if (room &gt; 1 &amp;&amp; (dir &gt; 0 ? el.scrollLeft &lt; room - 1 : el.scrollLeft &gt; 1) &amp;&amp; /auto|scroll/.test(getComputedStyle(el).overflowX)) return;
+    }
+    const to = step.x + (e.deltaMode ? dir * 100 : e.deltaX);
+    // Inside a place wider than the window there is room to step without leaving it.
+    if (regions.some(r =&gt; Math.min(step.x, to) &gt;= r.x &amp;&amp; Math.max(step.x, to) &lt;= r.x + r.slack)) { step.x = to; return; }
+    const target = dir &gt; 0 ? regions.find(r =&gt; r.x &gt; step.x + 1) : regions.findLast(r =&gt; r.x &lt; step.x - 1);
+    if (!target) return;
+    step.x = target.x;
+    cancelAnimationFrame(step.frame);   // after the browser has applied its own step, so the two do not add up
+    step.frame = requestAnimationFrame(() =&gt; go(target.id));
+  }, { passive: true, signal });
+  on(viewport, &quot;keydown&quot;, e =&gt; {
+    if (e.target !== viewport || e.altKey || e.ctrlKey || e.metaKey) return;
+    const i = regions.findIndex(r =&gt; r.id === current);
+    const target = { Home: regions[0], End: regions.at(-1), ArrowLeft: regions[i - 1], ArrowRight: regions[i + 1] }[e.key];
+    if (e.key in { Home: 1, End: 1, ArrowLeft: 1, ArrowRight: 1 }) e.preventDefault();   // at an end too: the browser's own step would only snap back
+    if (target) go(target.id);
+  });
+
+  signal.addEventListener(&quot;abort&quot;, () =&gt; {   // destroy(): the places stack down the page again
+    cancelAnimationFrame(frame);
+    cancelAnimationFrame(step.frame);
+    resized.disconnect();
+    release();
+    root.removeAttribute(&quot;data-sh-expanse&quot;);
+    for (const p of [&quot;--expanse-aperture&quot;, &quot;--expanse-tail&quot;, &quot;--expanse-field-width&quot;, &quot;--expanse-range&quot;]) root.style.removeProperty(p);
+    for (const a of links) a.removeAttribute(&quot;aria-current&quot;);
+    for (const h of focusable) h.removeAttribute(&quot;tabindex&quot;);
+  });
+
+  return { go, current: () =&gt; document.getElementById(current), destroy };
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>expanse/<wbr>expanse.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Expanse (experiment) · structure. No look: the type and the backdrop's picture come from the
+   language's skin and from you. Until the script runs (or after destroy()) the places stack down the page. */
+.sh-expanse {
+  --expanse-peek: clamp(72px, 13vw, 190px);   /* how much of the next place shows at the edge */
+  --expanse-pad: clamp(20px, 5vw, 84px);
+  position: relative; isolation: isolate; min-width: 0; max-width: 100vw; overflow: clip;   /* never wider than the window: in a shrink-to-fit parent the places would otherwise widen it without end */
+  timeline-scope: --sh-expanse;
+}
+/* the backdrop: give it a background, or put a picture in it. It is wider than the window and moves less. */
+.sh-expanse-field { position: absolute; z-index: -1; inset: 0 auto 0 0; width: var(--expanse-field-width, 100%); pointer-events: none; }
+/* the title: the name of the whole, small and still above the places. Each place's heading is the big type. */
+.sh-expanse-title { padding: var(--expanse-pad) var(--expanse-pad) 0; }
+/* each place's heading is the navigation: a link to its own place, so the one peeking in at the edge takes you there */
+.sh-expanse-place &gt; :where(h2) a { color: inherit; text-decoration: none; }
+.sh-expanse-place { position: relative; padding: var(--expanse-pad); }
+.sh-expanse-view:focus-visible { outline-offset: -3px; }   /* inside: the Expanse clips */
+
+.sh-expanse[data-sh-expanse] .sh-expanse-view { overflow: auto hidden; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scroll-timeline: --sh-expanse inline; }
+.sh-expanse[data-sh-expanse] .sh-expanse-world { display: flex; width: max-content; }
+.sh-expanse[data-sh-expanse] .sh-expanse-world::after { content: &quot;&quot;; flex: 0 0 var(--expanse-tail, 0px); }
+/* No snap-stop: an Expanse is one continuous page, so a strong fling may carry past a place. Each place is
+   still somewhere to come to rest. */
+.sh-expanse[data-sh-expanse] .sh-expanse-place { flex: none; inline-size: var(--expanse-place-width, max(1px, calc(var(--expanse-aperture, 100vw) - var(--expanse-peek)))); scroll-snap-align: start; }
+.sh-expanse[data-sh-expanse] .sh-expanse-place:last-child { inline-size: var(--expanse-place-width, var(--expanse-aperture, 100vw)); }
+
+/* The window's scroll position is a timeline the backdrop rides: the compositor moves them in the
+   same frame as the scroll, with no script between. Decoration, so where scroll-driven animation is missing
+   they simply stay still. Distances are multiplied by --sh-move, so reduced motion keeps them still too. */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .sh-expanse[data-sh-expanse] .sh-expanse-field { animation: sh-expanse-field linear both; animation-timeline: --sh-expanse; }
+}
+@keyframes sh-expanse-field { to { translate: calc((var(--expanse-aperture) - var(--expanse-field-width)) * var(--sh-move)) 0; } }
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>expanse/<wbr>tactile.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Expanse · Tactile skin. Heavy paper-coloured type on the colour field; what is read at length goes on
+   paper (.sh-card). */
+.sh-expanse { color: var(--paper); }
+.sh-expanse-title { font-size: 15px; font-weight: 750; color: color-mix(in srgb, var(--paper) 84%, transparent); }
+.sh-expanse-place &gt; :where(h2) { font-size: clamp(44px, 10vw, 112px); font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+.sh-expanse-place &gt; :where(h2) :focus-visible, .sh-expanse-place &gt; :where(h2):focus-visible { border-radius: 8px; outline-offset: 4px; }
+.sh-expanse-view { scrollbar-color: color-mix(in srgb, var(--paper) 55%, transparent) transparent; }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#limits">Limits</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

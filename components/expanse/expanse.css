@@ -1,0 +1,32 @@
+/* Shapes · Expanse (experiment) · structure. No look: the type and the backdrop's picture come from the
+   language's skin and from you. Until the script runs (or after destroy()) the places stack down the page. */
+.sh-expanse {
+  --expanse-peek: clamp(72px, 13vw, 190px);   /* how much of the next place shows at the edge */
+  --expanse-pad: clamp(20px, 5vw, 84px);
+  position: relative; isolation: isolate; min-width: 0; max-width: 100vw; overflow: clip;   /* never wider than the window: in a shrink-to-fit parent the places would otherwise widen it without end */
+  timeline-scope: --sh-expanse;
+}
+/* the backdrop: give it a background, or put a picture in it. It is wider than the window and moves less. */
+.sh-expanse-field { position: absolute; z-index: -1; inset: 0 auto 0 0; width: var(--expanse-field-width, 100%); pointer-events: none; }
+/* the title: the name of the whole, small and still above the places. Each place's heading is the big type. */
+.sh-expanse-title { padding: var(--expanse-pad) var(--expanse-pad) 0; }
+/* each place's heading is the navigation: a link to its own place, so the one peeking in at the edge takes you there */
+.sh-expanse-place > :where(h2) a { color: inherit; text-decoration: none; }
+.sh-expanse-place { position: relative; padding: var(--expanse-pad); }
+.sh-expanse-view:focus-visible { outline-offset: -3px; }   /* inside: the Expanse clips */
+
+.sh-expanse[data-sh-expanse] .sh-expanse-view { overflow: auto hidden; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scroll-timeline: --sh-expanse inline; }
+.sh-expanse[data-sh-expanse] .sh-expanse-world { display: flex; width: max-content; }
+.sh-expanse[data-sh-expanse] .sh-expanse-world::after { content: ""; flex: 0 0 var(--expanse-tail, 0px); }
+/* No snap-stop: an Expanse is one continuous page, so a strong fling may carry past a place. Each place is
+   still somewhere to come to rest. */
+.sh-expanse[data-sh-expanse] .sh-expanse-place { flex: none; inline-size: var(--expanse-place-width, max(1px, calc(var(--expanse-aperture, 100vw) - var(--expanse-peek)))); scroll-snap-align: start; }
+.sh-expanse[data-sh-expanse] .sh-expanse-place:last-child { inline-size: var(--expanse-place-width, var(--expanse-aperture, 100vw)); }
+
+/* The window's scroll position is a timeline the backdrop rides: the compositor moves them in the
+   same frame as the scroll, with no script between. Decoration, so where scroll-driven animation is missing
+   they simply stay still. Distances are multiplied by --sh-move, so reduced motion keeps them still too. */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .sh-expanse[data-sh-expanse] .sh-expanse-field { animation: sh-expanse-field linear both; animation-timeline: --sh-expanse; }
+}
+@keyframes sh-expanse-field { to { translate: calc((var(--expanse-aperture) - var(--expanse-field-width)) * var(--sh-move)) 0; } }

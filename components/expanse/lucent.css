@@ -1,0 +1,7 @@
+/* Shapes · Expanse · Lucent skin. The backdrop is the light; the headings are set on it, big, and what is
+   read at length goes on glass (.sh-card). */
+.sh-expanse { color: var(--on-ground); }
+.sh-expanse-title { font-size: 15px; font-weight: 600; color: var(--on-ground-quiet); text-shadow: 0 1px 12px rgb(0 0 0 / .35); }
+.sh-expanse-place > :where(h2) { font-size: clamp(44px, 10vw, 112px); font-weight: 600; letter-spacing: -.04em; line-height: 1.05; text-shadow: 0 2px 30px rgb(0 0 0 / .3); }
+.sh-expanse-place > :where(h2) :focus-visible, .sh-expanse-place > :where(h2):focus-visible { border-radius: 8px; outline-offset: 4px; }
+.sh-expanse-view { scrollbar-color: rgb(255 255 255 / .45) transparent; }

@@ -1,0 +1,7 @@
+/* Shapes · Expanse · Tactile skin. Heavy paper-coloured type on the colour field; what is read at length goes on
+   paper (.sh-card). */
+.sh-expanse { color: var(--paper); }
+.sh-expanse-title { font-size: 15px; font-weight: 750; color: color-mix(in srgb, var(--paper) 84%, transparent); }
+.sh-expanse-place > :where(h2) { font-size: clamp(44px, 10vw, 112px); font-weight: 800; letter-spacing: -.045em; line-height: 1; }
+.sh-expanse-place > :where(h2) :focus-visible, .sh-expanse-place > :where(h2):focus-visible { border-radius: 8px; outline-offset: 4px; }
+.sh-expanse-view { scrollbar-color: color-mix(in srgb, var(--paper) 55%, transparent) transparent; }

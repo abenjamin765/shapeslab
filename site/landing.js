@@ -121,6 +121,7 @@ $(".copy-prompt")?.addEventListener("click", () => copy(`Run "npx shapeslab ${ro
 const group = $(".collection-switch");
 if (group) {
   const sheets = [...document.querySelectorAll("[data-collection-sheet]")];
+  for (const s of sheets) s.disabled = s.dataset.collectionSheet !== root.dataset.collection;   // sheets further down the page (an experiment's skins) arrive after the head has chosen
   const APPS = { lucent: { name: "Afterglow", path: "apps/afterglow/", line: "a listening room for a record label" },
                  tactile: { name: "Tally", path: "apps/tally/", line: "a week planner for a small studio" } };
   const frame = $(".app-window iframe");

@@ -27,7 +27,7 @@ const { gzipSync } = await import("node:zlib"); const { readFileSync } = await i
 const gz = Object.fromEntries(["lucent", "tactile"].map(c => [c, gzipSync(readFileSync(new URL(`../dist/${c}.css`, import.meta.url)), { level: 9 }).length]));
 const kb = Math.round(Math.max(...Object.values(gz)) / 1024);
 // The budget for 1.0: 30 KB compressed per language. A piece that would go over ships outside the language's
-// stylesheet (as Swivel and Expanse do), or the budget is talked about; it is not raised here quietly.
+// stylesheet (as Expanse does), or the budget is talked about; it is not raised here quietly.
 const BUDGET = 30 * 1024;
 for (const [c, n] of Object.entries(gz)) {
   const ok = n <= BUDGET; console.log(`  ${ok ? "ok  " : "FAIL"} dist/${c}.css is ${(n / 1024).toFixed(1)} KB compressed; the budget is 30 KB`); if (!ok) bad++;

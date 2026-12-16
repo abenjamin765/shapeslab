@@ -24,6 +24,7 @@ Use one stylesheet (`collections/tactile.css`, which includes `shapes.css`) and 
 ## Components
 
 - [Page](../components/page/README.md): The page around the components: the ground, the type, the tile, the grid and the spacing of sections. Start every new page here.
+- [Expanse](../components/expanse/README.md): Experiment. A page wider than its window. A few places side by side, with a backdrop that moves more slowly behind them.
 - [List](../components/list/README.md): Rows you can press, tick, reorder and remove, as separate slips or as ruled rows on a surface.
 - [Accordion](../components/accordion/README.md): A short list of questions or sections where one opens at a time, growing on the spring.
 - [Drawer](../components/drawer/README.md): A sheet that slides over the page, from the bottom on phones and from the side on wide screens: the mobile menu, or a short task.

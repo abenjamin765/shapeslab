@@ -20,6 +20,7 @@ Lucent: Interfaces made of light. The controls are a luminous layer of glass abo
 | Component | Use it for | Docs |
 |---|---|---|
 | Page | The page around the components: the ground, the type, the tile, the grid and the spacing of sections. Start every new page here. | `components/page/README.md` |
+| Expanse | Experiment. A page wider than its window. A few places side by side, with a backdrop that moves more slowly behind them. | `components/expanse/README.md` |
 | List | Rows you can press, tick, reorder and remove, as separate slips or as ruled rows on a surface. | `components/list/README.md` |
 | Accordion | A short list of questions or sections where one opens at a time, growing on the spring. | `components/accordion/README.md` |
 | Drawer | A sheet that slides over the page, from the bottom on phones and from the side on wide screens: the mobile menu, or a short task. | `components/drawer/README.md` |
