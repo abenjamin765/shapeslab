@@ -14,12 +14,17 @@ export function createLightbox(dialog, { tiles = () => [] } = {}) {
 
   const name = (el, n) => el && (el.style.viewTransitionName = n || "");
   const fade = (frames, done) => dialog.animate(frames, { duration: 120, easing: "ease-out" }).finished.then(done, done);
-  const morph = (change, opening) => {
-    if (document.startViewTransition && !reduced()) {
-      const root = document.documentElement;
-      root.dataset.shLightbox = "";   // lightbox.css times the transition only while this is set
-      return document.startViewTransition(change).finished.catch(() => {}).finally(() => delete root.dataset.shLightbox);
+  /* A type keeps this timing off every other View Transition on the page. An engine that rejects the options
+     object, or has no :active-view-transition-type, still morphs, on the browser's own timing. */
+  const start = update => {
+    if (CSS.supports("selector(:active-view-transition-type(sh-lightbox))")) {
+      try { return document.startViewTransition({ update, types: ["sh-lightbox"] }); }
+      catch { /* this engine takes a callback, not an options object */ }
     }
+    return document.startViewTransition(update);
+  };
+  const morph = (change, opening) => {
+    if (document.startViewTransition && !reduced()) return start(change).finished.catch(() => {});
     if (opening) { change(); return fade([{ opacity: 0 }, { opacity: 1 }], () => {}); }
     return fade([{ opacity: 1 }, { opacity: 0 }], change);
   };

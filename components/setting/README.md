@@ -64,13 +64,13 @@ document.querySelector("#tint").addEventListener("change", e => room.tint(e.targ
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Idea | rows of light on the glass they sit in | rows printed on the paper; a row you can open is a strip of it that goes down |
-| Hairline | 0.5px of white light at 16% | a 2px rule, #e2e2dc |
-| Pointing at a link row | a wash of light (white 8%) in 200ms, and the hairlines either side step aside | the strip greys to #ebebe6 in 120ms |
-| Pressing a link row | the wash brightens to 13% and the chevron nudges 2px towards where it leads | the strip goes down 1px into the paper with a 2px shadow at its top edge, in 80ms |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot (the Switch and Button inside it) | k440 c26 m1 · 471ms · 8.4% overshoot |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Idea | rows of light on the glass they sit in | rows printed on the paper; a row you can open is a strip of it that goes down | words set plainly, split by hairlines; nothing moves but light |
+| Hairline | 0.5px of white light at 16% | a 2px rule, #e2e2dc | a 1px rule, `--line` (white 18%) |
+| Pointing at a link row | a wash of light (white 8%) in 200ms, and the hairlines either side step aside | the strip greys to #ebebe6 in 120ms | the row lights (`--tint`, white 10%) in 90ms, and the hairlines either side step aside |
+| Pressing a link row | the wash brightens to 13% and the chevron nudges 2px towards where it leads | the strip goes down 1px into the paper with a 2px shadow at its top edge, in 80ms | the light brightens to 19%; nothing moves |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot (the Switch and Button inside it) | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot (the Switch and Button inside it) |
 
 ## Accessibility
 
@@ -82,11 +82,12 @@ document.querySelector("#tint").addEventListener("change", e => room.tint(e.targ
 - Contrast, measured:
   - Lucent, sampled on thick glass over the brightest art (a6) with `scripts/contrast.mjs setting bright`: label #fff at least 5.75:1; hint and value at `--ink-quiet` (84% white) at least 4.77:1 (and 10.03:1 or more on the kit's dark ground). The old 72% measured 3.99:1 here, which is why the shared token is 84%.
   - Tactile: label #111 on paper 17.14:1; hint and value #55555a on paper 6.73:1, on a hovered link row (#ebebe6) 6.20:1.
+  - Graphic, measured on the rendered pixels at 2× (the demo sits on the ground, #101010): label and the select's value #fff 19.03:1; hint and value `--ink-quiet` 9.52:1, 7.97:1 on a lit link row and 6.28:1 on a pressed one; the link's chevron 9.52:1 and the select's 19.03:1; the white focus ring 19.03:1, inside a link row's edge. A disabled row's words, dimmed: label 4.53:1, hint 2.81:1. The hairline between rows is a divider, not a control's bound.
 - Forced colours: the hairlines are drawn in the system's grey text colour, a hovered link row is outlined, and a bare select is the system's own.
 
 ## Reduced motion
 
-With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the chevron does not nudge and a Tactile row does not go down; the wash and the grey still fade in over 120ms. The Switch inside follows its own reduced-motion rules.
+With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the chevron does not nudge and a Tactile row does not go down; the wash and the grey still fade in over 120ms. Graphic moves nothing in any case. The Switch inside follows its own reduced-motion rules.
 
 ## Customise
 
@@ -96,6 +97,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the chev
 | `--ink`, `--ink-quiet` | the words of the label; your own quiet text beside a group |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass of an `.sh-settings.sh-surface` |
 | `--paper` | Tactile: the paper of an `.sh-settings.sh-surface` |
+| `--line`, `--tint`, `--tint-hover` | Graphic: the hairline, and a link row's light pointed at and pressed |
 
 ## Browser support
 

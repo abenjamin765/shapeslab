@@ -47,7 +47,7 @@ An experiment is not part of the language's stylesheet, so nobody pays for one t
 
 ```html
 <link rel="stylesheet" href="./shapes/components/expanse/expanse.css">
-<link rel="stylesheet" href="./shapes/components/expanse/lucent.css">   <!-- or tactile.css -->
+<link rel="stylesheet" href="./shapes/components/expanse/lucent.css">   <!-- or tactile.css, graphic.css -->
 ```
 
 ```js
@@ -72,11 +72,11 @@ element.addEventListener("sh-expanse-change", e => { e.detail.place; });
 
 The backdrop rides the scroll position itself, as a scroll-driven animation: the browser moves them in the same frame as the scroll, with no script between. Where a browser has no scroll-driven animation it stays still, and nothing else changes.
 
-| | Lucent | Tactile |
-|---|---|---|
-| Place heading | up to 112px, semibold, on the backdrop | up to 112px, extra bold, paper on the colour field |
-| Title | 15px, quiet, on the backdrop | 15px, bold, paper on the colour field |
-| Places | headings on the backdrop; what is read at length goes on glass (`.sh-card`) | headings on the field; what is read at length goes on paper (`.sh-card`) |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Place heading | up to 112px, semibold, on the backdrop | up to 112px, extra bold, paper on the colour field | up to 72px, bold, on the ground |
+| Title | 15px, quiet, on the backdrop | 15px, bold, paper on the colour field | 15px, semibold, quiet |
+| Places | headings on the backdrop; what is read at length goes on glass (`.sh-card`) | headings on the field; what is read at length goes on paper (`.sh-card`) | a folio rule: one hairline runs across every place and on out of the window, each place standing on it with its number (01, 02…). The current number is lit and the accent is drawn along the rule at its start, 200ms, and stops. The rule and the next number at the edge say there is more |
 
 ## Accessibility
 
@@ -84,6 +84,7 @@ The backdrop rides the scroll position itself, as a scroll-driven animation: the
 - Each place is a section named by its heading. A link moves focus to that heading, so reading carries on from the place you went to.
 - The headings are links, so they are in the Tab order; the current place's carries `aria-current="location"`.
 - Everything a drag does, a link or a key does too.
+- Graphic, measured over the brightest part of the demo's backdrop (#1d1d1d): headings #fff 16.86:1; the numbers and the title `--on-ground-quiet` 9.24:1; the rule (non-text) 4.43:1; the accent on it 14.55:1. In forced colours the rule is a border and the current number is underlined in Highlight.
 - Not yet done: contrast measured with Shapes Color Lab over your own backdrop (type sits directly on it), and a pass with a screen reader.
 
 ## Reduced motion

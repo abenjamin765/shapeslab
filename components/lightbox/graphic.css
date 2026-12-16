@@ -1,0 +1,30 @@
+/* Shapes · Lightbox · Graphic skin. */
+/* ── Lightbox: a plate over the darkened page. The tile becomes it without overshoot; the picture runs to its
+      edges, the title is set large and light, and the words slide up into place. The facts are a column set
+      off by a rule, not a box; Previous and Next are ruled blocks, as a secondary Button is ─────────────── */
+.sh-lightbox { border-radius: 0; font-size: 16px; line-height: 1.5; }
+.sh-lightbox::backdrop { background: var(--scrim); }
+.sh-lightbox .sh-lightbox-art { margin: 0; }
+/* the close square sits on the picture: a dark plate, and a ring of two bands, dark then white */
+.sh-lightbox .sh-lightbox-close { top: 1rem; right: 1rem; width: 2.5rem; height: 2.5rem; border-radius: 0; color: #fff; background: rgb(17 17 17 / .82); transition: background-color 90ms, scale 90ms; }
+.sh-lightbox .sh-lightbox-close:hover { background: #3e3e3e; }   /* the plate lightens, as the "···" button's does */
+.sh-lightbox .sh-lightbox-close:active { background: #343434; }
+.sh-lightbox .sh-lightbox-close:active { scale: calc(1 - .06 * var(--sh-move)); }
+.sh-lightbox .sh-lightbox-close:focus-visible { box-shadow: 0 0 0 2px #111; }
+.sh-lightbox-close svg { stroke-width: 1.8; stroke-linecap: square; }
+
+.sh-lightbox .sh-lightbox-body { padding: 1.5rem 2rem 2.25rem; }
+.sh-lightbox .sh-lightbox-kicker { color: var(--ink-quiet); font-size: 14px; font-weight: 600; }
+.sh-lightbox .sh-lightbox-title { margin-top: .25rem; font-size: 44px; font-weight: 300; line-height: 1.05; letter-spacing: -.03em; }
+.sh-lightbox .sh-lightbox-sub { margin-top: .5rem; color: var(--ink-quiet); font-size: 19px; font-weight: 300; }
+.sh-lightbox .sh-lightbox-case p { margin-top: 1rem; color: var(--ink-quiet); text-wrap: pretty; }
+.sh-lightbox .sh-facts { display: grid; gap: .875rem; padding: .25rem 0 .25rem 1.25rem; box-shadow: inset 1px 0 0 var(--line); }
+.sh-lightbox .sh-facts dt { color: var(--ink-quiet); font-size: 13px; font-weight: 600; }
+.sh-lightbox .sh-facts dd { font-size: 15px; font-weight: 600; }
+
+.sh-lightbox-pager button { border-radius: 0; color: var(--ink); font-weight: 600; box-shadow: inset 0 0 0 1px var(--line-strong); transition: background-color 90ms, scale 90ms; }
+.sh-lightbox-pager button:hover { background: var(--tint); }
+.sh-lightbox-pager button:active { background: var(--tint-hover); scale: calc(1 - .03 * var(--sh-move)); }
+.sh-lightbox-pager small { color: var(--ink-quiet); font-weight: 500; }
+.sh-lightbox-pager svg { stroke-linecap: square; stroke-linejoin: miter; }
+@media (forced-colors: active) { .sh-lightbox-pager button { border: 1px solid ButtonText; } }

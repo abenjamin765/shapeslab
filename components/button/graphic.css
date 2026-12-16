@@ -1,0 +1,53 @@
+/* Shapes · Button · Graphic skin. */
+/* ── Button: a flat block of the accent. It holds its colour while it works and answers in place ──── */
+.sh-button {
+  border-radius: 0;
+  font-family: var(--graphic-font); font-size: 15px; font-weight: 600;
+  color: var(--on-accent); background: var(--accent);
+  transition: background-color 90ms, box-shadow 90ms, scale 90ms;
+}
+.sh-button:active:not(:disabled) { scale: calc(1 - .03 * var(--sh-move)); }   /* the press is acknowledged: it gives a little */
+.sh-button:hover { background: color-mix(in srgb, var(--accent) 78%, #fff); }
+.sh-button:active { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.sh-button[data-state="error"] { background: var(--trouble); color: #111; }
+
+/* secondary: the same block, drawn in outline */
+.sh-button[data-variant="secondary"] { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.sh-button[data-variant="secondary"]:hover { background: var(--tint); }
+.sh-button[data-variant="secondary"]:active { background: var(--tint-hover); }
+.sh-button[data-variant="secondary"][data-state="success"] { color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.sh-button[data-variant="secondary"][data-state="error"] { color: var(--trouble); background: transparent; box-shadow: inset 0 0 0 1px var(--trouble); }
+
+/* unavailable: a broken line, as on a drawing. It cannot take focus, so the outline is free to draw it. Words and
+   line are drawn white so that, dimmed to --sh-disabled with the rest of the button, they still read (4.4:1) */
+.sh-button:disabled { color: #fff; background: none; box-shadow: none; outline: 1px dashed #fff; outline-offset: -1px; cursor: default; }
+
+.sh-button svg { stroke-width: 2; stroke-linecap: square; stroke-linejoin: miter; }
+.sh-button-spinner circle { stroke-width: 2; }
+
+/* label, ring and answer change places with a short fade: nothing scales, nothing bounces */
+.sh-button :is(.sh-button-label, .sh-button-spinner, .sh-button-outcome) { transition: opacity var(--exit); }
+.sh-button:not([data-state]) .sh-button-label,
+.sh-button[data-state="pending"] .sh-button-spinner,
+.sh-button[data-state="success"] [data-outcome="success"],
+.sh-button[data-state="error"] [data-outcome="error"] { transition: opacity 120ms linear 60ms; }
+.sh-button-outcome path { transition: stroke-dashoffset 0s var(--exit); }
+.sh-button[data-state] [data-outcome] path { transition: stroke-dashoffset 220ms var(--morph-ease) 80ms; }
+
+/* ── Icon button: a square. On a surface it is a tint; plain, the glyph alone; over a picture, a dark plate
+      with a two-band ring; primary, the accent. ─────────────────────────────────────────────────────── */
+.sh-button.sh-icon-button { border-radius: 0; color: var(--ink); background: var(--tint); box-shadow: none; }
+.sh-button.sh-icon-button:hover { background: var(--tint-hover); }
+.sh-button.sh-icon-button:is(:active, [data-state="pending"], [aria-expanded="true"]):not(:disabled) { background: var(--tint-press); }
+.sh-button.sh-icon-button[data-variant="plain"] { color: inherit; background: transparent; }
+.sh-button.sh-icon-button[data-variant="plain"]:hover { background: var(--tint); }
+.sh-button.sh-icon-button[data-variant="over"] { color: #fff; background: rgb(17 17 17 / .82); }
+.sh-button.sh-icon-button[data-variant="over"]:hover { background: #3e3e3e; }   /* the plate lightens, as the "···" button's does: #111 under --tint-hover */
+.sh-button.sh-icon-button[data-variant="over"]:is(:active, [data-state="pending"], [aria-expanded="true"]):not(:disabled) { background: #343434; }   /* #111 under --tint-press */
+/* over a picture the ring is two bands, dark then white, and reads on any ground */
+.sh-button.sh-icon-button[data-variant="over"]:focus-visible { box-shadow: 0 0 0 2px #111; }
+.sh-button.sh-icon-button[data-variant="primary"] { color: var(--on-accent); background: var(--accent); }
+.sh-button.sh-icon-button[data-variant="primary"]:hover { background: color-mix(in srgb, var(--accent) 78%, #fff); }
+.sh-button.sh-icon-button[data-state="success"]:not([data-variant="primary"]) { box-shadow: inset 0 0 0 1px currentColor; }   /* answered: a white line round it; a primary one keeps its block */
+.sh-button.sh-icon-button:disabled { color: #fff; background: none; }
+.sh-icon-button svg { stroke-width: 1.8; }

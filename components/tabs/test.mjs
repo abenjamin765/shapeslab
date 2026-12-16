@@ -1,6 +1,6 @@
 // Tabs: click and arrow keys select (automatic activation), roving tabindex keeps one Tab stop, a disabled tab is
 // skipped, Tab moves on into the panel, ARIA stays in step, and under reduced motion nothing scales or travels.
-export default async function test({ page, browser, assert, wait, dim }) {
+export default async function test({ page, collection, browser, assert, wait, dim }) {
   const state = () => page.evaluate(() => {
     const tabs = [...document.querySelectorAll('[role="tab"]')];
     return {
@@ -34,6 +34,8 @@ export default async function test({ page, browser, assert, wait, dim }) {
   await wait(600);
   const thumb = await page.evaluate(() => { const a = document.querySelector(".sh-tabs-thumb").getBoundingClientRect(), b = document.querySelector('[aria-selected="true"]').getBoundingClientRect(); return Math.abs(a.left - b.left) + Math.abs(a.width - b.width); });
   assert.ok(thumb < 1, "the indicator ends under the selected tab");
+  // Graphic's titles may stand on two rows, so nothing glides: each column draws its own rule, the chosen one's in full
+  if (collection === "graphic") assert.equal(await page.evaluate(() => [...document.querySelectorAll('[role="tab"]')].map(t => { const a = getComputedStyle(t, "::after"); return `${a.scale}/${a.opacity}`; }).join()), "0 1/0,0 1/0,1/1", "Graphic: only the chosen column's rule is drawn, and in full");
 
   // a disabled tab is skipped by every key, whichever attribute says so, both ways and right-to-left
   const keys = async (...ks) => { const seen = []; for (const k of ks) { await page.keyboard.press(k); seen.push((await state()).selected); } return seen.join(" "); };
@@ -49,6 +51,11 @@ export default async function test({ page, browser, assert, wait, dim }) {
     await page.evaluate(() => document.querySelector('[role="tablist"]').removeAttribute("dir"));
     await page.evaluate(() => document.querySelectorAll('[role="tab"]')[1].click());
     assert.equal((await state()).selected, "Overview", `${name}: a click on it does nothing`);
+    await page.focus('[role="tab"][aria-selected="true"]');
+    const box = await page.locator('[role="tab"]:nth-of-type(2)').boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);   // a real press: it falls through to the tab list
+    s = await state();
+    assert.deepEqual([s.selected, s.focus], ["Overview", "Overview"], `${name}: a press on it keeps focus where it was`);
     await set(1, name, null);
     await set(0, name, to);
     await page.focus('[role="tab"]:nth-of-type(2)');

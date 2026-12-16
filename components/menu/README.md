@@ -25,7 +25,7 @@ Don't use it for navigation between pages (use links), for choosing a value (use
 ```
 
 - `.sh-menu-button` is the optional round "···" trigger. Any button works as the trigger.
-- `.sh-menu` holds `[role="menuitem"]` buttons and optional `[role="separator"]` dividers.
+- `.sh-menu` holds `[role="menuitem"]` buttons and optional `[role="separator"]` dividers. A checkable item is `role="menuitemcheckbox"` or `role="menuitemradio"` with `aria-checked`; it is an item like the others, and setting `aria-checked` when it is chosen is yours.
 - Icons go after the label (trailing), at 16 × 16.
 - `data-danger` marks a destructive item.
 
@@ -42,7 +42,7 @@ menu.close();       // close and return focus to the button (close(false) leaves
 menu.isOpen();      // true while open
 
 menuElement.addEventListener("sh-menu-select", e => {
-  e.detail.item;    // the chosen [role="menuitem"]
+  e.detail.item;    // the chosen item: menuitem, menuitemcheckbox or menuitemradio
   e.detail.button;  // the button the menu belongs to
 });
 ```
@@ -53,14 +53,14 @@ menuElement.addEventListener("sh-menu-select", e => {
 
 ## Motion
 
-Both languages grow the menu out of the corner nearest its button, so it is clear where it came from.
+Lucent and Tactile grow the menu out of the corner nearest its button, so it is clear where it came from; Graphic does not grow things into place, so its menu drops a short way out of the button instead.
 
-| | Lucent | Tactile |
-|---|---|---|
-| Arrives | condenses out of a 6px blur, scale 0.86 → 1 on the spring | pops from scale 0.55 → 1 on the bounce |
-| Items | fade out of a blur, 22ms apart, after 40ms | drop 8px into place, 30ms apart, on the bounce |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Leaves | 160ms, ease-in, back toward the button | 140ms, ease-in |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Arrives | condenses out of a 6px blur, scale 0.86 → 1 on the spring | pops from scale 0.55 → 1 on the bounce | drops 8px out of its button as it fades in (120ms), and stops; it rises instead when it opens above the button |
+| Items | fade out of a blur, 22ms apart, after 40ms | drop 8px into place, 30ms apart, on the bounce | follow it down 6px, 18ms apart, after 20ms |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Leaves | 160ms, ease-in, back toward the button | 140ms, ease-in | 120ms, ease-in, fading where it is |
 
 The exit is held with `data-closing` until its transition ends, so it plays in every browser before the popover is hidden.
 
@@ -75,6 +75,7 @@ The exit is held with `data-closing` until its transition ends, so it plays in e
 - Moving the pointer over an item focuses it, so keyboard and pointer never show two highlights.
 - Give an icon-only trigger an `aria-label` that names the object: "More for Ward Six", not "More".
 - Contrast: Lucent menus use thick glass, so item text measures at least 5.16:1 over the brightest art (measured on the rendered backdrop). Tactile item text is #111 on paper.
+- Contrast, Graphic, measured on the rendered pixels: items #fff on the plate (#1b1b1b) 17.22:1, and 9.44:1 on the lit item; Remove in `--trouble` 7.53:1. The item reached by the keys is also ringed in white inside its edge, 9.44:1 against its light and 6.69:1 against the picture beyond the plate, so keyboard focus is not told by the light alone. The "···" button is a dark plate on a picture: its dots #fff 16.48:1 on it; open, it is the accent with dark dots, 16.29:1; focused, it is ringed by a dark band and then a white one, 8.86:1 against the darker band and the picture. The menu's own hairline on a mid-grey picture is 1.10:1; the plate is darker than the picture (2.58:1 against its lightest part) and its words carry it.
 
 ## Reduced motion
 
@@ -88,6 +89,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, nothing 
 | `--exit` | how quickly things leave |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass behind the items |
 | `--paper`, `--deep`, `--field` | Tactile: the paper, its shadow and the selected item |
+| `--panel`, `--tint-hover`, `--accent`, `--trouble` | Graphic: the plate, the lit item, the open button, a danger item |
 
 ## Browser support
 

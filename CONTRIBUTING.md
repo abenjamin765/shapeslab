@@ -12,7 +12,7 @@ Thank you for looking. The most useful things right now are, in order:
 npm install
 npm run dev      # http://127.0.0.1:4310/
 npm run build    # regenerate docs and catalogs from the READMEs
-npm test         # every component in Chromium, WebKit and Firefox, both languages, then the apps, install, links and pages
+npm test         # every component in Chromium, WebKit and Firefox, every language, then the apps, install, links and pages
 ```
 
 A component lives in `components/<name>/`: its script, its structure CSS, one skin per language, a demo page, a README that becomes its docs, and a test. Run `npm test` before you open a pull request; a full run takes a while.

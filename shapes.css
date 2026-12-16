@@ -81,7 +81,7 @@
   .sh-field :is(input:not(:where([type="checkbox"], [type="radio"], [type="range"])), textarea, select), .sh-dialog :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])) { border: 1px solid FieldText !important; }
   :is(.sh-segmented-thumb, .sh-tabs-thumb) { forced-color-adjust: none; background: Highlight !important; box-shadow: none !important; }
   :is(.sh-segmented [aria-checked="true"], .sh-tabs [aria-selected="true"]) { forced-color-adjust: none; color: HighlightText !important; }
-  .sh-menu [role="menuitem"]:focus { outline: 2px solid Highlight !important; outline-offset: -2px; }
+  .sh-menu [role^="menuitem"]:focus { outline: 2px solid Highlight !important; outline-offset: -2px; }
   .sh-field-message > *::before { forced-color-adjust: none; background: CanvasText !important; }   /* the alert glyph is a mask over a fill */
   :is(.sh-checkbox, .sh-switch) { forced-color-adjust: none; background: Canvas !important; border: 1.5px solid CanvasText !important; box-shadow: none !important; }
   :is(.sh-checkbox, .sh-switch):checked, .sh-checkbox:indeterminate { background: Highlight !important; border-color: Highlight !important; }
@@ -96,8 +96,8 @@
   .sh-radio-option:has(.sh-radio:checked)::before { background: none !important; box-shadow: none !important; border: 3px solid Highlight; }
   .sh-radio-option:has(.sh-radio:disabled:checked)::before { border-color: GrayText; opacity: 1 !important; }
   /* disabled is the system's grey at full strength: dimmed as well, it would be too faint to read */
-  :is(.sh-button, .sh-segmented [role="radio"], .sh-tabs [role="tab"], .sh-menu [role="menuitem"], .sh-accordion summary):is(:disabled, [aria-disabled="true"]:not([data-state])),
-  .sh-list-main:is(:disabled, [aria-disabled="true"]) > *,
+  :is(.sh-button, .sh-segmented [role="radio"], .sh-tabs [role="tab"], .sh-menu [role^="menuitem"], .sh-accordion summary):is(:disabled, [aria-disabled="true"]:not([data-state])),
+  .sh-list-main:is(:disabled, [aria-disabled="true"]) > *, .sh-list-row:has(> .sh-list-main:is(:disabled, [aria-disabled="true"])) > :not(.sh-list-main, :is(button, a, input, label, select, [tabindex]), :has(:is(button, a, input, label, select, [tabindex]))),
   .sh-radio-option:has(.sh-radio:disabled), .sh-radio-option:has(.sh-radio:disabled) :is(.sh-radio-hint, .sh-radio-trail),
   :is(.sh-field:not(fieldset):has(:is(input, textarea, select):disabled), fieldset.sh-field:disabled), :is(.sh-field:not(fieldset):has(:is(input, textarea, select):disabled), fieldset.sh-field:disabled) :is(label, legend, .sh-field-hint, input, textarea, select) { color: GrayText !important; border-color: GrayText !important; opacity: 1 !important; }
   fieldset.sh-field:not(:disabled) label:not(.sh-radio-option):has(> input:disabled) { color: GrayText !important; opacity: 1 !important; }   /* one disabled option in a group */

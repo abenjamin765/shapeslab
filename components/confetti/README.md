@@ -46,17 +46,17 @@ createConfetti(button, { count: 30 });       // more pieces than the language's 
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Idea | motes of light leave the control and dissolve | cut-paper chips pop out, tumble and fall |
-| Pieces | 18 circles, 4–8px, white with a warm and a cool tint, glowing | 18 chips, 6–10px: squares, circles and strips in red, yellow, mint, blue and white |
-| Direction | every direction (360°) | an upward fan (140°) |
-| Reach | up to 120px, slowing as they go | up to 150px, slowing as they go |
-| Weight | they drift up 18px | they fall 120px, accelerating |
-| Turn | none | up to 420° either way |
-| Arrive | out of a 3px blur, scale 0.4 → 1 | pop from scale 0.2 to 1.2, then 1 |
-| Leave | fade into a 5px blur from 60% | fade from 78% |
-| Length | 820ms | 950ms |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Idea | motes of light leave the control and dissolve | cut-paper chips pop out, tumble and fall | a few flat cut squares are thrown up, turn a little and fall |
+| Pieces | 18 circles, 4–8px, white with a warm and a cool tint, glowing | 18 chips, 6–10px: squares, circles and strips in red, yellow, mint, blue and white | 12 flat pieces, 8px squares and 3 × 12px strips, in white and grey (#8c8c8c), each with a 1px edge of the ground so it reads over the accent button too; never the accent |
+| Direction | every direction (360°) | an upward fan (140°) | an upward fan (120°) |
+| Reach | up to 120px, slowing as they go | up to 150px, slowing as they go | up to 130px, slowing as they go |
+| Weight | they drift up 18px | they fall 120px, accelerating | they fall 140px, accelerating |
+| Turn | none | up to 420° either way | up to 180° either way |
+| Arrive | out of a 3px blur, scale 0.4 → 1 | pop from scale 0.2 to 1.2, then 1 | at once, at full size: nothing scales (fade-in 45ms) |
+| Leave | fade into a 5px blur from 60% | fade from 78% | fade from 70% |
+| Length | 820ms | 950ms | 900ms |
 
 The language's spring is not used here: a thrown piece is not arriving anywhere, so it slows down and, in Tactile, falls.
 
@@ -66,6 +66,7 @@ The language's spring is not used here: a thrown piece is not arriving anywhere,
 - It carries no information of its own. Say what happened in the control or in a status message; the Shapes button announces its outcome through a live region.
 - It lasts under a second, does not loop and does not flash.
 - The pieces are decoration, so they have no contrast requirement. They cross the label for less than a tenth of a second.
+- Contrast, Graphic, measured on the rendered pixels: the demo's title #fff 19.03:1 and its line `--ink-quiet` 9.52:1 on the ground, the button's label #111 on the accent 16.29:1, and its white focus ring 19.03:1 on the ground. The pieces are never the accent: white is 1.1:1 on lime and would vanish crossing the button, so each piece carries a 1px edge of the ground (#101010, 16.3:1 on the accent); grey #8c8c8c is 5.6:1 on the ground and 3.0:1 on the accent.
 
 ## Reduced motion
 

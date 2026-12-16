@@ -78,5 +78,6 @@ export default async function test({ page, assert, wait }) {
   await page.evaluate(() => (document.documentElement.dataset.motion = "reduce"));
   await page.click("#delete-open");
   await wait(30);
-  assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById("delete")).scale), "1", "no scale under reduced motion");
+  const still = await page.evaluate(() => { const s = getComputedStyle(document.getElementById("delete")); return [s.scale, s.translate]; });
+  assert.ok(["1", "none"].includes(still[0]) && /^(none|0px( 0px)?)$/.test(still[1]), `neither scales nor travels under reduced motion (${still})`);
 }

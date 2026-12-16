@@ -82,7 +82,7 @@
   .sh-field :is(input:not(:where([type="checkbox"], [type="radio"], [type="range"])), textarea, select), .sh-dialog :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])) { border: 1px solid FieldText !important; }
   :is(.sh-segmented-thumb, .sh-tabs-thumb) { forced-color-adjust: none; background: Highlight !important; box-shadow: none !important; }
   :is(.sh-segmented [aria-checked="true"], .sh-tabs [aria-selected="true"]) { forced-color-adjust: none; color: HighlightText !important; }
-  .sh-menu [role="menuitem"]:focus { outline: 2px solid Highlight !important; outline-offset: -2px; }
+  .sh-menu [role^="menuitem"]:focus { outline: 2px solid Highlight !important; outline-offset: -2px; }
   .sh-field-message > *::before { forced-color-adjust: none; background: CanvasText !important; }   /* the alert glyph is a mask over a fill */
   :is(.sh-checkbox, .sh-switch) { forced-color-adjust: none; background: Canvas !important; border: 1.5px solid CanvasText !important; box-shadow: none !important; }
   :is(.sh-checkbox, .sh-switch):checked, .sh-checkbox:indeterminate { background: Highlight !important; border-color: Highlight !important; }
@@ -97,8 +97,8 @@
   .sh-radio-option:has(.sh-radio:checked)::before { background: none !important; box-shadow: none !important; border: 3px solid Highlight; }
   .sh-radio-option:has(.sh-radio:disabled:checked)::before { border-color: GrayText; opacity: 1 !important; }
   /* disabled is the system's grey at full strength: dimmed as well, it would be too faint to read */
-  :is(.sh-button, .sh-segmented [role="radio"], .sh-tabs [role="tab"], .sh-menu [role="menuitem"], .sh-accordion summary):is(:disabled, [aria-disabled="true"]:not([data-state])),
-  .sh-list-main:is(:disabled, [aria-disabled="true"]) > *,
+  :is(.sh-button, .sh-segmented [role="radio"], .sh-tabs [role="tab"], .sh-menu [role^="menuitem"], .sh-accordion summary):is(:disabled, [aria-disabled="true"]:not([data-state])),
+  .sh-list-main:is(:disabled, [aria-disabled="true"]) > *, .sh-list-row:has(> .sh-list-main:is(:disabled, [aria-disabled="true"])) > :not(.sh-list-main, :is(button, a, input, label, select, [tabindex]), :has(:is(button, a, input, label, select, [tabindex]))),
   .sh-radio-option:has(.sh-radio:disabled), .sh-radio-option:has(.sh-radio:disabled) :is(.sh-radio-hint, .sh-radio-trail),
   :is(.sh-field:not(fieldset):has(:is(input, textarea, select):disabled), fieldset.sh-field:disabled), :is(.sh-field:not(fieldset):has(:is(input, textarea, select):disabled), fieldset.sh-field:disabled) :is(label, legend, .sh-field-hint, input, textarea, select) { color: GrayText !important; border-color: GrayText !important; opacity: 1 !important; }
   fieldset.sh-field:not(:disabled) label:not(.sh-radio-option):has(> input:disabled) { color: GrayText !important; opacity: 1 !important; }   /* one disabled option in a group */
@@ -271,6 +271,7 @@ html[data-motion="reduce"]:has(> .sh-page) { scroll-behavior: auto; }
   background: var(--sh-check-color, currentColor); mask: var(--sh-check) center / contain no-repeat; -webkit-mask: var(--sh-check) center / contain no-repeat;
   --sh-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5l3.2 3.2L14 5.5'/%3E%3C/svg%3E");
 }
+@media (forced-colors: active) { .sh-checks li::before { forced-color-adjust: none; background: CanvasText; } }   /* the system repaints backgrounds, so the masked check would vanish */
 
 /* Shapes · Page · Lucent skin. White type on a dark ground lit by four soft lights; the content carries the
    colour and the glass floats above it. Ground colours are tokens (collections/lucent/tokens.css). */
@@ -404,17 +405,17 @@ html[data-motion="reduce"]:has(> .sh-page) { scroll-behavior: auto; }
   }
 }
 .sh-menu[data-placed] { position: fixed; }
-.sh-menu [role="menuitem"] {
+.sh-menu [role^="menuitem"] {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%;
   min-height: 2.25rem; padding: 0 .75rem; text-align: start; cursor: default; outline: none;
 }
-.sh-menu [role="menuitem"] svg { flex: none; width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.sh-menu [role^="menuitem"] svg { flex: none; width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .sh-menu [role="separator"] { height: 1px; margin: 6px .75rem; }
 
 /* the round "···" button a menu usually hangs from */
 .sh-menu-button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; }
 .sh-menu-button svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
-.sh-menu [role="menuitem"]:is(:disabled, [aria-disabled="true"]) { opacity: var(--sh-disabled); }
+.sh-menu [role^="menuitem"]:is(:disabled, [aria-disabled="true"]) { opacity: var(--sh-disabled); }
 
 /* Shapes · Menu · Lucent skin. */
 /* ── Menu: condenses out of a blur from the corner nearest its button, on the spring ─────────────── */
@@ -428,11 +429,11 @@ html[data-motion="reduce"]:has(> .sh-page) { scroll-behavior: auto; }
   transition: opacity 180ms ease-out, filter 260ms ease-out, scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
   @starting-style { opacity: 0; scale: calc(1 - .14 * var(--sh-move)); filter: blur(calc(6px * var(--sh-move))); }
 }
-.sh-menu [role="menuitem"] { border-radius: 14px; color: var(--ink); }
-.sh-menu [role="menuitem"] svg { opacity: .7; }
-.sh-menu [role="menuitem"]:focus { background: rgb(255 255 255 / .16); color: var(--ink); }
-.sh-menu [role="menuitem"]:focus-visible { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .7); }
-.sh-menu [role="menuitem"][data-danger] { color: #ffb4b4; }
+.sh-menu [role^="menuitem"] { border-radius: 14px; color: var(--ink); }
+.sh-menu [role^="menuitem"] svg { opacity: .7; }
+.sh-menu [role^="menuitem"]:focus { background: rgb(255 255 255 / .16); color: var(--ink); }
+.sh-menu [role^="menuitem"]:focus-visible { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .7); }
+.sh-menu [role^="menuitem"][data-danger] { color: #ffb4b4; }
 .sh-menu [role="separator"] { background: rgb(255 255 255 / .14); }
 /* the items arrive a beat after the pane, one after another */
 .sh-menu:popover-open:not([data-closing]) > * {
@@ -479,15 +480,17 @@ html:has(.sh-lightbox[open]) { overflow: hidden; }
 html { scrollbar-gutter: stable; }
 
 /* The tile becomes the sheet and its picture becomes the sheet's picture, on the collection's spring.
-   Only while the Lightbox runs its own transition (it sets data-sh-lightbox on <html> for that long):
-   a page's other View Transitions keep their own timing. */
-html[data-sh-lightbox]::view-transition-group(*) {
+   The timing is on this transition's type, so a page's own View Transitions keep theirs. An engine without
+   transition types does not match these rules and uses its own timing. The named snapshots keep the
+   Lightbox's names; their cross-fade is --sh-base (220ms). */
+html:active-view-transition-type(sh-lightbox)::view-transition-group(*) {
   animation-duration: calc(var(--morph-ms) * 1ms);
   animation-timing-function: var(--morph-ease);
 }
-::view-transition-old(sh-lightbox), ::view-transition-new(sh-lightbox) { animation-duration: 220ms; height: 100%; }
-::view-transition-old(sh-lightbox-art), ::view-transition-new(sh-lightbox-art) { height: 100%; object-fit: cover; animation-duration: 220ms; }
-html[data-sh-lightbox]::view-transition-old(root), html[data-sh-lightbox]::view-transition-new(root) { animation-duration: calc(var(--morph-ms) * .6ms); }
+::view-transition-old(sh-lightbox), ::view-transition-new(sh-lightbox) { animation-duration: var(--sh-base); height: 100%; }
+::view-transition-old(sh-lightbox-art), ::view-transition-new(sh-lightbox-art) { height: 100%; object-fit: cover; animation-duration: var(--sh-base); }
+html:active-view-transition-type(sh-lightbox)::view-transition-old(root),
+html:active-view-transition-type(sh-lightbox)::view-transition-new(root) { animation-duration: calc(var(--morph-ms) * .6ms); }
 
 /* ── Lightbox pager ─────────────────────────────────────────────────────────────────────────────── */
 .sh-lightbox .sh-lightbox-pager { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
@@ -1338,7 +1341,7 @@ label.sh-setting-label::after { content: ""; position: absolute; inset: 0; borde
 /* Shapes · Avatar · structure. A person's initials on their own colour (--tone), in a round box that is --avatar wide (2rem by default).
    Markup and CSS only: no script, no motion. The look comes from avatar/lucent.css or avatar/tactile.css.
    A photo (an <img alt=""> inside) lies over the initials, so a photo that fails to load leaves the initials showing.
-   A stack is a list of avatars, each overlapping the one before it by about a third; the first is on top. */
+   A stack is a list of avatars, each covering 28% of the one before (--overlap); the first is on top. */
 .sh-avatar {
   position: relative; isolation: isolate; box-sizing: border-box; display: inline-grid; place-items: center; flex: none; overflow: hidden;
   width: var(--avatar, 2rem); height: var(--avatar, 2rem); margin: 0; padding: 0; border-radius: 50%;
@@ -1404,6 +1407,9 @@ label.sh-setting-label::after { content: ""; position: absolute; inset: 0; borde
 /* disabled: its words dim (not the control itself, which would dim its focus ring), and the row is not a pointer's target */
 .sh-list-main:is(:disabled, [aria-disabled="true"]) { cursor: default; }
 .sh-list-main:is(:disabled, [aria-disabled="true"]) > * { opacity: var(--sh-disabled); }
+/* the row's meta dims with them: every other part that is not and holds no control (a number, thumbnail or avatar lead,
+   the trail, an avatar). Controls (the lead's checkbox, an action, a menu button, a link) are their own. */
+.sh-list-row:has(> .sh-list-main:is(:disabled, [aria-disabled="true"])) > :not(.sh-list-main, :is(button, a, input, label, select, [tabindex]), :has(:is(button, a, input, label, select, [tabindex]))) { opacity: var(--sh-disabled); }
 .sh-list-main::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }   /* the whole row presses */
 /* the ring goes round the row: the main control's own ring colour (which knows paper from field) drawn on its overlay */
 .sh-list-main:focus-visible { outline-style: none; }

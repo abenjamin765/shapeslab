@@ -10,8 +10,8 @@ html[data-switching]::view-transition-new(root) { animation: home-spread 720ms c
 
 .agent-steps { display: grid; gap: 1rem; }
 .agent-code .del, .agent-code .ins { display: block; }
-.collections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: 1.75rem; }
-@media (max-width: 44rem) { .collections { grid-template-columns: minmax(0, 1fr); } }
+.collections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; margin-top: 1.75rem; }
+@media (max-width: 60rem) { .collections { grid-template-columns: minmax(0, 1fr); } }
 .collection-card { display: flex; flex-direction: column; padding: .75rem .75rem 2rem; border-radius: 32px; }
 .collection-card picture { display: contents; }
 .collection-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 22px; }
@@ -41,6 +41,15 @@ html[data-switching]::view-transition-new(root) { animation: home-spread 720ms c
 .is-tactile .collection-name { font-weight: 800; color: #2433e6; }
 .is-tactile .collection-no, .is-tactile .collection-facts { color: #55555a; font-weight: 700; }
 .is-tactile .collection-line { color: #2a2a2e; font-weight: 500; }
+.is-graphic {
+  color: #fff; font-family: Inter, -apple-system, system-ui, sans-serif; background: #101010; border-radius: 0;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18); transition: scale 90ms, opacity 90ms;
+}
+.is-graphic img { border-radius: 0; outline: 1px solid rgb(255 255 255 / .18); }   /* a dark picture on the dark card: the hairline says where it stops */
+.is-graphic .collection-name { font-weight: 300; letter-spacing: -.045em; text-decoration: underline 2px transparent; text-underline-offset: 6px; transition: text-decoration-color 90ms; }
+.is-graphic:hover .collection-name { text-decoration-color: currentColor; }   /* as a Graphic tile: hover underlines, press gives a little */
+.is-graphic:active { scale: calc(1 - .02 * var(--sh-move, 1)); opacity: .8; }
+.is-graphic .collection-line, .is-graphic .collection-facts { color: rgb(255 255 255 / .72); }
 
 
 [data-collection="lucent"] .switch-label, [data-collection="lucent"] .hero-note { color: rgb(255 255 255 / .78); }
@@ -49,6 +58,7 @@ html[data-switching]::view-transition-new(root) { animation: home-spread 720ms c
 [data-collection="tactile"] .switch-label, [data-collection="tactile"] .hero-note { opacity: .88; }
 [data-collection="tactile"] .agent-code .del { color: #6a6a70; }
 [data-collection="tactile"] .agent-code .ins { color: #00552e; font-weight: 700; }
+[data-collection="graphic"] .agent-code .del { color: var(--on-ground-quiet); }
 
 /* the hero: the words, then the language's application, running */
 .home-hero { max-width: none; }
@@ -68,6 +78,7 @@ html[data-switching]::view-transition-new(root) { animation: home-spread 720ms c
 .app-caption { margin-top: 1.125rem; max-width: 52rem; font-size: 15px; }
 [data-collection="lucent"] .app-window { border-radius: 26px; background-image: url("../assets/afterglow.jpg"); box-shadow: 0 0 0 1px rgb(255 255 255 / .18), 0 40px 100px rgb(0 0 0 / .5); }
 [data-collection="tactile"] .app-window { border: 10px solid var(--paper); border-radius: 36px; background-image: url("../assets/tally.jpg"); box-shadow: 0 8px 0 var(--deep), 0 30px 60px rgb(0 0 30 / .35); }
+[data-collection="graphic"] .app-window { background-image: url("../assets/graphic.jpg"); }   /* its frame is the hairline in graphic.css */
 [data-collection="lucent"] .app-caption, [data-collection="lucent"] .app-open { color: var(--on-ground-quiet); }
 [data-collection="lucent"] .app-caption strong { color: #fff; font-weight: 600; }
 [data-collection="tactile"] .app-caption, [data-collection="tactile"] .app-open { color: var(--on-ground); }
@@ -90,4 +101,6 @@ html[data-switching]::view-transition-new(root) { animation: home-spread 720ms c
 [data-collection="lucent"] .start-notes strong { color: #fff; }
 [data-collection="tactile"] .start-steps p, [data-collection="tactile"] .start-notes { color: var(--on-ground-quiet); }
 [data-collection="tactile"] .start-notes strong { color: var(--on-ground); font-weight: 800; }
+[data-collection="graphic"] .start-steps p, [data-collection="graphic"] .start-notes { color: var(--on-ground-quiet); }
+[data-collection="graphic"] .start-notes strong { color: var(--on-ground); }
 @media (max-width: 40rem) { .skip-app { display: none; } }   /* on a phone the application is a picture: nothing to skip */

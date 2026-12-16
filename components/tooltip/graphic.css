@@ -1,0 +1,18 @@
+/* Shapes · Tooltip · Graphic skin. */
+/* ── Tooltip: a small plate that slides a few pixels off its trigger and stops; it leaves by fading where it
+      is. Warm, the next one is already there ──────────────────────────────────────────────────────────── */
+.sh-tooltip {
+  border-radius: 0; padding: .375rem .625rem; font-size: 13px; font-weight: 500; line-height: 1.4;
+  opacity: 0; translate: 0 calc(6px * var(--_dir, 1) * var(--sh-move));
+  transition: opacity var(--exit);
+}
+.sh-tooltip:popover-open:not([data-closing]) {
+  opacity: 1; translate: 0 0;
+  transition: opacity 90ms linear, translate max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+  @starting-style { opacity: 0; translate: 0 calc(6px * var(--_dir, 1) * var(--sh-move)); }
+}
+.sh-tooltip[data-closing] { translate: 0 0; }   /* it leaves where it is */
+.sh-tooltip[data-instant]:popover-open:not([data-closing]) {
+  transition: opacity 80ms linear;
+  @starting-style { opacity: 0; translate: 0 0; }
+}

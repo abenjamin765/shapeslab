@@ -1,8 +1,8 @@
 {
   "name": "shapeslab",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "type": "module",
-  "description": "Shapes UI: an opinionated UI kit in two design languages, Lucent and Tactile. Plain HTML, CSS and ES modules.",
+  "description": "Shapes UI: an opinionated UI kit in three design languages, Lucent, Tactile and Graphic. Plain HTML, CSS and ES modules.",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "test": "node scripts/check-server.mjs && node scripts/test.mjs && node scripts/check-lifecycle.mjs && node scripts/check-react.mjs && node scripts/check-layers.mjs && node scripts/test-app.mjs tally && node scripts/test-app.mjs afterglow && node scripts/test-app.mjs afterglow --motion reduce --browsers chromium && node scripts/check-dist.mjs && node scripts/check-forced.mjs && node scripts/test-install.mjs && node scripts/check-links.mjs && node scripts/check-pages.mjs",
@@ -31,6 +31,8 @@
     "tactile/docs/*.md",
     "lucent/llms-full.txt",
     "tactile/llms-full.txt",
+    "graphic/docs/*.md",
+    "graphic/llms-full.txt",
     "LICENSE",
     "README.md"
   ],

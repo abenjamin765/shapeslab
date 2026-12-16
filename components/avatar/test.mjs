@@ -2,7 +2,7 @@
 // a photo that failed (with the one-line onerror the README gives) leaves the initials drawn exactly as an avatar with no photo is; the sizes
 // are 1.5, 2 and 3rem and the initials scale with them; in a stack the first avatar is on top, also in a right-to-left page; forced colours
 // keep an edge round the disc; under reduced motion nothing animates (an avatar never does).
-export default async function test({ page, assert, wait }) {
+export default async function test({ page, collection, assert, wait }) {
   const box = sel => page.$eval(sel, e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; });
 
   // names
@@ -36,7 +36,15 @@ export default async function test({ page, assert, wait }) {
   }, [a, b]);
   assert.equal(same, true, "a failed photo is gone and the initials are drawn as on an avatar with no photo");
 
-  // stack: the first is on top, the next ones overlap by a third and are cut where the one before sits
+  // the README says what the CSS does: one figure for the overlap everywhere, and this language's weight for the initials
+  const readme = await page.evaluate(() => fetch("README.md").then(r => r.text()));
+  const overlap = await page.$eval("#stack", e => Math.round(parseFloat(getComputedStyle(e).getPropertyValue("--overlap")) * 100));
+  const said = [...readme.matchAll(/(a quarter|a third|about half|\d+%) of (?:the one before|an avatar|its width)/g)].map(m => m[1]);
+  assert.ok(said.length && said.every(w => w === `${overlap}%`), `the README gives the overlap as ${overlap}%, every time (${said})`);
+  const weight = await page.$eval("#plain", e => getComputedStyle(e).fontWeight), initials = readme.match(/^\| Initials \| `#111`, weight (\d+) \| `#111`, weight (\d+) \| `#111`, weight (\d+) \|/m);
+  assert.equal(initials?.[["lucent", "tactile", "graphic"].indexOf(collection) + 1], weight, `the README's Motion table gives the initials' weight (${weight})`);
+
+  // stack: the first is on top, the next ones cover 28% of the one before and are cut where it sits
   const px = async (sel, fx, fy) => {   // the colour at a fraction of an element, read from a screenshot decoded in the page
     const r = await box(sel);
     const png = (await page.screenshot({ clip: { x: r.x, y: r.y, width: r.w, height: r.h } })).toString("base64");
@@ -54,7 +62,7 @@ export default async function test({ page, assert, wait }) {
     await wait(100);
     const st = await box("#stack"), a1 = await page.$eval("#stack > :first-child", e => e.getBoundingClientRect().x), a2 = await page.$eval("#stack > :nth-child(2)", e => e.getBoundingClientRect().x);
     const a = 32;
-    assert.ok(Math.abs(Math.abs(a2 - a1) - a * .72) < 1, `${dir}: each avatar overlaps the one before by about a quarter (${Math.abs(a2 - a1)})`);
+    assert.ok(Math.abs(Math.abs(a2 - a1) - a * .72) < 1, `${dir}: each avatar covers 28% of the one before (${Math.abs(a2 - a1)})`);
     assert.equal(a2 < a1, dir === "rtl", `${dir}: the stack runs along the writing direction`);
     // a point inside the first disc and the second's box: the first's colour shows, in either direction
     const sign = dir === "rtl" ? -1 : 1;

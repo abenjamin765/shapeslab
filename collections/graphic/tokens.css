@@ -1,0 +1,47 @@
+/* Shapes · Graphic.
+   Opinion: type on a flat ground. Size, weight and alignment do the work that cards and borders do elsewhere, so
+   what you make sits straight on the ground; only what floats over it (a menu, a dialog, a toast) gets a plate.
+   Flat and square, no glass, no bevel, no shadow. A hairline bounds a control. One accent says "this one" (the
+   selected thing, the main action) and is yours to set; a second colour is kept for trouble. Things arrive
+   quickly and never overshoot (critically damped, k700 c53 m1). */
+/* Helvetica Neue where it is installed (Apple systems); everywhere else the bundled Inter (SIL Open Font License,
+   ../lucent/fonts/OFL-inter.txt), fetched only when Helvetica Neue is missing. No system-ui: it would bring back
+   each platform's own face. */
+@font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../lucent/fonts/inter-latin.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+:root {
+  --spring-k: 700; --spring-c: 53; --spring-m: 1;
+  --morph-ms: 200; --morph-ease: cubic-bezier(.2, .8, .2, 1);
+  --pop-ms: var(--morph-ms); --pop-ease: var(--morph-ease);
+  --reveal: slide;
+  --exit: 120ms cubic-bezier(.4, 0, 1, 1);
+  --island-r: 0px; --bar-h: 56px; --bar-inset: 8px; --bar-pad-start: 1.25rem; --bar-pad-end: 8px; --panel-pad: 1.25rem;
+  --graphic-font: "Helvetica Neue", Inter, sans-serif;
+  --bed: #101010;                          /* the ground: where content lives */
+  --scrim: rgb(16 16 16 / .78);            /* laid over a photograph that content is set on: white text keeps 10:1 over the brightest picture */
+  --panel: #1b1b1b;                        /* a plate: only for what floats over the ground */
+  --line: rgb(255 255 255 / .18);          /* a rule: divides, bounds a plate */
+  --line-strong: rgb(255 255 255 / .45);   /* bounds a control: 4.5:1 on the ground and on a plate */
+  --tint: rgb(255 255 255 / .1); --tint-hover: rgb(255 255 255 / .19); --tint-press: rgb(255 255 255 / .15);
+  --accent: #d3ff33; --on-accent: #111;    /* 15.9:1. The one colour to make your own: set both, and keep them 4.5:1 apart */
+  --trouble: #ff8b70;                      /* 8.2:1 on the ground */
+  --focus: #fff;                           /* the ring: white, 2px clear of what it marks, so it reads round the accent too. Lime says only "act here" and "selected" */
+  /* the same four names in every language, for your own text: on a surface, and straight on the ground */
+  --ink: #fff; --ink-quiet: rgb(255 255 255 / .7); --on-ground: #fff; --on-ground-quiet: rgb(255 255 255 / .72);
+}
+
+/* ── the material: a flat plate with a hairline, for what floats. The line is drawn inside, so the plate keeps
+      its size. What does not float (tabs, an accordion, a card) has no plate: it is set on the ground. ───── */
+:is(.sh-island, .sh-menu, .sh-lightbox, .sh-toast, .sh-dialog, .sh-tooltip, .sh-drawer, .sh-surface) {
+  background: var(--panel); color: var(--ink); font-family: var(--graphic-font);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+:is(.sh-segmented, .sh-accordion details, .sh-tabs, .sh-card) { color: var(--on-ground); font-family: var(--graphic-font); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* .sh-surface: the material on an element of your own. */
+.sh-surface { border-radius: 0; }
+/* Forced colours: Graphic draws its hairlines as inset shadows, which the system removes, so the controls that
+   are only a hairline get a real edge; the tick keeps to the system text colour. */
+@media (forced-colors: active) {
+  :is(.sh-dialog-actions button, .sh-island-email, .sh-island-links a) { border: 1px solid ButtonText !important; }
+  .sh-toast svg { color: CanvasText !important; }
+}

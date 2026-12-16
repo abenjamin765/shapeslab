@@ -76,15 +76,15 @@ dialog.addEventListener("sh-lightbox-fill", e => {
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Opens | the tile grows into the sheet on the spring, the picture grows with it, then the words condense out of a blur, 120ms after | the tile grows into the sheet on the bounce, then the words pop in, 120ms after |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Page behind | dims and blurs 6px | covered by a deep blue wash |
-| Pages | the old page slips 24px aside and blurs out over 140ms, the new one arrives 32px from the other side on the spring, picture first and text 40ms after | the same, without the blur |
-| Closes | the sheet shrinks back into its tile on the same spring | the sheet shrinks back into its tile on the same spring |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Opens | the tile grows into the sheet on the spring, the picture grows with it, then the words condense out of a blur, 120ms after | the tile grows into the sheet on the bounce, then the words pop in, 120ms after | the tile becomes the flat plate without overshoot, the picture running to its edges, then the words slide up 8px into place one after another, 120ms after |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Page behind | dims and blurs 6px | covered by a deep blue wash | darkened under the scrim (`--scrim`) |
+| Pages | the old page slips 24px aside and blurs out over 140ms, the new one arrives 32px from the other side on the spring, picture first and text 40ms after | the same, without the blur | the same, without the blur, and the new page stops dead |
+| Closes | the sheet shrinks back into its tile on the same spring | the sheet shrinks back into its tile on the same spring | the plate goes back into its tile and stops |
 
-The sheet and the picture cross-fade for 220ms while they morph, and the rest of the page cross-fades for 0.6 times the spring (245ms in Lucent, 283ms in Tactile).
+The sheet and the picture cross-fade for 220ms (`--sh-base`) while they morph, and the rest of the page cross-fades for 0.6 times the spring (245ms in Lucent, 283ms in Tactile, 120ms in Graphic). That timing belongs to the Lightbox's own View Transition. A page that loads this CSS and runs a View Transition of its own keeps the browser's timing. Where the browser has no view-transition types, the Lightbox still opens and closes, on the browser's default timing.
 
 ## Accessibility
 
@@ -93,6 +93,7 @@ The sheet and the picture cross-fade for 220ms while they morph, and the rest of
 - **Esc** closes. **← / →** page, except in an input or text area. **Tab** and **Shift+Tab** move between the close button and the pager.
 - Contrast, Tactile (all on paper, #f4f4f1): title and body #111 and #2a2a2e at 17.14:1 and 12.97:1, the subtitle and "Case study" #55555a at 6.73:1, and the facts' labels #6a6a70 on their white well at 5.37:1. The pager's small "Previous" and "Next" labels are #55555a on the pager's #e6e6e1 button, at 5.92:1.
 - Contrast, Lucent, measured on the rendered pane (22, 22, 32 at 64% over the blurred page): title 15.75:1, body text (`--ink-quiet`) at least 10.97:1, subtitle (`--ink-quiet`) 11.16:1, the facts' labels (`--ink-quiet`, raised from 60%) at least 10.83:1 and their values at least 14.32:1, the pager's "Previous" and "Next" (`--ink-quiet`, raised from 60%) at least 9.99:1 and its names at least 13.58:1. Over the brightest art (a6) behind the page the lowest quiet line is 7.03:1.
+- Contrast, Graphic, measured on the rendered pixels (the plate, #1b1b1b, is opaque): title, the facts' values and the pager's names #fff 17.22:1; "Case study", the subtitle, body text, the facts' labels and the pager's "Previous" and "Next" at `--ink-quiet` 8.93:1. Non-text: the pager's lines 4.48:1 on the plate and its chevrons 17.22:1; the close glyph #fff on its dark square 16.86:1 (the square itself is 2.26:1 against a mid-grey picture: the glyph marks the control); focused, the close square is ringed dark and then white, 7.46:1 against the picture, and every other ring is white, 17.22:1 on the plate. The rule beside the facts is a divider, not a control.
 
 ## Reduced motion
 
@@ -105,9 +106,10 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, there is
 | `--morph-ms`, `--morph-ease` | the language's spring, shared with every component |
 | `--reveal` | whether the words condense (Lucent) or pop (Tactile) |
 | `--paper`, `--deep`, `--field` | Tactile: the sheet, its shadow and the wash behind it |
+| `--panel`, `--scrim`, `--line-strong` | Graphic: the plate, the darkened page and the pager's lines |
 
 The sheet is `min(50rem, 100vw - 2rem)` wide and `100dvh - 2rem` tall at most. Under 40rem the facts move below the text.
 
 ## Browser support
 
-Needs `<dialog>` with `showModal()`, View Transitions (same-document), and `linear()` easing, which current Chrome, Edge, Safari and Firefox all have. Where View Transitions are missing the sheet fades instead of morphing. Checked with the Chromium, WebKit and Firefox engines in Playwright 1.62.
+Needs `<dialog>` with `showModal()`, View Transitions (same-document), and `linear()` easing, which current Chrome, Edge, Safari and Firefox all have. Where View Transitions are missing the sheet fades instead of morphing. The spring timing uses a view-transition type (`sh-lightbox`); where types are missing the morph still runs, on the browser's default timing. Checked with the Chromium, WebKit and Firefox engines in Playwright 1.62.

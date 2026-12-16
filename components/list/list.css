@@ -22,6 +22,9 @@
 /* disabled: its words dim (not the control itself, which would dim its focus ring), and the row is not a pointer's target */
 .sh-list-main:is(:disabled, [aria-disabled="true"]) { cursor: default; }
 .sh-list-main:is(:disabled, [aria-disabled="true"]) > * { opacity: var(--sh-disabled); }
+/* the row's meta dims with them: every other part that is not and holds no control (a number, thumbnail or avatar lead,
+   the trail, an avatar). Controls (the lead's checkbox, an action, a menu button, a link) are their own. */
+.sh-list-row:has(> .sh-list-main:is(:disabled, [aria-disabled="true"])) > :not(.sh-list-main, :is(button, a, input, label, select, [tabindex]), :has(:is(button, a, input, label, select, [tabindex]))) { opacity: var(--sh-disabled); }
 .sh-list-main::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }   /* the whole row presses */
 /* the ring goes round the row: the main control's own ring colour (which knows paper from field) drawn on its overlay */
 .sh-list-main:focus-visible { outline-style: none; }

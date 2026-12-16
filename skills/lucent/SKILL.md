@@ -26,15 +26,15 @@ Lucent: Interfaces made of light. The controls are a luminous layer of glass abo
 | Drawer | A sheet that slides over the page, from the bottom on phones and from the side on wide screens: the mobile menu, or a short task. | `components/drawer/README.md` |
 | Filter | A segmented control that filters a grid, with the selection sliding to its option. | `components/filter/README.md` |
 | Island | A floating navigation bar that changes shape into a contact card and back. | `components/island/README.md` |
-| Tabs | A few views of one thing, side by side, with the selection gliding to the one you choose. | `components/tabs/README.md` |
+| Tabs | A few views of one thing, side by side, with the selection moving to the one you choose. | `components/tabs/README.md` |
 | Dialog | A modal question or small task that grows out of the button that asked for it. | `components/dialog/README.md` |
 | Lightbox | A tile opens into its full page, and closes back into the same tile. | `components/lightbox/README.md` |
 | Menu | A short list of actions that grows out of the button it belongs to. | `components/menu/README.md` |
 | Toast | A short confirmation that rises near the bottom of the screen and goes by itself. | `components/toast/README.md` |
 | Tooltip | A short label that appears next to a control when you point at it or move to it with the keyboard. | `components/tooltip/README.md` |
-| Avatar | A person's initials on their own colour, in a round disc, alone or overlapping in a stack. | `components/avatar/README.md` |
+| Avatar | A person's initials on their own colour, alone or overlapping in a stack. | `components/avatar/README.md` |
 | Badge | A count or a few words of status beside a label, which never moves its neighbours when the count changes. | `components/badge/README.md` |
-| Button | A primary or secondary button, or a round icon button, that can show the work it started, and how it went, without changing size. | `components/button/README.md` |
+| Button | A primary or secondary button, or an icon button, that can show the work it started, and how it went, without changing size. | `components/button/README.md` |
 | Checkbox | A native checkbox whose mark draws itself, with a mixed state for "some of these". | `components/checkbox/README.md` |
 | Confetti | A short burst out of a control, for the one moment in a flow that deserves it. | `components/confetti/README.md` |
 | Field | Any form control with its label, hint and message, that tells the user what is wrong only once they have finished with it. | `components/field/README.md` |

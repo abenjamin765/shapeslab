@@ -1,5 +1,5 @@
 {
   "name": "shapeslab",
-  "description": "Build sites with Shapes collections (Lucent and Tactile): animated components with one material and one spring.",
-  "version": "1.2.0"
+  "description": "Build sites with Shapes collections (Lucent, Tactile and Graphic): animated components with one material and one spring.",
+  "version": "1.3.0"
 }

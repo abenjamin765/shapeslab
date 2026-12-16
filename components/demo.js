@@ -1,6 +1,6 @@
 /* The stage every component demo stands on. A demo page loads this as a classic script in <head>:
      <script src="../demo.js"></script>
-   ?collection=lucent|tactile picks the collection (default lucent); ?motion=reduce|full overrides the
+   ?collection=lucent|tactile|graphic picks the collection (default lucent); ?motion=reduce|full overrides the
    system setting; ?state=<name> puts the demo in that state once loaded, and ?frame hides the scrollbars and ?freeze holds the
    state's animations where it leaves them (the catalog frames each demo this way, and { shapes: "replay" } performs the state again from rest). The page then registers itself with window.demoStage({ play, states }):
      play()   the component's moment, run on load in docs embeds and on { shapes: "play" } messages
@@ -8,7 +8,7 @@
    This file is demo chrome only; it is not part of any collection. */
 (function () {
   const q = new URLSearchParams(location.search);
-  const collection = q.get("collection") === "tactile" ? "tactile" : "lucent";
+  const collection = ["tactile", "graphic"].includes(q.get("collection")) ? q.get("collection") : "lucent";
   const root = document.documentElement;
   root.dataset.collection = collection;
   if (q.get("motion")) root.dataset.motion = q.get("motion");

@@ -1,7 +1,7 @@
 // Badge: a count changed from the keyboard updates its value, its data-count and its done state; the number that
 // leaves is hidden from screen readers while it goes, and the words after the number stay; a count crossing from
 // one digit to two does not move its neighbours; under reduced motion the new value fades in place.
-export default async function test({ page, assert, wait }) {
+export default async function test({ page, collection, assert, wait }) {
   const x = sel => page.$eval(sel, e => Math.round(e.getBoundingClientRect().left * 10) / 10);
   const text = sel => page.$eval(sel, e => [...e.childNodes].filter(n => n.nodeType === 3 || !n.hasAttribute?.("aria-hidden")).map(n => n.textContent).join("").trim());
 
@@ -55,7 +55,8 @@ export default async function test({ page, assert, wait }) {
   assert.equal(tag.w, tag.h, "the key is a square");
   assert.equal(tag.w, "10px", "the key in a tag is .625rem");
   assert.equal(tag.bg, "rgb(224, 164, 0)", "the key is the tone");
-  assert.ok(parseFloat(tag.radius) > 0 && parseFloat(tag.radius) < 5, `and a rounded square (${tag.radius})`);
+  if (collection === "graphic") assert.equal(parseFloat(tag.radius), 0, "and in Graphic a square, as everything there is");
+  else assert.ok(parseFloat(tag.radius) > 0 && parseFloat(tag.radius) < 5, `and a rounded square (${tag.radius})`);
   assert.ok(/^(0s)(, 0s)*$/.test(tag.transition), `the key does not move (${tag.transition})`);
   assert.equal(tag.keyHidden, "true", "a standalone key is aria-hidden");
   assert.equal(tag.keyW, "16px", "a standalone key is 1rem");

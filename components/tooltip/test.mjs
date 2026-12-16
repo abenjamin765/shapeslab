@@ -53,7 +53,7 @@ export default async function test({ page, browser, assert, wait }) {
   await page.mouse.move(...b1);
   await page.waitForFunction(() => document.getElementById("tip-like").matches(":popover-open"));
   const [scale, translate] = await page.evaluate(() => { const s = getComputedStyle(document.getElementById("tip-like")); return [s.scale, s.translate]; });
-  assert.ok(scale === "1" && ["none", "0px"].includes(translate), `no scale or travel under reduced motion (${scale}, ${translate})`);
+  assert.ok(["1", "none"].includes(scale) && ["none", "0px"].includes(translate), `no scale or travel under reduced motion (${scale}, ${translate})`);   // Graphic never scales: none
 
   // A modal that opens while the tooltip is up closes it; the next Esc must reach the modal, not a listener left behind.
   await page.mouse.move(0, 0);

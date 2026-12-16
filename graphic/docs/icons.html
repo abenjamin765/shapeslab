@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-collection="graphic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Icons · Graphic · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/graphic.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="stylesheet" href="../../site/graphic.css">
+<link rel="alternate" type="text/plain" href="../../graphic/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/graphic.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Graphic">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Graphic</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab graphic</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html" aria-current="page">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="expanse.html">Expanse</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Guide</p>
+      <h1 class="sh-display">Icons</h1>
+      <p class="sh-lede">Every icon the components use, as inline SVG to copy. No icon font and no sprite file to load.</p>
+      <p class="docs-md"><a href="icons.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<p>The components draw their icons as inline SVG: a stroke, no fill, in <code>currentColor</code>. Each component's stylesheet sets the size and the stroke width for the icons inside it, so paste the markup as it is and don't add <code>width</code>, <code>height</code>, <code>fill</code> or <code>stroke</code> attributes. Every icon is decorative (<code>aria-hidden=&quot;true&quot;</code>); the button around it carries the name, as text or as an <code>aria-label</code>.</p>
+<h2 id="in-buttons-and-menu-items-16-16">In buttons and menu items (16 × 16)</h2>
+<div class="table"><table><thead><tr><th>Icon</th><th>Used for</th><th>Markup</th></tr></thead><tbody><tr><td>Close</td><td>Island card, Lightbox, Drawer</td><td><code>&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 4l8 8M12 4l-8 8&quot;/&gt;&lt;/svg&gt;</code></td></tr><tr><td>Open</td><td>a menu item that opens something</td><td><code>&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5.5 3.5h7v7M12.5 3.5l-9 9&quot;/&gt;&lt;/svg&gt;</code></td></tr><tr><td>Link</td><td>Copy link</td><td><code>&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 014 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 01-4-4L5 7.5&quot;/&gt;&lt;/svg&gt;</code></td></tr><tr><td>Share</td><td>Share…</td><td><code>&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 2.5v8M5 5.5l3-3 3 3M4.5 8.5H3.5v5h9v-5h-1&quot;/&gt;&lt;/svg&gt;</code></td></tr><tr><td>Download</td><td>Download</td><td><code>&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 2.5v8M5 7.5l3 3 3-3M3.5 13.5h9&quot;/&gt;&lt;/svg&gt;</code></td></tr><tr><td>Remove</td><td>a <code>data-danger</code> menu item</td><td><code>&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3.5 4.5h9M6.5 4.5V3h3v1.5M5 4.5l.5 8.5h5l.5-8.5&quot;/&gt;&lt;/svg&gt;</code></td></tr><tr><td>Previous</td><td>the Lightbox pager</td><td><code>&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M10 3.5L5.5 8l4.5 4.5&quot;/&gt;&lt;/svg&gt;</code></td></tr><tr><td>Next</td><td>the Lightbox pager, Drawer links</td><td><code>&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 3.5L10.5 8 6 12.5&quot;/&gt;&lt;/svg&gt;</code></td></tr><tr><td>Plus</td><td>the Accordion (add <code>class=&quot;sh-accordion-icon&quot;</code>)</td><td><code>&lt;svg class=&quot;sh-accordion-icon&quot; viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M8 3v10M3 8h10&quot;/&gt;&lt;/svg&gt;</code></td></tr><tr><td>Quiet, Loud</td><td>the two ends of a Slider (a row of <code>.sh-slider-row</code>)</td><td><code>&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M2.5 6.2h2L8 3.5v9l-3.5-2.7h-2z&quot;/&gt;&lt;/svg&gt;</code> and <code>&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M2.5 6.2h2L8 3.5v9l-3.5-2.7h-2z&quot;/&gt;&lt;path d=&quot;M10.5 6a3 3 0 010 4M12.5 4.2a5.5 5.5 0 010 7.6&quot;/&gt;&lt;/svg&gt;</code></td></tr></tbody></table></div>
+<h2 id="on-their-own-20-20">On their own (20 × 20)</h2>
+<div class="table"><table><thead><tr><th>Icon</th><th>Used for</th><th>Markup</th></tr></thead><tbody><tr><td>More</td><td>the &quot;···&quot; <code>.sh-menu-button</code></td><td><code>&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;4.5&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;circle cx=&quot;10&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;circle cx=&quot;15.5&quot; cy=&quot;10&quot; r=&quot;1.6&quot;/&gt;&lt;/svg&gt;</code></td></tr><tr><td>Menu</td><td>the button that opens a Drawer</td><td><code>&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3.5 7h13M3.5 13h13&quot;/&gt;&lt;/svg&gt;</code></td></tr></tbody></table></div>
+<p>The Toast draws its own tick, and the Button, Checkbox and Switch draw their own marks; you never write those.</p>
+<h2 id="your-own-icons">Your own icons</h2>
+<p>Any 16 × 16 stroke icon works in a menu item or a pager button, and any 20 × 20 one on its own, if it is drawn the same way: paths only, no fills, no fixed colours. An icon-only button needs an <code>aria-label</code> that names what it does to what: &quot;More for Salt Season&quot;, not &quot;More&quot;.</p>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#in-buttons-and-menu-items-16-16">In buttons and menu items (16 × 16)</a></li><li><a href="#on-their-own-20-20">On their own (20 × 20)</a></li><li><a href="#your-own-icons">Your own icons</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

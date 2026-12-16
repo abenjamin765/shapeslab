@@ -62,7 +62,7 @@ html:not([data-years="on"]) .ag-year { display: none; }
 .ag-album-tile[data-playing] .ag-artist::before { width: .8em; margin-right: .4em; }
 /* the mark follows the volume: its bars flatten as it goes down, and lie flat when muted */
 .ag-album-tile .ag-artist::before { transform-origin: 50% 90%; scale: 1 max(.22, var(--vol, 1)); transition: width .3s, margin-right .3s, scale .3s; }
-.ag-album-tile[data-playing] .sh-tile-text { color: #fff; }
+.ag-album-tile[data-playing] .sh-tile-text { color: var(--on-ground); }
 
 /* ── Album: the Lightbox, laid out as an album — the cover beside its songs ───────────────────────────── */
 .ag-album.sh-lightbox { width: min(60rem, 100vw - 2rem); }
@@ -70,15 +70,15 @@ html:not([data-years="on"]) .ag-year { display: none; }
 .ag-album .sh-lightbox-art { position: sticky; top: 0; aspect-ratio: 1; margin: 1.25rem 0 1.25rem 1.25rem; border-radius: 14px; box-shadow: 0 24px 50px -20px rgb(0 0 0 / .7); }
 .ag-album .sh-lightbox-body { display: block; padding: 2.25rem 2rem 2rem 2.25rem; }
 .ag-album .sh-lightbox-title { margin-top: .375rem; font-size: clamp(30px, 3.4vw, 38px); padding-right: 2.5rem; text-wrap: balance; }
-.ag-album .sh-lightbox-sub { margin-top: .25rem; color: rgb(255 255 255 / .8); font-size: 19px; font-weight: 500; }
-.ag-album .ag-about { margin-top: 1rem; max-width: 34rem; color: rgb(255 255 255 / .8); font-size: 15.5px; line-height: 1.55; }
+.ag-album .sh-lightbox-sub { margin-top: .25rem; color: var(--ink-quiet); font-size: 19px; font-weight: 500; }
+.ag-album .ag-about { margin-top: 1rem; max-width: 34rem; color: var(--ink-quiet); font-size: 15.5px; line-height: 1.55; }
 .ag-album .ag-album-actions { margin-top: 1.5rem; }
 .ag-album .ag-album-actions .sh-button { min-width: 7.5rem; }
 .ag-tracks { margin: 1.75rem -.75rem 0; counter-reset: none; }
 .ag-tracks .sh-list-lead { position: relative; }
 .ag-tracks .ag-eq { position: absolute; inset: 0; width: 1rem; height: 1rem; margin: auto; fill: currentColor; opacity: 0; }
 .ag-tracks .sh-list-row[aria-current] .ag-n { opacity: 0; }
-.ag-tracks .sh-list-row[aria-current] .ag-eq { opacity: 1; color: #fff; }
+.ag-tracks .sh-list-row[aria-current] .ag-eq { opacity: 1; color: var(--ink); }
 .ag-album .sh-facts { grid-column: auto; grid-row: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875rem 1.5rem; margin-top: 2rem; }
 .ag-album .sh-lightbox-pager { margin-top: 1.75rem; }
 .ag-album .gap-empty { margin-top: 1rem; }
@@ -99,27 +99,27 @@ html:not([data-years="on"]) .ag-year { display: none; }
 .ag-player .sh-island-bar { position: relative; gap: .125rem; width: 25rem; padding: 0 .5rem 0 .625rem; }
 .ag-player .sh-island-bar .ag-np {
   flex: 1; min-width: 0; gap: .75rem; height: calc(var(--player-h) - 16px); margin: 0; padding: 0 .75rem 0 0;
-  border-radius: 12px; background: none; color: #fff; font-weight: 400; text-align: start;
+  border-radius: 12px; background: none; color: var(--ink); font-weight: 400; text-align: start;
 }
 .ag-player .sh-island-bar .ag-np:hover { background: rgb(255 255 255 / .08); }
 .ag-np-art { flex: none; width: 44px; height: 44px; border-radius: 8px; box-shadow: 0 0 0 .5px rgb(255 255 255 / .2), 0 4px 12px rgb(0 0 0 / .3); }
 .ag-np-text { display: grid; min-width: 0; line-height: 1.25; }
 .ag-np-title { overflow: hidden; text-overflow: ellipsis; font-size: 15px; font-weight: 600; }
-.ag-np-artist { overflow: hidden; text-overflow: ellipsis; font-size: 13px; color: rgb(255 255 255 / .74); }
+.ag-np-artist { overflow: hidden; text-overflow: ellipsis; font-size: 13px; color: var(--ink-quiet); }
 .ag-np-progress { position: absolute; left: calc(.625rem + 44px + .75rem); right: 1.5rem; bottom: 7px; width: auto; }
 html:not([data-playing]) .ag-i-pause, html[data-playing] .ag-i-play { display: none; }
 
 .ag-player .sh-island-panel { width: 22rem; padding: 1.125rem 1.25rem 1.25rem; }
-.ag-player-from { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: rgb(255 255 255 / .72); }
-.ag-player-album { color: #fff; font-weight: 600; }
+.ag-player-from { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--ink-quiet); }
+.ag-player-album { color: var(--ink); font-weight: 600; }
 .ag-player-art { width: min(100%, 38vh); aspect-ratio: 1; margin: .875rem auto 0; border-radius: 14px; box-shadow: 0 0 0 .5px rgb(255 255 255 / .2), 0 18px 40px -14px rgb(0 0 0 / .7); }
 .ag-player-title { margin-top: 1.125rem; font-size: 21px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; }
-.ag-player-artist { margin-top: .125rem; color: rgb(255 255 255 / .76); font-size: 15px; }
+.ag-player-artist { margin-top: .125rem; color: var(--ink-quiet); font-size: 15px; }
 .ag-scrub { margin-top: .875rem; }
-.ag-times { display: flex; justify-content: space-between; margin-top: .125rem; color: rgb(255 255 255 / .7); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ag-times { display: flex; justify-content: space-between; margin-top: .125rem; color: var(--ink-quiet); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .ag-controls { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: .375rem; }
 .ag-player-foot { display: flex; align-items: center; gap: .625rem; margin-top: 1rem; }
-.ag-vol-icon { flex: none; width: 1rem; height: 1rem; overflow: visible; color: rgb(255 255 255 / .84); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.ag-vol-icon { flex: none; width: 1rem; height: 1rem; overflow: visible; color: var(--ink-quiet); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
 .ag-vol-body { fill: currentColor; stroke: none; }
 .ag-vol-icon :is(.ag-vol-w1, .ag-vol-w2, .ag-vol-mute) { transition: opacity .2s; }
 .ag-vol-icon:not([data-level="2"]) .ag-vol-w2, .ag-vol-icon[data-level="0"] .ag-vol-w1, .ag-vol-icon:not([data-level="0"]) .ag-vol-mute { opacity: 0; }
@@ -131,7 +131,7 @@ html:not([data-playing]) .ag-i-pause, html[data-playing] .ag-i-play { display: n
 html:has(.ag-player .sh-island-panel:not([hidden])) body > .sh-toast { inset-block-end: auto; inset-block-start: var(--edge); }
 
 /* ── Up Next ──────────────────────────────────────────────────────────────────────────────────────── */
-.ag-q-label { margin: 1.25rem .75rem .375rem; color: rgb(255 255 255 / .72); font-size: 13px; font-weight: 600; letter-spacing: .01em; }
+.ag-q-label { margin: 1.25rem .75rem .375rem; color: var(--ink-quiet); font-size: 13px; font-weight: 600; letter-spacing: .01em; }
 .ag-q-label:first-child { margin-top: .25rem; }
 .sh-list-thumb { background: rgb(255 255 255 / .1) center / cover; box-shadow: 0 0 0 .5px rgb(255 255 255 / .18); }
 
@@ -150,15 +150,15 @@ html:has(.ag-player .sh-island-panel:not([hidden])) body > .sh-toast { inset-blo
 .ag-settings [role="tabpanel"] { padding: .5rem 1.25rem 1.25rem; }
 .ag-moods { margin-top: .5rem; padding-top: 1.25rem; box-shadow: inset 0 .5px 0 rgb(255 255 255 / .14); }
 .ag-moods fieldset { margin: 0; padding: 0; border: 0; }
-.ag-moods legend { padding: 0; color: #fff; font-size: 16px; font-weight: 500; }
-.ag-moods-hint { margin-top: .125rem; color: rgb(255 255 255 / .84); font-size: 14px; line-height: 1.4; }
-.ag-check { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; color: rgb(255 255 255 / .92); font-size: 16px; cursor: pointer; }
-.ag-check-all { margin-top: .75rem; color: #fff; font-weight: 500; }
+.ag-moods legend { padding: 0; color: var(--ink); font-size: 16px; font-weight: 500; }
+.ag-moods-hint { margin-top: .125rem; color: var(--ink-quiet); font-size: 14px; line-height: 1.4; }
+.ag-check { display: flex; align-items: center; gap: .75rem; min-height: 2.75rem; color: var(--ink); font-size: 16px; cursor: pointer; }
+.ag-check-all { margin-top: .75rem; color: var(--ink); font-weight: 500; }
 .ag-check-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-left: 2.125rem; }
 .ag-moods .sh-actions { margin-top: 1.25rem; }
 
 /* ── Dialogs ──────────────────────────────────────────────────────────────────────────────────────── */
-.ag-dialog-note { color: rgb(255 255 255 / .78); }
+.ag-dialog-note { color: var(--ink-quiet); }
 .ag-dialog-settings { margin-top: .25rem; }
 .ag-choose { margin: .75rem -.5rem .25rem; }
 

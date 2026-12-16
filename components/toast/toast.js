@@ -6,7 +6,7 @@
    named group a screen reader can reach, and ⌘Z / Ctrl+Z runs the action from anywhere while it shows; the
    announcement says so. While a modal Dialog or Drawer is open the page outside it is inert, so the toast and
    its live region move inside the open modal for as long as it is open. */
-import { reduced, instance } from "../motion.js";
+import { reduced, instance, token, reveal } from "../motion.js";
 
 const mac = () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);   // asked when used, not on import
 
@@ -97,7 +97,8 @@ export function createToaster({ duration = 2400, actionDuration = 6000 } = {}) {
     }
     el.removeAttribute("data-closing");
     if (!el.matches(":popover-open")) el.showPopover();
-    if (showing && !reduced()) el.animate([{ scale: 1 }, { scale: 1.06 }, { scale: 1 }], { duration: 260, easing: "ease-out" });
+    // a replacement is nudged (1.06 and back), or, in a language that never overshoots (--reveal: slide), its parts slide in again
+    if (showing && !reduced()) token("--reveal") === "slide" ? reveal([...el.children], 0) : el.animate([{ scale: 1 }, { scale: 1.06 }, { scale: 1 }], { duration: 260, easing: "ease-out" });
     live.textContent = "";
     const said = spoken ?? (onAction ? `${message}. ${button.textContent} with ${mac() ? "Command" : "Control"} Z.` : message);
     const say = () => requestAnimationFrame(() => (live.textContent = said));

@@ -4,7 +4,8 @@
 export default async function test({ page, collection, assert, wait }) {
   const ground = await page.evaluate(() => { const s = getComputedStyle(document.body), l = getComputedStyle(document.body, "::before"); return { image: s.backgroundImage + l.backgroundImage, color: s.backgroundColor }; });
   if (collection === "lucent") assert.match(ground.image, /radial-gradient/, "Lucent: the aurora is on the body's fixed layer");
-  else assert.equal(ground.color, "rgb(36, 51, 230)", "Tactile: the field is on the body");
+  else if (collection === "tactile") assert.equal(ground.color, "rgb(36, 51, 230)", "Tactile: the field is on the body");
+  else assert.equal(ground.color, "rgb(16, 16, 16)", "Graphic: the ground is on the body");
 
   const clear = await page.evaluate(() => document.querySelector(".sh-hero").getBoundingClientRect().top - document.querySelector(".sh-island").getBoundingClientRect().bottom);
   assert.ok(clear >= 32, `the hero starts below the island (${clear}px)`);
@@ -56,7 +57,8 @@ export default async function test({ page, collection, assert, wait }) {
   // the card is a surface of the collection's material, and the plans' monthly/yearly choice changes the prices
   const card = await page.evaluate(() => { const s = getComputedStyle(document.querySelector(".sh-card")); return { bg: s.backgroundColor, filter: s.backdropFilter || s.webkitBackdropFilter, pad: parseFloat(s.paddingLeft) }; });
   if (collection === "lucent") assert.match(card.filter, /blur/, "Lucent: the card is glass");
-  else assert.equal(card.bg, "rgb(244, 244, 241)", "Tactile: the card is paper");
+  else if (collection === "tactile") assert.equal(card.bg, "rgb(244, 244, 241)", "Tactile: the card is paper");
+  else assert.equal(card.bg, "rgba(0, 0, 0, 0)", "Graphic: the card has no plate, it is set on the ground");
   assert.ok(card.pad >= 24, "the card has its padding");
   const price = () => page.evaluate(() => document.querySelector("#plans .sh-price").textContent.replace(/\s+/g, " ").trim());
   assert.equal(await price(), "€8 a month");

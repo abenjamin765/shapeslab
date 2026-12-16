@@ -43,12 +43,12 @@ tip.isOpen();
 
 Both grow out of the edge nearest the trigger, so it is clear which control the label belongs to.
 
-| | Lucent | Tactile |
-|---|---|---|
-| Arrives | condenses out of a 4px blur, scale 0.88 → 1, 4px toward its place, on the spring | pops from scale 0.5 → 1 on the bounce |
-| Warm | fades in place, 80ms, no travel | fades in place, 80ms, no travel |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Leaves | 160ms ease-in, back into a blur | 140ms ease-in, shrinking toward the trigger |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Arrives | condenses out of a 4px blur, scale 0.88 → 1, 4px toward its place, on the spring | pops from scale 0.5 → 1 on the bounce | a square plate slides 6px away from its trigger into place and stops, fading in over 90ms |
+| Warm | fades in place, 80ms, no travel | fades in place, 80ms, no travel | fades in place, 80ms, no travel |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Leaves | 160ms ease-in, back into a blur | 140ms ease-in, shrinking toward the trigger | 120ms ease-in, fading where it is |
 
 ## Accessibility
 
@@ -56,6 +56,7 @@ Both grow out of the edge nearest the trigger, so it is clear which control the 
 - Shown on keyboard focus as well as hover; dismissible with **Esc** without moving focus; hoverable; it stays until the pointer or focus leaves (WCAG 1.4.13).
 - Never contains interactive content, so nothing in it needs to be reachable by keyboard.
 - Contrast, measured with Shapes Color Lab: Lucent 13px white on thick glass is at least 5.74:1 over the brightest band of `.sh-art-6` (sampled on the rendered backdrop) and 6.82:1 in the demo's place; Tactile #111 on paper is 17.14:1.
+- Contrast, Graphic, measured on the rendered pixels: 13px #fff on the plate (#1b1b1b) 17.22:1. The plate is opaque, so the picture behind it does not change that; its hairline is not what marks it out (its words and its place by the trigger do). In the demo the toolbar's glyphs are #fff 13.79:1 on their dark plate, the plate 11.65:1 against the brightest picture, and a button's focus ring, 2px white inside it, 13.20:1.
 
 ## Reduced motion
 
@@ -69,6 +70,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, nothing 
 | `--exit` | how quickly it leaves |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass behind the label |
 | `--paper`, `--deep` | Tactile: the tag and its ledge |
+| `--panel`, `--line` | Graphic: the plate and its hairline |
 
 The delay is the `delay` option; the warm-up window is `WARM` in `tooltip.js`.
 

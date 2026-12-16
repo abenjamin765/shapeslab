@@ -86,13 +86,13 @@ createFilter(document.getElementById("billing"), [], {
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Selection | a white lozenge glides to the new option, stretching to its width, on the spring | a well of the field's colour, pressed into the track, moves across to the new option on the bounce |
-| Items that go | condense into an 8px blur, scale 0.94, 150ms ease-in | shrink to scale 0.82 and fade, 150ms ease-in |
-| Items that stay | glide to their new places on the spring | glide to their new places on the bounce |
-| Items that come | condense out of a 10px blur, 60ms after the others have moved | pop in from scale 0.86 and 8px low, 60ms after |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Selection | a white lozenge glides to the new option, stretching to its width, on the spring | a well of the field's colour, pressed into the track, moves across to the new option on the bounce | a square block of the accent slides to the new option, taking its width, and stops; the word on it turns dark as it arrives |
+| Items that go | condense into an 8px blur, scale 0.94, 150ms ease-in | shrink to scale 0.82 and fade, 150ms ease-in | fade where they are, 120ms ease-in |
+| Items that stay | glide to their new places on the spring | glide to their new places on the bounce | slide to their new places and stop |
+| Items that come | condense out of a 10px blur, 60ms after the others have moved | pop in from scale 0.86 and 8px low, 60ms after | slide up 8px and fade in, 18ms apart |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
 
 The leaving items go first, then the layout changes, so the grid never shows old and new at once.
 
@@ -105,6 +105,7 @@ The leaving items go first, then the layout changes, so the grid never shows old
 - Contrast, Tactile: unselected labels #55555a on paper 6.73:1; the selected label white on #da3541 4.60:1.
 - Disabled, measured with `scripts/contrast.mjs` (inactive controls are exempt from 1.4.3; the aim is 3:1): Lucent an option's words 2.78:1, Tactile 2.05:1. Disabled and chosen, the words on the dimmed thumb: Lucent #111 9.89:1, Tactile white 3.01:1.
 - Focus ring: Lucent 2px white, Tactile 2.5px #111, both inset so they stay inside the track.
+- Contrast, Graphic, measured on the rendered pixels: the chosen word #111 on the accent block (#d3ff33) 16.29:1; the others `--on-ground-quiet` on the ground (#101010) 10.03:1, and #fff 14.74:1 on the light under the pointer. Non-text: the block 16.42:1 on the ground; the strip's line (#7c7c7c) 4.56:1. Disabled, an option's words are dimmed from white, 4.53:1; disabled and chosen, the dimmed block measures 4.07:1 on the ground and #111 on it 4.04:1. The focus ring is 2px white, 2px clear of the option, 19.03:1 on the ground, so it reads round the accent block too.
 
 ## Reduced motion
 
@@ -118,6 +119,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the sele
 | `--reveal` | whether arriving items condense (Lucent) or pop (Tactile) |
 | `--seg-pad` | the gap between the track and the selection (4px Lucent, 5px Tactile) |
 | `--paper`, `--press`, `--press-deep` | Tactile: the track, the key and its ledge |
+| `--accent`, `--on-accent`, `--line-strong` | Graphic: the chosen block, the word on it, and the strip's line (`--seg-pad` is 0: the block covers the line) |
 
 ## Browser support
 

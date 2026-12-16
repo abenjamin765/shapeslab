@@ -30,15 +30,15 @@ Use one stylesheet (`collections/lucent.css`, which includes `shapes.css`) and i
 - [Drawer](../components/drawer/README.md): A sheet that slides over the page, from the bottom on phones and from the side on wide screens: the mobile menu, or a short task.
 - [Filter](../components/filter/README.md): A segmented control that filters a grid, with the selection sliding to its option.
 - [Island](../components/island/README.md): A floating navigation bar that changes shape into a contact card and back.
-- [Tabs](../components/tabs/README.md): A few views of one thing, side by side, with the selection gliding to the one you choose.
+- [Tabs](../components/tabs/README.md): A few views of one thing, side by side, with the selection moving to the one you choose.
 - [Dialog](../components/dialog/README.md): A modal question or small task that grows out of the button that asked for it.
 - [Lightbox](../components/lightbox/README.md): A tile opens into its full page, and closes back into the same tile.
 - [Menu](../components/menu/README.md): A short list of actions that grows out of the button it belongs to.
 - [Toast](../components/toast/README.md): A short confirmation that rises near the bottom of the screen and goes by itself.
 - [Tooltip](../components/tooltip/README.md): A short label that appears next to a control when you point at it or move to it with the keyboard.
-- [Avatar](../components/avatar/README.md): A person's initials on their own colour, in a round disc, alone or overlapping in a stack.
+- [Avatar](../components/avatar/README.md): A person's initials on their own colour, alone or overlapping in a stack.
 - [Badge](../components/badge/README.md): A count or a few words of status beside a label, which never moves its neighbours when the count changes.
-- [Button](../components/button/README.md): A primary or secondary button, or a round icon button, that can show the work it started, and how it went, without changing size.
+- [Button](../components/button/README.md): A primary or secondary button, or an icon button, that can show the work it started, and how it went, without changing size.
 - [Checkbox](../components/checkbox/README.md): A native checkbox whose mark draws itself, with a mixed state for "some of these".
 - [Confetti](../components/confetti/README.md): A short burst out of a control, for the one moment in a flow that deserves it.
 - [Field](../components/field/README.md): Any form control with its label, hint and message, that tells the user what is wrong only once they have finished with it.

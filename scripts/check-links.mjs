@@ -32,7 +32,7 @@ for (const page of await pages(root)) {
     const s = await exists(target);
     if (s?.isDirectory()) target = join(target, "index.html");
     if (!s || !(await exists(target))) { broken.push(`${relative(root, page)}: ${attr}="${url}" → no such file`); continue; }
-    const scripted = /studio[/\\]index\.html$/.test(target) && /^(lucent|tactile)$/.test(frag);   // the studio reads its collection from the hash
+    const scripted = /studio[/\\]index\.html$/.test(target) && /^(lucent|tactile|graphic)$/.test(frag);   // the studio reads its collection from the hash
     const demo = /components[/\\][^/\\]+[/\\]demo\.html$/.test(page) && !path;                 // demo navigation goes nowhere on purpose
     if (frag && !scripted && !demo && target.endsWith(".html") && !(await idsOf(target)).has(decodeURIComponent(frag))) broken.push(`${relative(root, page)}: ${attr}="${url}" → no id "${frag}"`);
   }

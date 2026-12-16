@@ -15,6 +15,11 @@
   [data-collection="lucent"] .toolbar button:hover { background: rgb(255 255 255 / .16); }
   [data-collection="tactile"] .toolbar { top: calc(.75rem + min(26rem, 100vw - 4rem) * .75 - 5.5rem); background: var(--paper); color: #111; box-shadow: var(--bevel), 0 4px 0 var(--deep); }
   [data-collection="tactile"] .toolbar svg { stroke-width: 2.2; }
+  [data-collection="graphic"] .toolbar { border-radius: 0; color: #fff; background: rgb(17 17 17 / .86); }
+  [data-collection="graphic"] .toolbar button { border-radius: 0; transition: background-color 90ms; }
+  [data-collection="graphic"] .toolbar button:hover { background: var(--tint-hover); }
+  [data-collection="graphic"] .toolbar button:active { background: var(--tint-press); }
+  [data-collection="graphic"] .toolbar svg { stroke-linecap: square; stroke-linejoin: miter; }
   .toolbar button:focus-visible { outline-offset: -3px; }
   [data-collection="tactile"] .toolbar button:active { background: #e6e6e1; translate: 0 1px; }
 </style>

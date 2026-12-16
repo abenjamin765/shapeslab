@@ -1,0 +1,19 @@
+/* Shapes · Toast · Graphic skin. */
+/* ── Toast: a plate that slides up a short way near the bottom and stops; it leaves by fading where it is.
+      The tick is white; an action is the accent block. A new message slides in over the old ──────── */
+.sh-toast { border-radius: 0; height: 3rem; padding: 0 1.25rem 0 1rem; gap: .625rem; font-size: 15px; font-weight: 500;
+  opacity: 0; translate: 0 calc(16px * var(--sh-move));
+  transition: opacity var(--exit); }
+.sh-toast:popover-open:not([data-closing]) {
+  opacity: 1; translate: 0 0;
+  transition: opacity 120ms linear, translate calc(var(--morph-ms) * 1ms) var(--morph-ease);
+  @starting-style { opacity: 0; translate: 0 calc(16px * var(--sh-move)); }
+}
+.sh-toast[data-closing] { translate: 0 0; }
+.sh-toast svg { color: var(--ink); stroke-width: 2.2; stroke-linecap: square; stroke-linejoin: miter; }
+
+/* the action: the accent block, as a primary Button */
+.sh-toast:has(> .sh-toast-action) { padding-right: .375rem; }
+.sh-toast-action { height: 2.25rem; border-radius: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; transition: background-color 90ms, scale 90ms; }
+.sh-toast-action:hover { background: color-mix(in srgb, var(--accent) 78%, #fff); }
+.sh-toast-action:active { background: color-mix(in srgb, var(--accent) 86%, #000); scale: calc(1 - .03 * var(--sh-move)); }

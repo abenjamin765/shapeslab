@@ -119,7 +119,7 @@ export default async function test({ page, collection, assert, wait }) {
   await page.evaluate(() => { window.up.set(10); });
   assert.equal(await glides("#upload"), false, "under reduced motion the fill jumps");
   assert.ok(/sh-progress-breathe/.test(await page.$eval("#import", e => getComputedStyle(e).animationName)), "an unknown wait breathes in place");
-  if (collection === "lucent") assert.equal(await page.$eval("#import", e => getComputedStyle(e).backgroundSize.split(",")[0].trim().split(" ")[0]), "0%", "the band has no width left to sweep");
+  if (collection === "lucent" || collection === "graphic") assert.equal(await page.$eval("#import", e => getComputedStyle(e).backgroundSize.split(",")[0].trim().split(" ")[0]), "0%", "the band has no width left to sweep");
   else {
     const at = () => page.$eval("#import", e => getComputedStyle(e).backgroundPosition);
     const was = await at(); await wait(200);

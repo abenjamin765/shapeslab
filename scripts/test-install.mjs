@@ -16,7 +16,7 @@ execFileSync("tar", ["-xzf", join(packed, tarball), "-C", packed]);
 const bin = join(packed, "package", "bin", "shapes.mjs");
 const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript" };
 const browser = await chromium.launch({ channel: "chromium" });
-for (const c of ["lucent", "tactile"]) {
+for (const c of ["lucent", "tactile", "graphic"]) {
   const dir = await mkdtemp(join(tmpdir(), `shapes-${c}-`));
   execFileSync("node", [bin, c, "--portfolio"], { cwd: dir });
   const again = execFileSync("node", [bin, c, "--portfolio"], { cwd: dir, encoding: "utf8" });
@@ -73,7 +73,7 @@ for (const c of ["lucent", "tactile"]) {
   await page.waitForTimeout(900);
   assert.ok(await page.locator("dialog.sh-lightbox[open]").count(), "the starter's menu opens its project");
   assert.ok(!(await readdir(join(dir, "shapes/docs"))).some(n => /^agents\.md$/i.test(n)), "no guide named like AGENTS.md");
-  assert.match(readme, /`collections\/lucent\.css` or `collections\/tactile\.css`/, "prose naming both collections is left alone");
+  assert.match(readme, /`collections\/lucent\.css` or `collections\/tactile\.css`/, "prose naming the collections is left alone");
 
   // the starter's mobile menu: at 375px the island's menu button opens the Drawer with the links
   await page.setViewportSize({ width: 375, height: 800 });

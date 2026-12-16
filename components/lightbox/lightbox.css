@@ -27,15 +27,17 @@ html:has(.sh-lightbox[open]) { overflow: hidden; }
 html { scrollbar-gutter: stable; }
 
 /* The tile becomes the sheet and its picture becomes the sheet's picture, on the collection's spring.
-   Only while the Lightbox runs its own transition (it sets data-sh-lightbox on <html> for that long):
-   a page's other View Transitions keep their own timing. */
-html[data-sh-lightbox]::view-transition-group(*) {
+   The timing is on this transition's type, so a page's own View Transitions keep theirs. An engine without
+   transition types does not match these rules and uses its own timing. The named snapshots keep the
+   Lightbox's names; their cross-fade is --sh-base (220ms). */
+html:active-view-transition-type(sh-lightbox)::view-transition-group(*) {
   animation-duration: calc(var(--morph-ms) * 1ms);
   animation-timing-function: var(--morph-ease);
 }
-::view-transition-old(sh-lightbox), ::view-transition-new(sh-lightbox) { animation-duration: 220ms; height: 100%; }
-::view-transition-old(sh-lightbox-art), ::view-transition-new(sh-lightbox-art) { height: 100%; object-fit: cover; animation-duration: 220ms; }
-html[data-sh-lightbox]::view-transition-old(root), html[data-sh-lightbox]::view-transition-new(root) { animation-duration: calc(var(--morph-ms) * .6ms); }
+::view-transition-old(sh-lightbox), ::view-transition-new(sh-lightbox) { animation-duration: var(--sh-base); height: 100%; }
+::view-transition-old(sh-lightbox-art), ::view-transition-new(sh-lightbox-art) { height: 100%; object-fit: cover; animation-duration: var(--sh-base); }
+html:active-view-transition-type(sh-lightbox)::view-transition-old(root),
+html:active-view-transition-type(sh-lightbox)::view-transition-new(root) { animation-duration: calc(var(--morph-ms) * .6ms); }
 
 /* ── Lightbox pager ─────────────────────────────────────────────────────────────────────────────── */
 .sh-lightbox .sh-lightbox-pager { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }

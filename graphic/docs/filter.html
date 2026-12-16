@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" data-collection="graphic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filter · Graphic · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/graphic.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="stylesheet" href="../../site/graphic.css">
+<link rel="alternate" type="text/plain" href="../../graphic/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/graphic.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Graphic">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Graphic</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab graphic</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="expanse.html">Expanse</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html" aria-current="page">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Navigation</p>
+      <h1 class="sh-display">Filter</h1>
+      <p class="sh-lede">A segmented control that filters a grid, with the selection sliding to its option.</p>
+      <p class="docs-md"><a href="../../components/filter/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/filter/demo.html?collection=graphic" title="Filter demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/filter/demo.html?collection=graphic" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>A segmented control that decides which items in a set are shown. Use it for two to five mutually exclusive categories over a grid or list, where every choice shows a different subset (All, Product, Research).</p>
+<p>It is also the control for <strong>a choice between two to five named options that changes the page at once</strong>, such as Monthly / Yearly prices: give it no items to filter and react in <code>onChange</code> (see &quot;A choice with nothing to filter&quot; below). That is a radio choice, not a Switch: a Switch is one setting that is on or off.</p>
+<p>Don't use it for choosing a value in a form that is sent later (use a select or radio buttons), for turning several filters on at once (use checkboxes or chips), or for more than about five options.</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;div class=&quot;sh-segmented&quot; role=&quot;radiogroup&quot; aria-label=&quot;Show&quot;&gt;
+  &lt;span class=&quot;sh-segmented-thumb&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;true&quot; data-value=&quot;all&quot;&gt;All&lt;/button&gt;
+  &lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; data-value=&quot;product&quot;&gt;Product&lt;/button&gt;
+  &lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; data-value=&quot;research&quot;&gt;Research&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;sh-grid&quot;&gt;
+  &lt;article class=&quot;sh-tile&quot; data-tags=&quot;product&quot;&gt;
+    &lt;div class=&quot;sh-art sh-art-1&quot;&gt;&lt;/div&gt;
+    &lt;h3 class=&quot;sh-tile-title&quot;&gt;&lt;button class=&quot;sh-tile-open&quot; type=&quot;button&quot;&gt;Harbourlight&lt;/button&gt;&lt;/h3&gt;
+    &lt;p class=&quot;sh-tile-text&quot;&gt;Berth planning for a container port&lt;/p&gt;
+  &lt;/article&gt;
+  &lt;article class=&quot;sh-tile&quot; data-tags=&quot;research&quot;&gt;
+    &lt;div class=&quot;sh-art sh-art-2&quot;&gt;&lt;/div&gt;
+    &lt;h3 class=&quot;sh-tile-title&quot;&gt;&lt;button class=&quot;sh-tile-open&quot; type=&quot;button&quot;&gt;Ward Six&lt;/button&gt;&lt;/h3&gt;
+    &lt;p class=&quot;sh-tile-text&quot;&gt;Night-shift handover for nurses&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre></div>
+<ul><li><code>.sh-segmented</code> is the track. It has <code>role=&quot;radiogroup&quot;</code> and a label.</li><li><code>.sh-segmented-thumb</code> is the selection, a lozenge that slides under the chosen option.</li><li>Each option is a <code>button[role=&quot;radio&quot;]</code> with a <code>data-value</code>. Exactly one starts with <code>aria-checked=&quot;true&quot;</code>.</li><li>Items carry <code>data-tags</code> with one or more space-separated values. The value <code>all</code> shows every item. The items here are the page layer's tiles (<code>components/page/README.md</code>); any elements work.</li><li><strong>Hidden items must really hide.</strong> The filter hides items with the <code>hidden</code> attribute. Items with an <code>sh-</code> class, such as <code>.sh-tile</code>, always obey it. If your items are your own elements and your CSS gives them a <code>display</code> (<code>.card { display: grid }</code>), that rule beats <code>hidden</code> and they stay visible: add <code>[hidden] { display: none !important; }</code> for them. The filter warns once in the console when this happens.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createFilter } from &quot;./shapes/components/filter/filter.js&quot;;
+
+const filter = createFilter(group, items, {
+  onChange(value) { /* called as soon as an option is chosen */ },
+});
+filter.select(&quot;research&quot;);   // choose an option, as a click would
+filter.value();              // the chosen value</code></pre></div>
+<ul><li><code>items</code> is an array of the elements to filter. Hidden items get the <code>hidden</code> attribute, so they leave the layout and the accessibility tree.</li><li>A newer choice takes over from an older one that is still animating.</li><li><code>items</code> is read each time an option is chosen, so add or remove items by changing that same array (<code>items.push(el)</code>).</li><li>The options are read once. To add or remove an option, change the markup, then call <code>filter.destroy()</code> and <code>createFilter()</code> again.</li><li><strong>Disabled:</strong> put <code>disabled</code> or <code>aria-disabled=&quot;true&quot;</code> on an option. It dims to <code>--sh-disabled</code> (if it is the chosen one, its thumb dims and its words stay readable on it), answers no pointer, and the arrow keys, Home and End pass over it. <code>filter.select()</code> from script still chooses it. Say why in words beside the filter: a Tooltip on one option can't be reached with Tab, because only the chosen option is a Tab stop.</li><li>The items are moved with FLIP (measure, change, animate from the old position), not a View Transition, so they never paint above a fixed header or a glass layer.</li></ul>
+<h2 id="a-choice-with-nothing-to-filter">A choice with nothing to filter</h2>
+<p>Pass an empty list of items and do the work in <code>onChange</code>. Our home page switches its language this way, and the page layer's plans example (<code>components/page/README.md</code>, &quot;Plans with a monthly or yearly price&quot;) switches its prices:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;div class=&quot;sh-segmented&quot; id=&quot;billing&quot; role=&quot;radiogroup&quot; aria-label=&quot;Billing&quot;&gt;
+  &lt;span class=&quot;sh-segmented-thumb&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+  &lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;true&quot; data-value=&quot;monthly&quot;&gt;Monthly&lt;/button&gt;
+  &lt;button type=&quot;button&quot; role=&quot;radio&quot; aria-checked=&quot;false&quot; data-value=&quot;yearly&quot;&gt;Yearly&lt;/button&gt;
+&lt;/div&gt;</code></pre></div>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>createFilter(document.getElementById(&quot;billing&quot;), [], {
+  onChange(period) {   // &quot;monthly&quot; or &quot;yearly&quot;: the chosen option's data-value
+    for (const el of document.querySelectorAll(&quot;[data-monthly]&quot;)) el.textContent = el.dataset[period];
+  },
+});</code></pre></div>
+<ul><li>The selection slides, the keys work and the ARIA is a radio group's, exactly as when it filters.</li><li>Name the group for what it chooses (<code>aria-label=&quot;Billing&quot;</code>), and keep the labels to a word or two.</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th><th>Graphic</th></tr></thead><tbody><tr><td>Selection</td><td>a white lozenge glides to the new option, stretching to its width, on the spring</td><td>a well of the field's colour, pressed into the track, moves across to the new option on the bounce</td><td>a square block of the accent slides to the new option, taking its width, and stops; the word on it turns dark as it arrives</td></tr><tr><td>Items that go</td><td>condense into an 8px blur, scale 0.94, 150ms ease-in</td><td>shrink to scale 0.82 and fade, 150ms ease-in</td><td>fade where they are, 120ms ease-in</td></tr><tr><td>Items that stay</td><td>glide to their new places on the spring</td><td>glide to their new places on the bounce</td><td>slide to their new places and stop</td></tr><tr><td>Items that come</td><td>condense out of a 10px blur, 60ms after the others have moved</td><td>pop in from scale 0.86 and 8px low, 60ms after</td><td>slide up 8px and fade in, 18ms apart</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td><td>k700 c53 m1 · 200ms · no overshoot</td></tr></tbody></table></div>
+<p>The leaving items go first, then the layout changes, so the grid never shows old and new at once.</p>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>The group is a <code>radiogroup</code>; each option is a <code>radio</code> with <code>aria-checked</code>. Only the chosen option is in the tab order (<code>tabindex=&quot;0&quot;</code>); the others are <code>-1</code>.</li><li><strong>← / →</strong> and <strong>↑ / ↓</strong> move to the next or previous option, wrap at the ends, move focus with them and select at once; in a right-to-left page <strong>←</strong> is next. <strong>Home / End</strong> go to the first and last option. All of them skip a disabled option (<code>rove()</code> in <code>components/rove.js</code>). <strong>Tab</strong> leaves the group.</li><li>Give the group a label that says what it filters (&quot;Show&quot;). Option labels should be short enough to sit on one line.</li><li>Contrast, Lucent: the selected label is #111 on the white lozenge at 18.88:1. Unselected labels are <code>--ink-quiet</code> (84% white) on the track, which is thick glass: at least 11.43:1 over the page ground and 4.85:1 over the brightest art (a6, <code>scripts/contrast.mjs ... --bright</code>). On the thin glass it had before, the same labels measured 1.89:1 over a6, so the track is a darker pill than it was (the same glass as the secondary button).</li><li>Contrast, Tactile: unselected labels #55555a on paper 6.73:1; the selected label white on #da3541 4.60:1.</li><li>Disabled, measured with <code>scripts/contrast.mjs</code> (inactive controls are exempt from 1.4.3; the aim is 3:1): Lucent an option's words 2.78:1, Tactile 2.05:1. Disabled and chosen, the words on the dimmed thumb: Lucent #111 9.89:1, Tactile white 3.01:1.</li><li>Focus ring: Lucent 2px white, Tactile 2.5px #111, both inset so they stay inside the track.</li><li>Contrast, Graphic, measured on the rendered pixels: the chosen word #111 on the accent block (#d3ff33) 16.29:1; the others <code>--on-ground-quiet</code> on the ground (#101010) 10.03:1, and #fff 14.74:1 on the light under the pointer. Non-text: the block 16.42:1 on the ground; the strip's line (#7c7c7c) 4.56:1. Disabled, an option's words are dimmed from white, 4.53:1; disabled and chosen, the dimmed block measures 4.07:1 on the ground and #111 on it 4.04:1. The focus ring is 2px white, 2px clear of the option, 19.03:1 on the ground, so it reads round the accent block too.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, the selection jumps to its option and the items change at once. Nothing scales, travels or blurs.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--reveal</code></td><td>whether arriving items condense (Lucent) or pop (Tactile)</td></tr><tr><td><code>--seg-pad</code></td><td>the gap between the track and the selection (4px Lucent, 5px Tactile)</td></tr><tr><td><code>--paper</code>, <code>--press</code>, <code>--press-deep</code></td><td>Tactile: the track, the key and its ledge</td></tr><tr><td><code>--accent</code>, <code>--on-accent</code>, <code>--line-strong</code></td><td>Graphic: the chosen block, the word on it, and the strip's line (<code>--seg-pad</code> is 0: the block covers the line)</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs the Web Animations API, <code>ResizeObserver</code> and <code>linear()</code> easing, which current Chrome, Edge, Safari and Firefox all have. Checked with the Chromium, WebKit and Firefox engines in Playwright 1.62.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>graphic.css</code> and import from <code>components/filter/filter.js</code>. Each depends only on <code>components/motion.js</code>, <code>components/rove.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>filter/<wbr>filter.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Filter. A segmented control that filters a set of items. The selection slides to its option on
+   the collection's spring; the items that go leave first (the collection's exit), then the ones that stay
+   glide to their new places and the ones that come arrive (the collection's entrance): motion.js's flip().
+   Markup: [role=radiogroup] &gt; .sh-segmented-thumb + button[role=radio][data-value] (one aria-checked=true).
+   Items carry data-tags=&quot;a b&quot;; the value &quot;all&quot; shows everything. Arrow keys move between options (rove.js). */
+import { reduced, conceal, glide, flip, instance } from &quot;../motion.js&quot;;
+import { rove, unavailable } from &quot;../rove.js&quot;;
+
+export function createFilter(group, items, { onChange } = {}) {
+  const { on, signal, destroy } = instance(group, createFilter);
+  const options = [...group.querySelectorAll('[role=&quot;radio&quot;]')];
+  const thumb = group.querySelector(&quot;.sh-segmented-thumb&quot;);
+  const checked = () =&gt; options.find(o =&gt; o.getAttribute(&quot;aria-checked&quot;) === &quot;true&quot;) ?? options[0];
+  const place = opt =&gt; Object.assign(thumb.style, { left: `${opt.offsetLeft}px`, width: `${opt.offsetWidth}px` });
+  const shows = (it, v) =&gt; v === &quot;all&quot; || it.dataset.tags.split(&quot; &quot;).includes(v);
+  const roving = rove(group, { items: () =&gt; options, axis: &quot;both&quot;, onMove: select, signal });
+  roving.tabstop(checked());
+  place(checked());
+  const resized = new ResizeObserver(() =&gt; place(checked())); resized.observe(group);
+  signal.addEventListener(&quot;abort&quot;, () =&gt; resized.disconnect());
+  let run = 0, warned = false;
+
+  async function select(opt) {
+    if (!opt || opt === checked()) return;
+    const id = ++run, v = opt.dataset.value;
+    for (const o of options) o.setAttribute(&quot;aria-checked&quot;, String(o === opt));
+    roving.tabstop(opt);
+    glide(thumb, opt);
+    onChange?.(v);
+
+    for (const it of items) it.getAnimations().forEach(a =&gt; a.cancel());
+    const leaving = items.filter(it =&gt; !it.hidden &amp;&amp; !shows(it, v));
+    if (leaving.length &amp;&amp; !reduced()) await conceal(leaving);   // under reduced motion the items change at once
+    if (id !== run) return;                                   // a newer choice took over
+    leaving.forEach(it =&gt; it.getAnimations().forEach(a =&gt; a.cancel()));
+    flip(() =&gt; items.filter(it =&gt; !it.hidden), () =&gt; {
+      for (const it of items) it.hidden = !shows(it, v);
+      const stuck = items.find(it =&gt; it.hidden &amp;&amp; getComputedStyle(it).display !== &quot;none&quot;);
+      if (stuck &amp;&amp; !warned) { warned = true; console.warn(&quot;Shapes filter: a hidden item is still displayed, because a display rule of yours beats [hidden]. Give items an sh- class (such as .sh-tile) or add [hidden] { display: none !important; }.&quot;, stuck); }
+    });
+  }
+
+  on(group, &quot;click&quot;, e =&gt; { const o = e.target.closest('[role=&quot;radio&quot;]'); if (o &amp;&amp; !unavailable(o)) select(o); });   // script may still select it
+  return { select: value =&gt; select(options.find(o =&gt; o.dataset.value === value)), value: () =&gt; checked().dataset.value, destroy };
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>filter/<wbr>filter.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Filter · structure. No look and no motion personality: those come from the collection skin
+   (filter/lucent.css or filter/tactile.css) and the collection tokens. */
+/* ── Filter (segmented control) ─────────────────────────────────────────────────────────────────── */
+.sh-segmented { position: relative; display: inline-flex; isolation: isolate; }
+.sh-segmented [role=&quot;radio&quot;] { position: relative; height: 2.25rem; padding: 0 1rem; white-space: nowrap; transition: color .2s; }
+/* disabled: dimmed, and nothing under the pointer (no hover light, no click). Selected as well, the thumb dims and the
+   words on it don't: dimmed twice they measured 1.0–1.4:1 on the dimmed thumb. */
+.sh-segmented [role=&quot;radio&quot;]:is(:disabled, [aria-disabled=&quot;true&quot;]) { pointer-events: none; }
+.sh-segmented [role=&quot;radio&quot;]:is(:disabled, [aria-disabled=&quot;true&quot;]):not([aria-checked=&quot;true&quot;]) { opacity: var(--sh-disabled); }
+.sh-segmented:has([aria-checked=&quot;true&quot;]:is(:disabled, [aria-disabled=&quot;true&quot;])) .sh-segmented-thumb { opacity: var(--sh-disabled); }
+.sh-segmented .sh-segmented-thumb { position: absolute; z-index: -1; top: var(--seg-pad, 4px); bottom: var(--seg-pad, 4px); left: 0; }
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>filter/<wbr>graphic.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Filter · Graphic skin. */
+/* ── Filter: a ruled strip of words set on the ground; the chosen one is a block of the accent that slides
+      across and stops, no overshoot. The words that are not chosen are quiet and light under the pointer ── */
+.sh-segmented { --seg-pad: 0px; font-size: 15px; font-weight: 500; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.sh-segmented [role=&quot;radio&quot;] { height: 2.5rem; color: var(--on-ground-quiet); transition: color 120ms, background-color 90ms; }
+.sh-segmented [role=&quot;radio&quot;]:not([aria-checked=&quot;true&quot;]):hover { color: var(--on-ground); background: var(--tint); }
+.sh-segmented [role=&quot;radio&quot;]:not([aria-checked=&quot;true&quot;]):active { background: var(--tint-press); }
+/* the chosen word turns dark as the block arrives under it, not before: it would be dark on the ground on the way */
+.sh-segmented [role=&quot;radio&quot;][aria-checked=&quot;true&quot;] { color: var(--on-accent); font-weight: 600; transition: color 90ms linear calc(var(--morph-ms) * .5ms * var(--sh-move)); }
+.sh-segmented [role=&quot;radio&quot;]:is(:disabled, [aria-disabled=&quot;true&quot;]) { color: var(--on-ground); }   /* dimmed from white, not from the quiet grey: 4.53:1 */
+.sh-segmented .sh-segmented-thumb { background: var(--accent); }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#a-choice-with-nothing-to-filter">A choice with nothing to filter</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

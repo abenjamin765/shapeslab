@@ -1,0 +1,10 @@
+/* Shapes · Avatar · Graphic skin. A square of the person's colour with dark initials, flat, with nothing drawn over it (a photo
+   fills the square edge to edge). In a stack each later square is cut straight down where the one before it sits, a 2px slot of
+   whatever is behind; the "+N" is a ruled square, the count in the ink. Nothing moves. */
+.sh-avatar { border-radius: 0; font-family: var(--graphic-font); font-weight: 600; letter-spacing: .01em; color: #111; background: var(--tone, #d9d9d9); }
+.sh-avatar-stack > .sh-avatar:not(:first-child) { mask: linear-gradient(to right, transparent calc(var(--avatar, 2rem) * var(--overlap) + var(--avatar-gap)), #000 0); }
+.sh-avatar-stack > .sh-avatar:not(:first-child):dir(rtl) { mask: linear-gradient(to left, transparent calc(var(--avatar, 2rem) * var(--overlap) + var(--avatar-gap)), #000 0); }
+.sh-avatar-more { color: var(--ink); background: transparent; font-weight: 500; }
+.sh-avatar-more::after { box-shadow: inset 0 0 0 1px var(--line-strong); }
+/* in a stack the "+N"'s line starts where it shows, after the cut */
+.sh-avatar-stack > .sh-avatar-more:not(:first-child)::after { inset-inline-start: calc(var(--avatar, 2rem) * var(--overlap) + var(--avatar-gap)); }

@@ -45,6 +45,10 @@ export default async function test({ page, assert, wait, dim }) {
     await page.evaluate(() => document.querySelector(".sh-segmented").removeAttribute("dir"));
     await page.evaluate(() => document.querySelector('[data-value="product"]').click());
     assert.equal(await value(), "all", `${name}: a click on it does nothing`);
+    await page.focus('[data-value="all"]');
+    const box = await page.locator('[data-value="product"]').boundingBox();
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);   // a real press: it falls through to the group
+    assert.deepEqual([await value(), await page.evaluate(() => document.activeElement.dataset.value)], ["all", "all"], `${name}: a press on it keeps focus where it was`);
     await set("product", name, null);
     await set("all", name, to);
     await page.focus('[data-value="product"]');

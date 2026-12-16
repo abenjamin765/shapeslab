@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en" data-collection="graphic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field · Graphic · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/graphic.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="stylesheet" href="../../site/graphic.css">
+<link rel="alternate" type="text/plain" href="../../graphic/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/graphic.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Graphic">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Graphic</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab graphic</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="expanse.html">Expanse</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html" aria-current="page">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Forms</p>
+      <h1 class="sh-display">Field</h1>
+      <p class="sh-lede">Any form control with its label, hint and message, that tells the user what is wrong only once they have finished with it.</p>
+      <p class="docs-md"><a href="../../components/field/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/field/demo.html?collection=graphic" title="Field demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/field/demo.html?collection=graphic" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>A form control with its label, hint and validation message. It tells the user what is wrong only once they have finished with the field (left it, or tried to submit), never while they are still typing it the first time. It is the one way every control in a form is labelled, described and judged: a text input or textarea, a select (see Select), a required checkbox or switch, a slider, and a group of radios or checkboxes.</p>
+<p>Don't use it for a control that is not part of a form's data (a Filter, Tabs, a setting that takes effect at once): there is nothing to judge. Not for search-as-you-type either.</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;div class=&quot;sh-field&quot;&gt;
+  &lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+  &lt;div class=&quot;sh-field-hint&quot;&gt;We’ll send you a copy&lt;/div&gt;
+  &lt;input id=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot; required&gt;
+  &lt;div class=&quot;sh-field-message&quot; data-value-missing=&quot;Enter your email, so we can send you a copy&quot;&gt;
+    &lt;span&gt;Enter an email address, like ana@wardsix.org&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+<ul><li><code>.sh-field</code> holds one <code>&lt;label&gt;</code>, an optional <code>.sh-field-hint</code>, one control, and one <code>.sh-field-message</code> whose words sit in an inner element (<code>&lt;span&gt;</code>). Leave the message out and an empty one is added; write it as bare text and its words are wrapped for you.</li><li>The rules are the platform's own: <code>required</code>, <code>type</code>, <code>minlength</code>, <code>maxlength</code>, <code>pattern</code>, <code>min</code>/<code>max</code>, <code>step</code>, or <code>setCustomValidity()</code>.</li><li>Write each message as one sentence that fixes the problem (&quot;Enter an email address, like …&quot;), not one that names it (&quot;Invalid email&quot;).</li><li><strong>The hint is wired for you</strong>: it is given an id if it has none and joins the control's <code>aria-describedby</code> when the Field is created. Ids you put in <code>aria-describedby</code> yourself are kept, after the hint's. The message joins only while it shows.</li></ul>
+<h3 id="a-message-for-each-mistake">A message for each mistake</h3>
+<p>The message is chosen each time the field is judged, in this order:</p>
+<ol><li>a custom error from <code>setCustomValidity()</code> says its own text, on whichever control in the field it is set (a rule only your page knows: &quot;You already have a playlist called …&quot;);</li><li>else the message's <code>data-&lt;flag&gt;</code> for the first failing validity flag;</li><li>else the message's <code>data-message</code>: yours if you set it, otherwise the Field writes the message's text there when it is created (change <code>data-message</code> to change this fallback later: words written into the message itself are replaced at the next judgement);</li><li>else the browser's <code>validationMessage</code>.</li></ol>
+<div class="table"><table><thead><tr><th>Attribute on <code>.sh-field-message</code></th><th>When</th></tr></thead><tbody><tr><td><code>data-value-missing</code></td><td><code>required</code> and empty (a required group with nothing chosen, a required checkbox or switch off)</td></tr><tr><td><code>data-type-mismatch</code></td><td>not an email or URL, for <code>type=&quot;email&quot;</code> or <code>type=&quot;url&quot;</code></td></tr><tr><td><code>data-pattern-mismatch</code></td><td>does not match <code>pattern</code></td></tr><tr><td><code>data-too-long</code></td><td>longer than <code>maxlength</code></td></tr><tr><td><code>data-too-short</code></td><td>shorter than <code>minlength</code> (after the user has typed; a value set by script is not judged by length)</td></tr><tr><td><code>data-range-underflow</code></td><td>under <code>min</code></td></tr><tr><td><code>data-range-overflow</code></td><td>over <code>max</code></td></tr><tr><td><code>data-step-mismatch</code></td><td>between the steps of <code>step</code></td></tr><tr><td><code>data-bad-input</code></td><td>the browser can't read what was typed (letters in a number field)</td></tr></tbody></table></div>
+<p>Flags are checked in that order, which is <code>ValidityState</code>'s own. Spaces around any message are trimmed. The text in the markup is also what shows without script (with <code>:user-invalid</code>), so make it the sentence that fits most mistakes.</p>
+<h3 id="rules-across-the-form">Rules across the form</h3>
+<p>A rule that needs more than one field (&quot;the end comes after the start&quot;, &quot;the passwords match&quot;) is your page's, through <code>setCustomValidity()</code>:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>const endField = createField(end.closest(&quot;.sh-field&quot;));
+form.addEventListener(&quot;input&quot;, () =&gt; {
+  end.setCustomValidity(end.value &amp;&amp; end.value &lt;= start.value ? &quot;Choose an end after the start&quot; : &quot;&quot;);
+  if (end.closest(&quot;.sh-field&quot;).hasAttribute(&quot;data-invalid&quot;)) endField.validate();   // showing: follow the start at once
+});</code></pre></div>
+<ul><li>Put the error on the control whose field should say it (the end, the second password). That field shows the message.</li><li>Set it and clear it in one listener on the form, so it follows every field it reads. A custom error stays until you clear it with <code>setCustomValidity(&quot;&quot;)</code>.</li><li>An edit in the field that shows it is seen at once, whether your listener runs before the Field's or after. An edit in another field is not an input to that field: if its message is showing, call its <code>validate()</code> so the message follows; otherwise it is judged when the user leaves it or submits, like any mistake.</li></ul>
+<h3 id="groups-toggles-and-the-slider">Groups, toggles and the slider</h3>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;fieldset class=&quot;sh-field&quot;&gt;
+  &lt;legend&gt;Handing over to&lt;/legend&gt;
+  &lt;div class=&quot;options&quot;&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;to&quot; value=&quot;late&quot; required&gt; Late shift&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;to&quot; value=&quot;night&quot;&gt; Night shift&lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;sh-field-message&quot;&gt;&lt;span&gt;Choose the shift that takes over&lt;/span&gt;&lt;/div&gt;
+&lt;/fieldset&gt;
+
+&lt;div class=&quot;sh-field&quot;&gt;
+  &lt;label for=&quot;signed&quot;&gt;Drug chart signed&lt;/label&gt;
+  &lt;div class=&quot;sh-field-hint&quot;&gt;The next shift can’t give medicines until it is&lt;/div&gt;
+  &lt;input class=&quot;sh-switch&quot; id=&quot;signed&quot; type=&quot;checkbox&quot; role=&quot;switch&quot; required&gt;
+  &lt;div class=&quot;sh-field-message&quot;&gt;&lt;span&gt;Sign the drug chart before you hand over&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+<ul><li><strong>A group of radios or checkboxes</strong> is a <code>fieldset.sh-field</code> whose <code>&lt;legend&gt;</code> names it. It is judged as one: wrong when any member is (radios in a group share <code>valueMissing</code>, so <code>required</code> on one is enough). Moving between its members is not leaving it; leaving the group is. <code>aria-invalid</code>, the hint and the message go on every member.</li><li>Wrap the members in an element of your own (<code>.options</code> above) and lay them out there: a <code>&lt;label&gt;</code> straight inside <code>.sh-field</code> takes the field label's type.</li><li>A rule across checkboxes (&quot;choose at least one&quot;) is yours: call <code>setCustomValidity()</code> on the first checkbox.</li><li><strong>A required checkbox or switch, or a slider</strong>, sits in a <code>.sh-field</code> like a text input: label, hint, control, message. A slider can only be wrong through <code>setCustomValidity()</code>.</li><li>The Field draws the well of text inputs, textareas and selects only; checkboxes, radios, switches and sliders keep their own look, and the message under them says what is wrong.</li><li>A placeholder is an example, not an instruction: put the instruction in the hint. In Lucent a placeholder is <code>--ink-placeholder</code> (60% white) at weight 400 and a typed value is <code>--ink</code> at weight 500, so it reads as clearly fainter by tone and weight. <code>--ink-placeholder</code> is for <code>::placeholder</code> in a field's well only: the well's dark fill is what lets 60% white pass 4.5:1 there. In Tactile a placeholder is #68686d at weight 550 against typed #111.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createField } from &quot;./shapes/components/field/field.js&quot;;
+
+const field = createField(element);   // element is the .sh-field
+field.validate();   // judge it now, as if the user had left it; returns true when valid
+field.reset();      // forget the user's edits and hide the message
+field.isValid();    // the browser's verdict, without showing anything
+field.destroy();    // stop listening (and watching for disabled controls) before you remove the field
+
+element.addEventListener(&quot;sh-field-validate&quot;, e =&gt; e.detail.valid);   // fires when the message shows or hides; valid is the browser's verdict, shown is the message</code></pre></div>
+<ul><li>Not judged until the user has changed the field and left it, or a submit is tried. Tabbing through an empty field says nothing.</li><li><strong>A control that does not take part is never judged</strong>: disabled, inside a disabled fieldset, or <code>readonly</code> (<code>willValidate</code> is false). When a control is disabled or made readonly while the message shows, the field is judged again over the controls that still take part: the message goes, or changes, and the control that left loses <code>aria-invalid</code> and the message.</li><li>Once judged, a fix clears the message at once while they type. A new mistake waits until they leave again. That holds when one mistake turns into another: an empty note that gets &quot;Bed 4&quot; loses &quot;Write the note&quot; at once, and says &quot;at least 20 characters&quot; only when they leave. A custom error is the exception, because it is your page's one rule for the field: while any control in it still has one, the mistake stands, and when your page replaces one custom error with another (on the same control or another member of a group), the message says the new words at once. It looks again after your own listeners for the same <code>input</code> have run, so it doesn't matter whether yours run before the Field's or after.</li><li>Submitting a form with wrong fields shows every message, puts focus in the first wrong field, and replaces the browser's bubble. Your <code>submit</code> listener on the form only runs when every field is valid. A form <code>reset</code> clears the messages.</li><li><strong><code>novalidate</code> does not turn the Field off.</strong> With <code>novalidate</code> on the form the browser checks nothing on submit, so the Field does it: it stops the submit before your listeners on the form see it, shows every message and focuses the first wrong field. A submit button with <code>formnovalidate</code> (Save draft) is let through unjudged. Without <code>novalidate</code> the browser's own check runs, as above.</li><li>In a Dialog, see &quot;A form that shows its work&quot; in <code>components/dialog/README.md</code>: Fields, a Shapes Button that shows progress, and a dialog that stays open until the request is done.</li><li>Calling <code>createField()</code> again on the same element replaces the earlier Field. If its message was showing, the field is judged again at once, over the controls that take part now.</li><li><strong>Disabled:</strong> <code>disabled</code> on the control (or on a <code>&lt;fieldset&gt;</code> round it) dims the whole field, label and hint with it, to <code>--sh-disabled</code>, and its rim does not light under the pointer. If the user can do something to make the field available, leave it enabled and let its message say what is missing: a disabled field can't say why. A group (<code>fieldset.sh-field</code>) dims only when the fieldset itself is disabled: one disabled option dims alone, its words with it (an option is <code>&lt;label&gt;&lt;input&gt; words&lt;/label&gt;</code>), and the group stays as it is. A field's label keeps the field's ink inside a Dialog, whose own labels are quiet.</li><li>State: <code>data-invalid</code> on <code>.sh-field</code> while the message shows, and <code>aria-invalid=&quot;true&quot;</code> on the control.</li><li><strong>Without script</strong> the field still works: <code>:user-invalid</code> gives the same timing (after editing and leaving, or after a submit), the message shows, and the browser shows its own bubble on submit.</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th><th>Graphic</th></tr></thead><tbody><tr><td>Idea</td><td>the rim catches a warm light and flickers, and the message condenses out of a blur beneath it</td><td>the field shakes its head once, its edge turns red, and the message drops out from under it</td><td>a ruled box: its line thickens in the trouble colour and the message unfolds beneath it; nothing moves</td></tr><tr><td>Field reacts</td><td>rim flickers twice over 700ms, glowing #ff8ca5, then stays lit at 1.5px #ff9fb2</td><td>shakes 5, 4, 2, 1px over 380ms; edge goes to 2.5px #da3541</td><td>the 1px line goes to 2px #ff8b70 in 90ms</td></tr><tr><td>Message</td><td>space opens on the spring; text condenses out of a 4px blur in 300ms after 60ms</td><td>space opens on the bounce; text drops 10px into place on the bounce after 40ms</td><td>space opens in 200ms and stops; text fades in over 120ms after 60ms</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td><td>k700 c53 m1 · 200ms · no overshoot</td></tr><tr><td>Clears</td><td>message folds away in 160ms, ease-in</td><td>message folds away in 140ms, ease-in</td><td>message folds away in 120ms, ease-in</td></tr></tbody></table></div>
+<p>Wrong never relies on colour alone: the message has an alert glyph and words, and the field moves. Graphic's field does not move: its line doubles in weight as it changes colour.</p>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>The <code>&lt;label&gt;</code> names the control (the <code>&lt;legend&gt;</code> names a group). The hint is in <code>aria-describedby</code> from the start, with no wiring; the message joins it only while it shows, and leaves when fixed, so screen readers read &quot;Email, invalid entry, We’ll send you a copy, Enter an email address …&quot;.</li><li>A hidden message is also <code>visibility: hidden</code>, so it is never read out of place.</li><li>After a failed submit, focus goes to the first wrong field, which reads its message. In a group, every radio carries <code>aria-invalid</code> and the message, so whichever one is focused reads it.</li><li>In forced colours (Windows high contrast) the wells keep a system edge and the alert glyph is drawn in <code>CanvasText</code>.</li><li>The message is not a live region when it arrives: the user has moved on, and it is read when they come back. While they are in the field with the message showing it is one (<code>aria-live=&quot;polite&quot;</code>), so words that change under them (one custom error replaced by another) are read out.</li><li>Contrast, measured with Shapes Color Lab: - Lucent, sampled on the rendered backdrop with the form on thick glass, both centred and pushed into the bright orange corner of the ground: message #ffc2cd at least 5.46:1; hint <code>--ink-quiet</code> (84% white) at least 4.95:1 over the brightest art (a6) and 10.06:1 on the demo; placeholder <code>--ink-placeholder</code> (60% white) on the well at least 6.21:1 (a6, 375) and 6.80:1 on the demo at 375 (6.22:1 and 6.98:1 at 1100); label #fff at least 6.10:1 over a6; the well's rim rgb(255 255 255 / .45) at least 4.46:1 (it was 2.70:1 at .3, so it was raised); the invalid rim #ff9fb2 at least 8.94:1. On thin glass the message measured 4.20:1 in the orange corner, so the demo card uses thick glass. Under a radio group and a switch, lower on the card over the blue (<code>scripts/contrast.mjs field group</code>): message at least 8.15:1. - Tactile: message #961b24 on paper 7.69:1 (the same under a radio group and a switch); hint #55555a on paper 6.73:1; text #111 on #fff 18.88:1; placeholder #68686d on the well 4.86:1 at 1100 and 375 (#6e6e73 measured 4.45:1, so it was darkened); the well's edge #8c8c87 on paper 3.07:1 and on white 3.38:1; the invalid edge #da3541 on white 4.60:1. - Graphic, measured on the rendered pixels: label and text #fff on the ground (#101010) 19.03:1; hint <code>--ink-quiet</code> 9.52:1; placeholder (55% white) 6.23:1; message <code>--trouble</code> (#ff8b70) 8.32:1. Non-text: the box's line (#7c7c7c) 4.56:1; the invalid 2px line and the alert glyph 8.32:1; the focus ring, 2px white closed round the box, 19.03:1. - Disabled (exempt from 1.4.3; the aim is 3:1), the label as dimmed, <code>scripts/contrast.mjs</code>: Lucent 4.36:1 (at 0.45), Tactile 4.79:1 (at 0.6); Graphic 4.53:1 (at 0.45), its hint 3.59:1, and the box's dashed line 4.56:1.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, the field does not shake and the message does not drop or blur: it fades in place while its space opens over 120ms. Lucent's rim lights once softly instead of flickering. Graphic's field never moves, so nothing else changes.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--exit</code></td><td>how quickly a cleared message folds away</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>Lucent: the glass of the well</td></tr><tr><td><code>--press</code>, <code>--press-deep</code></td><td>Tactile: the invalid edge and the message</td></tr><tr><td><code>--trouble</code>, <code>--line-strong</code>, <code>--accent</code></td><td>Graphic: the invalid line and the message, the box's line, the caret</td></tr><tr><td><code>--sh-alert</code> (on <code>.sh-field</code>)</td><td>the alert glyph, as an SVG data URL used as a mask</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs constraint validation, <code>:user-invalid</code>, <code>:has()</code>, transitions of <code>grid-template-rows</code>, and <code>linear()</code> easing, which current Chrome, Edge, Safari and Firefox all have. Checked with the Chromium, WebKit and Firefox engines in Playwright, including the no-script path.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>graphic.css</code> and import from <code>components/field/field.js</code>. Each depends only on <code>components/motion.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>field/<wbr>field.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Field. Any form control with its label, hint and validation message, judged by the browser's own
+   constraint validation (required, type, minlength, pattern, setCustomValidity …): a text input, textarea or
+   select, a required checkbox or switch, a slider, or a group of radios or checkboxes in a fieldset.sh-field.
+   This adds the timing. A field is judged only once the user has changed it and left it, or tried to submit
+   the form; never while they type the first time. Once judged, a fix clears the message at once, but a new
+   mistake waits until they leave again. A control that does not take part (willValidate false: disabled, in a
+   disabled fieldset, readonly) is never judged. The message is chosen when the field is judged: a custom error's
+   own text, else the message's data-&lt;flag&gt; for the first failing validity flag, else its data-message (its text), else
+   the browser's. It wires the hint and, while it shows, the message into aria-describedby, and aria-invalid,
+   on every control in the field, and replaces the browser's bubble with the field's own message.
+   With novalidate on the form the browser checks nothing on submit; a Field still does: the submit is stopped
+   before any listener of the page's sees it, every message shows and the first wrong control takes focus.
+   Without script the same timing comes from :user-invalid, and the browser's bubble shows on submit. */
+let uid = 0;
+
+import { instance } from &quot;../motion.js&quot;;
+
+/* ValidityState's flags, in the order the interface declares them; the first one that fails picks the message. */
+const FLAGS = [&quot;valueMissing&quot;, &quot;typeMismatch&quot;, &quot;patternMismatch&quot;, &quot;tooLong&quot;, &quot;tooShort&quot;, &quot;rangeUnderflow&quot;, &quot;rangeOverflow&quot;, &quot;stepMismatch&quot;, &quot;badInput&quot;];
+
+export function createField(el) {
+  const { on, destroy, signal } = instance(el, createField);
+  const controls = [...el.querySelectorAll(&quot;input, textarea, select&quot;)];
+  const form = controls[0]?.form;
+  const message = el.querySelector(&quot;.sh-field-message&quot;) ?? el.appendChild(Object.assign(document.createElement(&quot;div&quot;), { className: &quot;sh-field-message&quot; }));
+  message.id ||= `sh-field-message-${++uid}`;
+  /* The authored fallback lives in data-message: the author's, or the message's text when first enhanced. Kept in
+     the markup, so a Field made again (or the author) never has to tell its own last words from the author's. */
+  message.dataset.message ??= message.textContent.trim();
+  /** The words sit in an element of their own, which the styles fold, animate and give the glyph; found each time. */
+  const words = () =&gt; message.firstElementChild ?? (message.replaceChildren(Object.assign(document.createElement(&quot;span&quot;), { textContent: message.textContent.trim() })), message.firstElementChild);
+  words();
+  const hint = el.querySelector(&quot;.sh-field-hint&quot;);
+  if (hint) hint.id ||= `sh-field-hint-${++uid}`;
+  // each control's description: the author's own ids, and the hint
+  const described = new Map(controls.map(c =&gt; {
+    const ids = (c.getAttribute(&quot;aria-describedby&quot;) || &quot;&quot;).split(/\s+/).filter(id =&gt; id &amp;&amp; id !== message.id);
+    return [c, hint &amp;&amp; !ids.includes(hint.id) ? [hint.id, ...ids] : ids];
+  }));
+  let shown = el.hasAttribute(&quot;data-invalid&quot;), dirty = shown;   // created again while its message shows
+  let named;   // the mistake the message names: [control, its validity flag]
+  el.dataset.enhanced = &quot;&quot;;
+
+  /** The first control that takes part and is wrong; a group is wrong when any of its members is. */
+  const wrong = () =&gt; controls.find(c =&gt; c.willValidate &amp;&amp; !c.validity.valid);
+  const say = c =&gt; {
+    if (c.validity.customError) return c.validationMessage;
+    const flag = FLAGS.find(f =&gt; c.validity[f]);
+    return (flag &amp;&amp; message.dataset[flag]?.trim()) || message.dataset.message?.trim() || c.validationMessage;
+  };
+
+  /** The control whose mistake the field would name now: a custom error on any member speaks first. */
+  const culprit = () =&gt; { const bad = controls.filter(c =&gt; c.willValidate &amp;&amp; !c.validity.valid); return bad.find(c =&gt; c.validity.customError) ?? bad[0]; };
+
+  /** Judge the field (or, with false, clear it), and put aria-invalid and the message on every control that takes part. */
+  function show(invalid) {
+    const c = invalid ? culprit() : undefined;
+    invalid = !!c;                                        // a control that does not take part is never judged
+    if (c) {
+      const w = say(c);
+      if (words().textContent !== w) words().textContent = w;   // the same words again are not news to a live message
+      named = [c, c.validity.customError ? &quot;customError&quot; : FLAGS.find(f =&gt; c.validity[f])];
+    }
+    for (const [control, ids] of described) {
+      const marked = invalid &amp;&amp; control.willValidate;
+      if (marked) control.setAttribute(&quot;aria-invalid&quot;, &quot;true&quot;); else control.removeAttribute(&quot;aria-invalid&quot;);
+      const all = marked ? [...ids, message.id] : ids;
+      if (all.length) control.setAttribute(&quot;aria-describedby&quot;, all.join(&quot; &quot;)); else control.removeAttribute(&quot;aria-describedby&quot;);
+    }
+    if (invalid === shown) return speak();
+    shown = invalid;
+    speak();
+    if (invalid) el.dataset.invalid = &quot;&quot;; else delete el.dataset.invalid;
+    el.dispatchEvent(new CustomEvent(&quot;sh-field-validate&quot;, { bubbles: true, detail: { valid: !wrong(), shown: invalid, control: c || controls[0] } }));   // valid is the truth, not the message: a fixed mistake can hide while another waits
+  }
+  /* The message is not a live region when it arrives: the user has moved on, and reads it when they come back.
+     While they are in the field with the message showing, it is one (polite), so new words are read out. */
+  function speak() {
+    if (shown &amp;&amp; el.contains(el.ownerDocument.activeElement)) message.setAttribute(&quot;aria-live&quot;, &quot;polite&quot;);
+    else message.removeAttribute(&quot;aria-live&quot;);
+  }
+  show(shown);   // settle what an earlier Field left: a control may have stopped taking part, or the hint moved
+
+  /* Reward a fix at once: the message goes as soon as the mistake it names is gone, even if another has taken
+     its place (that one waits until they leave, like any new mistake). Asked of the flag, not the words: the
+     browser's own sentences change as the user types (&quot;you are currently using 4 characters&quot;). A custom error
+     is the page's own rule, named for the whole field: while any control still has one, the mistake stands and
+     the message says the current one's words (one custom error replaced by another, on any member). */
+  function recheck() {
+    if (!shown) return;
+    const [c, flag] = named ?? [];
+    if (flag === &quot;customError&quot;) controls.some(m =&gt; m.willValidate &amp;&amp; m.validity.customError) ? show(true) : show(false);
+    else if (!(c?.willValidate &amp;&amp; c.validity[flag])) show(false);
+  }
+  /* Listen on the field, not on each control, so a group is one field: moving between its members is not
+     leaving it. `invalid` does not bubble, hence capture. */
+  let later;
+  on(el, &quot;input&quot;, () =&gt; {
+    dirty = true;
+    recheck();
+    clearTimeout(later); later = setTimeout(recheck);    // again once the page's own listeners for this input have run
+  });
+  signal.addEventListener(&quot;abort&quot;, () =&gt; clearTimeout(later));
+  on(el, &quot;focusout&quot;, e =&gt; {
+    if (el.contains(e.relatedTarget)) return;            // moving between a group's members is not leaving it
+    if (dirty) show(true);
+    message.removeAttribute(&quot;aria-live&quot;);
+  });
+  on(el, &quot;focusin&quot;, speak);
+  on(el, &quot;invalid&quot;, e =&gt; {                                // a submit was tried, or checkValidity() was called
+    e.preventDefault();                                   // our message instead of the browser's bubble
+    dirty = true;
+    show(true);
+    const first = form?.querySelector(&quot;input:invalid, textarea:invalid, select:invalid&quot;);
+    if (first === e.target &amp;&amp; !el.contains(document.activeElement)) first.focus();
+  }, true);
+  on(form, &quot;reset&quot;, () =&gt; { dirty = false; show(false); });
+  /* novalidate: judge on submit anyway. Capture, so this runs before the page's own submit listeners on the form;
+     checkValidity() fires `invalid` on every wrong control, which the listener above turns into its message. */
+  on(form, &quot;submit&quot;, e =&gt; {
+    if (!form.noValidate || e.submitter?.formNoValidate || form.checkValidity()) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+  }, true);
+  /* A control that stops (or starts) taking part, disabled or made readonly, while the message shows: judge again,
+     so the message, aria-invalid and the description follow the controls that still take part. */
+  const stopped = new MutationObserver(records =&gt; {
+    if (shown &amp;&amp; records.some(r =&gt; r.target.contains(el) || el.contains(r.target))) show(true);
+  });
+  stopped.observe(el.ownerDocument, { subtree: true, attributeFilter: [&quot;disabled&quot;, &quot;readonly&quot;] });
+  signal.addEventListener(&quot;abort&quot;, () =&gt; stopped.disconnect());
+
+  return {
+    /** Judge the field now, as if the user had left it. */
+    validate() { dirty = true; show(true); return !wrong(); },
+    /** Forget the user's edits and hide the message. */
+    reset() { dirty = false; show(false); },
+    isValid: () =&gt; !wrong(),
+    destroy,
+  };
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>field/<wbr>field.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Field · structure. No look and no motion personality: those come from the collection skin
+   (field/lucent.css or field/tactile.css) and the collection tokens. */
+/* ── Field ──────────────────────────────────────────────────────────────────────────────────────── */
+.sh-field { display: flex; flex-direction: column; min-width: 0; }
+.sh-field &gt; :is(label, legend) { align-self: flex-start; color: inherit; }   /* the field's own ink, also inside a Dialog, whose labels are quiet */
+/* a group of radios or checkboxes: a fieldset whose legend is the label */
+fieldset.sh-field { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.sh-field &gt; legend { padding: 0; }
+.sh-field-hint { margin: .125rem 0 0; }
+.sh-field :is(input:not(:where([type=&quot;checkbox&quot;], [type=&quot;radio&quot;], [type=&quot;range&quot;])), textarea) {
+  box-sizing: border-box; display: block; width: 100%; margin: .5rem 0 0; border: 0;
+  font: inherit; color: inherit; background: none; -webkit-appearance: none; appearance: none;
+}
+.sh-field input:not(:where([type=&quot;checkbox&quot;], [type=&quot;radio&quot;], [type=&quot;range&quot;])) { height: 2.75rem; padding: 0 .875rem; }
+.sh-field &gt; input:is([type=&quot;checkbox&quot;], [type=&quot;range&quot;]) { margin-top: .5rem; }   /* a single toggle or slider, under its label and hint */
+/* disabled: the whole field dims as one, label and hint with the control. The control is not dimmed a second time
+   (browsers dim a disabled select or input themselves: Chrome to 0.7, iOS Safari to 0.4). */
+/* a group (fieldset.sh-field) dims only when the fieldset itself is disabled: one disabled option is skipped, not the group */
+.sh-field:not(fieldset):has(:is(input, textarea, select):disabled), fieldset.sh-field:disabled { opacity: var(--sh-disabled); }
+:is(.sh-field:not(fieldset):has(:is(input, textarea, select):disabled), fieldset.sh-field:disabled) :is(input, textarea, select):disabled { opacity: 1; }
+.sh-field :is(input, textarea, select):disabled { cursor: default; }
+/* one disabled option in a group: its words dim with it, once (the option, not its control a second time) */
+fieldset.sh-field:not(:disabled) label:not(.sh-radio-option):has(&gt; input:disabled) { opacity: var(--sh-disabled); }
+fieldset.sh-field:not(:disabled) label:not(.sh-radio-option):has(&gt; input:disabled) &gt; input:disabled { opacity: 1; }
+.sh-field textarea { min-height: 6.5rem; padding: .625rem .875rem; resize: vertical; }
+
+/* the message: folded away (and silent) until the field is judged invalid. It unfolds by its own height. */
+.sh-field-message {
+  display: grid; grid-template-rows: 0fr; margin: 0; visibility: hidden;
+  transition: grid-template-rows var(--exit), visibility var(--exit);
+}
+.sh-field-message &gt; * { display: flex; align-items: flex-start; gap: .375rem; min-height: 0; overflow: hidden; }
+.sh-field-message &gt; *::before { content: &quot;&quot;; flex: none; width: 1rem; height: 1rem; margin-top: calc((1lh - 1rem) / 2); background: currentColor; mask: var(--sh-alert) center / contain no-repeat; -webkit-mask: var(--sh-alert) center / contain no-repeat; }
+.sh-field-message &gt; * { padding-top: .5rem; }
+.sh-field[data-invalid] .sh-field-message,
+.sh-field:not([data-enhanced]):has(:user-invalid) .sh-field-message {   /* without script: the browser's timing */
+  grid-template-rows: 1fr; visibility: visible;
+  transition: grid-template-rows max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease), visibility 0s;
+}
+.sh-field {
+  --sh-alert: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6.6'/%3E%3Cpath d='M8 4.7v3.9M8 11.2v.05'/%3E%3C/svg%3E&quot;);
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>field/<wbr>graphic.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Field · Graphic skin. */
+/* ── Field: a ruled box and nothing more. Judged wrong, its rule thickens in the
+      trouble colour and the message unfolds beneath it ───────────────────────────────────────────────── */
+.sh-field { font-family: var(--graphic-font); color: var(--ink); }
+.sh-field &gt; :is(label, legend) { font-size: 14px; font-weight: 600; }
+.sh-field-hint { font-size: 13px; color: var(--ink-quiet); }
+.sh-field:has(:disabled) &gt; .sh-field-hint { color: rgb(255 255 255 / .85); }   /* dimmed with its field, it keeps 3:1 */
+/* the box: a text input or a textarea (a checkbox, radio or slider in a field keeps its own skin) */
+.sh-field :is(input:not(:where([type=&quot;checkbox&quot;], [type=&quot;radio&quot;], [type=&quot;range&quot;])), textarea) {
+  border-radius: 0; font-size: 16px; caret-color: var(--accent);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition: box-shadow 90ms;
+}
+.sh-field :is(input:not(:where([type=&quot;checkbox&quot;], [type=&quot;radio&quot;], [type=&quot;range&quot;])), textarea):hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .7); }
+.sh-field :is(input:not(:where([type=&quot;checkbox&quot;], [type=&quot;radio&quot;], [type=&quot;range&quot;])), textarea):focus-visible { outline-offset: 0; }   /* the ring closes round the box, as in a Dialog */
+.sh-field :is(input:not(:where([type=&quot;checkbox&quot;], [type=&quot;radio&quot;], [type=&quot;range&quot;])), textarea)::placeholder { color: rgb(255 255 255 / .55); }   /* 6.23:1 */
+.sh-field :is(input:not(:where([type=&quot;checkbox&quot;], [type=&quot;radio&quot;], [type=&quot;range&quot;])), textarea):disabled { color: #fff; background: none; box-shadow: none; outline: 1px dashed #fff; outline-offset: -1px; }   /* dimmed with its field to --sh-disabled */
+
+.sh-field:is([data-invalid], :not([data-enhanced]):has(:user-invalid)) :is(input:not(:where([type=&quot;checkbox&quot;], [type=&quot;radio&quot;], [type=&quot;range&quot;])), textarea) { box-shadow: inset 0 0 0 2px var(--trouble); }
+
+.sh-field-message { font-size: 13px; font-weight: 500; color: var(--trouble); }
+.sh-field-message &gt; * { opacity: 0; transition: opacity var(--exit); }
+.sh-field:is([data-invalid], :not([data-enhanced]):has(:user-invalid)) .sh-field-message &gt; * { opacity: 1; transition: opacity 120ms linear 60ms; }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

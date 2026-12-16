@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" data-collection="graphic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialog · Graphic · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/graphic.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="stylesheet" href="../../site/graphic.css">
+<link rel="alternate" type="text/plain" href="../../graphic/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/graphic.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Graphic">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Graphic</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab graphic</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="expanse.html">Expanse</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html" aria-current="page">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Overlays</p>
+      <h1 class="sh-display">Dialog</h1>
+      <p class="sh-lede">A modal question or small task that grows out of the button that asked for it.</p>
+      <p class="docs-md"><a href="../../components/dialog/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/dialog/demo.html?collection=graphic" title="Dialog demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/dialog/demo.html?collection=graphic" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>A modal question or small task that grows out of the button that asked for it. Use it when the page can't go on until someone answers: renaming something, confirming a destructive action, a short form of one or two fields.</p>
+<p>Don't use it for anything people need to compare with the page behind (use an inline panel), for long forms (give them a page), or for news that needs no answer (use a toast). Use the alert variant only for actions that can't be undone.</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;button class=&quot;sh-button&quot; data-variant=&quot;secondary&quot; type=&quot;button&quot; commandfor=&quot;rename&quot; command=&quot;show-modal&quot;&gt;Rename…&lt;/button&gt;
+
+&lt;dialog class=&quot;sh-dialog&quot; id=&quot;rename&quot; closedby=&quot;any&quot; aria-labelledby=&quot;rename-title&quot;&gt;
+  &lt;form method=&quot;dialog&quot;&gt;
+    &lt;h2 id=&quot;rename-title&quot;&gt;Rename project&lt;/h2&gt;
+    &lt;label&gt;Name &lt;input name=&quot;name&quot; required&gt;&lt;/label&gt;
+    &lt;div class=&quot;sh-dialog-actions&quot;&gt;
+      &lt;button type=&quot;button&quot; commandfor=&quot;rename&quot; command=&quot;close&quot; value=&quot;cancel&quot;&gt;Cancel&lt;/button&gt;
+      &lt;button value=&quot;save&quot; data-primary&gt;Save&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+
+&lt;dialog class=&quot;sh-dialog&quot; id=&quot;delete&quot; role=&quot;alertdialog&quot; aria-labelledby=&quot;delete-title&quot; aria-describedby=&quot;delete-desc&quot;&gt;
+  &lt;form method=&quot;dialog&quot;&gt;
+    &lt;h2 id=&quot;delete-title&quot;&gt;Delete “Harbourlight”?&lt;/h2&gt;
+    &lt;p id=&quot;delete-desc&quot;&gt;The case study and its images will be removed. You can’t undo this.&lt;/p&gt;
+    &lt;div class=&quot;sh-dialog-actions&quot;&gt;
+      &lt;button type=&quot;button&quot; commandfor=&quot;delete&quot; command=&quot;close&quot; value=&quot;cancel&quot; autofocus&gt;Cancel&lt;/button&gt;
+      &lt;button value=&quot;delete&quot; data-danger&gt;Delete&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre></div>
+<ul><li><code>.sh-dialog</code> is a native <code>&lt;dialog&gt;</code>. Its content goes in a <code>&lt;form method=&quot;dialog&quot;&gt;</code> (or a <code>.sh-dialog-body</code> if there is no form).</li><li>Openers and Cancel are invoker-command buttons (<code>commandfor</code> + <code>command</code>). Cancel is not a submit button, so Enter in a field submits the main action, not Cancel.</li><li><code>.sh-dialog-actions</code> holds the buttons, side by side at equal width (stacked under 22rem). The safe action comes first.</li><li><code>data-primary</code> marks the main action; <code>data-danger</code> marks a destructive one.</li><li><strong>Which button.</strong> A bare <code>&lt;button&gt;</code> with <code>data-primary</code> is right for an action that finishes at once (Save, Delete): the dialog closes as it is pressed. When the action waits for something (a request) and should show it, use a Shapes Button instead, <code>&lt;button class=&quot;sh-button&quot; type=&quot;submit&quot;&gt;</code>, with <code>createButton()</code>: in the actions it is the same primary button, and it can show pending, success and error. Cancel stays a bare <code>&lt;button&gt;</code>. See &quot;A form that shows its work&quot; below.</li><li><code>closedby=&quot;any&quot;</code> lets a click on the backdrop close it. Leave it off for alert dialogs and for forms where a stray click would lose typing.</li><li><code>role=&quot;alertdialog&quot;</code> makes it a confirmation. Put <code>autofocus</code> on the safe button.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createDialog } from &quot;./shapes/components/dialog/dialog.js&quot;;
+
+const dialog = createDialog(dialogElement);
+dialog.open(button);        // open, growing out of `button` (optional: without it the dialog grows from the centre)
+dialog.close(&quot;save&quot;);       // close with a returnValue (optional)
+dialog.isOpen();            // true while open
+
+dialogElement.addEventListener(&quot;close&quot;, () =&gt; dialogElement.returnValue);   // the native event: &quot;save&quot;, &quot;cancel&quot;, or &quot;&quot; for Esc</code></pre></div>
+<ul><li><code>command=&quot;show-modal&quot;</code> buttons open it from themselves with no script of your own; <code>command=&quot;close&quot;</code> buttons close it with their <code>value</code>. The script takes the command over so the motion plays, and where the browser has no invoker commands it handles the click itself.</li><li><code>showModal()</code> does the work it is good at: the top layer, the inert page, focus moving in, and Esc.</li><li>The dialog's grow origin is set to the centre of the button you pass, so it visibly comes from that button and goes back into it.</li><li>Esc, the backdrop (with <code>closedby=&quot;any&quot;</code>), <code>command=&quot;close&quot;</code> buttons and every <code>&lt;form method=&quot;dialog&quot;&gt;</code> submit close through the same exit. The exit is held with <code>data-closing</code> until it has played, then the dialog really closes with the button's <code>value</code> as its <code>returnValue</code>.</li><li>Focus goes back to the button that opened it (or, without one, to whatever had focus before).</li><li>Where the browser supports <code>closedby</code>, its light dismiss is used; elsewhere the script closes on a click that both starts and ends outside the dialog, so a text selection dragged out of the field never dismisses it.</li><li>The page behind doesn't scroll while a dialog is open.</li><li><strong>A submit the page handles keeps the dialog open.</strong> If a <code>submit</code> listener of yours on the form calls <code>preventDefault()</code>, the dialog does not close: close it yourself with <code>dialog.close(value)</code> when the work is done. Listen on the <code>&lt;form&gt;</code>, not on the <code>&lt;dialog&gt;</code> or the document, so your listener runs first.</li></ul>
+<h2 id="a-form-that-shows-its-work">A form that shows its work</h2>
+<p>A sign-up form: two Fields, Cancel, and a Shapes Button that goes pending while the request runs, shows success, and then the dialog closes. Paste it into a page that links the stylesheet (the starter in <code>components/page/README.md</code>), and replace <code>send()</code> with your request.</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;button class=&quot;sh-button&quot; type=&quot;button&quot; commandfor=&quot;signup&quot; command=&quot;show-modal&quot;&gt;Get early access&lt;/button&gt;
+
+&lt;dialog class=&quot;sh-dialog&quot; id=&quot;signup&quot; aria-labelledby=&quot;signup-title&quot;&gt;
+  &lt;form method=&quot;dialog&quot; novalidate&gt;
+    &lt;h2 id=&quot;signup-title&quot;&gt;Get early access&lt;/h2&gt;
+    &lt;p&gt;We’ll write once, on launch day.&lt;/p&gt;
+    &lt;div class=&quot;sh-field&quot;&gt;
+      &lt;label for=&quot;signup-name&quot;&gt;Name&lt;/label&gt;
+      &lt;input id=&quot;signup-name&quot; name=&quot;name&quot; autocomplete=&quot;name&quot; required&gt;
+      &lt;div class=&quot;sh-field-message&quot;&gt;&lt;span&gt;Tell us what to call you&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;sh-field&quot;&gt;
+      &lt;label for=&quot;signup-email&quot;&gt;Email&lt;/label&gt;
+      &lt;input id=&quot;signup-email&quot; name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot; required&gt;
+      &lt;div class=&quot;sh-field-message&quot;&gt;&lt;span&gt;Enter an email address, like ana@fieldwork.org&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;sh-dialog-actions&quot;&gt;
+      &lt;button type=&quot;button&quot; commandfor=&quot;signup&quot; command=&quot;close&quot; value=&quot;cancel&quot;&gt;Cancel&lt;/button&gt;
+      &lt;button class=&quot;sh-button&quot; type=&quot;submit&quot; value=&quot;signup&quot; data-success=&quot;You’re in&quot; data-error=&quot;Try again&quot;&gt;Sign up&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;
+
+&lt;script type=&quot;module&quot;&gt;
+  import { createDialog } from &quot;./shapes/components/dialog/dialog.js&quot;;
+  import { createField } from &quot;./shapes/components/field/field.js&quot;;
+  import { createButton } from &quot;./shapes/components/button/button.js&quot;;
+
+  const signupEl = document.getElementById(&quot;signup&quot;), signup = createDialog(signupEl);
+  const form = signupEl.querySelector(&quot;form&quot;);
+  form.querySelectorAll(&quot;.sh-field&quot;).forEach(createField);
+  const submit = createButton(form.querySelector(&quot;.sh-button&quot;), { hold: 0 });
+  // stands in for your request, for example fetch(&quot;/signup&quot;, { method: &quot;POST&quot;, body: data })
+  const send = data =&gt; new Promise(resolve =&gt; setTimeout(resolve, 1200));
+
+  form.addEventListener(&quot;submit&quot;, async e =&gt; {
+    e.preventDefault();                       // the page handles this submit, so the dialog stays open
+    if (submit.state() !== &quot;rest&quot;) return;
+    submit.pending();
+    try { await send(new FormData(form)); } catch { return submit.error(); }
+    submit.success();
+    setTimeout(() =&gt; signup.close(&quot;signup&quot;), 1000);   // let the tick be seen, then close
+  });
+  signupEl.addEventListener(&quot;close&quot;, () =&gt; { form.reset(); submit.reset(); });
+&lt;/script&gt;</code></pre></div>
+<ul><li><strong>Your submit listener only runs when every Field is valid.</strong> An empty or wrong submit shows every message, puts focus in the first wrong field, and stops there: the dialog stays open and the button stays at rest. This holds with <code>novalidate</code> on the form too (the Field judges it instead of the browser), and without it (the browser's check, with the Field's messages instead of its bubble).</li><li><code>preventDefault()</code> in your listener is what keeps the dialog open while the request runs. Without it the dialog closes at once and the button's progress is never seen.</li><li><code>{ hold: 0 }</code> keeps the success on the button until the dialog has gone; the <code>close</code> listener puts the form and the button back for next time.</li><li>Enter in a field submits, as the Sign up button would. While the button is pending, more presses are swallowed, so the form cannot be sent twice.</li><li>There is no <code>closedby=&quot;any&quot;</code>: a stray click on the backdrop would lose what was typed. Esc and Cancel still close it.</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th><th>Graphic</th></tr></thead><tbody><tr><td>Arrives</td><td>condenses out of light at the button: blur 14px → 0, brightness 1.8 → 1, scale 0.6 → 1 on the spring</td><td>pops out of the button: scale 0.5 → 1 on the bounce</td><td>slides up 16px into the middle as it fades in (140ms), and stops; nothing scales</td></tr><tr><td>Behind</td><td>the page dims and blurs (10px), 260ms ease-out</td><td>the field darkens to deep blue (72%), 200ms ease-out</td><td>the page darkens under the scrim (<code>--scrim</code>, 78% of the ground), 160ms; no blur</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td><td>k700 c53 m1 · 200ms · no overshoot</td></tr><tr><td>Leaves</td><td>160ms ease-in, back into the button, blurring</td><td>140ms ease-in, back into the button</td><td>fades where it is, 120ms ease-in</td></tr></tbody></table></div>
+<p>The origin is computed from the button's position against the centre of the viewport (the dialog is centred there), so nothing is measured after the dialog appears and the first frame is already in the right place.</p>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>A native modal <code>&lt;dialog&gt;</code>: the page behind is inert and focus moves into the dialog (to the <code>autofocus</code> element, or the first control).</li><li>Name it with <code>aria-labelledby</code> pointing at its heading; describe an alert dialog with <code>aria-describedby</code>.</li><li><strong>Esc</strong> closes it. <strong>Tab</strong> moves through its controls. <strong>Enter</strong> in a field submits the main action (Cancel is a command button, not a submit button).</li><li><code>role=&quot;alertdialog&quot;</code> is for confirmations: screen readers announce it as an alert, and focus starts on the safe action.</li><li>Contrast, measured with Shapes Color Lab on the rendered pixels (Lucent sampled over the brightest art, <code>.sh-art-6</code>, behind the dimmed backdrop; the form rows with <code>scripts/contrast.mjs</code> in the Shapes repository):</li></ul>
+<div class="table"><table><thead><tr><th>Pair</th><th>Lucent</th><th>Tactile</th><th>Graphic</th></tr></thead><tbody><tr><td>Title</td><td>#fff on glass: 10.41:1</td><td>#111 on paper: 17.14:1</td><td>#fff on the plate (#1b1b1b): 17.22:1</td></tr><tr><td>Body and label</td><td><code>--ink-quiet</code> on glass: 7.74:1</td><td>#55555a on paper: 6.73:1</td><td><code>--ink-quiet</code> on the plate: 8.93:1; labels #fff 17.22:1</td></tr><tr><td>Field text</td><td>#fff on field: 13.90:1</td><td>#111 on #fff: 18.9:1</td><td>#fff on the plate (the box is clear): 17.22:1</td></tr><tr><td>Secondary button</td><td>#fff on 14% white: 8.10:1</td><td>#111 on #e6e6e1: 15.08:1</td><td>#fff on the plate, in a 4.48:1 line: 17.22:1</td></tr><tr><td>Primary button</td><td>#111 on #fff: 18.9:1</td><td>#fff on --field: 7.80:1</td><td>#111 on the accent #d3ff33: 16.29:1</td></tr><tr><td>Danger button</td><td>#fff on #e3231f: 4.64:1</td><td>#fff on --press: 4.60:1</td><td>#111 on <code>--trouble</code> #ff8b70: 8.25:1</td></tr><tr><td>Shapes Button (<code>.sh-button</code>)</td><td>#111 on #fff: 18.9:1; success #111 on #c8ffd9: 16.87:1</td><td>#fff on --field: 7.80:1; success #fff on #00884a: 4.54:1</td><td>#111 on the accent: 16.29:1; success keeps the accent with a tick: 16.29:1</td></tr><tr><td>Field label in the form</td><td><code>--ink-quiet</code> on glass: 8.33:1</td><td>#55555a on paper: 6.73:1</td><td>#fff on the plate: 17.22:1</td></tr><tr><td>Field message in the form</td><td>#ffc2cd on glass: 7.28:1</td><td>#961b24 on paper: 7.69:1</td><td><code>--trouble</code> on the plate: 7.53:1</td></tr></tbody></table></div>
+<ul><li>Focus ring: Lucent 2px white; Tactile 2.5px #111 drawn round the button and its ledge together; Graphic 2px white, 2px clear of the control, 17.22:1 on the plate and on the gap that parts it from an accent or trouble button. In Graphic the field's and the buttons' lines are 4.48:1 on the plate; the plate's own hairline is not what marks the dialog out (the scrim and the title do).</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, nothing scales or blurs. The dialog and its backdrop fade in place over 120ms, and out over the language's exit.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--exit</code></td><td>how quickly it leaves</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>Lucent: the glass behind the text</td></tr><tr><td><code>--paper</code>, <code>--deep</code>, <code>--field</code>, <code>--press</code></td><td>Tactile: the sheet, its ledge, the primary and danger buttons</td></tr><tr><td><code>--panel</code>, <code>--scrim</code>, <code>--accent</code>, <code>--trouble</code></td><td>Graphic: the plate, the darkened page, the primary and danger buttons</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs <code>&lt;dialog&gt;</code> with <code>showModal()</code>, <code>@starting-style</code> (including on <code>::backdrop</code>) and <code>linear()</code> easing, which current Chrome, Edge, Safari and Firefox all have. <code>closedby</code> and invoker commands (<code>commandfor</code>) are used where they exist; elsewhere the script handles the backdrop click and the command buttons. Checked with the Chromium, WebKit and Firefox engines in Playwright.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>graphic.css</code> and import from <code>components/dialog/dialog.js</code>. Each depends only on <code>components/motion.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>dialog/<wbr>dialog.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Dialog. A modal &lt;dialog&gt; that arrives from the button that opened it.
+   showModal() does the top layer, the focus trap, the inert page and Esc; this adds what the platform can't:
+   the grow origin at the invoker, an exit that plays before the dialog really closes (held with data-closing),
+   focus back to the invoker, and form[method=dialog] buttons that close through the same exit. A submit whose
+   default the page has already prevented (a listener on the form) is the page's to handle: the dialog stays
+   open until the page calls close().
+   Backdrop click closes it when the dialog has closedby=&quot;any&quot;: natively where closedby exists (the light
+   dismiss fires `cancel`, which we take over so the exit plays), by script elsewhere.
+   Invoker commands work too: &lt;button commandfor=&quot;id&quot; command=&quot;show-modal&quot;&gt; opens it from that button, and
+   command=&quot;close&quot; closes it with the button's value. They are taken over so the motion plays; where the browser
+   has no commands, a click does the same. A close button that is not a submit button keeps Enter in a field
+   for the form's own submit button.
+   role=&quot;alertdialog&quot; makes it a confirmation: give it no closedby and put autofocus on the safe button. */
+import { settled, instance } from &quot;../motion.js&quot;;
+
+export function createDialog(dialog) {
+  const { on, destroy } = instance(dialog, createDialog);
+  let returnTo = null;
+  const isOpen = () =&gt; dialog.open &amp;&amp; !dialog.hasAttribute(&quot;data-closing&quot;);
+  const light = () =&gt; dialog.getAttribute(&quot;closedby&quot;) === &quot;any&quot; &amp;&amp; !(&quot;closedBy&quot; in dialog);
+
+  /* The dialog is centred in the viewport, so the invoker's offset from the viewport centre is its offset
+     from the dialog's centre: the origin needs no measuring after the dialog is shown. */
+  function open(invoker) {
+    if (isOpen()) return;
+    returnTo = invoker ?? document.activeElement;
+    if (invoker) {
+      const r = invoker.getBoundingClientRect();
+      dialog.style.setProperty(&quot;--_dx&quot;, `${r.left + r.width / 2 - document.documentElement.clientWidth / 2}px`);
+      dialog.style.setProperty(&quot;--_dy&quot;, `${r.top + r.height / 2 - innerHeight / 2}px`);
+    } else { dialog.style.removeProperty(&quot;--_dx&quot;); dialog.style.removeProperty(&quot;--_dy&quot;); }
+    dialog.removeAttribute(&quot;data-closing&quot;);
+    if (!dialog.open) { dialog.returnValue = &quot;&quot;; dialog.showModal(); }   // Esc after an earlier &quot;save&quot; reads &quot;&quot;
+  }
+
+  function close(returnValue) {
+    if (!isOpen()) return;
+    dialog.setAttribute(&quot;data-closing&quot;, &quot;&quot;);
+    getComputedStyle(dialog).opacity;                        // start the exit transition now
+    settled(dialog).then(() =&gt; {
+      if (!dialog.hasAttribute(&quot;data-closing&quot;)) return;     // reopened meanwhile
+      dialog.close(returnValue);
+      restore();                                            // now, not in the queued close event
+    });
+  }
+
+  function restore() {
+    dialog.removeAttribute(&quot;data-closing&quot;);
+    if (returnTo?.isConnected &amp;&amp; !dialog.open) returnTo.focus({ preventScroll: true });
+  }
+  on(dialog, &quot;close&quot;, restore);                // also covers a close we didn't start (form, script)
+  // focus stays in the dialog while it leaves, so a key or typed text would still edit or submit it: take neither
+  const leaving = e =&gt; { if (dialog.hasAttribute(&quot;data-closing&quot;)) { e.preventDefault(); e.stopPropagation(); } };
+  on(dialog, &quot;keydown&quot;, leaving, true); on(dialog, &quot;beforeinput&quot;, leaving, true);
+  on(dialog, &quot;cancel&quot;, e =&gt; { e.preventDefault(); close(); });          // Esc plays the exit too
+  on(dialog, &quot;submit&quot;, e =&gt; {
+    if (e.target.method !== &quot;dialog&quot; || e.defaultPrevented) return;   // the page is handling it
+    e.preventDefault();
+    close(e.submitter?.value ?? &quot;&quot;);
+  });
+  function command(name, source) {
+    if (name === &quot;show-modal&quot;) open(source);
+    else if (name === &quot;close&quot; || name === &quot;request-close&quot;) close(source?.value);
+    else return false;
+    return true;
+  }
+  on(dialog, &quot;command&quot;, e =&gt; { if (command(e.command, e.source)) e.preventDefault(); });
+  if (!(&quot;commandForElement&quot; in HTMLButtonElement.prototype)) on(document, &quot;click&quot;, e =&gt; {
+    const b = e.target.closest?.(&quot;button[commandfor]&quot;);
+    if (b?.getAttribute(&quot;commandfor&quot;) === dialog.id) command(b.getAttribute(&quot;command&quot;), b);
+  });
+
+  let downOutside = false;                                   // a drag that starts inside and ends outside is not a dismiss
+  const outside = e =&gt; { const r = dialog.getBoundingClientRect(); return e.clientX &lt; r.left || e.clientX &gt; r.right || e.clientY &lt; r.top || e.clientY &gt; r.bottom; };
+  on(dialog, &quot;pointerdown&quot;, e =&gt; (downOutside = light() &amp;&amp; outside(e)));
+  on(dialog, &quot;click&quot;, e =&gt; { if (downOutside &amp;&amp; outside(e)) close(); downOutside = false; });
+
+  return { open, close, isOpen, destroy };
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>dialog/<wbr>dialog.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Dialog · structure. No look and no motion personality: those come from the collection skin
+   (dialog/lucent.css or dialog/tactile.css) and the collection tokens. */
+/* ── Dialog ─────────────────────────────────────────────────────────────────────────────────────── */
+.sh-dialog {
+  inset: 0; margin: auto; width: min(24rem, 100vw - 2rem); max-width: none; max-height: calc(100dvh - 2rem);
+  padding: 0; border: 0; overflow: visible;
+  transform-origin: calc(50% + var(--_dx, 0px)) calc(50% + var(--_dy, 0px));   /* the invoker (dialog.js) */
+}
+.sh-dialog form, .sh-dialog &gt; .sh-dialog-body { display: grid; gap: .5rem; max-height: inherit; overflow: auto; overscroll-behavior: contain; border-radius: inherit; }
+.sh-dialog h2 { margin: 0; text-wrap: balance; }
+.sh-dialog p { margin: 0; text-wrap: pretty; }
+.sh-dialog :where(label) { display: grid; gap: .375rem; margin-top: .5rem; }
+.sh-dialog :where(input:not([type=&quot;checkbox&quot;], [type=&quot;radio&quot;], [type=&quot;range&quot;], [type=&quot;color&quot;], [type=&quot;file&quot;])) { font: inherit; color: inherit; min-width: 0; height: 2.75rem; padding: 0 .875rem; border: 0; }
+.sh-dialog-actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .625rem; margin-top: 1rem; }
+.sh-dialog-actions button:not(.sh-button) { height: 2.75rem; padding: 0 1rem; white-space: nowrap; }
+@media (max-width: 22rem) { .sh-dialog-actions { grid-auto-flow: row; } }
+html:has(.sh-dialog[open]) { overflow: hidden; }
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>dialog/<wbr>graphic.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Dialog · Graphic skin. */
+/* ── Dialog: a plate that slides up a short way into the middle of a darkened page and stops; it leaves by
+      fading where it is. The title is set large and light; the actions are the Button's blocks ───────── */
+.sh-dialog {
+  border-radius: 0; font-size: 15px; line-height: 1.5;
+  opacity: 0; translate: 0 calc(16px * var(--sh-move));
+  transition: opacity var(--exit), translate var(--exit);
+}
+.sh-dialog[open]:not([data-closing]) {
+  opacity: 1; translate: 0 0;
+  transition: opacity 140ms linear, translate max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+  @starting-style { opacity: 0; translate: 0 calc(16px * var(--sh-move)); }
+}
+.sh-dialog[data-closing] { translate: 0 0; }   /* it leaves where it is */
+.sh-dialog::backdrop { background: var(--scrim); opacity: 0; transition: opacity var(--exit); }
+.sh-dialog[open]:not([data-closing])::backdrop { opacity: 1; transition: opacity 160ms linear; }
+@starting-style { .sh-dialog[open]:not([data-closing])::backdrop { opacity: 0; } }
+
+.sh-dialog :is(form, .sh-dialog-body) { gap: .625rem; padding: 1.5rem 1.5rem 1.5rem; }
+.sh-dialog h2 { font-size: 26px; font-weight: 300; letter-spacing: -.03em; line-height: 1.15; }
+.sh-dialog p { color: var(--ink-quiet); }
+.sh-dialog :where(label) { font-size: 14px; font-weight: 600; color: var(--ink); }
+.sh-dialog :where(input:not([type=&quot;checkbox&quot;], [type=&quot;radio&quot;], [type=&quot;range&quot;], [type=&quot;color&quot;], [type=&quot;file&quot;])) { border-radius: 0; font-size: 16px; color: var(--ink); caret-color: var(--accent); background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.sh-dialog :where(input:not([type=&quot;checkbox&quot;], [type=&quot;radio&quot;], [type=&quot;range&quot;], [type=&quot;color&quot;], [type=&quot;file&quot;])):hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .7); }
+.sh-dialog :where(input:not([type=&quot;checkbox&quot;], [type=&quot;radio&quot;], [type=&quot;range&quot;], [type=&quot;color&quot;], [type=&quot;file&quot;])):focus-visible { outline-offset: 0; }
+/* the actions: an outline, the accent block for the main one, the trouble colour for one that destroys */
+.sh-dialog-actions { margin-top: 1.25rem; }
+.sh-dialog-actions button:not(.sh-button) { border-radius: 0; font-family: var(--graphic-font); font-size: 15px; font-weight: 600; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); transition: background-color 90ms, scale 90ms; }
+.sh-dialog-actions button:not(.sh-button):hover { background: var(--tint); }
+.sh-dialog-actions button:not(.sh-button):active { background: var(--tint-hover); scale: calc(1 - .03 * var(--sh-move)); }
+.sh-dialog-actions button:not(.sh-button)[data-primary] { color: var(--on-accent); background: var(--accent); box-shadow: none; }
+.sh-dialog-actions button:not(.sh-button)[data-primary]:hover { background: color-mix(in srgb, var(--accent) 78%, #fff); }
+.sh-dialog-actions button:not(.sh-button)[data-primary]:active { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.sh-dialog-actions button:not(.sh-button)[data-danger] { color: #111; background: var(--trouble); box-shadow: none; }
+.sh-dialog-actions button:not(.sh-button)[data-danger]:hover { background: color-mix(in srgb, var(--trouble) 80%, #fff); }
+.sh-dialog-actions button:not(.sh-button)[data-danger]:active { background: color-mix(in srgb, var(--trouble) 86%, #000); }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#a-form-that-shows-its-work">A form that shows its work</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

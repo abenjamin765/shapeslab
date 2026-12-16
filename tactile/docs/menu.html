@@ -90,7 +90,7 @@
   &lt;div role=&quot;separator&quot;&gt;&lt;/div&gt;
   &lt;button role=&quot;menuitem&quot; type=&quot;button&quot; data-danger&gt;&lt;span&gt;Remove&lt;/span&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3.5 4.5h9M6.5 4.5V3h3v1.5M5 4.5l.5 8.5h5l.5-8.5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
 &lt;/div&gt;</code></pre></div>
-<ul><li><code>.sh-menu-button</code> is the optional round &quot;···&quot; trigger. Any button works as the trigger.</li><li><code>.sh-menu</code> holds <code>[role=&quot;menuitem&quot;]</code> buttons and optional <code>[role=&quot;separator&quot;]</code> dividers.</li><li>Icons go after the label (trailing), at 16 × 16.</li><li><code>data-danger</code> marks a destructive item.</li></ul>
+<ul><li><code>.sh-menu-button</code> is the optional round &quot;···&quot; trigger. Any button works as the trigger.</li><li><code>.sh-menu</code> holds <code>[role=&quot;menuitem&quot;]</code> buttons and optional <code>[role=&quot;separator&quot;]</code> dividers. A checkable item is <code>role=&quot;menuitemcheckbox&quot;</code> or <code>role=&quot;menuitemradio&quot;</code> with <code>aria-checked</code>; it is an item like the others, and setting <code>aria-checked</code> when it is chosen is yours.</li><li>Icons go after the label (trailing), at 16 × 16.</li><li><code>data-danger</code> marks a destructive item.</li></ul>
 <p>On a tile that also opens a Lightbox, the menu button also takes <code>.sh-tile-more</code>, which places it above the tile's click target. The whole pattern is in <code>components/page/README.md</code>, under &quot;A tile with a menu and a lightbox&quot;.</p>
 <h2 id="behaviour">Behaviour</h2>
 <div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createMenu } from &quot;./shapes/components/menu/menu.js&quot;;
@@ -101,20 +101,20 @@ menu.close();       // close and return focus to the button (close(false) leaves
 menu.isOpen();      // true while open
 
 menuElement.addEventListener(&quot;sh-menu-select&quot;, e =&gt; {
-  e.detail.item;    // the chosen [role=&quot;menuitem&quot;]
+  e.detail.item;    // the chosen item: menuitem, menuitemcheckbox or menuitemradio
   e.detail.button;  // the button the menu belongs to
 });</code></pre></div>
 <ul><li>The menu is a native <code>popover=&quot;manual&quot;</code> element, so it sits in the top layer above everything, including fixed headers.</li><li>It is placed under the button, right edges level, with CSS anchor positioning. It flips above or to the other side when it would leave the window. Where anchor positioning is missing, the script places it.</li><li>A click outside, Esc, Tab, or choosing an item closes it.</li></ul>
 <h2 id="motion">Motion</h2>
-<p>Both languages grow the menu out of the corner nearest its button, so it is clear where it came from.</p>
-<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Arrives</td><td>condenses out of a 6px blur, scale 0.86 → 1 on the spring</td><td>pops from scale 0.55 → 1 on the bounce</td></tr><tr><td>Items</td><td>fade out of a blur, 22ms apart, after 40ms</td><td>drop 8px into place, 30ms apart, on the bounce</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td></tr><tr><td>Leaves</td><td>160ms, ease-in, back toward the button</td><td>140ms, ease-in</td></tr></tbody></table></div>
+<p>Lucent and Tactile grow the menu out of the corner nearest its button, so it is clear where it came from; Graphic does not grow things into place, so its menu drops a short way out of the button instead.</p>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th><th>Graphic</th></tr></thead><tbody><tr><td>Arrives</td><td>condenses out of a 6px blur, scale 0.86 → 1 on the spring</td><td>pops from scale 0.55 → 1 on the bounce</td><td>drops 8px out of its button as it fades in (120ms), and stops; it rises instead when it opens above the button</td></tr><tr><td>Items</td><td>fade out of a blur, 22ms apart, after 40ms</td><td>drop 8px into place, 30ms apart, on the bounce</td><td>follow it down 6px, 18ms apart, after 20ms</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td><td>k700 c53 m1 · 200ms · no overshoot</td></tr><tr><td>Leaves</td><td>160ms, ease-in, back toward the button</td><td>140ms, ease-in</td><td>120ms, ease-in, fading where it is</td></tr></tbody></table></div>
 <p>The exit is held with <code>data-closing</code> until its transition ends, so it plays in every browser before the popover is hidden.</p>
 <h2 id="accessibility">Accessibility</h2>
-<ul><li>The button gets <code>aria-haspopup=&quot;menu&quot;</code>, <code>aria-controls</code> and <code>aria-expanded</code>. The menu gets <code>role=&quot;menu&quot;</code>.</li><li><strong>↓ / ↑</strong> move between items and wrap at the ends. <strong>Home / End</strong> jump to the first or last item. <strong>↓</strong> or <strong>↑</strong> on the button opens the menu at the first or last item.</li><li>Typing moves to the next item whose words start with what was typed, whatever the case: &quot;co&quot; finds &quot;Copy link&quot;. Typing the same letter again walks through the items that start with it. The letters are forgotten after half a second. Set <code>data-text</code> on an item whose words are not what people would type (an icon and a label, say). The keys come from <code>rove()</code> in <code>components/rove.js</code>.</li><li><strong>Esc</strong> closes it and returns focus to the button. <strong>Tab</strong> closes it and moves on.</li><li>Choosing an item closes the menu and leaves focus to you. Put it back on the button, or, when the action removed the thing the button belonged to (delete, move), on its neighbour: the next row, else the previous, else the list's heading. The Dialog does the same: if its opener is gone when it closes, focus is yours to place.</li><li>A disabled item (<code>disabled</code>, or <code>aria-disabled=&quot;true&quot;</code>) is dimmed to <code>--sh-disabled</code> and skipped by the arrow keys, Home, End and typing. The pointer does not focus it and a click on it does nothing.</li><li>Moving the pointer over an item focuses it, so keyboard and pointer never show two highlights.</li><li>Give an icon-only trigger an <code>aria-label</code> that names the object: &quot;More for Ward Six&quot;, not &quot;More&quot;.</li><li>Contrast: Lucent menus use thick glass, so item text measures at least 5.16:1 over the brightest art (measured on the rendered backdrop). Tactile item text is #111 on paper.</li></ul>
+<ul><li>The button gets <code>aria-haspopup=&quot;menu&quot;</code>, <code>aria-controls</code> and <code>aria-expanded</code>. The menu gets <code>role=&quot;menu&quot;</code>.</li><li><strong>↓ / ↑</strong> move between items and wrap at the ends. <strong>Home / End</strong> jump to the first or last item. <strong>↓</strong> or <strong>↑</strong> on the button opens the menu at the first or last item.</li><li>Typing moves to the next item whose words start with what was typed, whatever the case: &quot;co&quot; finds &quot;Copy link&quot;. Typing the same letter again walks through the items that start with it. The letters are forgotten after half a second. Set <code>data-text</code> on an item whose words are not what people would type (an icon and a label, say). The keys come from <code>rove()</code> in <code>components/rove.js</code>.</li><li><strong>Esc</strong> closes it and returns focus to the button. <strong>Tab</strong> closes it and moves on.</li><li>Choosing an item closes the menu and leaves focus to you. Put it back on the button, or, when the action removed the thing the button belonged to (delete, move), on its neighbour: the next row, else the previous, else the list's heading. The Dialog does the same: if its opener is gone when it closes, focus is yours to place.</li><li>A disabled item (<code>disabled</code>, or <code>aria-disabled=&quot;true&quot;</code>) is dimmed to <code>--sh-disabled</code> and skipped by the arrow keys, Home, End and typing. The pointer does not focus it and a click on it does nothing.</li><li>Moving the pointer over an item focuses it, so keyboard and pointer never show two highlights.</li><li>Give an icon-only trigger an <code>aria-label</code> that names the object: &quot;More for Ward Six&quot;, not &quot;More&quot;.</li><li>Contrast: Lucent menus use thick glass, so item text measures at least 5.16:1 over the brightest art (measured on the rendered backdrop). Tactile item text is #111 on paper.</li><li>Contrast, Graphic, measured on the rendered pixels: items #fff on the plate (#1b1b1b) 17.22:1, and 9.44:1 on the lit item; Remove in <code>--trouble</code> 7.53:1. The item reached by the keys is also ringed in white inside its edge, 9.44:1 against its light and 6.69:1 against the picture beyond the plate, so keyboard focus is not told by the light alone. The &quot;···&quot; button is a dark plate on a picture: its dots #fff 16.48:1 on it; open, it is the accent with dark dots, 16.29:1; focused, it is ringed by a dark band and then a white one, 8.86:1 against the darker band and the picture. The menu's own hairline on a mid-grey picture is 1.10:1; the plate is darker than the picture (2.58:1 against its lightest part) and its words carry it.</li></ul>
 <h2 id="reduced-motion">Reduced motion</h2>
 <p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, nothing travels or scales. The menu and its items fade in place over 120ms.</p>
 <h2 id="customise">Customise</h2>
-<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--exit</code></td><td>how quickly things leave</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>Lucent: the glass behind the items</td></tr><tr><td><code>--paper</code>, <code>--deep</code>, <code>--field</code></td><td>Tactile: the paper, its shadow and the selected item</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--exit</code></td><td>how quickly things leave</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>Lucent: the glass behind the items</td></tr><tr><td><code>--paper</code>, <code>--deep</code>, <code>--field</code></td><td>Tactile: the paper, its shadow and the selected item</td></tr><tr><td><code>--panel</code>, <code>--tint-hover</code>, <code>--accent</code>, <code>--trouble</code></td><td>Graphic: the plate, the lit item, the open button, a danger item</td></tr></tbody></table></div>
 <h2 id="browser-support">Browser support</h2>
 <p>Needs popover, <code>@starting-style</code> and <code>linear()</code> easing, which current Chrome, Edge, Safari and Firefox all have. Checked with the Chromium, WebKit and Firefox engines in Playwright 1.62. Where CSS anchor positioning exists the browser places the menu; elsewhere the script does.</p>
 <h2 id="source">Source</h2>
@@ -135,7 +135,7 @@ import { rove, unavailable } from &quot;../rove.js&quot;;
 export function createMenu(button, menu) {
   const { on, signal, destroy } = instance(menu, createMenu);
   const anchored = CSS.supports(&quot;position-area&quot;, &quot;block-end&quot;);
-  const roving = rove(menu, { items: () =&gt; [...menu.querySelectorAll('[role=&quot;menuitem&quot;]')], axis: &quot;block&quot;, typeahead: true, tabstop: false, signal });
+  const roving = rove(menu, { items: () =&gt; [...menu.querySelectorAll('[role^=&quot;menuitem&quot;]')], axis: &quot;block&quot;, typeahead: true, tabstop: false, signal });
   const isOpen = () =&gt; menu.matches(&quot;:popover-open&quot;) &amp;&amp; !menu.hasAttribute(&quot;data-closing&quot;);
   const gap = 6, edge = 8;
 
@@ -201,11 +201,9 @@ export function createMenu(button, menu) {
     if (e.key === &quot;Escape&quot;) { e.preventDefault(); e.stopPropagation(); close(); }
     else if (e.key === &quot;Tab&quot;) close(false);
   });
-  // a press on an unavailable item, a separator or the padding keeps focus where it is: no light, no blur to the page
-  on(menu, &quot;mousedown&quot;, e =&gt; { const item = e.target.closest('[role=&quot;menuitem&quot;]'); if (!item || unavailable(item)) e.preventDefault(); });
-  on(menu, &quot;pointermove&quot;, e =&gt; { const item = e.target.closest('[role=&quot;menuitem&quot;]'); if (item &amp;&amp; !unavailable(item) &amp;&amp; item !== document.activeElement) item.focus({ preventScroll: true }); });
+  on(menu, &quot;pointermove&quot;, e =&gt; { const item = e.target.closest('[role^=&quot;menuitem&quot;]'); if (item &amp;&amp; !unavailable(item) &amp;&amp; item !== document.activeElement) item.focus({ preventScroll: true }); });
   on(menu, &quot;click&quot;, e =&gt; {
-    const item = e.target.closest('[role=&quot;menuitem&quot;]');
+    const item = e.target.closest('[role^=&quot;menuitem&quot;]');
     if (!item || unavailable(item)) return;
     close(false);
     menu.dispatchEvent(new CustomEvent(&quot;sh-menu-select&quot;, { bubbles: true, detail: { item, button } }));
@@ -232,17 +230,17 @@ export function createMenu(button, menu) {
   }
 }
 .sh-menu[data-placed] { position: fixed; }
-.sh-menu [role=&quot;menuitem&quot;] {
+.sh-menu [role^=&quot;menuitem&quot;] {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%;
   min-height: 2.25rem; padding: 0 .75rem; text-align: start; cursor: default; outline: none;
 }
-.sh-menu [role=&quot;menuitem&quot;] svg { flex: none; width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.sh-menu [role^=&quot;menuitem&quot;] svg { flex: none; width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .sh-menu [role=&quot;separator&quot;] { height: 1px; margin: 6px .75rem; }
 
 /* the round &quot;···&quot; button a menu usually hangs from */
 .sh-menu-button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; }
 .sh-menu-button svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
-.sh-menu [role=&quot;menuitem&quot;]:is(:disabled, [aria-disabled=&quot;true&quot;]) { opacity: var(--sh-disabled); }
+.sh-menu [role^=&quot;menuitem&quot;]:is(:disabled, [aria-disabled=&quot;true&quot;]) { opacity: var(--sh-disabled); }
 </code></pre></div></div>
   </details>
   <details>
@@ -260,12 +258,12 @@ export function createMenu(button, menu) {
   transition: opacity 90ms linear, scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
   @starting-style { opacity: 0; scale: calc(1 - .45 * var(--sh-move)); }
 }
-.sh-menu [role=&quot;menuitem&quot;] { border-radius: 16px; }
-.sh-menu [role=&quot;menuitem&quot;] svg { stroke-width: 2; }
-.sh-menu [role=&quot;menuitem&quot;]:focus { background: var(--field); color: #fff; }
-.sh-menu [role=&quot;menuitem&quot;]:focus-visible { box-shadow: inset 0 0 0 2px #111; }
-.sh-menu [role=&quot;menuitem&quot;][data-danger] { color: #d6262c; }
-.sh-menu [role=&quot;menuitem&quot;][data-danger]:focus { background: var(--press); color: #fff; }
+.sh-menu [role^=&quot;menuitem&quot;] { border-radius: 16px; }
+.sh-menu [role^=&quot;menuitem&quot;] svg { stroke-width: 2; }
+.sh-menu [role^=&quot;menuitem&quot;]:focus { background: var(--field); color: #fff; }
+.sh-menu [role^=&quot;menuitem&quot;]:focus-visible { box-shadow: inset 0 0 0 2px #111; }
+.sh-menu [role^=&quot;menuitem&quot;][data-danger] { color: #d6262c; }
+.sh-menu [role^=&quot;menuitem&quot;][data-danger]:focus { background: var(--press); color: #fff; }
 .sh-menu [role=&quot;separator&quot;] { height: 2px; border-radius: 1px; background: #e2e2dc; }
 /* the items drop into place one after another, on the same bounce */
 .sh-menu:popover-open:not([data-closing]) &gt; * {

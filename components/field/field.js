@@ -56,31 +56,57 @@ export function createField(el) {
   function show(invalid) {
     const c = invalid ? culprit() : undefined;
     invalid = !!c;                                        // a control that does not take part is never judged
-    if (c) { words().textContent = say(c); named = [c, c.validity.customError ? "customError" : FLAGS.find(f => c.validity[f])]; }
+    if (c) {
+      const w = say(c);
+      if (words().textContent !== w) words().textContent = w;   // the same words again are not news to a live message
+      named = [c, c.validity.customError ? "customError" : FLAGS.find(f => c.validity[f])];
+    }
     for (const [control, ids] of described) {
       const marked = invalid && control.willValidate;
       if (marked) control.setAttribute("aria-invalid", "true"); else control.removeAttribute("aria-invalid");
       const all = marked ? [...ids, message.id] : ids;
       if (all.length) control.setAttribute("aria-describedby", all.join(" ")); else control.removeAttribute("aria-describedby");
     }
-    if (invalid === shown) return;
+    if (invalid === shown) return speak();
     shown = invalid;
+    speak();
     if (invalid) el.dataset.invalid = ""; else delete el.dataset.invalid;
     el.dispatchEvent(new CustomEvent("sh-field-validate", { bubbles: true, detail: { valid: !wrong(), shown: invalid, control: c || controls[0] } }));   // valid is the truth, not the message: a fixed mistake can hide while another waits
   }
+  /* The message is not a live region when it arrives: the user has moved on, and reads it when they come back.
+     While they are in the field with the message showing, it is one (polite), so new words are read out. */
+  function speak() {
+    if (shown && el.contains(el.ownerDocument.activeElement)) message.setAttribute("aria-live", "polite");
+    else message.removeAttribute("aria-live");
+  }
   show(shown);   // settle what an earlier Field left: a control may have stopped taking part, or the hint moved
 
+  /* Reward a fix at once: the message goes as soon as the mistake it names is gone, even if another has taken
+     its place (that one waits until they leave, like any new mistake). Asked of the flag, not the words: the
+     browser's own sentences change as the user types ("you are currently using 4 characters"). A custom error
+     is the page's own rule, named for the whole field: while any control still has one, the mistake stands and
+     the message says the current one's words (one custom error replaced by another, on any member). */
+  function recheck() {
+    if (!shown) return;
+    const [c, flag] = named ?? [];
+    if (flag === "customError") controls.some(m => m.willValidate && m.validity.customError) ? show(true) : show(false);
+    else if (!(c?.willValidate && c.validity[flag])) show(false);
+  }
   /* Listen on the field, not on each control, so a group is one field: moving between its members is not
      leaving it. `invalid` does not bubble, hence capture. */
+  let later;
   on(el, "input", () => {
     dirty = true;
-    // reward a fix at once: the message goes as soon as the mistake it names is gone, even if another has taken
-    // its place (that one waits until they leave, like any new mistake). Asked of the flag, not the words: the
-    // browser's own sentences change as the user types ("you are currently using 4 characters").
-    const [c, flag] = named ?? [];
-    if (shown && !(c?.willValidate && c.validity[flag])) show(false);
+    recheck();
+    clearTimeout(later); later = setTimeout(recheck);    // again once the page's own listeners for this input have run
   });
-  on(el, "focusout", e => { if (dirty && !el.contains(e.relatedTarget)) show(true); });
+  signal.addEventListener("abort", () => clearTimeout(later));
+  on(el, "focusout", e => {
+    if (el.contains(e.relatedTarget)) return;            // moving between a group's members is not leaving it
+    if (dirty) show(true);
+    message.removeAttribute("aria-live");
+  });
+  on(el, "focusin", speak);
   on(el, "invalid", e => {                                // a submit was tried, or checkValidity() was called
     e.preventDefault();                                   // our message instead of the browser's bubble
     dirty = true;

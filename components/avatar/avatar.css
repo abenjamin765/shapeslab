@@ -1,7 +1,7 @@
 /* Shapes · Avatar · structure. A person's initials on their own colour (--tone), in a round box that is --avatar wide (2rem by default).
    Markup and CSS only: no script, no motion. The look comes from avatar/lucent.css or avatar/tactile.css.
    A photo (an <img alt=""> inside) lies over the initials, so a photo that fails to load leaves the initials showing.
-   A stack is a list of avatars, each overlapping the one before it by about a third; the first is on top. */
+   A stack is a list of avatars, each covering 28% of the one before (--overlap); the first is on top. */
 .sh-avatar {
   position: relative; isolation: isolate; box-sizing: border-box; display: inline-grid; place-items: center; flex: none; overflow: hidden;
   width: var(--avatar, 2rem); height: var(--avatar, 2rem); margin: 0; padding: 0; border-radius: 50%;

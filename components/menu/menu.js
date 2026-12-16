@@ -11,7 +11,7 @@ import { rove, unavailable } from "../rove.js";
 export function createMenu(button, menu) {
   const { on, signal, destroy } = instance(menu, createMenu);
   const anchored = CSS.supports("position-area", "block-end");
-  const roving = rove(menu, { items: () => [...menu.querySelectorAll('[role="menuitem"]')], axis: "block", typeahead: true, tabstop: false, signal });
+  const roving = rove(menu, { items: () => [...menu.querySelectorAll('[role^="menuitem"]')], axis: "block", typeahead: true, tabstop: false, signal });
   const isOpen = () => menu.matches(":popover-open") && !menu.hasAttribute("data-closing");
   const gap = 6, edge = 8;
 
@@ -77,11 +77,9 @@ export function createMenu(button, menu) {
     if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); }
     else if (e.key === "Tab") close(false);
   });
-  // a press on an unavailable item, a separator or the padding keeps focus where it is: no light, no blur to the page
-  on(menu, "mousedown", e => { const item = e.target.closest('[role="menuitem"]'); if (!item || unavailable(item)) e.preventDefault(); });
-  on(menu, "pointermove", e => { const item = e.target.closest('[role="menuitem"]'); if (item && !unavailable(item) && item !== document.activeElement) item.focus({ preventScroll: true }); });
+  on(menu, "pointermove", e => { const item = e.target.closest('[role^="menuitem"]'); if (item && !unavailable(item) && item !== document.activeElement) item.focus({ preventScroll: true }); });
   on(menu, "click", e => {
-    const item = e.target.closest('[role="menuitem"]');
+    const item = e.target.closest('[role^="menuitem"]');
     if (!item || unavailable(item)) return;
     close(false);
     menu.dispatchEvent(new CustomEvent("sh-menu-select", { bubbles: true, detail: { item, button } }));

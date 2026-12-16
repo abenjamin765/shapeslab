@@ -24,12 +24,14 @@ export function reduced() {
 export const REVEALS = {
   condense: { frames: [{ opacity: 0, filter: "blur(10px)", transform: "scale(.94)" }, { opacity: 1, filter: "blur(0)", transform: "none" }], ms: 340, stagger: 22, easing: "cubic-bezier(.2,.7,.2,1)" },
   pop:      { frames: [{ opacity: 0, transform: "scale(.86) translateY(8px)" }, { opacity: 1, transform: "none" }], ms: 0, stagger: 40, easing: "spring" },
+  slide:    { frames: [{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], ms: 200, stagger: 18, easing: "cubic-bezier(.2,.8,.2,1)" },
 };
 
 /** How things leave, per collection: condense away into a blur, or drop away. */
 export const EXITS = {
   condense: [{ opacity: 1, filter: "blur(0)", transform: "none" }, { opacity: 0, filter: "blur(8px)", transform: "scale(.94)" }],
   pop: [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.82)" }],
+  slide: [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "none" }],
 };
 
 /** Send `parts` away the collection's way; resolves when they are gone. */

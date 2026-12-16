@@ -30,15 +30,15 @@ Use one stylesheet (`collections/tactile.css`, which includes `shapes.css`) and 
 - [Drawer](../components/drawer/README.md): A sheet that slides over the page, from the bottom on phones and from the side on wide screens: the mobile menu, or a short task.
 - [Filter](../components/filter/README.md): A segmented control that filters a grid, with the selection sliding to its option.
 - [Island](../components/island/README.md): A floating navigation bar that changes shape into a contact card and back.
-- [Tabs](../components/tabs/README.md): A few views of one thing, side by side, with the selection gliding to the one you choose.
+- [Tabs](../components/tabs/README.md): A few views of one thing, side by side, with the selection moving to the one you choose.
 - [Dialog](../components/dialog/README.md): A modal question or small task that grows out of the button that asked for it.
 - [Lightbox](../components/lightbox/README.md): A tile opens into its full page, and closes back into the same tile.
 - [Menu](../components/menu/README.md): A short list of actions that grows out of the button it belongs to.
 - [Toast](../components/toast/README.md): A short confirmation that rises near the bottom of the screen and goes by itself.
 - [Tooltip](../components/tooltip/README.md): A short label that appears next to a control when you point at it or move to it with the keyboard.
-- [Avatar](../components/avatar/README.md): A person's initials on their own colour, in a round disc, alone or overlapping in a stack.
+- [Avatar](../components/avatar/README.md): A person's initials on their own colour, alone or overlapping in a stack.
 - [Badge](../components/badge/README.md): A count or a few words of status beside a label, which never moves its neighbours when the count changes.
-- [Button](../components/button/README.md): A primary or secondary button, or a round icon button, that can show the work it started, and how it went, without changing size.
+- [Button](../components/button/README.md): A primary or secondary button, or an icon button, that can show the work it started, and how it went, without changing size.
 - [Checkbox](../components/checkbox/README.md): A native checkbox whose mark draws itself, with a mixed state for "some of these".
 - [Confetti](../components/confetti/README.md): A short burst out of a control, for the one moment in a flow that deserves it.
 - [Field](../components/field/README.md): Any form control with its label, hint and message, that tells the user what is wrong only once they have finished with it.
@@ -63,7 +63,7 @@ summary: Install the kit, start the page from the page layer, then add the compo
 
 # Getting started
 
-Tactile is one of the two design languages of Shapes UI. In file names a language is still called a collection (`collections/tactile.css`). It is plain HTML, CSS and a little JavaScript. There is no build step and no framework. One command copies the kit into your project; you link one stylesheet and import the components you use.
+Tactile is one of the three design languages of Shapes UI. In file names a language is still called a collection (`collections/tactile.css`). It is plain HTML, CSS and a little JavaScript. There is no build step and no framework. One command copies the kit into your project; you link one stylesheet and import the components you use.
 
 ## 1. Add the files
 
@@ -151,8 +151,9 @@ Tactile is designed to sit on a particular kind of page, and `.sh-page` gives it
 
 - **Lucent** wants rich, dark, colourful content underneath it: photography, gradients, artwork. Its glass takes its colour from whatever is behind it, so a plain white page gives it nothing to work with. The ground's four lights are tokens (`--lucent-aurora-1` to `4`), so the site can be its own colour.
 - **Tactile** wants a saturated colour field. Its paper objects cast a hard shadow onto it. `--field` sets the colour.
+- **Graphic** wants a flat, near-black ground and your own words and pictures set straight on it. There are no cards and no shadows; only what floats over the page (a menu, a dialog, a toast) gets a plate. `--bed` sets the ground, and `--accent` the one colour, kept for what you act on and what is chosen.
 
-Use one language per site. Each was designed as a whole. The components keep the same markup and class names in both, but anything you designed yourself for one (your layout, your colours, your pictures) will need designing again for the other.
+Use one language per site. Each was designed as a whole. The components keep the same markup and class names in every language, but anything you designed yourself for one (your layout, your colours, your pictures) will need designing again for another.
 
 ## Class names
 
@@ -186,13 +187,13 @@ Tokens are CSS custom properties on `:root`. Override them in your own styleshee
 
 ## Motion
 
-| Token | Lucent | Tactile | What it does |
-|---|---|---|---|
-| `--morph-ms` | 402 | 471 | how long the spring takes to settle, as a bare number in milliseconds |
-| `--morph-ease` | `linear(…)` | `linear(…)` | the spring itself, sampled as a CSS `linear()` easing |
-| `--spring-k`, `--spring-c`, `--spring-m` | 340, 26, 1 | 440, 26, 1 | the spring's stiffness, damping and mass, kept for tools that regenerate the curve |
-| `--exit` | 160ms ease-in | 140ms ease-in | how things leave |
-| `--reveal` | `condense` | `pop` | how content arrives: out of a blur, or popping up |
+| Token | Lucent | Tactile | Graphic | What it does |
+|---|---|---|---|---|
+| `--morph-ms` | 402 | 471 | 200 | how long the spring takes to settle, as a bare number in milliseconds |
+| `--morph-ease` | `linear(…)` | `linear(…)` | `cubic-bezier(.2, .8, .2, 1)` | the spring itself, sampled as a CSS `linear()` easing; Graphic's is critically damped, so a curve with no overshoot draws it |
+| `--spring-k`, `--spring-c`, `--spring-m` | 340, 26, 1 | 440, 26, 1 | 700, 53, 1 | the spring's stiffness, damping and mass, kept for tools that regenerate the curve |
+| `--exit` | 160ms ease-in | 140ms ease-in | 120ms ease-in | how things leave |
+| `--reveal` | `condense` | `pop` | `slide` | how content arrives: out of a blur, popping up, or sliding a short way into place |
 
 Change `--morph-ms` and `--morph-ease` together, because the duration is the time the curve takes to settle. To make a new spring, use `spring()` from `components/motion.js`:
 
@@ -203,15 +204,15 @@ document.documentElement.style.setProperty("--morph-ms", s.ms);
 document.documentElement.style.setProperty("--morph-ease", s.easing);
 ```
 
-## Your own text and surfaces, in either language
+## Your own text and surfaces, in any language
 
-Both languages define these, so a piece you write yourself works in both.
+Every language defines these, so a piece you write yourself works in each.
 
 | Token or class | What it does |
 |---|---|
 | `--ink`, `--ink-quiet` | text on a surface (glass or paper), and its quieter second line |
-| `--on-ground`, `--on-ground-quiet` | text placed straight on the ground (the aurora or the field) |
-| `.sh-surface` | the language's material on your own element: glass with its rim in Lucent, bevelled paper on its hard shadow in Tactile |
+| `--on-ground`, `--on-ground-quiet` | text placed straight on the ground (the aurora, the field or the flat ground) |
+| `.sh-surface` | the language's material on your own element: glass with its rim in Lucent, bevelled paper on its hard shadow in Tactile, a flat plate with a hairline in Graphic |
 
 The quiet colours are measured on each language's own ground. Over your own pictures or a recoloured field, measure them again.
 
@@ -236,6 +237,19 @@ The quiet colours are measured on each language's own ground. Over your own pict
 | `--bevel` | the light and dark edges that make paper look thick |
 | `--tactile-font` | the type (SF Rounded where it exists) |
 
+## Graphic's ground and plate
+
+| Token | What it does |
+|---|---|
+| `--bed` | the flat ground everything is set on (#101010) |
+| `--panel` | the plate under what floats: a menu, a dialog, a toast, the island |
+| `--line`, `--line-strong` | a rule that divides, and the hairline that bounds a control (4.5:1 on the ground and on a plate) |
+| `--tint`, `--tint-hover`, `--tint-press` | the white wash behind a control that is hovered or pressed |
+| `--accent`, `--on-accent` | the one colour, and the text on it: kept for what you act on and what is chosen. Set both, and keep them 4.5:1 apart |
+| `--trouble` | errors |
+| `--focus` | the focus ring: white, 2px clear of what it marks |
+| `--graphic-font` | the type |
+
 ## The page
 
 | Token | What it does |
@@ -244,6 +258,7 @@ The quiet colours are measured on each language's own ground. Over your own pict
 | `--lucent-aurora-1` to `--lucent-aurora-4` | Lucent: the four lights that colour the page: top left, top right, lower middle and bottom left |
 | `--lucent-accent` | Lucent: the gradient on the `<em>` in a display heading |
 | `--sun` | Tactile: the yellow of the `<em>` in a display heading |
+| `--bed` | Graphic: the flat ground under the page. Keep it dark: the quiet text is measured on #101010 |
 | `--sh-gutter` | the space either side of `.sh-main` (`clamp(1.25rem, 6vw, 6rem)`) |
 | `--sh-columns` | how many columns an `.sh-grid` has on a wide screen (2) |
 | `--sh-grid-min` | the narrowest a grid column may get before the grid drops a column (17rem) |
@@ -272,14 +287,15 @@ Tactile uses one spring for everything that arrives or changes shape: k440 c26 m
 
 - **Lucent** condenses things out of light. They start slightly smaller and blurred and come into focus on the spring. Its items follow 22 ms apart.
 - **Tactile** pops things up from smaller, and they overshoot a little and land. Its items drop into place 30–40 ms apart.
+- **Graphic** never overshoots, and nothing grows or shrinks into place. Things slide a short way into place and stop, critically damped, in 200 ms; its items follow 18 ms apart. Only a press changes size, and slightly: a pressed control gives to 94–98% of its size, and a switch's block stretches toward the way it will go.
 
-Leaving is always quick and eased in, at 140–160 ms. Nobody waits to watch something go. Exits are held with a `data-closing` attribute until they finish, so they play in every browser before the element is hidden.
+Leaving is always quick and eased in, at 120–160 ms. Nobody waits to watch something go. Exits are held with a `data-closing` attribute until they finish, so they play in every browser before the element is hidden.
 
 ## Where it comes from
 
 Things grow out of the place that caused them:
 
-- a menu grows from the corner nearest its button;
+- a menu opens from its button: Lucent and Tactile grow it from the nearest corner, Graphic drops it a short way;
 - the lightbox grows out of the tile you opened;
 - the island changes shape from the bar into the card.
 
@@ -788,10 +804,10 @@ A whole page, ready to copy. It links the stylesheet once, puts `.sh-page` on `<
 
 The parts, from the outside in:
 
-- `.sh-page` goes on `<body>`. It sets the language's ground (Lucent: four soft lights on near-black; Tactile: the colour field), the text colour, the font and smooth scrolling for anchor links that stop below the Island. It also turns on the Shapes reset for the whole page: margins on headings and paragraphs, list bullets, and the browser's button and link styles are cleared. Running text links (`<a>` without a class directly inside a `<p>`) stay underlined.
+- `.sh-page` goes on `<body>`. It sets the language's ground (Lucent: four soft lights on near-black; Tactile: the colour field), the text colour, the font and smooth scrolling for anchor links that stop below the Island. It also turns on the Shapes reset for the whole page: margins on headings and paragraphs, list bullets, and the browser's button and link styles are cleared. Running text links (`<a>` without a class directly inside a `<p>`) stay underlined. Graphic's ground is flat #101010 with nothing on it.
 - **The Island is the page's navigation.** It is fixed at the top of the window, outside `<main>`, and floats over the page as it scrolls; don't add a header of your own. On a phone it hides its links and shows its menu button (`.sh-island-menu`), which opens the Drawer `#site-menu` holding the same links. Keep the bar's links and the Drawer's links the same. See `components/island/README.md`.
 - `.sh-main` is the column: at most 76rem wide, centred, with 9rem at the top so the first thing on the page starts below the fixed Island. Anchor links and `.sh-section`s also stop below it. Put everything except the Island and the dialogs inside it.
-- `.sh-hero` holds the opening: `.sh-kicker` (a short line above), `.sh-display` (the one big heading; an `<em>` in it gets the language's accent), `.sh-lede` (one or two sentences) and `.sh-actions` (a row of `.sh-button`s; links are fine).
+- `.sh-hero` holds the opening: `.sh-kicker` (a short line above), `.sh-display` (the one big heading; an `<em>` in it gets the language's accent), `.sh-lede` (one or two sentences) and `.sh-actions` (a row of `.sh-button`s; links are fine). Graphic keeps its accent for what you act on, so there the `<em>` is set bold in the light heading instead.
 - `.sh-section` is each part of the page after the hero. It brings the space above it and lands anchor links below the Island. `.sh-section-head` puts the `.sh-title` and a control such as the Filter on one row. Add `.sh-narrow` to a section of reading text or an accordion (46rem wide).
 - `.sh-grid` lays tiles out, at most `--sh-columns` across (2 by default; 3 in the example) and fewer when a column would be narrower than `--sh-grid-min` (17rem). One column on a phone.
 - `.sh-tile` is the card. Its parts:
@@ -800,7 +816,7 @@ The parts, from the outside in:
   - `.sh-tile-text` is one line under the title. The Lightbox uses it as the sheet's subtitle.
   - `.sh-tile-more` is the optional "···" button, placed in the top right corner and above the stretched click target. Give it the Menu's class too: `class="sh-menu-button sh-tile-more"`.
   - `<template class="sh-tile-case">` is optional: the text the Lightbox shows for this tile. Put a `<dl class="sh-facts">` in it and it sits beside the text.
-- `.sh-card` is a surface that text is read on: a pricing plan, a feature, a quote (Lucent: thick glass; Tactile: paper with the bevel on the hard shadow). Put them in an `.sh-grid` and they share a height. Its parts, all optional:
+- `.sh-card` is a surface that text is read on: a pricing plan, a feature, a quote (Lucent: thick glass; Tactile: paper with the bevel on the hard shadow). Put them in an `.sh-grid` and they share a height. Graphic's card has no plate: a rule above it, and the words set straight on the ground. Its parts, all optional:
   - `.sh-card-title` is its heading (`<h3>` under the section's `<h2>`). A plain `<p>` in it is its text.
   - `.sh-price` is a price with its period: `<p class="sh-price">€8 <small>a month</small></p>`.
   - `.sh-checks` is a `<ul>` of short lines, each with a check mark.
@@ -884,7 +900,7 @@ Two plans on cards, and a choice between monthly and yearly prices. The choice i
 
 ## Behaviour
 
-There is no script. Linking `collections/lucent.css` or `collections/tactile.css` brings the page layer with everything else.
+There is no script. Linking `collections/lucent.css` or `collections/tactile.css` brings the page layer with everything else. Graphic's is `collections/graphic.css`.
 
 - **`hidden` always hides.** The Filter hides tiles with the `hidden` attribute. Any element whose class starts with `sh-` (and anything inside one) is `display: none` when `hidden`, even if a rule of yours gives it a `display`. If you filter your own elements without an `sh-` class, don't give them a `display` in your CSS, or add `[hidden] { display: none !important; }` for them: otherwise `display: grid` on a card beats the browser's `hidden` and the card stays visible.
 - The rhythm (space between kicker, heading, lede, actions and sections) is set with class selectors, so a bare reset such as `* { margin: 0 }` doesn't flatten it. A class rule of yours that comes later still wins.
@@ -894,12 +910,12 @@ There is no script. Linking `collections/lucent.css` or `collections/tactile.css
 
 The page itself barely moves; the components do.
 
-| | Lucent | Tactile |
-|---|---|---|
-| Anchor links | scroll smoothly | scroll smoothly |
-| Tile, hover | the picture brightens a little over 300ms | nothing |
-| Tile, press | nothing (the Lightbox opens) | the card goes down 3px onto its shadow in 120ms |
-| Opening a tile | the Lightbox: the tile grows into the sheet on the spring, 402ms | the same, on the bounce, 471ms |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Anchor links | scroll smoothly | scroll smoothly | scroll smoothly |
+| Tile, hover | the picture brightens a little over 300ms | nothing | the title is underlined, 2px, in 90ms; the picture is left alone |
+| Tile, press | nothing (the Lightbox opens) | the card goes down 3px onto its shadow in 120ms | the tile gives a little (98%) and dims to 80% in 90ms; under reduced motion it only dims |
+| Opening a tile | the Lightbox: the tile grows into the sheet on the spring, 402ms | the same, on the bounce, 471ms | the same, critically damped, never overshooting |
 
 ## Accessibility
 
@@ -910,6 +926,7 @@ The page itself barely moves; the components do.
 - Contrast, measured on the rendered page (text hidden, sampled over the brightest pixels behind it):
   - Lucent (`--on-ground-quiet` at 78% white, the lowest value that passes, sampled with `scripts/contrast.mjs page work`): kicker 5.08:1, lede 6.37:1, tile text 4.56:1 (the Azores tile, the brightest part of the ground in the grid; .72 measured 4.14:1 there), footer at least 6.53:1, muted 4.56:1 or better (the same colour as tile text). Display and titles are `--on-ground`.
   - Tactile, on the field: kicker 5.40:1, lede 5.79:1, footer and muted 5.40:1. On a paper tile: title #111 at 17.14:1, text #55555a at 6.73:1.
+  - Graphic, on the flat ground (#101010, so every sample is the same): kicker, lede, tile text, the price's period, footer and muted `--on-ground-quiet` (72% white) 10.03:1; display, titles, tile titles, card text, price and checks #fff 19.03:1. The card's rule `--line-strong` 4.5:1; the tile's hover underline and the focus ring #fff 19.03:1.
   - Card, Lucent (thick glass, sampled at 1100px and 375px with `scripts/contrast.mjs` in the Shapes repository): title `--ink` at least 15.73:1, text and list `--ink-quiet` at least 10.24:1, the price's period `--ink-quiet` 10.24:1; the check marks are `--ink`. Tactile (paper): title and price #111 17.14:1, text and list #3a3a3f 10.26:1, the period #55555a 6.73:1, the check marks --field 7.08:1.
 
 ## Reduced motion
@@ -927,6 +944,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, anchor l
 | `--sun` | Tactile: the colour of an `<em>` in `.sh-display` |
 | `--ink`, `--ink-quiet` | text on glass (a surface): the strong and the quiet strength. Every Lucent component reads these two |
 | `--on-ground`, `--on-ground-quiet` | text straight on the page's ground: `.sh-page`, `.sh-kicker`, `.sh-lede`, `.sh-foot`, `.sh-muted`, `.sh-tile-text` |
+| `--bed` | Graphic: the flat ground. Keep it dark: the quiet text is measured on #101010 |
 | `--sh-columns`, `--sh-grid-min` | the most tiles across, and the narrowest a column may get, on a `.sh-grid` |
 | `--sh-gutter` | the space either side of `.sh-main` (default `clamp(1.25rem, 6vw, 6rem)`) |
 
@@ -1000,7 +1018,7 @@ An experiment is not part of the language's stylesheet, so nobody pays for one t
 
 ```html
 <link rel="stylesheet" href="./shapes/components/expanse/expanse.css">
-<link rel="stylesheet" href="./shapes/components/expanse/lucent.css">   <!-- or tactile.css -->
+<link rel="stylesheet" href="./shapes/components/expanse/lucent.css">   <!-- or tactile.css, graphic.css -->
 ```
 
 ```js
@@ -1025,11 +1043,11 @@ element.addEventListener("sh-expanse-change", e => { e.detail.place; });
 
 The backdrop rides the scroll position itself, as a scroll-driven animation: the browser moves them in the same frame as the scroll, with no script between. Where a browser has no scroll-driven animation it stays still, and nothing else changes.
 
-| | Lucent | Tactile |
-|---|---|---|
-| Place heading | up to 112px, semibold, on the backdrop | up to 112px, extra bold, paper on the colour field |
-| Title | 15px, quiet, on the backdrop | 15px, bold, paper on the colour field |
-| Places | headings on the backdrop; what is read at length goes on glass (`.sh-card`) | headings on the field; what is read at length goes on paper (`.sh-card`) |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Place heading | up to 112px, semibold, on the backdrop | up to 112px, extra bold, paper on the colour field | up to 72px, bold, on the ground |
+| Title | 15px, quiet, on the backdrop | 15px, bold, paper on the colour field | 15px, semibold, quiet |
+| Places | headings on the backdrop; what is read at length goes on glass (`.sh-card`) | headings on the field; what is read at length goes on paper (`.sh-card`) | a folio rule: one hairline runs across every place and on out of the window, each place standing on it with its number (01, 02…). The current number is lit and the accent is drawn along the rule at its start, 200ms, and stops. The rule and the next number at the edge say there is more |
 
 ## Accessibility
 
@@ -1037,6 +1055,7 @@ The backdrop rides the scroll position itself, as a scroll-driven animation: the
 - Each place is a section named by its heading. A link moves focus to that heading, so reading carries on from the place you went to.
 - The headings are links, so they are in the Tab order; the current place's carries `aria-current="location"`.
 - Everything a drag does, a link or a key does too.
+- Graphic, measured over the brightest part of the demo's backdrop (#1d1d1d): headings #fff 16.86:1; the numbers and the title `--on-ground-quiet` 9.24:1; the rule (non-text) 4.43:1; the accent on it 14.55:1. In forced colours the rule is a border and the current number is underlined in Highlight.
 - Not yet done: contrast measured with Shapes Color Lab over your own backdrop (type sits directly on it), and a pass with a screen reader.
 
 ## Reduced motion
@@ -1109,7 +1128,7 @@ Don't use it for a grid of pictures (use tiles), for navigation between pages (u
 - `.sh-list-main` is the row's own action: a `<button>` (open it, play it), an `<a href>` (go to it), or a `<label for>` the lead's checkbox when ticking is what the row is for (a to-do list: press the slip anywhere and it is done; the checkbox keeps its own name and focus ring). A row without one is a row of facts: it does not light under the pointer. It holds `.sh-list-title` and, optionally, `.sh-list-meta`. It is stretched over the whole row, so the row presses anywhere. Its words are its accessible name, so keep the meta short.
 - `.sh-list-trail` (optional) is short trailing meta: a duration, a count, a time. An Avatar can sit here too, after it and before the actions (Tally's owner of a slip).
 - Trailing controls (`.sh-list-action` for a quiet icon button, a `.sh-menu-button`, a link) and the lead's control sit above the stretched main control and stay their own.
-- The title is clamped (Lucent: 1 line, Tactile: 2 lines) and ends in an ellipsis; the meta is one line. Give the full title somewhere the row opens (a drawer, a page).
+- The title is clamped (Lucent: 1 line, Tactile: 2 lines, Graphic: 2 lines) and ends in an ellipsis; the meta is one line. Give the full title somewhere the row opens (a drawer, a page).
 
 ### Variants
 
@@ -1118,7 +1137,7 @@ Each language has its own natural list, and the other is one attribute away:
 | `data-variant` | What it is | Natural in |
 |---|---|---|
 | `slips` | separate pieces, with space between them | Tactile (the default there) |
-| `rows` | rows ruled by hairlines, inside a surface (`.sh-surface`, a dialog, a drawer) | Lucent (the default there) |
+| `rows` | rows ruled by hairlines, inside a surface (`.sh-surface`, a dialog, a drawer); Graphic: straight on the ground | Lucent (the default there); Graphic, where it is the default too |
 
 Without `data-variant` the list takes the language's default. Name it when the same markup must look the same kind in both languages.
 
@@ -1126,7 +1145,7 @@ Without `data-variant` the list takes the language's default. Name it when the s
 
 - **Pressed** while the main control is held (`:active`), or when the page sets `data-pressed` on the row (for example while the lead's checkbox is held, if ticking is the row's main act).
 - **Done**: `data-done` on the row. The row goes quiet; pair it with a ticked checkbox.
-- **Disabled**: `aria-disabled="true"` (or `disabled`) on the main control. Its words dim to `--sh-disabled`, the row does not light or press under the pointer, and the pointer is the arrow. With `aria-disabled` it stays in the Tab order, so a Tooltip or the row's meta can say why; you ignore its clicks. A row's trailing controls are their own and stay as they are.
+- **Disabled**: `aria-disabled="true"` (or `disabled`) on the main control. Its words dim to `--sh-disabled`, the row does not light or press under the pointer, and the pointer is the arrow. With `aria-disabled` it stays in the Tab order, so a Tooltip or the row's meta can say why; you ignore its clicks. The row's meta dims with its words, and its controls don't. The rule is one line: a part of the row that is a control, or holds one, is a control. So a number, thumbnail or avatar lead, the trail and an avatar dim; the lead's checkbox, `.sh-list-action`, a menu button and a link stay as they are and keep their own disabled state (disable them too if they no longer apply).
 - **Current**: `aria-current="true"` (or `"page"`, `"step"` …) on the row, for the one that is playing, open or selected.
 
 ## Behaviour
@@ -1171,28 +1190,29 @@ The motion is the same as `add()`, `remove()` and `move()`, under reduced motion
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Idea | rows of light: they light under the pointer and brighten as they are pressed | slips of paper: pressed, a slip goes down onto its ledge; done, it lies flat |
-| Pressed | rows: light rises to 16% white; slips: the pane gives, scale 0.985 | slips: down 3px onto the ledge in 120ms; rows: pushed into the paper (inset shade) |
-| Done | the words dim to `--ink-quiet`; a slip loses its rim and shadow | the slip lies flat in the paper (#ebebe5, an inset shade) and its title goes quiet |
-| Current | lit at 8% white with a hairline rim, title at 600 | a slip: still paper at its edge and on its ledge, with a well of the field's colour and white words. A row: the field's colour, pushed in |
-| Arrives | condenses out of a 10px blur, scale 0.94 → 1 | pops in, scale 0.86 → 1, rising 8px, on the bounce |
-| Leaves | 160ms, ease-in, into a blur | 140ms, ease-in, dropping away |
-| Moves, closes a gap | glides on the spring: k340 c26 m1 · 402ms · 4.4% overshoot | glides on the bounce: k440 c26 m1 · 471ms · 8.4% overshoot |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Idea | rows of light: they light under the pointer and brighten as they are pressed | slips of paper: pressed, a slip goes down onto its ledge; done, it lies flat | rows of type: set straight on the ground, split by hairlines; slips are ruled boxes. Nothing moves but light |
+| Pressed | rows: light rises to 16% white; slips: the pane gives, scale 0.985 | slips: down 3px onto the ledge in 120ms; rows: pushed into the paper (inset shade) | the row's light rises from 10% to 19% white; nothing moves |
+| Done | the words dim to `--ink-quiet`; a slip loses its rim and shadow | the slip lies flat in the paper (#ebebe5, an inset shade) and its title goes quiet | the title goes to `--ink-quiet`; a slip's line steps back to a hairline |
+| Current | lit at 8% white with a hairline rim, title at 600 | a slip: still paper at its edge and on its ledge, with a well of the field's colour and white words. A row: the field's colour, pushed in | a 3px accent rule at its start, the title at 700 and the lead in the accent |
+| Arrives | condenses out of a 10px blur, scale 0.94 → 1 | pops in, scale 0.86 → 1, rising 8px, on the bounce | slides up 8px as it fades in, 200ms |
+| Leaves | 160ms, ease-in, into a blur | 140ms, ease-in, dropping away | 120ms, ease-in, fading where it is |
+| Moves, closes a gap | glides on the spring: k340 c26 m1 · 402ms · 4.4% overshoot | glides on the bounce: k440 c26 m1 · 471ms · 8.4% overshoot | eases in 200ms, without overshoot: k700 c53 m1 · 200ms · no overshoot |
 
 ## Accessibility
 
 - It is a real list (`<ul>`/`<ol>`), so screen readers say how many rows there are.
 - The main control is a `<button>` or `<a>`, named by its title and meta. Trailing buttons need their own `aria-label` that names the row ("More for Obs for bed 4").
 - Keys are the platform's: Tab reaches the lead's control, the main control and each trailing control in order; Space ticks a checkbox; Enter or Space presses the main control.
-- The focus ring of the main control is drawn round the whole row: 2px white in Lucent (inside the row), 2.5px in Tactile, ink `#111` (17:1) on paper and `--focus-field` (#ffd23f, 5.4:1 on #2433e6) where a slip stands straight on the field.
+- The focus ring of the main control is drawn round the whole row: 2px white in Lucent (inside the row), 2.5px in Tactile, ink `#111` (17:1) on paper and `--focus-field` (#ffd23f, 5.4:1 on #2433e6) where a slip stands straight on the field; Graphic: 2px white, 2px clear of the row so the current row's accent rule still shows, 19.03:1 on the ground and 17.22:1 in a plate.
 - `aria-current` marks the current row; `data-done` is visual only, so pair it with a checked checkbox, or say "done" in the meta.
 - A row that leaves with focus in it hands focus on (see Behaviour).
-- Disabled title, measured with `scripts/contrast.mjs` (exempt from 1.4.3; the aim is 3:1): Lucent 3.70:1 (the current row) to 4.20:1, Tactile 3.03:1 on a slip and 2.68:1 on the current slip.
+- Disabled title, measured with `scripts/contrast.mjs` (exempt from 1.4.3; the aim is 3:1): Lucent 3.70:1 (the current row) to 4.20:1, Tactile 3.03:1 on a slip and 2.68:1 on the current slip; Graphic 4.46:1 (the current row, on its plate) to 4.53:1.
 - Contrast, measured with Shapes Color Lab (on glass, sampled from the rendered backdrop at 1100 and 375, over the demo's ground and over lit art, `.sh-art-6`, behind the glass):
   - Lucent: title #fff on thick glass at least 4.92:1 over lit art (the current row included); meta, trailing meta and numbers at `--ink-quiet` (84% white) at least 4.60:1 over lit art (a6, `--bright`) and 9.95:1 over the ground (it was 88%; 80% white fell to 4.36:1 over lit art, and 84% is the lowest shared quiet strength that holds); a done slip on thin glass fell to 2.80:1, so done slips keep the thick glass; the current row lit at 14% fell to 4.38:1 even for white words, so it is lit at 8%.
   - Tactile: title #111 on the slip #fdfdfb 18.6:1; meta #55555a on the slip 7.2:1 and on a done slip #ebebe5 6.03:1; white on the current row's `--field` #2433e6 7.6:1 (measure your own field: white needs 4.5:1).
+  - Graphic, on the rendered pixels: titles #fff on the ground (#101010) 19.03:1 and on a plate 17.22:1; meta, trailing meta, numbers and a done title at `--ink-quiet` 9.52:1 on the ground and 8.93:1 on a plate; on a pressed row 10.86:1 and 6.28:1 (5.61:1 on a plate). Over a bright picture the list is content on a picture, so it takes the scrim (`--scrim`): titles 10.07:1 and meta 5.91:1 over the lit art. Non-text: a slip's line (#7c7c7c) 4.56:1 on the ground; the current rule, the accent, 16.42:1 on the ground and 14.86:1 on a plate; the "···" glyph 9.49:1.
 
 ## Reduced motion
 
@@ -1206,10 +1226,11 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, nothing 
 | `--exit`, `--reveal` | how rows leave and arrive |
 | `--list-lines` (on `.sh-list`) | how many lines a title may take before its ellipsis (Lucent 1, Tactile 2) |
 | `--list-r` (on `.sh-list`) | the corner radius of a row |
-| `--list-rule` (on `.sh-list`) | the hairline between rows (Lucent 18% white, Tactile #e4e4de); on a coloured ground, with `--ink` and `--ink-quiet` set to `--on-ground` and `--on-ground-quiet`, a list of facts sits straight on the ground |
+| `--list-rule` (on `.sh-list`) | the hairline between rows (Lucent 18% white, Tactile #e4e4de, Graphic `--line`); on a coloured ground, with `--ink` and `--ink-quiet` set to `--on-ground` and `--on-ground-quiet`, a list of facts sits straight on the ground |
 | `--ink`, `--ink-quiet` | Tactile: the words and the quiet words |
 | `--field`, `--deep` | Tactile: the current row |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass of slips |
+| `--accent`, `--line-strong`, `--tint` | Graphic: the current row's rule, a slip's line, and the light under the pointer |
 
 ## Browser support
 
@@ -1268,12 +1289,12 @@ accordion.close(0);   // fold it
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Opens | the item grows to its new height on the spring, and its words condense out of a blur, 40ms apart | the item grows to its new height on the bounce, and its words pop in, 40ms apart |
-| Icon | turns 45 degrees on the spring | turns 45 degrees on the bounce; the disc turns red with a white cross |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Folds | 200ms, eased, then the item is closed | 200ms, eased, then the item is closed |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Opens | the item grows to its new height on the spring, and its words condense out of a blur, 40ms apart | the item grows to its new height on the bounce, and its words pop in, 40ms apart | the item grows to its new height and stops, and its words slide up a short way into place, 40ms apart |
+| Icon | turns 45 degrees on the spring | turns 45 degrees on the bounce; the disc turns red with a white cross | the square-ended plus turns 45 degrees into a cross and stops |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Folds | 200ms, eased, then the item is closed | 200ms, eased, then the item is closed | 200ms, eased, then the item is closed |
 
 The item below an opening one is pushed down in step with its growth, since the height is animated and not faked. The fold is held until its animation finishes, so it plays before the native `open` attribute is removed.
 
@@ -1281,11 +1302,12 @@ The item below an opening one is pushed down in step with its growth, since the 
 
 - It uses native `<details>` and `<summary>`, so the role, the expanded state and find-in-page come from the browser.
 - **Enter** or **Space** on a heading opens or folds its item. **Tab** moves between headings.
-- Headings are at least 3.5rem tall in Lucent and 4rem in Tactile, which is a comfortable target.
+- Headings are at least 3.5rem tall in Lucent and 4rem in Tactile, which is a comfortable target. Graphic's are 3.5rem, set straight on the ground between hairlines, and light under the pointer.
 - Contrast, Tactile: headings #111 on paper 17.14:1, body text #3a3a3f on paper 10.26:1, the open icon white on #da3541 4.60:1.
 - Contrast, Lucent, measured on the rendered glass over the page ground (`scripts/contrast.mjs` in the Shapes repository): headings (`--ink`) at least 13.55:1 over the page ground and 5.72:1 over the brightest art (a6, laid behind the page with `--bright`); body text (`--ink-quiet`, 84% white) at least 11.00:1 over the ground and 4.77:1 over a6. The Accordion is thick glass (`--lucent-thick`) for that reason: on thin glass its body text measured 1.80:1 over a6, so the card is a darker pane than it was.
 - Disabled heading, measured with `scripts/contrast.mjs` (exempt from 1.4.3; the aim is 3:1): Lucent 3.27:1 (at 0.45), Tactile 4.67:1 (at 0.6).
 - Focus ring: Lucent 2px white, Tactile 2.5px #111, inset on the heading.
+- Contrast, Graphic, measured on the rendered pixels: headings #fff on the ground (#101010) 19.03:1, and 14.74:1 on the heading lit under the pointer; body text `--on-ground-quiet` 10.03:1; the plus #fff 19.03:1; the focus ring, 2px white inside the heading, 19.03:1. Disabled, a heading's words measure 4.53:1 (at 0.45). The hairlines between items (1.70:1) only divide: each heading is told by its words and its plus.
 
 ## Reduced motion
 
@@ -1298,6 +1320,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, items op
 | `--morph-ms`, `--morph-ease` | the language's spring, shared with every component |
 | `--reveal` | whether the words condense (Lucent) or pop (Tactile) |
 | `--paper`, `--deep`, `--press` | Tactile: the card, its shadow and the open icon |
+| `--line`, `--tint` | Graphic: the hairlines between items, and the light under the pointer |
 
 ## Browser support
 
@@ -1367,13 +1390,13 @@ drawer.isOpen();
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Arrives | rises from the edge out of an 8px blur, on the spring | pops up from the edge on the bounce, overshooting and landing |
-| Behind | the page dims and blurs (10px), 260ms | the field darkens to deep blue (72%), 200ms |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Leaves | 160ms ease-in, back to the edge, blurring | 140ms ease-in, back to the edge |
-| Let go | springs back on the spring, or carries on at its own speed | springs back on the bounce, or carries on at its own speed |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Arrives | rises from the edge out of an 8px blur, on the spring | pops up from the edge on the bounce, overshooting and landing | a flat plate slides in from the edge in 280ms and stops dead, fading in over 120ms |
+| Behind | the page dims and blurs (10px), 260ms | the field darkens to deep blue (72%), 200ms | the page darkens under the scrim (`--scrim`), 160ms |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · no overshoot |
+| Leaves | 160ms ease-in, back to the edge, blurring | 140ms ease-in, back to the edge | 120ms ease-in, back to the edge, fading |
+| Let go | springs back on the spring, or carries on at its own speed | springs back on the bounce, or carries on at its own speed | slides back and stops, or carries on at its own speed |
 
 The bottom sheet reaches 64px below the window and pads that back, so the overshoot never lifts its bottom edge into view. The side panel floats 8px in from the edges, so its overshoot needs no room.
 
@@ -1390,6 +1413,7 @@ The bottom sheet reaches 64px below the window and pads that back, so the oversh
 | Links | `--ink` on glass: 9.54:1 (6.74:1 over the brightest art, a6) | #111 on paper: 17.14:1 |
 | Current link | #fff on the lit row: 6.93:1 | #fff on --field: 7.80:1 |
 | Note | `--ink-quiet` on glass: 8.78:1 (7.78:1 over a6) | #55555a on paper: 6.73:1 |
+- Contrast, Graphic, measured on the rendered pixels (the plate is opaque, so the page behind does not change these): the heading and the note at `--ink-quiet` on the plate (#1b1b1b) 8.93:1; links #fff 17.22:1, and 12.82:1 on a lit link; the current link's 3px accent rule 14.86:1 on the plate; the chevrons 5.97:1; the close glyph #fff on its square 12.82:1; the handle (`--line-strong`) 4.48:1; the white focus ring 17.22:1 inside a link and round the close square, and 19.03:1 round the menu button on the ground. The plate's own hairline is not what marks the drawer out (the scrim and the links do). In forced colours the current link keeps a 3px rule in the system highlight.
 
 ## Reduced motion
 
@@ -1403,6 +1427,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, it does 
 | `--exit` | how quickly it leaves |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass of the sheet |
 | `--paper`, `--field`, `--deep` | Tactile: the sheet, the current link and its pressed edge |
+| `--panel`, `--scrim`, `--accent` | Graphic: the plate, the darkened page and the current link's rule |
 
 The flick speed and pull distance are `FLICK` and `PULL` in `drawer.js`.
 
@@ -1501,13 +1526,13 @@ createFilter(document.getElementById("billing"), [], {
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Selection | a white lozenge glides to the new option, stretching to its width, on the spring | a well of the field's colour, pressed into the track, moves across to the new option on the bounce |
-| Items that go | condense into an 8px blur, scale 0.94, 150ms ease-in | shrink to scale 0.82 and fade, 150ms ease-in |
-| Items that stay | glide to their new places on the spring | glide to their new places on the bounce |
-| Items that come | condense out of a 10px blur, 60ms after the others have moved | pop in from scale 0.86 and 8px low, 60ms after |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Selection | a white lozenge glides to the new option, stretching to its width, on the spring | a well of the field's colour, pressed into the track, moves across to the new option on the bounce | a square block of the accent slides to the new option, taking its width, and stops; the word on it turns dark as it arrives |
+| Items that go | condense into an 8px blur, scale 0.94, 150ms ease-in | shrink to scale 0.82 and fade, 150ms ease-in | fade where they are, 120ms ease-in |
+| Items that stay | glide to their new places on the spring | glide to their new places on the bounce | slide to their new places and stop |
+| Items that come | condense out of a 10px blur, 60ms after the others have moved | pop in from scale 0.86 and 8px low, 60ms after | slide up 8px and fade in, 18ms apart |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
 
 The leaving items go first, then the layout changes, so the grid never shows old and new at once.
 
@@ -1520,6 +1545,7 @@ The leaving items go first, then the layout changes, so the grid never shows old
 - Contrast, Tactile: unselected labels #55555a on paper 6.73:1; the selected label white on #da3541 4.60:1.
 - Disabled, measured with `scripts/contrast.mjs` (inactive controls are exempt from 1.4.3; the aim is 3:1): Lucent an option's words 2.78:1, Tactile 2.05:1. Disabled and chosen, the words on the dimmed thumb: Lucent #111 9.89:1, Tactile white 3.01:1.
 - Focus ring: Lucent 2px white, Tactile 2.5px #111, both inset so they stay inside the track.
+- Contrast, Graphic, measured on the rendered pixels: the chosen word #111 on the accent block (#d3ff33) 16.29:1; the others `--on-ground-quiet` on the ground (#101010) 10.03:1, and #fff 14.74:1 on the light under the pointer. Non-text: the block 16.42:1 on the ground; the strip's line (#7c7c7c) 4.56:1. Disabled, an option's words are dimmed from white, 4.53:1; disabled and chosen, the dimmed block measures 4.07:1 on the ground and #111 on it 4.04:1. The focus ring is 2px white, 2px clear of the option, 19.03:1 on the ground, so it reads round the accent block too.
 
 ## Reduced motion
 
@@ -1533,6 +1559,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the sele
 | `--reveal` | whether arriving items condense (Lucent) or pop (Tactile) |
 | `--seg-pad` | the gap between the track and the selection (4px Lucent, 5px Tactile) |
 | `--paper`, `--press`, `--press-deep` | Tactile: the track, the key and its ledge |
+| `--accent`, `--on-accent`, `--line-strong` | Graphic: the chosen block, the word on it, and the strip's line (`--seg-pad` is 0: the block covers the line) |
 
 ## Browser support
 
@@ -1645,14 +1672,14 @@ island.destroy();                           // stop listening, including for the
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Changes shape | width and height spring between bar and card | width and height spring between bar and card |
-| Arrives | the card's parts condense out of a 10px blur, scale 0.94 → 1, 22ms apart, after 70ms | the card's parts pop from scale 0.86 and 8px low, 40ms apart, after 70ms, on the bounce |
-| Material | thin glass at the top of the page, thickening to thick glass over the first 96px of scroll | bevelled paper on a hard shadow |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Leaves | what leaves goes at once; the bar's parts condense back in | what leaves goes at once; the bar's parts pop back in |
-| Copied | the button grows to fit "Copied" in 245ms and turns pale green | the button grows to fit "Copied" in 283ms and turns green |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Changes shape | width and height spring between bar and card | width and height spring between bar and card | width and height ease between bar and card in 200ms, without overshoot |
+| Arrives | the card's parts condense out of a 10px blur, scale 0.94 → 1, 22ms apart, after 70ms | the card's parts pop from scale 0.86 and 8px low, 40ms apart, after 70ms, on the bounce | the card's parts slide up 8px as they fade in, 200ms, 18ms apart, after 70ms |
+| Material | thin glass at the top of the page, thickening to thick glass over the first 96px of scroll | bevelled paper on a hard shadow | a flat plate (#1b1b1b) with a hairline inside, square; the same at every scroll position |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Leaves | what leaves goes at once; the bar's parts condense back in | what leaves goes at once; the bar's parts pop back in | what leaves goes at once; the bar's parts slide back in |
+| Copied | the button grows to fit "Copied" in 245ms and turns pale green | the button grows to fit "Copied" in 283ms and turns green | the accent block empties into a white outline, and grows to fit "Copied" in 120ms |
 
 In Lucent the glass thickens with `animation-timeline: scroll()`, so it follows the scroll position and not a timer. It stays thick while the card is open, and wherever scroll timelines are not supported.
 
@@ -1663,6 +1690,7 @@ In Lucent the glass thickens with `animation-timeline: scroll()`, so it follows 
 - Copy tells a screen reader "Email address copied" through the status line.
 - The menu button needs `aria-label="Menu"`. Its Drawer is a modal dialog named by its heading; Esc closes it and focus returns to the button.
 - Contrast, Tactile: brand name #111 on paper is 17.14:1, nav links #55555a on paper 6.73:1, the card's note #55555a on paper 6.73:1, "Copied" white on #00884a 4.54:1, Contact and Copy white on #da3541 4.60:1.
+- Contrast, Graphic, measured on the rendered pixels with `scripts/contrast.mjs` (the plate is opaque, so the page behind it does not change these): brand name and the card's title #fff on the plate (#1b1b1b) 17.22:1; nav links and the card's note `--ink-quiet` 8.93:1; Contact and Copy #111 on the accent (#d3ff33) 16.29:1; "Copied" #fff on the plate 17.22:1, in a white outline; the address and the links #fff on the plate 17.22:1. Non-text: the close and menu glyphs #fff on their square 12.82:1; the address box's line 4.48:1 on the plate; the focus ring, white, 17.22:1 on the plate (inside a link; round Contact and Copy it stands 2px clear of the accent, on the plate). The plate's own hairline is 1.95:1 on the ground: the island is told by its words, not by its edge.
 - Contrast, menu button (non-text, 3:1 needed): Lucent white on its 12% white disc over thin glass at least 4.29:1 at the top of the page and 7.40:1 scrolled; Tactile #111 on #e6e6e1 15.08:1. Measured at 375px with `scripts/contrast.mjs` in the Shapes repository.
 - Contrast, Lucent: the island is `--ink` and `--ink-quiet` on glass. Over its own demo the bar links measure at least 7.68:1 and the open panel's links at least 5.32:1 and note 4.60:1 (over the brightest art, a6). At rest the bar is thin glass: over a6 with nothing scrolled under it the links measure 2.12:1 (it was 2.08:1 before the tokens; this is the design, a light bar over a dark top), and over the brightest art it passes once it has thickened as content scrolls under it (and wherever scroll timelines are missing), or when open. If your page puts bright art directly under a resting island, keep it thick: `.sh-island { animation: none; }` in a stylesheet linked after the kit's.
 
@@ -1678,6 +1706,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the isla
 | `--island-r`, `--bar-h`, `--bar-inset`, `--panel-pad` | corner radius, bar height, the gap round the buttons, the card's padding |
 | `--lucent-thin`, `--lucent-thick` | Lucent: the two thicknesses of glass |
 | `--paper`, `--deep`, `--press` | Tactile: the paper, its shadow and the action colour |
+| `--panel`, `--line`, `--accent` | Graphic: the plate, its hairline, and Contact and Copy (the brand mark is `--ink`, white) |
 
 ## Browser support
 
@@ -1691,15 +1720,15 @@ Needs `linear()` easing and the Web Animations API, which current Chrome, Edge, 
 
 ---
 name: Tabs
-summary: A few views of one thing, side by side, with the selection gliding to the one you choose.
+summary: A few views of one thing, side by side, with the selection moving to the one you choose.
 status: stable
 ---
 
 # Tabs
 
-A few views of one thing, side by side, with the selection gliding to the one you choose. Use it for two to five short, parallel views of the same subject: Overview, Process, Outcome.
+A few views of one thing, side by side, with the selection moving to the one you choose. Use it for two to five short, parallel views of the same subject: Overview, Process, Outcome.
 
-Don't use it to filter a list (use the Filter), to move between pages (use links), or when people need to compare the views (put them on one page). If the labels don't fit on a phone in one row, there are too many.
+Don't use it to filter a list (use the Filter), to move between pages (use links), or when people need to compare the views (put them on one page). If the labels don't fit on a phone in one row, there are too many. (Graphic sets them as columns that wrap into even rows, so it holds up to six; past that there are too many there too.)
 
 ## Anatomy
 
@@ -1716,7 +1745,7 @@ Don't use it to filter a list (use the Filter), to move between pages (use links
 ```
 
 - `.sh-tabs` is the card: tab list on top, panels below.
-- `[role="tablist"]` holds the `.sh-tabs-thumb` (the selection indicator, decorative) and the tabs, which share the width equally.
+- `[role="tablist"]` holds the `.sh-tabs-thumb` (the selection indicator, decorative) and the tabs, which share the width equally. In Graphic they are even columns, each under a rule of its own, that wrap into balanced rows (2 + 2, 3 + 2, 3 + 3) when one row is too narrow.
 - A panel holds ordinary content: a heading (`<h3 class="sh-card-title">`), paragraphs, a list (`.sh-checks`), a picture (`.sh-art`). `.sh-tabs` is already the surface, so don't put an `.sh-card` inside it.
 - Each tab names its panel with `aria-controls`; the script gives tabs ids and panels `aria-labelledby`.
 - **You don't hide the other panels.** `createTabs()` puts `hidden` on every panel but the selected one, and the kit's stylesheet makes `hidden` win over any `display` of yours (`display: none !important` inside Shapes components). Don't add `hidden` or your own show/hide CSS to the panels. Without script every panel shows, one under another.
@@ -1736,17 +1765,17 @@ element.addEventListener("sh-tabs-change", e => { e.detail.tab; e.detail.panel; 
 - Automatic activation: arrow keys move focus and select in the same step, so the panel always shows the focused tab.
 - Roving tabindex: only the selected tab is in the Tab order. Tab moves on into the panel (which is focusable itself when it holds no controls).
 - **Disabled:** put `disabled` or `aria-disabled="true"` on a tab. It dims to `--sh-disabled`, answers no pointer, and the arrow keys, Home and End pass over it. A disabled tab that is selected (by you, at creation or with `tabs.select()`) stays selected and its panel shows; its indicator dims and its words stay readable on it. If it is `aria-disabled` it stays the Tab stop; a natively `disabled` tab can't take focus, so the first tab that can is the Tab stop, and Tab lands on a tab whose panel isn't showing. So use `aria-disabled` on a tab that may be selected. Say why in words near the tabs: a Tooltip on a tab that isn't selected can't be reached with Tab.
-- The indicator glides to the chosen tab on the language's spring. It is the same glide as the Filter's thumb (`glide()` in `motion.js`), from wherever it is, so quick presses never jump.
+- The indicator glides to the chosen tab on the language's spring. It is the same glide as the Filter's thumb (`glide()` in `motion.js`), from wherever it is, so quick presses never jump. Graphic's titles may stand on two rows, so nothing glides there: the chosen column's own rule is drawn in from its start on the spring and stops, and the thumb is hidden.
 - The new panel's content arrives with the language's reveal, while the card eases to the new panel's height on the spring.
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Indicator | a lit glass pill, flat 36% white with a bright top rim and a soft glow, glides over a dark track | a field-blue key pressed into the paper (shaded at its top edge) bounces across |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Panel | content condenses out of a 10px blur, scale 0.94 → 1, 22ms apart, 340ms | content pops from scale 0.86 and 8px down, 40ms apart, on the bounce |
-| Height | the card eases to the new height on the spring | the card eases to the new height on the bounce |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Indicator | a lit glass pill, flat 36% white with a bright top rim and a soft glow, glides over a dark track | a field-blue key pressed into the paper (shaded at its top edge) bounces across | the titles are column heads on the ground, each under a 1px rule of its own; the chosen column's rule is drawn 4px heavy in the accent from its start and stops. Nothing glides |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Panel | content condenses out of a 10px blur, scale 0.94 → 1, 22ms apart, 340ms | content pops from scale 0.86 and 8px down, 40ms apart, on the bounce | content slides up 8px and fades in, 18ms apart, 200ms |
+| Height | the card eases to the new height on the spring | the card eases to the new height on the bounce | the space below eases to the new height and stops |
 
 ## Accessibility
 
@@ -1764,10 +1793,11 @@ element.addEventListener("sh-tabs-change", e => { e.detail.tab; e.detail.panel; 
 
 - Disabled, measured with `scripts/contrast.mjs` (inactive controls are exempt from 1.4.3; the aim is 3:1): a tab's words Lucent 2.84:1, Tactile 2.05:1. Disabled and selected, the words on the dimmed indicator: Lucent white 9.80:1, Tactile white 2.52:1.
 - Focus ring: Lucent 2px white inside the tab; Tactile 2.5px #111 around the tab.
+- Contrast, Graphic, on the ground (#101010), where there is no card: the chosen title #fff 19.03:1; the others `--on-ground-quiet` 10.03:1; each column's rule (non-text) 4.53:1, the chosen one's accent rule 16.42:1; panel heading #fff 19.03:1; panel text `--on-ground-quiet` 10.03:1. Disabled, a title is dimmed from white, 4.53:1; disabled and chosen, the dimmed accent rule 4.05:1. The focus ring is 2px white, 19.03:1, 2px outside the column (the tabs keep 8px of room for it inside their edge) and 6px outside a panel, clear of its words.
 
 ## Reduced motion
 
-With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the indicator fades in under the new tab and the panel fades in place over 120ms. Nothing glides, scales or changes height over time.
+With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the indicator fades in under the new tab (in Graphic, the chosen column's rule fades in where it is) and the panel fades in place over 120ms. Nothing glides, scales or changes height over time.
 
 ## Customise
 
@@ -1777,6 +1807,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the indi
 | `--reveal` | how the panel's content arrives (`condense` or `pop`) |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass of the card |
 | `--paper`, `--field`, `--deep` | Tactile: the card, the selected key and its shaded edge |
+| `--accent` | Graphic: the rule over the chosen column |
 
 ## Browser support
 
@@ -1915,12 +1946,12 @@ A sign-up form: two Fields, Cancel, and a Shapes Button that goes pending while 
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Arrives | condenses out of light at the button: blur 14px → 0, brightness 1.8 → 1, scale 0.6 → 1 on the spring | pops out of the button: scale 0.5 → 1 on the bounce |
-| Behind | the page dims and blurs (10px), 260ms ease-out | the field darkens to deep blue (72%), 200ms ease-out |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Leaves | 160ms ease-in, back into the button, blurring | 140ms ease-in, back into the button |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Arrives | condenses out of light at the button: blur 14px → 0, brightness 1.8 → 1, scale 0.6 → 1 on the spring | pops out of the button: scale 0.5 → 1 on the bounce | slides up 16px into the middle as it fades in (140ms), and stops; nothing scales |
+| Behind | the page dims and blurs (10px), 260ms ease-out | the field darkens to deep blue (72%), 200ms ease-out | the page darkens under the scrim (`--scrim`, 78% of the ground), 160ms; no blur |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Leaves | 160ms ease-in, back into the button, blurring | 140ms ease-in, back into the button | fades where it is, 120ms ease-in |
 
 The origin is computed from the button's position against the centre of the viewport (the dialog is centred there), so nothing is measured after the dialog appears and the first frame is already in the right place.
 
@@ -1932,19 +1963,19 @@ The origin is computed from the button's position against the centre of the view
 - `role="alertdialog"` is for confirmations: screen readers announce it as an alert, and focus starts on the safe action.
 - Contrast, measured with Shapes Color Lab on the rendered pixels (Lucent sampled over the brightest art, `.sh-art-6`, behind the dimmed backdrop; the form rows with `scripts/contrast.mjs` in the Shapes repository):
 
-| Pair | Lucent | Tactile |
-|---|---|---|
-| Title | #fff on glass: 10.41:1 | #111 on paper: 17.14:1 |
-| Body and label | `--ink-quiet` on glass: 7.74:1 | #55555a on paper: 6.73:1 |
-| Field text | #fff on field: 13.90:1 | #111 on #fff: 18.9:1 |
-| Secondary button | #fff on 14% white: 8.10:1 | #111 on #e6e6e1: 15.08:1 |
-| Primary button | #111 on #fff: 18.9:1 | #fff on --field: 7.80:1 |
-| Danger button | #fff on #e3231f: 4.64:1 | #fff on --press: 4.60:1 |
-| Shapes Button (`.sh-button`) | #111 on #fff: 18.9:1; success #111 on #c8ffd9: 16.87:1 | #fff on --field: 7.80:1; success #fff on #00884a: 4.54:1 |
-| Field label in the form | `--ink-quiet` on glass: 8.33:1 | #55555a on paper: 6.73:1 |
-| Field message in the form | #ffc2cd on glass: 7.28:1 | #961b24 on paper: 7.69:1 |
+| Pair | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Title | #fff on glass: 10.41:1 | #111 on paper: 17.14:1 | #fff on the plate (#1b1b1b): 17.22:1 |
+| Body and label | `--ink-quiet` on glass: 7.74:1 | #55555a on paper: 6.73:1 | `--ink-quiet` on the plate: 8.93:1; labels #fff 17.22:1 |
+| Field text | #fff on field: 13.90:1 | #111 on #fff: 18.9:1 | #fff on the plate (the box is clear): 17.22:1 |
+| Secondary button | #fff on 14% white: 8.10:1 | #111 on #e6e6e1: 15.08:1 | #fff on the plate, in a 4.48:1 line: 17.22:1 |
+| Primary button | #111 on #fff: 18.9:1 | #fff on --field: 7.80:1 | #111 on the accent #d3ff33: 16.29:1 |
+| Danger button | #fff on #e3231f: 4.64:1 | #fff on --press: 4.60:1 | #111 on `--trouble` #ff8b70: 8.25:1 |
+| Shapes Button (`.sh-button`) | #111 on #fff: 18.9:1; success #111 on #c8ffd9: 16.87:1 | #fff on --field: 7.80:1; success #fff on #00884a: 4.54:1 | #111 on the accent: 16.29:1; success keeps the accent with a tick: 16.29:1 |
+| Field label in the form | `--ink-quiet` on glass: 8.33:1 | #55555a on paper: 6.73:1 | #fff on the plate: 17.22:1 |
+| Field message in the form | #ffc2cd on glass: 7.28:1 | #961b24 on paper: 7.69:1 | `--trouble` on the plate: 7.53:1 |
 
-- Focus ring: Lucent 2px white; Tactile 2.5px #111 drawn round the button and its ledge together.
+- Focus ring: Lucent 2px white; Tactile 2.5px #111 drawn round the button and its ledge together; Graphic 2px white, 2px clear of the control, 17.22:1 on the plate and on the gap that parts it from an accent or trouble button. In Graphic the field's and the buttons' lines are 4.48:1 on the plate; the plate's own hairline is not what marks the dialog out (the scrim and the title do).
 
 ## Reduced motion
 
@@ -1958,6 +1989,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, nothing 
 | `--exit` | how quickly it leaves |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass behind the text |
 | `--paper`, `--deep`, `--field`, `--press` | Tactile: the sheet, its ledge, the primary and danger buttons |
+| `--panel`, `--scrim`, `--accent`, `--trouble` | Graphic: the plate, the darkened page, the primary and danger buttons |
 
 ## Browser support
 
@@ -2044,15 +2076,15 @@ dialog.addEventListener("sh-lightbox-fill", e => {
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Opens | the tile grows into the sheet on the spring, the picture grows with it, then the words condense out of a blur, 120ms after | the tile grows into the sheet on the bounce, then the words pop in, 120ms after |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Page behind | dims and blurs 6px | covered by a deep blue wash |
-| Pages | the old page slips 24px aside and blurs out over 140ms, the new one arrives 32px from the other side on the spring, picture first and text 40ms after | the same, without the blur |
-| Closes | the sheet shrinks back into its tile on the same spring | the sheet shrinks back into its tile on the same spring |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Opens | the tile grows into the sheet on the spring, the picture grows with it, then the words condense out of a blur, 120ms after | the tile grows into the sheet on the bounce, then the words pop in, 120ms after | the tile becomes the flat plate without overshoot, the picture running to its edges, then the words slide up 8px into place one after another, 120ms after |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Page behind | dims and blurs 6px | covered by a deep blue wash | darkened under the scrim (`--scrim`) |
+| Pages | the old page slips 24px aside and blurs out over 140ms, the new one arrives 32px from the other side on the spring, picture first and text 40ms after | the same, without the blur | the same, without the blur, and the new page stops dead |
+| Closes | the sheet shrinks back into its tile on the same spring | the sheet shrinks back into its tile on the same spring | the plate goes back into its tile and stops |
 
-The sheet and the picture cross-fade for 220ms while they morph, and the rest of the page cross-fades for 0.6 times the spring (245ms in Lucent, 283ms in Tactile).
+The sheet and the picture cross-fade for 220ms (`--sh-base`) while they morph, and the rest of the page cross-fades for 0.6 times the spring (245ms in Lucent, 283ms in Tactile, 120ms in Graphic). That timing belongs to the Lightbox's own View Transition. A page that loads this CSS and runs a View Transition of its own keeps the browser's timing. Where the browser has no view-transition types, the Lightbox still opens and closes, on the browser's default timing.
 
 ## Accessibility
 
@@ -2061,6 +2093,7 @@ The sheet and the picture cross-fade for 220ms while they morph, and the rest of
 - **Esc** closes. **← / →** page, except in an input or text area. **Tab** and **Shift+Tab** move between the close button and the pager.
 - Contrast, Tactile (all on paper, #f4f4f1): title and body #111 and #2a2a2e at 17.14:1 and 12.97:1, the subtitle and "Case study" #55555a at 6.73:1, and the facts' labels #6a6a70 on their white well at 5.37:1. The pager's small "Previous" and "Next" labels are #55555a on the pager's #e6e6e1 button, at 5.92:1.
 - Contrast, Lucent, measured on the rendered pane (22, 22, 32 at 64% over the blurred page): title 15.75:1, body text (`--ink-quiet`) at least 10.97:1, subtitle (`--ink-quiet`) 11.16:1, the facts' labels (`--ink-quiet`, raised from 60%) at least 10.83:1 and their values at least 14.32:1, the pager's "Previous" and "Next" (`--ink-quiet`, raised from 60%) at least 9.99:1 and its names at least 13.58:1. Over the brightest art (a6) behind the page the lowest quiet line is 7.03:1.
+- Contrast, Graphic, measured on the rendered pixels (the plate, #1b1b1b, is opaque): title, the facts' values and the pager's names #fff 17.22:1; "Case study", the subtitle, body text, the facts' labels and the pager's "Previous" and "Next" at `--ink-quiet` 8.93:1. Non-text: the pager's lines 4.48:1 on the plate and its chevrons 17.22:1; the close glyph #fff on its dark square 16.86:1 (the square itself is 2.26:1 against a mid-grey picture: the glyph marks the control); focused, the close square is ringed dark and then white, 7.46:1 against the picture, and every other ring is white, 17.22:1 on the plate. The rule beside the facts is a divider, not a control.
 
 ## Reduced motion
 
@@ -2073,12 +2106,13 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, there is
 | `--morph-ms`, `--morph-ease` | the language's spring, shared with every component |
 | `--reveal` | whether the words condense (Lucent) or pop (Tactile) |
 | `--paper`, `--deep`, `--field` | Tactile: the sheet, its shadow and the wash behind it |
+| `--panel`, `--scrim`, `--line-strong` | Graphic: the plate, the darkened page and the pager's lines |
 
 The sheet is `min(50rem, 100vw - 2rem)` wide and `100dvh - 2rem` tall at most. Under 40rem the facts move below the text.
 
 ## Browser support
 
-Needs `<dialog>` with `showModal()`, View Transitions (same-document), and `linear()` easing, which current Chrome, Edge, Safari and Firefox all have. Where View Transitions are missing the sheet fades instead of morphing. Checked with the Chromium, WebKit and Firefox engines in Playwright 1.62.
+Needs `<dialog>` with `showModal()`, View Transitions (same-document), and `linear()` easing, which current Chrome, Edge, Safari and Firefox all have. Where View Transitions are missing the sheet fades instead of morphing. The spring timing uses a view-transition type (`sh-lightbox`); where types are missing the morph still runs, on the browser's default timing. Checked with the Chromium, WebKit and Firefox engines in Playwright 1.62.
 
 
 ---
@@ -2110,7 +2144,7 @@ Don't use it for navigation between pages (use links), for choosing a value (use
 ```
 
 - `.sh-menu-button` is the optional round "···" trigger. Any button works as the trigger.
-- `.sh-menu` holds `[role="menuitem"]` buttons and optional `[role="separator"]` dividers.
+- `.sh-menu` holds `[role="menuitem"]` buttons and optional `[role="separator"]` dividers. A checkable item is `role="menuitemcheckbox"` or `role="menuitemradio"` with `aria-checked`; it is an item like the others, and setting `aria-checked` when it is chosen is yours.
 - Icons go after the label (trailing), at 16 × 16.
 - `data-danger` marks a destructive item.
 
@@ -2127,7 +2161,7 @@ menu.close();       // close and return focus to the button (close(false) leaves
 menu.isOpen();      // true while open
 
 menuElement.addEventListener("sh-menu-select", e => {
-  e.detail.item;    // the chosen [role="menuitem"]
+  e.detail.item;    // the chosen item: menuitem, menuitemcheckbox or menuitemradio
   e.detail.button;  // the button the menu belongs to
 });
 ```
@@ -2138,14 +2172,14 @@ menuElement.addEventListener("sh-menu-select", e => {
 
 ## Motion
 
-Both languages grow the menu out of the corner nearest its button, so it is clear where it came from.
+Lucent and Tactile grow the menu out of the corner nearest its button, so it is clear where it came from; Graphic does not grow things into place, so its menu drops a short way out of the button instead.
 
-| | Lucent | Tactile |
-|---|---|---|
-| Arrives | condenses out of a 6px blur, scale 0.86 → 1 on the spring | pops from scale 0.55 → 1 on the bounce |
-| Items | fade out of a blur, 22ms apart, after 40ms | drop 8px into place, 30ms apart, on the bounce |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Leaves | 160ms, ease-in, back toward the button | 140ms, ease-in |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Arrives | condenses out of a 6px blur, scale 0.86 → 1 on the spring | pops from scale 0.55 → 1 on the bounce | drops 8px out of its button as it fades in (120ms), and stops; it rises instead when it opens above the button |
+| Items | fade out of a blur, 22ms apart, after 40ms | drop 8px into place, 30ms apart, on the bounce | follow it down 6px, 18ms apart, after 20ms |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Leaves | 160ms, ease-in, back toward the button | 140ms, ease-in | 120ms, ease-in, fading where it is |
 
 The exit is held with `data-closing` until its transition ends, so it plays in every browser before the popover is hidden.
 
@@ -2160,6 +2194,7 @@ The exit is held with `data-closing` until its transition ends, so it plays in e
 - Moving the pointer over an item focuses it, so keyboard and pointer never show two highlights.
 - Give an icon-only trigger an `aria-label` that names the object: "More for Ward Six", not "More".
 - Contrast: Lucent menus use thick glass, so item text measures at least 5.16:1 over the brightest art (measured on the rendered backdrop). Tactile item text is #111 on paper.
+- Contrast, Graphic, measured on the rendered pixels: items #fff on the plate (#1b1b1b) 17.22:1, and 9.44:1 on the lit item; Remove in `--trouble` 7.53:1. The item reached by the keys is also ringed in white inside its edge, 9.44:1 against its light and 6.69:1 against the picture beyond the plate, so keyboard focus is not told by the light alone. The "···" button is a dark plate on a picture: its dots #fff 16.48:1 on it; open, it is the accent with dark dots, 16.29:1; focused, it is ringed by a dark band and then a white one, 8.86:1 against the darker band and the picture. The menu's own hairline on a mid-grey picture is 1.10:1; the plate is darker than the picture (2.58:1 against its lightest part) and its words carry it.
 
 ## Reduced motion
 
@@ -2173,6 +2208,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, nothing 
 | `--exit` | how quickly things leave |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass behind the items |
 | `--paper`, `--deep`, `--field` | Tactile: the paper, its shadow and the selected item |
+| `--panel`, `--tint-hover`, `--accent`, `--trouble` | Graphic: the plate, the lit item, the open button, a danger item |
 
 ## Browser support
 
@@ -2261,14 +2297,14 @@ Bottom centre, `--toast-bottom` (1.5rem) above the edge of the window, as wide a
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Arrives | condenses out of a 6px blur, scale 0.92 → 1, rising 12px, on the spring | pops up from below, travelling its own height and then some (140%), on the bounce |
-| Fades in | opacity over 200ms, blur over 260ms | opacity over 90ms |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Replaced | a 260ms nudge to 1.06 and back | a 260ms nudge to 1.06 and back |
-| Action | a white pill, the one bright thing on the glass; pressed, it gives (scale 0.95) | a key in the field's colour on its deep ledge; pressed, it goes down onto the ledge |
-| Leaves | 160ms, ease-in, back into the blur | 140ms, ease-in, back down |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Arrives | condenses out of a 6px blur, scale 0.92 → 1, rising 12px, on the spring | pops up from below, travelling its own height and then some (140%), on the bounce | slides up 16px and stops, 200ms, no overshoot |
+| Fades in | opacity over 200ms, blur over 260ms | opacity over 90ms | opacity over 120ms |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Replaced | a 260ms nudge to 1.06 and back | a 260ms nudge to 1.06 and back | the new message's parts slide up 8px into place, 18ms apart; nothing scales |
+| Action | a white pill, the one bright thing on the glass; pressed, it gives (scale 0.95) | a key in the field's colour on its deep ledge; pressed, it goes down onto the ledge | the accent block, as a primary Button; pressed, it gives a little (scale 0.97) and darkens |
+| Leaves | 160ms, ease-in, back into the blur | 140ms, ease-in, back down | 120ms, ease-in, fading where it is |
 
 The exit is held with `data-closing` until its transition ends, so it plays in every browser before the popover is hidden.
 
@@ -2279,10 +2315,11 @@ The exit is held with `data-closing` until its transition ends, so it plays in e
 - With an action, the toast is a `role="group"` named by its message, so its button can be found; the live region says the message and how to reach the action: "Ward Six archived. Undo with Command Z." (Control Z off a Mac). Keyboard users press the shortcut without leaving what they were doing; the button is also in the tab order (last in the page, or last in the open modal), and the toast waits while focus is in it.
 - Two and a half seconds is short for a screen magnifier user. For longer messages, pass a larger `duration`.
 - Contrast: Lucent toasts use thick glass, the same as the menu, so the text stays readable over bright art (measured on the rendered backdrop). Tactile text is #111 on paper at 17.14:1, and the tick is white on #00884a at 4.54:1. The Lucent action is #111 on #fff, 18.9:1; the Tactile action is white on `--field` (#2433e6, 7.6:1; measure your own field). Focus rings: 2px white on the glass in Lucent; 2.5px #111 on paper in Tactile (17:1).
+- Contrast, Graphic, measured on the rendered pixels: the message #fff on the plate (#1b1b1b) 17.22:1; the tick #fff 17.22:1; the action #111 on the accent 16.29:1; its focus ring, white, 2px clear of the block, 17.22:1 on the plate. The plate's hairline is 1.95:1 on the ground; the toast is told by its words. In forced colours the tick takes the system text colour.
 
 ## Reduced motion
 
-With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the toast fades in and out in place. It does not rise, scale or blur, and a replacement does not nudge.
+With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the toast fades in and out in place. It does not rise, scale or blur, and a replacement does not nudge. In Graphic a replacement does not slide in again either.
 
 ## Customise
 
@@ -2293,6 +2330,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the toas
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass behind the text |
 | `--paper`, `--deep` | Tactile: the paper ticket and its shadow |
 | `--field`, `--deep` | Tactile: the action key and its ledge |
+| `--panel`, `--ink`, `--accent`, `--on-accent` | Graphic: the plate, the tick and the action |
 | `--toast-bottom` | how far above the bottom edge it sits (1.5rem); set it to clear a bottom bar |
 
 ## Browser support
@@ -2347,12 +2385,12 @@ tip.isOpen();
 
 Both grow out of the edge nearest the trigger, so it is clear which control the label belongs to.
 
-| | Lucent | Tactile |
-|---|---|---|
-| Arrives | condenses out of a 4px blur, scale 0.88 → 1, 4px toward its place, on the spring | pops from scale 0.5 → 1 on the bounce |
-| Warm | fades in place, 80ms, no travel | fades in place, 80ms, no travel |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Leaves | 160ms ease-in, back into a blur | 140ms ease-in, shrinking toward the trigger |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Arrives | condenses out of a 4px blur, scale 0.88 → 1, 4px toward its place, on the spring | pops from scale 0.5 → 1 on the bounce | a square plate slides 6px away from its trigger into place and stops, fading in over 90ms |
+| Warm | fades in place, 80ms, no travel | fades in place, 80ms, no travel | fades in place, 80ms, no travel |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Leaves | 160ms ease-in, back into a blur | 140ms ease-in, shrinking toward the trigger | 120ms ease-in, fading where it is |
 
 ## Accessibility
 
@@ -2360,6 +2398,7 @@ Both grow out of the edge nearest the trigger, so it is clear which control the 
 - Shown on keyboard focus as well as hover; dismissible with **Esc** without moving focus; hoverable; it stays until the pointer or focus leaves (WCAG 1.4.13).
 - Never contains interactive content, so nothing in it needs to be reachable by keyboard.
 - Contrast, measured with Shapes Color Lab: Lucent 13px white on thick glass is at least 5.74:1 over the brightest band of `.sh-art-6` (sampled on the rendered backdrop) and 6.82:1 in the demo's place; Tactile #111 on paper is 17.14:1.
+- Contrast, Graphic, measured on the rendered pixels: 13px #fff on the plate (#1b1b1b) 17.22:1. The plate is opaque, so the picture behind it does not change that; its hairline is not what marks it out (its words and its place by the trigger do). In the demo the toolbar's glyphs are #fff 13.79:1 on their dark plate, the plate 11.65:1 against the brightest picture, and a button's focus ring, 2px white inside it, 13.20:1.
 
 ## Reduced motion
 
@@ -2373,6 +2412,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, nothing 
 | `--exit` | how quickly it leaves |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass behind the label |
 | `--paper`, `--deep` | Tactile: the tag and its ledge |
+| `--panel`, `--line` | Graphic: the plate and its hairline |
 
 The delay is the `delay` option; the warm-up window is `WARM` in `tooltip.js`.
 
@@ -2385,7 +2425,7 @@ Uses `popover="hint"` where it exists and `popover="manual"` elsewhere, CSS anch
 
 ---
 name: Avatar
-summary: A person's initials on their own colour, in a round disc, alone or overlapping in a stack.
+summary: A person's initials on their own colour, alone or overlapping in a stack.
 status: preview
 ---
 
@@ -2430,7 +2470,7 @@ Use something else when:
 - **`--tone`** is the person's colour. Pick pale tones: the initials are `#111`. With no `--tone` the disc is a pale grey. The same person should always have the same tone (store it with the person, or derive it from their id).
 - **Initials** are the text. Write one to three letters in capitals; the avatar does not shorten a name for you.
 - **The photo** is an `<img alt="">` inside, covering the disc. The initials are already drawn under it, so a slow photo shows initials, not an empty disc. The glass rim (Lucent) and the paper lip (Tactile) are drawn over the photo, so the two kinds of avatar are one family.
-- **`.sh-avatar-stack`** is a `<ul>` of avatars (`<li class="sh-avatar">`). Each overlaps the one before by a quarter of its width (`--overlap`, .28) and has a bite taken out of it where the earlier one sits, `--avatar-gap` wide (2px). The first is on top. `data-size` on the stack sizes them all.
+- **`.sh-avatar-stack`** is a `<ul>` of avatars (`<li class="sh-avatar">`). Each covers 28% of the one before (`--overlap`, .28), and has a bite taken out of it where the one before sits, `--avatar-gap` (2px) wider than that avatar. The first is on top. `data-size` on the stack sizes them all.
 - **`.sh-avatar-more`** is the "+3": an avatar whose text you write. The kit does not count.
 - The stack is for a few people: write the first four or five and then a "+N".
 
@@ -2450,13 +2490,13 @@ The stack's order needs no script and no `z-index`. Each later avatar is masked 
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Idea | a bead of the person's colour in the glass: a glass rim and a soft light across the top | a paper disc with a lip of light on its top edge and a fine dark edge |
-| Initials | `#111`, weight 650 | `#111`, weight 800 |
-| "+N" | a darker glass disc, `--ink` | a disc of grey paper one shade down, `--ink` |
-| Between avatars in a stack | the cut-out shows the glass | the cut-out shows the paper |
-| Motion | none | none |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Idea | a bead of the person's colour in the glass: a glass rim and a soft light across the top | a paper disc with a lip of light on its top edge and a fine dark edge | a flat square of the person's colour, nothing drawn over it; a photo fills it edge to edge |
+| Initials | `#111`, weight 600 | `#111`, weight 800 | `#111`, weight 600 |
+| "+N" | a darker glass disc, `--ink` | a disc of grey paper one shade down, `--ink` | an empty square ruled in `--line-strong`, `--ink` |
+| Between avatars in a stack | the cut-out shows the glass | the cut-out shows the paper | each later square is cut straight down: a 2px slot of whatever is behind |
+| Motion | none | none | none |
 
 An avatar has nothing to say with motion, so it has none. A stack whose avatars join or leave is not covered.
 
@@ -2468,6 +2508,7 @@ An avatar has nothing to say with motion, so it has none. A stack whose avatars 
 - An avatar takes no focus and has no state. If the person must be pressable (open their profile), wrap the avatar in a `<button>` or `<a>` with its own label.
 - Contrast, measured with Shapes Color Lab (`#111` on each tone the demo and Tally use): `#ffd0a8` 13.34:1, `#a9cbff` 11.40:1, `#b9f0c8` 14.71:1, `#ffb4a6` 11.09:1, `#d3c1ff` 11.55:1, `#ffd23f` 13.08:1, `#8de0c2` 12.21:1, and the no-tone greys `#e4e4ec` 14.93:1 (Lucent) and `#e6e6e1` 15.08:1 (Tactile). Lucent draws a soft light over the top of the disc, which lightens the ink a little where they overlap; with the ink taken as `#222` the lowest is 9.34:1 (`#ffb4a6`). **Measure a new tone**: a tone darker than about `#888` fails `#111` at 4.5:1.
 - The "+N" disc: Lucent `--ink` (`#fff`) on the dark glass, 14.97:1 at lowest on the rendered disc over the brightest art (a6) in the demo's glass panel (straight on bare art the disc is 72% dark over the art, so it is lighter there: about 7:1 over cream, estimated and not measured); Tactile `#111` on `#d6d6d0` 12.94:1.
+- Contrast, Graphic, measured on the rendered pixels: the initials are `#111` on the tone, as above (11.40:1 on `#a9cbff`), with nothing drawn over them; the "+N" `--ink` (#fff) on the ground (#101010) 19.03:1, and its line (#7c7c7c) 4.56:1 on the ground.
 - Forced colours: the disc is a 1px `CanvasText` edge on `Canvas`, the initials are `CanvasText`, and the sheen and lip are dropped; a photo stays.
 - Not yet checked with a screen reader. `role="img"` with `aria-label` is read as the person's name by every engine, but that has not been confirmed here with VoiceOver.
 
@@ -2481,7 +2522,7 @@ Nothing moves, so nothing changes.
 |---|---|
 | `--avatar` | the diameter (2rem); the initials follow at 41% (36% in a stack) |
 | `--tone` | the person's colour |
-| `--avatar-gap`, `--overlap` (on `.sh-avatar-stack`) | the gap between stacked avatars (2px) and how much of one the next covers (.28) |
+| `--avatar-gap`, `--overlap` (on `.sh-avatar-stack`) | the gap between stacked avatars (2px), and how much of the one before each avatar covers (.28: 28% of the one before) |
 
 ## Browser support
 
@@ -2515,7 +2556,7 @@ Don't use it as a button or a filter (it is not interactive), for a sentence (us
 ```
 
 - `.sh-badge` is a neutral badge: a count or one or two words.
-- `data-tone="accent"`: the one that should be seen (unread, needs you). Lucent draws it white, Tactile in the field's colour.
+- `data-tone="accent"`: the one that should be seen (unread, needs you). Lucent and Graphic draw it white, Tactile in the field's colour.
 - `data-done`: finished or at zero (a project with nothing open, a backup that is up to date). Lucent draws it mint, Tactile green. It is a state, not a tone, so it wins over `data-tone`.
 - `data-dot`: only a dot (8px in Lucent, 10px in Tactile). Keep the words inside it: they are not drawn, but a screen reader still reads them.
 - `data-count` is yours to set (or `createBadge` sets it); the badge does not read it, but it is handy for your own CSS.
@@ -2572,27 +2613,28 @@ When another piece is better:
 - The key is decorative: `::before` is not read, and a standalone key takes `aria-hidden="true"`. Use a lone key only where the name is next to it, so colour is never the only signal.
 - It does not move: no hover, no focus, no transition.
 
-| | Lucent | Tactile |
-|---|---|---|
-| The key | a small square of light in the tone, with a white glass rim (`inset 0 0 0 1px rgb(255 255 255 / .8)`) and a soft glow of the tone | a paper square of the tone with a fine edge: the tone mixed half with black |
-| The words | `inherit` | `inherit` |
-| Motion | none | none |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| The key | a small square of light in the tone, with a white glass rim (`inset 0 0 0 1px rgb(255 255 255 / .8)`) and a soft glow of the tone | a paper square of the tone with a fine edge: the tone mixed half with black | a flat square of the tone, edged in a lighter shade of it: the tone mixed half with white |
+| The words | `inherit` | `inherit` | `inherit` |
+| Motion | none | none | none |
 
 Edge contrast, measured on the rendered pixels (the key's own edge against the surface 3px outside it, with Shapes Color Lab; the demo's tones include one as pale as the paper and one nearly black):
 
 - Lucent, thick glass, the demo's panel: at least 9.89:1 (the nearly black tone, the lowest); over the brightest art (a6) 4.60:1 at lowest (the nearly black tone again), 5.63:1 for the palest. The rim started at .35 white as Tally's look suggested, and measured 2.68:1 for the nearly black tone there, so it is .8.
 - Tactile on paper: 3.90:1 for a tone as pale as the paper (#f4f4f1), and at least 6.58:1 for the three project tones, 18.36:1 for the nearly black one. A flat 12% black edge, Tally's look, would be 1.4:1 on a pale tone, so the edge is the tone's own darker shade.
+- Graphic, on the ground (#101010): 5.18:1 for the nearly black tone (its edge is #85858a), 12.90:1 for #e0a400, 18.21:1 for the palest. A darker edge, as on paper, would vanish on the dark ground, so the edge is the tone's own lighter shade.
 - Forced colours: the fill is lost, so the key is a square with a `CanvasText` edge.
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Idea | a bead of light; a new value condenses out of a blur from the side it counts towards | a stamp pressed into the paper; a new value pops up out of the well |
-| Arrives | from 4px blur, 0.6em below (or above), on the spring | from scale 0.45 and 0.35em below, on the bounce |
-| Leaves | into 4px blur, 0.6em the other way, in 160ms ease-in | shrinks to 0.6 and fades in 140ms ease-in |
-| Done | fills with mint in 300ms | turns green in 90ms |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Idea | a bead of light; a new value condenses out of a blur from the side it counts towards | a stamp pressed into the paper; a new value pops up out of the well | a count in a small flat block; a new value slides in a short way from the side it counts towards and stops |
+| Arrives | from 4px blur, 0.6em below (or above), on the spring | from scale 0.45 and 0.35em below, on the bounce | from 0.7em below (or above), in 200ms, no overshoot; it never scales |
+| Leaves | into 4px blur, 0.6em the other way, in 160ms ease-in | shrinks to 0.6 and fades in 140ms ease-in | fades where it is in 120ms, under the new one |
+| Done | fills with mint in 300ms | turns green in 90ms | the block empties to a ruled box and its figures go quiet, 90ms |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
 
 ## Accessibility
 
@@ -2602,6 +2644,7 @@ Edge contrast, measured on the rendered pixels (the key's own edge against the s
 - Contrast, measured:
   - Lucent, sampled on thick glass over the brightest art (a6) with `scripts/contrast.mjs badge bright`: neutral #fff on its dark bead at least 5.08:1 (an earlier bead of white light measured 2.64:1 there, which is why the neutral bead is dark); accent #111 on #fff 18.88:1; done #0c2a17 on #c8ffd9 13.80:1.
   - Tactile: neutral #111 on #e6e6e1 15.08:1; accent #fff on #2433e6 7.80:1; done #fff on #00884a 4.54:1. If you change `--field`, keep white on it at 4.5:1.
+  - Graphic, measured on the rendered pixels: neutral #fff on its block (#3d3d3d on the ground) 10.86:1; accent #111 on white 18.88:1 (white, not the accent: in Graphic the accent is only for acting and choosing); done `--ink-quiet` on the ground 9.52:1, in a box ruled at 4.56:1. A done dot is a ring (#bcbcbc, 10.02:1 on the ground) where the others are filled: a dot #7c7c7c 4.56:1, an accent dot #fff 19.03:1. The neutral block itself is 1.75:1 on the ground: it is the figures that carry the count.
 - Forced colours: the pill keeps a 1px outline in the text colour, an accent badge is the system highlight, a dot is drawn in the text colour (an accent dot in the highlight), and a done dot stays a ring.
 
 ## Reduced motion
@@ -2616,6 +2659,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the new 
 | `--h`, `--pad` (on `.sh-badge`) | its height and its side padding |
 | `--morph-ms`, `--morph-ease`, `--exit` | how a new value arrives and the old one leaves |
 | `--field`, `--deep` | Tactile: the accent well and its shadow |
+| `--tint-hover`, `--line-strong` | Graphic: the neutral block, and a done box's line and a dot (an accent badge is white with #111 figures) |
 
 ## Browser support
 
@@ -2626,7 +2670,7 @@ Needs CSS grid, `font-variant-numeric`, `linear()` easing and individual transfo
 
 ---
 name: Button
-summary: A primary or secondary button, or a round icon button, that can show the work it started, and how it went, without changing size.
+summary: A primary or secondary button, or an icon button, that can show the work it started, and how it went, without changing size.
 status: stable
 ---
 
@@ -2662,7 +2706,7 @@ The **icon button** is the same button, round, holding one icon: play, close, mo
 
 - `.sh-icon-button` on an `.sh-button` makes it round and sized for one icon. Everything a Button does, it does: it presses, shows pending and its outcome with `createButton()`, and keeps focus.
 - **A name is required.** The button has no words, so give it `aria-label` ("Close", "More for Salt Season": what it does, to what), or `aria-labelledby` pointing at the Tooltip that shows on hover. `createButton()` warns in the console when an icon button has neither, and the test fails without one.
-- `data-variant` picks the look. Default: **on a surface**, a lighter pane of the glass or a key one shade down from the paper, for a card, a sheet, a dialog, the Island. `"plain"`: the glyph alone in the surrounding text colour, with a disc only under the pointer, for a row of controls or a toolbar. `"over"`: its own disc of dark glass or paper with a ledge, and a focus ring that reads on any picture, for an icon placed on artwork. `"primary"`: the one main action (Play), white in Lucent and the red key in Tactile.
+- `data-variant` picks the look. Default: **on a surface**, a lighter pane of the glass or a key one shade down from the paper, for a card, a sheet, a dialog, the Island. `"plain"`: the glyph alone in the surrounding text colour, with a disc only under the pointer, for a row of controls or a toolbar. `"over"`: its own disc of dark glass or paper with a ledge, and a focus ring that reads on any picture, for an icon placed on artwork. `"primary"`: the one main action (Play), white in Lucent and the red key in Tactile. Graphic draws all four square: a tint on a surface, the glyph alone, a dark plate over a picture, and the accent block.
 - `data-size`: `"s"` 2rem, default 2.5rem, `"l"` 3.5rem. Hit targets of 2rem and up meet WCAG 2.5.8; use `"l"` for the main control of a player.
 - The icon is any 16 × 16 or 20 × 20 icon from [Icons](icons.md), drawn one CSS pixel per unit at s and default size (a 16 × 16 icon is 1rem) and at 1.4 × at `"l"`. Strokes take `currentColor`; a shape with `fill="currentColor"` is drawn solid with no stroke (the "···" dots, a play triangle). Don't add `width`, `height` or `stroke` attributes.
 - While pending, the icon gives way to the progress ring; the outcome shows only the tick or the cross, and its words (`data-success`, `data-error`) are read out but not drawn.
@@ -2687,22 +2731,22 @@ element.addEventListener("sh-button-state", e => e.detail.state);
 - `disabled` dims the button to `--sh-disabled` and it stops answering the pointer: no light, no press. Prefer leaving it enabled and saying what is missing when it is pressed; a disabled button can't say why.
 - While pending the button is `aria-disabled="true"`, not `disabled`, so it keeps focus, and clicks and Enter are swallowed, so a form cannot be sent twice.
 - The button never changes width between states.
-- An icon button behaves the same. `aria-expanded="true"` (set by the Menu on its "···") holds it pressed in Tactile and lit in Lucent.
+- An icon button behaves the same. `aria-expanded="true"` (set by the Menu on its "···") holds it pressed in Tactile and lit in Lucent. Graphic lights it a step, as if pressed.
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Idea | the label dissolves into light and the result condenses out of it | a key that stays held down while it works and pops back up with the answer |
-| Pending | label blurs out (5px, scale 1.06) in 160ms; ring condenses from 5px blur and scale 0.9 on the spring | the key goes down onto its ledge (4px) and stays there; the ring pops from scale 0.6 on the bounce |
-| Success | fill turns mint; tick draws in 340ms after 120ms; words condense out of a blur | the key comes back up on the bounce and lights green; tick draws in 260ms; words pop in |
-| Error | the rim catches a cold light and flickers twice over 900ms; cross and words condense in | the key comes back up shaking its head: 7, 6, 4, 2px over 440ms; cross and words pop in |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Leaves | 160ms ease-in | 140ms ease-in |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Idea | the label dissolves into light and the result condenses out of it | a key that stays held down while it works and pops back up with the answer | a flat block that holds its colour while it works and answers in place |
+| Pending | label blurs out (5px, scale 1.06) in 160ms; ring condenses from 5px blur and scale 0.9 on the spring | the key goes down onto its ledge (4px) and stays there; the ring pops from scale 0.6 on the bounce | the label fades out in 120ms and the ring fades in over 120ms after 60ms; nothing scales |
+| Success | fill turns mint; tick draws in 340ms after 120ms; words condense out of a blur | the key comes back up on the bounce and lights green; tick draws in 260ms; words pop in | the block keeps the accent; tick draws in 220ms after 80ms; words fade in. A secondary one's line turns white; an icon button that is not primary gets a white line round it |
+| Error | the rim catches a cold light and flickers twice over 900ms; cross and words condense in | the key comes back up shaking its head: 7, 6, 4, 2px over 440ms; cross and words pop in | the block turns to the trouble colour (#ff8b70) with dark words, or a secondary one's line and words do; cross and words fade in; nothing shakes |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Leaves | 160ms ease-in | 140ms ease-in | 120ms ease-in |
 
-Failure never relies on colour: the cross, the words and the flicker or the shake each say "no" on their own.
+Failure never relies on colour: the cross, the words and the flicker or the shake each say "no" on their own. Graphic neither flickers nor shakes: its cross and its words say "no".
 
-The icon button presses the language's way: in Lucent it shrinks to 0.92 under the finger and its pane brightens on hover (200ms); in Tactile it goes down 3px onto its ledge (80ms) and comes back up, and a plain one sinks a dimple into what it sits on.
+The icon button presses the language's way: in Lucent it shrinks to 0.92 under the finger and its pane brightens on hover (200ms); in Tactile it goes down 3px onto its ledge (80ms) and comes back up, and a plain one sinks a dimple into what it sits on. Graphic's is a square that gives 3% under the finger (90ms) and lights a step, from `--tint` to `--tint-hover`.
 
 ## Accessibility
 
@@ -2715,14 +2759,15 @@ The icon button presses the language's way: in Lucent it shrinks to 0.92 under t
   - Lucent secondary: #fff on thick glass at least 5.72:1, sampled on the rendered backdrop over the brightest art (a6) and four positions on a1, a3 and a6.
   - Tactile primary: #fff on #da3541 4.60:1; success #fff on #00884a 4.54:1.
   - Tactile secondary: #111 on #e6e6e1 15.08:1.
+  - Graphic, measured on the rendered pixels: primary #111 on the accent (#d3ff33) 16.29:1, and the same when it succeeds; secondary #fff on the ground (#101010) 19.03:1, its success #fff 19.03:1, in a white line and its error in `--trouble` 8.32:1. Non-text: the secondary's line (#7c7c7c) 4.56:1 on the ground; the accent block 16.42:1 on the ground; icon glyphs #fff on their tint (#323232) 12.82:1, plain on a plate 17.22:1, the "···" dots on their dark plate 17.40:1, and #111 on the accent 16.29:1. An icon button's tint is 1.34:1 against the plate: the glyph is what marks it.
   - Icon button glyphs (non-text, 3:1 needed), Lucent, sampled over the brightest art (a6) behind the glass: on a surface at least 3.94:1, over a picture 7.89:1, plain 6.53:1; primary #111 on #fff 18.88:1. Tactile: #111 on #e6e6e1 15.08:1, on paper 17.14:1; primary #fff on #da3541 4.60:1.
-- Disabled (exempt from 1.4.3; the aim is 3:1), the words as drawn at `--sh-disabled` against the dimmed fill: Lucent primary 4.64:1, secondary 3.52:1; Tactile secondary 2.86:1, primary (white on the dimmed red) 2.47:1. Pair a disabled button with words that say why.
-- Focus ring: Lucent 2px white, at least 5.75:1 against thick glass over the brightest art; the `"over"` icon button adds a dark band inside its ring so the ring reads on a white picture too. Tactile 2.5px #111 on paper 17.14:1, and `"over"` draws a paper band inside the ink ring.
+- Disabled (exempt from 1.4.3; the aim is 3:1), the words as drawn at `--sh-disabled` against the dimmed fill: Lucent primary 4.64:1, secondary 3.52:1; Tactile secondary 2.86:1, primary (white on the dimmed red) 2.47:1; Graphic 4.53:1 for both, whose words and dashed line are drawn white so that dimmed they still read (the dashes 4.56:1). Pair a disabled button with words that say why.
+- Focus ring: Lucent 2px white, at least 5.75:1 against thick glass over the brightest art; the `"over"` icon button adds a dark band inside its ring so the ring reads on a white picture too. Tactile 2.5px #111 on paper 17.14:1, and `"over"` draws a paper band inside the ink ring. Graphic: 2px white, 2px clear of the button, 19.03:1 on the ground and round the accent block alike; the `"over"` icon button fills the gap with a dark band, 18.88:1 between the two.
 - Forced colours (Windows high contrast): every button keeps a 1px border in the button text colour, so neither a key nor a disc vanishes when the system removes backgrounds.
 
 ## Reduced motion
 
-With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, nothing scales, blurs, shakes or turns. The parts cross-fade in place over 120ms, the tick and cross arrive already drawn, and the progress ring holds still and breathes (its opacity pulses) instead of turning. The Lucent rim lights once instead of flickering. A Lucent icon button does not shrink under the finger; a Tactile key still sits down on its ledge, as a pressed key must, without the bounce on the way back.
+With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, nothing scales, blurs, shakes or turns. The parts cross-fade in place over 120ms, the tick and cross arrive already drawn, and the progress ring holds still and breathes (its opacity pulses) instead of turning. The Lucent rim lights once instead of flickering. A Lucent icon button does not shrink under the finger; a Tactile key still sits down on its ledge, as a pressed key must, without the bounce on the way back. Graphic has nothing that scales or shakes to begin with; a button does not give under the finger either.
 
 ## Customise
 
@@ -2733,6 +2778,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, nothing 
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass of the secondary button |
 | `--press`, `--press-deep` | Tactile: the primary key and its ledge |
 | `--ledge`, `--lip` (on `.sh-button`) | Tactile: the ledge colour and the top highlight of one button |
+| `--accent`, `--on-accent`, `--trouble`, `--line-strong`, `--tint` | Graphic: the primary block and its words, an error, the secondary's line, an icon button's tint |
 | `--size`, `--unit` (on `.sh-icon-button`) | an icon button's diameter, and how large one viewBox unit of its icon is drawn |
 
 ## Browser support
@@ -2777,14 +2823,14 @@ parent.indeterminate = some && !every;   // shows the dash; screen readers say "
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Idea | the box fills with light, and the mark draws itself in the light | a blue tile pops into a little well in the paper, and the tick is drawn on it |
-| Press | box scales to 0.92 | well gives to 0.86, then springs back on the bounce |
-| Fill | white light condenses out of a 4px blur, scale 0.6 → 1, on the spring | tile pops from scale 0.45 → 1 on the bounce |
-| Mark | draws left to right in 280ms after 90ms | draws left to right in 240ms after 110ms |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Unchecking | fill and mark leave in 160ms, ease-in | fill and mark leave in 140ms, ease-in |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Idea | the box fills with light, and the mark draws itself in the light | a blue tile pops into a little well in the paper, and the tick is drawn on it | a ruled square fills with the accent, and the dark mark draws itself across it |
+| Press | box scales to 0.92 | well gives to 0.86, then springs back on the bounce | nothing moves: the square lights (`--tint-press`), or the accent darkens |
+| Fill | white light condenses out of a 4px blur, scale 0.6 → 1, on the spring | tile pops from scale 0.45 → 1 on the bounce | the accent fades in where it is, 90ms; it does not grow |
+| Mark | draws left to right in 280ms after 90ms | draws left to right in 240ms after 110ms | draws left to right in 200ms after 40ms |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Unchecking | fill and mark leave in 160ms, ease-in | fill and mark leave in 140ms, ease-in | fill and mark leave in 120ms, ease-in |
 
 Both strokes of the tick (and the dash) run left to right, so revealing the mark from the left draws it the way a hand would.
 
@@ -2796,6 +2842,7 @@ Both strokes of the tick (and the dash) run left to right, so revealing the mark
 - Contrast, measured with Shapes Color Lab:
   - Lucent: the box's rim, rgb(255 255 255 / .62), against the glass at least 4.41:1; the lit box (#fff) against the glass at least 6.78:1; the mark #111 on #fff 18.88:1; white label text on thick glass at least 5.80:1. Glass values sampled on the rendered backdrop over the brightest parts of art a1, a4 and a6.
   - Tactile: the well's edge (#8c8c87) on paper 3.07:1 and on its white inside 3.38:1; the blue tile (#2433e6) on paper 7.08:1; the white tick on blue 7.80:1.
+  - Graphic, measured on the rendered pixels at 2×: the box's 2px line (#7c7c7c) on the ground (#101010) 4.56:1; the accent box on the ground 16.42:1; the tick and the dash (#111) on the accent 16.29:1; the white focus ring, 2px clear of the box, 19.03:1 on the ground; label text #fff on the ground 19.03:1. Unavailable, the line breaks into dashes (the box is not dimmed as well, or the dashes vanish) and a checked one keeps its mark in the accent with no fill; in the demo, where the row is dimmed to .55, the dashes are 2.18:1 and the label 6.23:1.
 
 ## Reduced motion
 
@@ -2810,6 +2857,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, nothing 
 | `--tick`, `--dash` (on `.sh-checkbox`) | the marks, as SVG data URLs used as masks |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass of the box |
 | `--field` | Tactile: the tile |
+| `--accent`, `--on-accent`, `--line-strong` | Graphic: the fill, the mark on it, and the box's line |
 
 ## Browser support
 
@@ -2866,17 +2914,17 @@ createConfetti(button, { count: 30 });       // more pieces than the language's 
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Idea | motes of light leave the control and dissolve | cut-paper chips pop out, tumble and fall |
-| Pieces | 18 circles, 4–8px, white with a warm and a cool tint, glowing | 18 chips, 6–10px: squares, circles and strips in red, yellow, mint, blue and white |
-| Direction | every direction (360°) | an upward fan (140°) |
-| Reach | up to 120px, slowing as they go | up to 150px, slowing as they go |
-| Weight | they drift up 18px | they fall 120px, accelerating |
-| Turn | none | up to 420° either way |
-| Arrive | out of a 3px blur, scale 0.4 → 1 | pop from scale 0.2 to 1.2, then 1 |
-| Leave | fade into a 5px blur from 60% | fade from 78% |
-| Length | 820ms | 950ms |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Idea | motes of light leave the control and dissolve | cut-paper chips pop out, tumble and fall | a few flat cut squares are thrown up, turn a little and fall |
+| Pieces | 18 circles, 4–8px, white with a warm and a cool tint, glowing | 18 chips, 6–10px: squares, circles and strips in red, yellow, mint, blue and white | 12 flat pieces, 8px squares and 3 × 12px strips, in white and grey (#8c8c8c), each with a 1px edge of the ground so it reads over the accent button too; never the accent |
+| Direction | every direction (360°) | an upward fan (140°) | an upward fan (120°) |
+| Reach | up to 120px, slowing as they go | up to 150px, slowing as they go | up to 130px, slowing as they go |
+| Weight | they drift up 18px | they fall 120px, accelerating | they fall 140px, accelerating |
+| Turn | none | up to 420° either way | up to 180° either way |
+| Arrive | out of a 3px blur, scale 0.4 → 1 | pop from scale 0.2 to 1.2, then 1 | at once, at full size: nothing scales (fade-in 45ms) |
+| Leave | fade into a 5px blur from 60% | fade from 78% | fade from 70% |
+| Length | 820ms | 950ms | 900ms |
 
 The language's spring is not used here: a thrown piece is not arriving anywhere, so it slows down and, in Tactile, falls.
 
@@ -2886,6 +2934,7 @@ The language's spring is not used here: a thrown piece is not arriving anywhere,
 - It carries no information of its own. Say what happened in the control or in a status message; the Shapes button announces its outcome through a live region.
 - It lasts under a second, does not loop and does not flash.
 - The pieces are decoration, so they have no contrast requirement. They cross the label for less than a tenth of a second.
+- Contrast, Graphic, measured on the rendered pixels: the demo's title #fff 19.03:1 and its line `--ink-quiet` 9.52:1 on the ground, the button's label #111 on the accent 16.29:1, and its white focus ring 19.03:1 on the ground. The pieces are never the accent: white is 1.1:1 on lime and would vanish crossing the button, so each piece carries a 1px edge of the ground (#101010, 16.3:1 on the accent); grey #8c8c8c is 5.6:1 on the ground and 3.0:1 on the accent.
 
 ## Reduced motion
 
@@ -2967,6 +3016,22 @@ The message is chosen each time the field is judged, in this order:
 
 Flags are checked in that order, which is `ValidityState`'s own. Spaces around any message are trimmed. The text in the markup is also what shows without script (with `:user-invalid`), so make it the sentence that fits most mistakes.
 
+### Rules across the form
+
+A rule that needs more than one field ("the end comes after the start", "the passwords match") is your page's, through `setCustomValidity()`:
+
+```js
+const endField = createField(end.closest(".sh-field"));
+form.addEventListener("input", () => {
+  end.setCustomValidity(end.value && end.value <= start.value ? "Choose an end after the start" : "");
+  if (end.closest(".sh-field").hasAttribute("data-invalid")) endField.validate();   // showing: follow the start at once
+});
+```
+
+- Put the error on the control whose field should say it (the end, the second password). That field shows the message.
+- Set it and clear it in one listener on the form, so it follows every field it reads. A custom error stays until you clear it with `setCustomValidity("")`.
+- An edit in the field that shows it is seen at once, whether your listener runs before the Field's or after. An edit in another field is not an input to that field: if its message is showing, call its `validate()` so the message follows; otherwise it is judged when the user leaves it or submits, like any mistake.
+
 ### Groups, toggles and the slider
 
 ```html
@@ -3010,7 +3075,7 @@ element.addEventListener("sh-field-validate", e => e.detail.valid);   // fires w
 
 - Not judged until the user has changed the field and left it, or a submit is tried. Tabbing through an empty field says nothing.
 - **A control that does not take part is never judged**: disabled, inside a disabled fieldset, or `readonly` (`willValidate` is false). When a control is disabled or made readonly while the message shows, the field is judged again over the controls that still take part: the message goes, or changes, and the control that left loses `aria-invalid` and the message.
-- Once judged, a fix clears the message at once while they type. A new mistake waits until they leave again. That holds when one mistake turns into another: an empty note that gets "Bed 4" loses "Write the note" at once, and says "at least 20 characters" only when they leave.
+- Once judged, a fix clears the message at once while they type. A new mistake waits until they leave again. That holds when one mistake turns into another: an empty note that gets "Bed 4" loses "Write the note" at once, and says "at least 20 characters" only when they leave. A custom error is the exception, because it is your page's one rule for the field: while any control in it still has one, the mistake stands, and when your page replaces one custom error with another (on the same control or another member of a group), the message says the new words at once. It looks again after your own listeners for the same `input` have run, so it doesn't matter whether yours run before the Field's or after.
 - Submitting a form with wrong fields shows every message, puts focus in the first wrong field, and replaces the browser's bubble. Your `submit` listener on the form only runs when every field is valid. A form `reset` clears the messages.
 - **`novalidate` does not turn the Field off.** With `novalidate` on the form the browser checks nothing on submit, so the Field does it: it stops the submit before your listeners on the form see it, shows every message and focuses the first wrong field. A submit button with `formnovalidate` (Save draft) is let through unjudged. Without `novalidate` the browser's own check runs, as above.
 - In a Dialog, see "A form that shows its work" in `components/dialog/README.md`: Fields, a Shapes Button that shows progress, and a dialog that stays open until the request is done.
@@ -3021,15 +3086,15 @@ element.addEventListener("sh-field-validate", e => e.detail.valid);   // fires w
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Idea | the rim catches a warm light and flickers, and the message condenses out of a blur beneath it | the field shakes its head once, its edge turns red, and the message drops out from under it |
-| Field reacts | rim flickers twice over 700ms, glowing #ff8ca5, then stays lit at 1.5px #ff9fb2 | shakes 5, 4, 2, 1px over 380ms; edge goes to 2.5px #da3541 |
-| Message | space opens on the spring; text condenses out of a 4px blur in 300ms after 60ms | space opens on the bounce; text drops 10px into place on the bounce after 40ms |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Clears | message folds away in 160ms, ease-in | message folds away in 140ms, ease-in |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Idea | the rim catches a warm light and flickers, and the message condenses out of a blur beneath it | the field shakes its head once, its edge turns red, and the message drops out from under it | a ruled box: its line thickens in the trouble colour and the message unfolds beneath it; nothing moves |
+| Field reacts | rim flickers twice over 700ms, glowing #ff8ca5, then stays lit at 1.5px #ff9fb2 | shakes 5, 4, 2, 1px over 380ms; edge goes to 2.5px #da3541 | the 1px line goes to 2px #ff8b70 in 90ms |
+| Message | space opens on the spring; text condenses out of a 4px blur in 300ms after 60ms | space opens on the bounce; text drops 10px into place on the bounce after 40ms | space opens in 200ms and stops; text fades in over 120ms after 60ms |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Clears | message folds away in 160ms, ease-in | message folds away in 140ms, ease-in | message folds away in 120ms, ease-in |
 
-Wrong never relies on colour alone: the message has an alert glyph and words, and the field moves.
+Wrong never relies on colour alone: the message has an alert glyph and words, and the field moves. Graphic's field does not move: its line doubles in weight as it changes colour.
 
 ## Accessibility
 
@@ -3037,15 +3102,16 @@ Wrong never relies on colour alone: the message has an alert glyph and words, an
 - A hidden message is also `visibility: hidden`, so it is never read out of place.
 - After a failed submit, focus goes to the first wrong field, which reads its message. In a group, every radio carries `aria-invalid` and the message, so whichever one is focused reads it.
 - In forced colours (Windows high contrast) the wells keep a system edge and the alert glyph is drawn in `CanvasText`.
-- The message is not a live region: it arrives when the user has moved on, and is read when they come back.
+- The message is not a live region when it arrives: the user has moved on, and it is read when they come back. While they are in the field with the message showing it is one (`aria-live="polite"`), so words that change under them (one custom error replaced by another) are read out.
 - Contrast, measured with Shapes Color Lab:
   - Lucent, sampled on the rendered backdrop with the form on thick glass, both centred and pushed into the bright orange corner of the ground: message #ffc2cd at least 5.46:1; hint `--ink-quiet` (84% white) at least 4.95:1 over the brightest art (a6) and 10.06:1 on the demo; placeholder `--ink-placeholder` (60% white) on the well at least 6.21:1 (a6, 375) and 6.80:1 on the demo at 375 (6.22:1 and 6.98:1 at 1100); label #fff at least 6.10:1 over a6; the well's rim rgb(255 255 255 / .45) at least 4.46:1 (it was 2.70:1 at .3, so it was raised); the invalid rim #ff9fb2 at least 8.94:1. On thin glass the message measured 4.20:1 in the orange corner, so the demo card uses thick glass. Under a radio group and a switch, lower on the card over the blue (`scripts/contrast.mjs field group`): message at least 8.15:1.
   - Tactile: message #961b24 on paper 7.69:1 (the same under a radio group and a switch); hint #55555a on paper 6.73:1; text #111 on #fff 18.88:1; placeholder #68686d on the well 4.86:1 at 1100 and 375 (#6e6e73 measured 4.45:1, so it was darkened); the well's edge #8c8c87 on paper 3.07:1 and on white 3.38:1; the invalid edge #da3541 on white 4.60:1.
-  - Disabled (exempt from 1.4.3; the aim is 3:1), the label as dimmed, `scripts/contrast.mjs`: Lucent 4.36:1 (at 0.45), Tactile 4.79:1 (at 0.6).
+  - Graphic, measured on the rendered pixels: label and text #fff on the ground (#101010) 19.03:1; hint `--ink-quiet` 9.52:1; placeholder (55% white) 6.23:1; message `--trouble` (#ff8b70) 8.32:1. Non-text: the box's line (#7c7c7c) 4.56:1; the invalid 2px line and the alert glyph 8.32:1; the focus ring, 2px white closed round the box, 19.03:1.
+  - Disabled (exempt from 1.4.3; the aim is 3:1), the label as dimmed, `scripts/contrast.mjs`: Lucent 4.36:1 (at 0.45), Tactile 4.79:1 (at 0.6); Graphic 4.53:1 (at 0.45), its hint 3.59:1, and the box's dashed line 4.56:1.
 
 ## Reduced motion
 
-With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the field does not shake and the message does not drop or blur: it fades in place while its space opens over 120ms. Lucent's rim lights once softly instead of flickering.
+With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the field does not shake and the message does not drop or blur: it fades in place while its space opens over 120ms. Lucent's rim lights once softly instead of flickering. Graphic's field never moves, so nothing else changes.
 
 ## Customise
 
@@ -3055,6 +3121,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the fiel
 | `--exit` | how quickly a cleared message folds away |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass of the well |
 | `--press`, `--press-deep` | Tactile: the invalid edge and the message |
+| `--trouble`, `--line-strong`, `--accent` | Graphic: the invalid line and the message, the box's line, the caret |
 | `--sh-alert` (on `.sh-field`) | the alert glyph, as an SVG data URL used as a mask |
 
 ## Browser support
@@ -3128,14 +3195,14 @@ bar.destroy();    // back to the native bar
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Idea | a line of light on glass | a groove pressed into the paper, filled with the field's colour |
-| Value changes | the fill's end glides on the spring | the fill's end steps on the bounce |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot (clipped at the track's end) | k440 c26 m1 · 471ms · 8.4% overshoot (clipped at the track's end) |
-| Done | the fill turns mint `#c8ffd9` over 300ms | the fill turns green `#00884a` over 90ms |
-| Unknown | a soft band of light sweeps across, 1.6s a pass | a stripe marches along the groove, 0.7s a period |
-| `data-continuous` | no glide; the fill follows at once | the same |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Idea | a line of light on glass | a groove pressed into the paper, filled with the field's colour | a flat rule, filled white from its start (a bar is watched, not acted on, so it is not the accent) |
+| Value changes | the fill's end glides on the spring | the fill's end steps on the bounce | the fill's end slides there and stops |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot (clipped at the track's end) | k440 c26 m1 · 471ms · 8.4% overshoot (clipped at the track's end) | k700 c53 m1 · 200ms · no overshoot |
+| Done | the fill turns mint `#c8ffd9` over 300ms | the fill turns green `#00884a` over 90ms | the fill goes quiet (`--ink-quiet`) over 120ms: nothing more to watch |
+| Unknown | a soft band of light sweeps across, 1.6s a pass | a stripe marches along the groove, 0.7s a period | a square white band crosses at an even pace, 1.4s a pass |
+| `data-continuous` | no glide; the fill follows at once | the same | the same |
 
 The glide is a transition on a registered number (`--sh-progress`), over `--morph-ms` on `--morph-ease`, so the numbers come from the collection and a collection can change them.
 
@@ -3148,11 +3215,12 @@ The glide is a transition on a registered number (`--sh-progress`), over `--morp
 - Contrast of the fill against what is next to it (non-text, 3:1), colours sampled from 2× shots of the demo (the fill, the empty track and the surface beside it), ratios by the WCAG formula and spot-checked with Shapes Color Lab (`measure --usage non-text`):
   - Lucent, white fill on thick glass: 15.60:1 against the glass and 8.41:1 against the empty track; over the brightest art (a6) 5.93:1 and 3.81:1. The mint fill when done: 13.94:1 and 7.51:1, and over the brightest art 5.30:1 and 3.40:1.
   - Tactile, `--field` `#2433e6` fill: 7.08:1 against the paper and 5.66:1 against the groove (`#dcdcd5`). The done green `#00884a`: 4.12:1 and 3.30:1. If you change `--field`, keep it at 3:1 against both.
+  - Graphic, on the rendered pixels: the white fill 19.03:1 against the ground and 4.17:1 against the empty track (`--line-strong`, #7c7c7c on the ground); the track 4.56:1 against the ground; the quiet done fill (#b7b7b7) 9.49:1. The count beside it, `--ink-quiet`, 9.52:1.
 - Forced colours: the track is outlined in `CanvasText` on `Canvas`, and the fill, the sweep and the stripe are `Highlight`.
 
 ## Reduced motion
 
-With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the fill jumps to its value with no glide, and the done colour fades in over 120ms. An unknown bar neither sweeps nor marches: it breathes in place (its opacity pulses, with the same keyframes as the Button's pending ring), as a steady wash in Lucent and as still stripes in Tactile.
+With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the fill jumps to its value with no glide, and the done colour fades in over 120ms. An unknown bar neither sweeps nor marches: it breathes in place (its opacity pulses, with the same keyframes as the Button's pending ring), as a steady wash in Lucent and as still stripes in Tactile. Graphic's unknown bar is the whole rule in white, breathing.
 
 ## Customise
 
@@ -3163,6 +3231,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the fill
 | `--morph-ms`, `--morph-ease` | how the fill glides |
 | `--period` (Tactile, on `.sh-progress`) | the width of one stripe and its gap |
 | `--field` | Tactile: the fill's colour |
+| `--ink`, `--ink-quiet`, `--line-strong` | Graphic: the fill, the done fill and the empty rule |
 
 ## Browser support
 
@@ -3235,29 +3304,30 @@ No script and no API. It is a native radio group:
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Chosen row | the lit glass fades in over 200 ms and the title firms to weight 600 | the key lands on its ledge: it falls 3 px into place on the bounce (k440 c26, 471 ms) |
-| The dot | condenses from a blur: scale from .45, a 4 px blur and the glow clearing on the spring (k340 c26 m1, 402 ms) | pops in on the bounce (k440 c26 m1, 471 ms, 8.4% overshoot) |
-| The old dot | goes at once | goes at once |
-| Pressed | the ring shrinks to .92 | the radio shrinks to .86 |
-| Spring | k340 c26 m1 · 402 ms · 4.4% overshoot | k440 c26 m1 · 471 ms · 8.4% overshoot |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Chosen row | the lit glass fades in over 200 ms and the title firms to weight 600 | the key lands on its ledge: it falls 3 px into place on the bounce (k440 c26, 471 ms) | the row's light and a 3 px accent rule at its start fade in over 90 ms where they are, and the title firms to 600; nothing travels |
+| The dot | condenses from a blur: scale from .45, a 4 px blur and the glow clearing on the spring (k340 c26 m1, 402 ms) | pops in on the bounce (k440 c26 m1, 471 ms, 8.4% overshoot) | the ring fills with the accent and the dark dot fades in, 90 ms; it does not grow |
+| The old dot | goes at once | goes at once | goes at once |
+| Pressed | the ring shrinks to .92 | the radio shrinks to .86 | the row lights a little more (`--tint-hover`); nothing shrinks |
+| Spring | k340 c26 m1 · 402 ms · 4.4% overshoot | k440 c26 m1 · 471 ms · 8.4% overshoot | none: fades only |
 
 ## Accessibility
 
 - The group is named by its `<legend>`; each option by its `<label>`, whose text includes the hint. The lead is decorative: give it `aria-hidden="true"`.
-- The focus ring goes round the whole row (2px white in Lucent, 2.5px `--focus` in Tactile, 1px off the row), not round the small radio.
+- The focus ring goes round the whole row (2px white in Lucent, 2.5px `--focus` in Tactile, 1px off the row), not round the small radio. Graphic's is 2px white, 2px off the row, so it stands clear of the chosen row's accent rule.
 - The target is the whole row, at least 3.25rem (52 px) tall.
 - Forced colours: the radio is the system's own, and the chosen row has a 3px `Highlight` edge, since its fill is lost. A disabled row is `GrayText`.
 - Contrast, measured:
   - Lucent over the brightest art (`scripts/contrast.mjs radio bright … lucent --bright`): the hint on the chosen row `--ink` 4.60:1 at lowest (the name is the same ink, larger and heavier, on the same fill); a hint and a trailing value on an unchosen row `--ink-quiet` at least 5.20:1; the ring against the glass round it 4.53:1 at rest (it was .62 white and measured 2.73:1) and 4.64:1 chosen or under the pointer. On the demo's own art the hint on the chosen row is 12.39:1.
   - Tactile: the chosen row's white on the field colours of the Tally application, #2433e6 7.80:1, #6a2fd8 6.97:1, #b01f6e 6.43:1, #0f766e 5.47:1, #c2410c 5.18:1 at worst; the hint `#55555a` on paper 6.73:1 and on the row under the pointer (#e9e9e4) 6.09:1; the ring `#8c8c87` on paper 3.07:1 and on white 3.38:1, and darker under the pointer (`#757570`, 3.80:1 on #e9e9e4, where `#8c8c87` would be 2.77:1); the dot `--field` on its white well 7.80:1.
+  - Graphic, measured on the rendered pixels at 2×: names #fff on the ground (#101010) 19.03:1 and on the chosen row's light (#282828) 14.74:1; hints and trailing values `--ink-quiet` 9.52:1 on the ground and 7.97:1 on the chosen row; in a Dialog's plate 8.93:1, and 7.16:1 on its chosen row. Non-text: the ring's 2px line (#7c7c7c) on the ground 4.56:1 and 4.48:1 on a plate (brighter under the pointer); the chosen radio's accent on the lit row 12.72:1, and its dark dot on the accent 16.29:1; the accent rule 16.42:1 on the ground; the white focus ring 19.03:1 on the ground. The radio stays round in Graphic, where everything else is square: the circle is what tells it from a checkbox. A disabled radio's ring breaks into dashes. Disabled words, as dimmed: 2.75:1.
   - Disabled (exempt from 1.4.3; the aim is 3:1), the words as dimmed: Lucent 2.27:1, Tactile 2.52:1. That is below the aim and is what the one shared `--sh-disabled` gives; say why in words beside the option.
 - Not yet checked with a screen reader. Native radios announce their group, position and state in every engine, but that has not been confirmed here with VoiceOver.
 
 ## Reduced motion
 
-With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the dot fades in place over 120 ms: no scale and no blur, and the Tactile key does not fall. The row's fill still changes.
+With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the dot fades in place over 120 ms: no scale and no blur, and the Tactile key does not fall. The row's fill still changes. Graphic moves nothing in any case, so it is the same with reduced motion.
 
 ## Customise
 
@@ -3268,6 +3338,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the dot 
 | `--sh-disabled` | how far a disabled option dims |
 | `--field`, `--deep` | Tactile: the chosen row's fill and its ledge. Check white text against `--field` when you change it |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass inside the ring |
+| `--accent`, `--on-accent`, `--tint`, `--line-strong` | Graphic: the chosen radio and its row's rule, the dot, the row's light, and the ring |
 | `--focus` | the ring round a focused row. In Tactile it is `#111`, which is right on paper; a group sitting straight on the field wants `--focus-field` |
 
 Put a radio group on a surface of its own: Lucent's hint and chosen row are measured on thick glass, and Tactile's on paper.
@@ -3336,13 +3407,13 @@ shift.destroy();
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Rest | a well of thick glass, a 1px rim at 45% white, a white chevron | a white well pressed into the paper, a 2px #8c8c87 edge, an ink chevron |
-| Hover | the rim brightens to 65% | the edge darkens to #6e6e69 |
-| Pressed | the glass darkens a little | the well's inner shade deepens |
-| Wrong | the rim catches a warm light (#ff9fb2) and flickers over 700ms, then stays lit; the message condenses out of a blur | the well shakes its head (5, 4, 2, 1px over 380ms) and its edge turns red (`--press`); the message drops out on the bounce |
-| Picker | the system's, dark (`color-scheme: dark`) | the system's, light |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Rest | a well of thick glass, a 1px rim at 45% white, a white chevron | a white well pressed into the paper, a 2px #8c8c87 edge, an ink chevron | a box ruled in a 1px line at 45% white, a white chevron with square ends |
+| Hover | the rim brightens to 65% | the edge darkens to #6e6e69 | the line brightens to 70% |
+| Pressed | the glass darkens a little | the well's inner shade deepens | the box lights (`--tint-press`) |
+| Wrong | the rim catches a warm light (#ff9fb2) and flickers over 700ms, then stays lit; the message condenses out of a blur | the well shakes its head (5, 4, 2, 1px over 380ms) and its edge turns red (`--press`); the message drops out on the bounce | the line thickens to 2px in the trouble colour (#ff8b70); the message fades in, nothing shakes |
+| Picker | the system's, dark (`color-scheme: dark`) | the system's, light | the system's, dark (`color-scheme: dark`) |
 
 The message's motion and timing are the Field's, on each language's spring (Lucent k340 c26 m1 · 402ms; Tactile k440 c26 m1 · 471ms).
 
@@ -3354,11 +3425,12 @@ The message's motion and timing are the Field's, on each language's spring (Luce
 - Forced colours: the system draws its own select and arrow.
 - Contrast, measured with Shapes Color Lab:
   - Lucent (sampled on the rendered backdrop, the form on thick glass): the value #fff on the well at least 17.42:1 (1100 and 375); the rim at 45% white 4.46:1 against the well; the wrong rim #ff9fb2 at least 8.94:1.
+  - Graphic, measured on the rendered pixels at 2× (the demo sits on the ground, #101010): the value, the label #fff 19.03:1; the hint `--ink-quiet` 9.52:1; the chevron #fff 19.03:1; the box's line (#7c7c7c) 4.56:1; the wrong line and the message `--trouble` 8.32:1; the white focus ring, closed round the box, 19.03:1. A disabled select's line breaks into dashes, and the field dims as one (its words 4.53:1).
   - Tactile: the value #111 on #fff 18.88:1; the chevron #111 on #fff 18.88:1; the edge #8c8c87 3.07:1 on paper and 3.38:1 on white; the wrong edge #da3541 on white 4.60:1.
 
 ## Reduced motion
 
-With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the well does not shake and the message fades in place, as in a Field. Lucent's rim lights once softly instead of flickering.
+With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the well does not shake and the message fades in place, as in a Field. Lucent's rim lights once softly instead of flickering. Graphic never shakes or flickers, so it is the same with reduced motion.
 
 ## Customise
 
@@ -3368,6 +3440,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the well
 | `--exit` | how quickly a cleared message folds away |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass of the well |
 | `--press`, `--press-deep` | Tactile: the wrong edge and the message |
+| `--line-strong`, `--trouble`, `--tint-press` | Graphic: the box's line, the wrong line and the message, and the box pressed |
 
 ## Browser support
 
@@ -3442,13 +3515,13 @@ document.querySelector("#tint").addEventListener("change", e => room.tint(e.targ
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Idea | rows of light on the glass they sit in | rows printed on the paper; a row you can open is a strip of it that goes down |
-| Hairline | 0.5px of white light at 16% | a 2px rule, #e2e2dc |
-| Pointing at a link row | a wash of light (white 8%) in 200ms, and the hairlines either side step aside | the strip greys to #ebebe6 in 120ms |
-| Pressing a link row | the wash brightens to 13% and the chevron nudges 2px towards where it leads | the strip goes down 1px into the paper with a 2px shadow at its top edge, in 80ms |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot (the Switch and Button inside it) | k440 c26 m1 · 471ms · 8.4% overshoot |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Idea | rows of light on the glass they sit in | rows printed on the paper; a row you can open is a strip of it that goes down | words set plainly, split by hairlines; nothing moves but light |
+| Hairline | 0.5px of white light at 16% | a 2px rule, #e2e2dc | a 1px rule, `--line` (white 18%) |
+| Pointing at a link row | a wash of light (white 8%) in 200ms, and the hairlines either side step aside | the strip greys to #ebebe6 in 120ms | the row lights (`--tint`, white 10%) in 90ms, and the hairlines either side step aside |
+| Pressing a link row | the wash brightens to 13% and the chevron nudges 2px towards where it leads | the strip goes down 1px into the paper with a 2px shadow at its top edge, in 80ms | the light brightens to 19%; nothing moves |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot (the Switch and Button inside it) | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot (the Switch and Button inside it) |
 
 ## Accessibility
 
@@ -3460,11 +3533,12 @@ document.querySelector("#tint").addEventListener("change", e => room.tint(e.targ
 - Contrast, measured:
   - Lucent, sampled on thick glass over the brightest art (a6) with `scripts/contrast.mjs setting bright`: label #fff at least 5.75:1; hint and value at `--ink-quiet` (84% white) at least 4.77:1 (and 10.03:1 or more on the kit's dark ground). The old 72% measured 3.99:1 here, which is why the shared token is 84%.
   - Tactile: label #111 on paper 17.14:1; hint and value #55555a on paper 6.73:1, on a hovered link row (#ebebe6) 6.20:1.
+  - Graphic, measured on the rendered pixels at 2× (the demo sits on the ground, #101010): label and the select's value #fff 19.03:1; hint and value `--ink-quiet` 9.52:1, 7.97:1 on a lit link row and 6.28:1 on a pressed one; the link's chevron 9.52:1 and the select's 19.03:1; the white focus ring 19.03:1, inside a link row's edge. A disabled row's words, dimmed: label 4.53:1, hint 2.81:1. The hairline between rows is a divider, not a control's bound.
 - Forced colours: the hairlines are drawn in the system's grey text colour, a hovered link row is outlined, and a bare select is the system's own.
 
 ## Reduced motion
 
-With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the chevron does not nudge and a Tactile row does not go down; the wash and the grey still fade in over 120ms. The Switch inside follows its own reduced-motion rules.
+With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the chevron does not nudge and a Tactile row does not go down; the wash and the grey still fade in over 120ms. Graphic moves nothing in any case. The Switch inside follows its own reduced-motion rules.
 
 ## Customise
 
@@ -3474,6 +3548,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the chev
 | `--ink`, `--ink-quiet` | the words of the label; your own quiet text beside a group |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass of an `.sh-settings.sh-surface` |
 | `--paper` | Tactile: the paper of an `.sh-settings.sh-surface` |
+| `--line`, `--tint`, `--tint-hover` | Graphic: the hairline, and a link row's light pointed at and pressed |
 
 ## Browser support
 
@@ -3546,21 +3621,21 @@ volume.destroy();   // back to the native slider
 - `format(value, max)` is called each time the value changes, and its text becomes `aria-valuetext`. Without it a screen reader says the number. Use it when the number alone is not what people want to hear ("1 minute 20 seconds of 3 minutes 4 seconds").
 - The fill is `--sh-slider-value`, a number from 0 to 1, set on the element. `createSlider()` keeps it in step on every `input` and on `set()`. Setting `input.value` yourself changes the value but not the fill: use `set()`. A form `reset` puts the fill back by itself.
 - A jump glides the thumb on the spring: a key, a click on the track and `set()`. A drag follows the pointer exactly, with no lag and no spring, because the thumb is under the finger. A press that moves more than 3px is a drag.
-- `data-held` is set on the element while it is pressed (it is what the skins draw the held thumb from, since `:active` does not hold on every touch screen). `data-detent` is set while the value sits on one of the marks. `data-empty` is set when `min` and `max` are the same, which draws it empty and unavailable.
+- `data-held` is set on the element while it is pressed (it is what the skins draw the held thumb from, since `:active` does not hold on every touch screen). `data-detent` is set once the thumb has landed on one of the marks: when a glide reaches it (about a third of the way through the spring, before the overshoot), or at once when nothing glides. It goes as soon as the value changes, so from one mark to the next it is set again. `data-empty` is set when `min` and `max` are the same, which draws it empty and unavailable.
 - Created twice on one element, the last one wins; after `destroy()` the element is the native slider and `set()` does nothing.
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Idea | a lit track, light coming through; a white bead | a groove pressed into the paper; a paper key on a ledge |
-| Fill | white, up to the thumb's centre, over a glass track | the field's blue, up to the thumb's centre, over a groove |
-| Jump (key, click on the track, `set()`) | the thumb and the fill glide to the new value on the spring | the same, on the bounce; the key stays on the track at both ends |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Drag | follows the pointer exactly | follows the pointer exactly |
-| Held | the bead swells to 1.4× and turns to a clear lens with a white rim; the fill runs on under the whole lens, so the lens shows the lit track and not the fill's end | the key drops onto its ledge: it goes 4% narrower and 10% lower, and its ledge shortens from 3px to 1px |
-| On a mark | none | each time the value lands on a mark the key clicks down onto its ledge and comes straight back up (about a quarter of the spring's length; a cross-fade under reduced motion); at rest on a mark it looks like any other |
-| Hover | a halo of light round the bead | none (Tactile is pressed, not hovered) |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Idea | a lit track, light coming through; a white bead | a groove pressed into the paper; a paper key on a ledge | a flat rule filled with the accent; a square white block |
+| Fill | white, up to the thumb's centre, over a glass track | the field's blue, up to the thumb's centre, over a groove | the accent, up to the block's centre, over a rule in `--line-strong` |
+| Jump (key, click on the track, `set()`) | the thumb and the fill glide to the new value on the spring | the same, on the bounce; the key stays on the track at both ends | the block slides there and stops |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Drag | follows the pointer exactly | follows the pointer exactly | follows the pointer exactly |
+| Held | the bead swells to 1.4× and turns to a clear lens with a white rim; the fill runs on under the whole lens, so the lens shows the lit track and not the fill's end | the key drops onto its ledge: it goes 4% narrower and 10% lower, and its ledge shortens from 3px to 1px | the block stretches up and down to 1.4× its height, into a bar, in 90ms |
+| On a mark | none | each time the thumb lands on a mark (as it reaches it, not when the value changes) the key clicks down onto its ledge and comes straight back up (about a quarter of the spring's length; a cross-fade under reduced motion); at rest on a mark it looks like any other | none |
+| Hover | a halo of light round the bead | none (Tactile is pressed, not hovered) | a square of light (`--tint-hover`) round the block, held or not |
 
 The glide is a registered number (`--sh-slider-lag`, how far behind its value the thumb still is) played with the Web Animations API over `--morph-ms` on `--morph-ease`, so the numbers come from the collection. The native thumb stays the real one: it is where the pointer, the keys and the screen reader find it.
 
@@ -3574,11 +3649,12 @@ The glide is a registered number (`--sh-slider-lag`, how far behind its value th
 - Contrast (non-text, 3:1 needed), sampled from 2× shots of the demo (the volume slider at 60%) and checked with Shapes Color Lab (`measure --usage non-text`):
   - Lucent, on thick glass over the demo art / over the brightest art (a6): the white fill against the glass track 7.88:1 / 3.44:1; the white thumb against the glass beside it 17.06:1 / 5.74:1, and against the empty track 7.95:1 / 3.46:1. Held, the lens is white at 80% with a white 1.5px rim, over the lit track: on the demo art the lens against the glass round it is 11.28:1 and against the empty track 5.10:1 (the same under reduced motion); on the brightest art (a6) the lens was not re-measured after it was made brighter, so the rim carries it there as before. The focus ring against the glass round it 17.80:1 / 5.93:1. The marks (white at 80%) against the glass 11.19:1 / 4.36:1.
   - Tactile, on paper: the fill `--field` `#2433e6` against the paper 7.08:1 and against the groove (`#dcdcd5`) 5.66:1; the key's edge `#8c8c87` against the paper 3.07:1 (the same edge as the Checkbox's); the focus ring `#111` against the paper 17.14:1; the marks `#6e6e73` against the paper 4.60:1. The empty groove against the paper is 1.25:1: it shows where the range goes, and the fill and the key carry the value. If you change `--field`, keep it at 3:1 against the paper and the groove.
+  - Graphic, on the rendered pixels, on the ground (#101010): the accent fill against the ground 16.42:1 and against the empty rule (#7c7c7c) 3.60:1; the rule against the ground 4.56:1; the white block against the ground round it 19.03:1 (where the 4px fill meets it, 1.16:1: the block is read by its square against the ground); the white focus ring, 3px clear of the block, 19.03:1; the marks (`--ink-quiet`) 9.52:1. Disabled, the rule breaks into dashes with no fill, 3.31:1 at `--sh-disabled`.
 - Forced colours: the track is outlined in `CanvasText` on `Canvas`, the fill is `Highlight`, the thumb and the marks are `CanvasText`, and disabled is `GrayText` at full strength.
 
 ## Reduced motion
 
-With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, nothing glides and nothing swells. A jump moves the thumb and the fill straight to the new value; a press shows by colour only (Lucent's bead turns to the clear lens at its own size; Tactile's key keeps its size and its ledge shortens). A drag is unchanged.
+With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, nothing glides and nothing swells. A jump moves the thumb and the fill straight to the new value; a press shows by colour only (Lucent's bead turns to the clear lens at its own size; Tactile's key keeps its size and its ledge shortens). A drag is unchanged. Graphic's block does not stretch; under a pointer, the square of light round it stays.
 
 ## Customise
 
@@ -3589,6 +3665,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, nothing 
 | `--sh-slider-tick`, `--sh-slider-ring` | the marks' colour and the focus ring |
 | `--morph-ms`, `--morph-ease` | how the thumb glides |
 | `--field` | Tactile: the fill's colour |
+| `--accent`, `--line-strong` | Graphic: the fill and the empty rule |
 
 ## Browser support
 
@@ -3636,28 +3713,29 @@ document.querySelector("#quiet").addEventListener("change", e => save(e.target.c
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Idea | pressed, the thumb swells into a clear lens; let go, it glides and condenses back into a solid bead while the track fills with light | a paper knob in a slot: pressed, it sinks into the slot; let go, it bounces across and lands |
-| Press | thumb swells evenly to 1.12 (it stays round, clear of the track edge) in 180ms and turns to clear glass with a bright rim | knob sinks evenly to 0.92 toward its base in 80ms (it stays round); its 2px shadow goes |
-| Travel | thumb glides 20px on the spring and condenses back to white in 240ms | knob travels 22px on the bounce and springs back to its shape |
-| On | white fill condenses out of a 5px blur, scale 0.7 → 1, on the spring | slot turns blue (#2433e6) in 70ms |
-| Off | fill leaves in 160ms, ease-in | slot turns grey in 70ms |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Idea | pressed, the thumb swells into a clear lens; let go, it glides and condenses back into a solid bead while the track fills with light | a paper knob in a slot: pressed, it sinks into the slot; let go, it bounces across and lands | a square block in a ruled slot: pressed, it stretches toward where it will go; let go, it slides there and stops |
+| Press | thumb swells evenly to 1.12 (it stays round, clear of the track edge) in 180ms and turns to clear glass with a bright rim | knob sinks evenly to 0.92 toward its base in 80ms (it stays round); its 2px shadow goes | block stretches to 1.35 × its width toward the far end in 90ms; nothing else moves |
+| Travel | thumb glides 20px on the spring and condenses back to white in 240ms | knob travels 22px on the bounce and springs back to its shape | block slides 24px in 200ms and stops dead, no overshoot |
+| On | white fill condenses out of a 5px blur, scale 0.7 → 1, on the spring | slot turns blue (#2433e6) in 70ms | slot fills with the accent (#d3ff33) and the block turns dark (#111), 120ms |
+| Off | fill leaves in 160ms, ease-in | slot turns grey in 70ms | slot empties to its ruled line, 120ms |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
 
 ## Accessibility
 
 - It is a native checkbox with `role="switch"`, so screen readers announce "switch, on" or "off". Space toggles it; it is in the tab order; its label names it.
-- The 2px (Lucent) or 2.5px (Tactile) focus ring sits 3px outside the track.
+- The 2px (Lucent) or 2.5px (Tactile) focus ring sits 3px outside the track. Graphic's 2px white ring sits 3px outside it too.
 - On and off differ by the thumb's position and the track's lightness, not by hue alone.
 - Contrast (non-text, 3:1 needed), measured with Shapes Color Lab:
   - Lucent: white thumb on the off track at least 6.34:1; the lit on track (#ededee) against the glass around it at least 5.31:1. Both sampled on the rendered backdrop with the switch over the brightest parts of art a1, a4 and a6.
   - Tactile: paper knob (#f4f4f1) on the off slot (#8c8c87) 3.07:1 (Color Lab fix from #c9c9c2); knob on the on slot (#2433e6) 7.08:1; the on slot against the paper card 7.08:1.
-  - The demo's hint text: Lucent rgb(255 255 255 / .82) on thick glass at least 5.07:1 over the art; Tactile #55555a on paper 6.73:1.
+  - Graphic, sampled from the rendered pixels at 2×: white block (#fff) on the empty slot (the ground, #101010) 19.03:1; the slot's 2px line (#7c7c7c) on the ground 4.56:1; the dark block (#111) on the accent 16.29:1; the accent slot on the ground 16.42:1; the white focus ring on the ground 19.03:1, kept 3px clear of the slot, so it reads round the accent slot too. Disabled, the slot's line breaks into dashes, as every unavailable control in Graphic does.
+  - The demo's hint text: Lucent rgb(255 255 255 / .82) on thick glass at least 5.07:1 over the art; Tactile #55555a on paper 6.73:1; Graphic `--ink-quiet` on the ground 9.52:1.
 
 ## Reduced motion
 
-With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the thumb does not travel, swell or squash. It goes straight to its new end and fades in there over 120ms (`--sh-fade`); Lucent's fill fades in place without its blur.
+With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the thumb does not travel, swell or squash. It goes straight to its new end and fades in there over 120ms (`--sh-fade`); Lucent's fill fades in place without its blur. Graphic's block does not stretch under the finger.
 
 ## Customise
 
@@ -3667,6 +3745,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the thum
 | `--w`, `--h`, `--gap` (on `.sh-switch`) | the track size and the space around the thumb |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass of the track |
 | `--field`, `--paper` | Tactile: the on slot and the knob |
+| `--accent`, `--on-accent`, `--line-strong` | Graphic: the on slot, the block on it, and the slot's line |
 
 ## Browser support
 

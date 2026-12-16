@@ -30,6 +30,7 @@
    inside) hidden or inert. The Tab stop may rest on an aria-disabled member (the selected one, say), so the
    group can still be reached and its reason read; from there the arrows go to its available neighbours. If
    the Tab stop cannot take focus (disabled, hidden, removed), the first available member holds it.
+   A press on an unavailable member, or on the group between members, leaves focus where it was.
    Keys held with Alt, Ctrl or ⌘ are left to the browser, except Ctrl+Home and Ctrl+End in a grid.
 
    Not here: focus kept on the group with aria-activedescendant, selection, and members that take text (an
@@ -98,6 +99,9 @@ export function rove(group, { items, axis = "inline", wrap = typeof axis === "st
     if (step || end) e.preventDefault();
     if (to && to !== list[i]) { focus(to); onMove?.(to, e); }
   });
+  /* A press that lands on no available member (a disabled one, which takes no pointer, so the press falls to the group;
+     a separator; the padding) keeps focus where it is, rather than blurring to the page. */
+  on(group, "mousedown", e => { const it = items().find(it => it.contains(e.target)); if (!it || unavailable(it)) e.preventDefault(); });
   /* A Space that was typed into a word must not press the member when it comes up. */
   on(group, "keyup", e => { if (e.key === " " && typed) e.preventDefault(); });
 

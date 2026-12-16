@@ -2,6 +2,6 @@
   "name": "shapeslab",
   "owner": { "name": "Shapes" },
   "plugins": [
-    { "name": "shapeslab", "source": "./", "description": "Skills for building sites with the Shapes collections, Lucent and Tactile." }
+    { "name": "shapeslab", "source": "./", "description": "Skills for building sites with the Shapes collections, Lucent, Tactile and Graphic." }
   ]
 }

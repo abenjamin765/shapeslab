@@ -1,0 +1,20 @@
+/* Shapes · Checkbox · Graphic skin. */
+/* ── Checkbox: a ruled square. Pressed, it lights; checked, it fills with the accent and the dark mark draws
+      itself across, without a bounce. Unavailable, its line breaks into dashes, as every control's does ─── */
+.sh-checkbox {
+  --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='square'%3E%3Cpath d='M5.5 11.5l3.6 3.4L16.5 7.5'/%3E%3C/svg%3E");
+  --dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M6 11h10'/%3E%3C/svg%3E");
+  border-radius: 0; box-shadow: inset 0 0 0 2px var(--line-strong); transition: box-shadow 90ms, background-color 90ms;
+}
+.sh-checkbox:hover:not(:disabled) { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .75); }
+.sh-checkbox:active:not(:disabled) { background: var(--tint-press); }
+.sh-checkbox::before { background: var(--accent); transition: opacity var(--exit), background-color 90ms; }
+.sh-checkbox:is(:checked, :indeterminate)::before { transition: opacity 90ms linear, background-color 90ms; }
+.sh-checkbox:is(:checked, :indeterminate):hover:not(:disabled)::before { background: color-mix(in srgb, var(--accent) 78%, #fff); }
+.sh-checkbox:is(:checked, :indeterminate):active:not(:disabled)::before { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.sh-checkbox::after { background: var(--on-accent); transition: opacity var(--exit), clip-path 0s var(--exit); }
+.sh-checkbox:is(:checked, :indeterminate)::after { transition: opacity 60ms linear 40ms, clip-path calc(200ms * var(--sh-move)) var(--morph-ease) 40ms; }
+/* unavailable: a broken line; checked, the mark stands in the accent on the ground */
+.sh-checkbox:disabled { opacity: 1; box-shadow: none; outline: 2px dashed var(--line-strong); outline-offset: -2px; }   /* the dashes say it; dimmed as well, they vanished */
+.sh-checkbox:disabled::before { visibility: hidden; }
+.sh-checkbox:disabled::after { background: var(--accent); }

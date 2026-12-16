@@ -78,14 +78,14 @@ Bottom centre, `--toast-bottom` (1.5rem) above the edge of the window, as wide a
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Arrives | condenses out of a 6px blur, scale 0.92 → 1, rising 12px, on the spring | pops up from below, travelling its own height and then some (140%), on the bounce |
-| Fades in | opacity over 200ms, blur over 260ms | opacity over 90ms |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Replaced | a 260ms nudge to 1.06 and back | a 260ms nudge to 1.06 and back |
-| Action | a white pill, the one bright thing on the glass; pressed, it gives (scale 0.95) | a key in the field's colour on its deep ledge; pressed, it goes down onto the ledge |
-| Leaves | 160ms, ease-in, back into the blur | 140ms, ease-in, back down |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Arrives | condenses out of a 6px blur, scale 0.92 → 1, rising 12px, on the spring | pops up from below, travelling its own height and then some (140%), on the bounce | slides up 16px and stops, 200ms, no overshoot |
+| Fades in | opacity over 200ms, blur over 260ms | opacity over 90ms | opacity over 120ms |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Replaced | a 260ms nudge to 1.06 and back | a 260ms nudge to 1.06 and back | the new message's parts slide up 8px into place, 18ms apart; nothing scales |
+| Action | a white pill, the one bright thing on the glass; pressed, it gives (scale 0.95) | a key in the field's colour on its deep ledge; pressed, it goes down onto the ledge | the accent block, as a primary Button; pressed, it gives a little (scale 0.97) and darkens |
+| Leaves | 160ms, ease-in, back into the blur | 140ms, ease-in, back down | 120ms, ease-in, fading where it is |
 
 The exit is held with `data-closing` until its transition ends, so it plays in every browser before the popover is hidden.
 
@@ -96,10 +96,11 @@ The exit is held with `data-closing` until its transition ends, so it plays in e
 - With an action, the toast is a `role="group"` named by its message, so its button can be found; the live region says the message and how to reach the action: "Ward Six archived. Undo with Command Z." (Control Z off a Mac). Keyboard users press the shortcut without leaving what they were doing; the button is also in the tab order (last in the page, or last in the open modal), and the toast waits while focus is in it.
 - Two and a half seconds is short for a screen magnifier user. For longer messages, pass a larger `duration`.
 - Contrast: Lucent toasts use thick glass, the same as the menu, so the text stays readable over bright art (measured on the rendered backdrop). Tactile text is #111 on paper at 17.14:1, and the tick is white on #00884a at 4.54:1. The Lucent action is #111 on #fff, 18.9:1; the Tactile action is white on `--field` (#2433e6, 7.6:1; measure your own field). Focus rings: 2px white on the glass in Lucent; 2.5px #111 on paper in Tactile (17:1).
+- Contrast, Graphic, measured on the rendered pixels: the message #fff on the plate (#1b1b1b) 17.22:1; the tick #fff 17.22:1; the action #111 on the accent 16.29:1; its focus ring, white, 2px clear of the block, 17.22:1 on the plate. The plate's hairline is 1.95:1 on the ground; the toast is told by its words. In forced colours the tick takes the system text colour.
 
 ## Reduced motion
 
-With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the toast fades in and out in place. It does not rise, scale or blur, and a replacement does not nudge.
+With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the toast fades in and out in place. It does not rise, scale or blur, and a replacement does not nudge. In Graphic a replacement does not slide in again either.
 
 ## Customise
 
@@ -110,6 +111,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the toas
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass behind the text |
 | `--paper`, `--deep` | Tactile: the paper ticket and its shadow |
 | `--field`, `--deep` | Tactile: the action key and its ledge |
+| `--panel`, `--ink`, `--accent`, `--on-accent` | Graphic: the plate, the tick and the action |
 | `--toast-bottom` | how far above the bottom edge it sits (1.5rem); set it to clear a bottom bar |
 
 ## Browser support

@@ -102,14 +102,14 @@ island.destroy();                           // stop listening, including for the
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Changes shape | width and height spring between bar and card | width and height spring between bar and card |
-| Arrives | the card's parts condense out of a 10px blur, scale 0.94 → 1, 22ms apart, after 70ms | the card's parts pop from scale 0.86 and 8px low, 40ms apart, after 70ms, on the bounce |
-| Material | thin glass at the top of the page, thickening to thick glass over the first 96px of scroll | bevelled paper on a hard shadow |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Leaves | what leaves goes at once; the bar's parts condense back in | what leaves goes at once; the bar's parts pop back in |
-| Copied | the button grows to fit "Copied" in 245ms and turns pale green | the button grows to fit "Copied" in 283ms and turns green |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Changes shape | width and height spring between bar and card | width and height spring between bar and card | width and height ease between bar and card in 200ms, without overshoot |
+| Arrives | the card's parts condense out of a 10px blur, scale 0.94 → 1, 22ms apart, after 70ms | the card's parts pop from scale 0.86 and 8px low, 40ms apart, after 70ms, on the bounce | the card's parts slide up 8px as they fade in, 200ms, 18ms apart, after 70ms |
+| Material | thin glass at the top of the page, thickening to thick glass over the first 96px of scroll | bevelled paper on a hard shadow | a flat plate (#1b1b1b) with a hairline inside, square; the same at every scroll position |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Leaves | what leaves goes at once; the bar's parts condense back in | what leaves goes at once; the bar's parts pop back in | what leaves goes at once; the bar's parts slide back in |
+| Copied | the button grows to fit "Copied" in 245ms and turns pale green | the button grows to fit "Copied" in 283ms and turns green | the accent block empties into a white outline, and grows to fit "Copied" in 120ms |
 
 In Lucent the glass thickens with `animation-timeline: scroll()`, so it follows the scroll position and not a timer. It stays thick while the card is open, and wherever scroll timelines are not supported.
 
@@ -120,6 +120,7 @@ In Lucent the glass thickens with `animation-timeline: scroll()`, so it follows 
 - Copy tells a screen reader "Email address copied" through the status line.
 - The menu button needs `aria-label="Menu"`. Its Drawer is a modal dialog named by its heading; Esc closes it and focus returns to the button.
 - Contrast, Tactile: brand name #111 on paper is 17.14:1, nav links #55555a on paper 6.73:1, the card's note #55555a on paper 6.73:1, "Copied" white on #00884a 4.54:1, Contact and Copy white on #da3541 4.60:1.
+- Contrast, Graphic, measured on the rendered pixels with `scripts/contrast.mjs` (the plate is opaque, so the page behind it does not change these): brand name and the card's title #fff on the plate (#1b1b1b) 17.22:1; nav links and the card's note `--ink-quiet` 8.93:1; Contact and Copy #111 on the accent (#d3ff33) 16.29:1; "Copied" #fff on the plate 17.22:1, in a white outline; the address and the links #fff on the plate 17.22:1. Non-text: the close and menu glyphs #fff on their square 12.82:1; the address box's line 4.48:1 on the plate; the focus ring, white, 17.22:1 on the plate (inside a link; round Contact and Copy it stands 2px clear of the accent, on the plate). The plate's own hairline is 1.95:1 on the ground: the island is told by its words, not by its edge.
 - Contrast, menu button (non-text, 3:1 needed): Lucent white on its 12% white disc over thin glass at least 4.29:1 at the top of the page and 7.40:1 scrolled; Tactile #111 on #e6e6e1 15.08:1. Measured at 375px with `scripts/contrast.mjs` in the Shapes repository.
 - Contrast, Lucent: the island is `--ink` and `--ink-quiet` on glass. Over its own demo the bar links measure at least 7.68:1 and the open panel's links at least 5.32:1 and note 4.60:1 (over the brightest art, a6). At rest the bar is thin glass: over a6 with nothing scrolled under it the links measure 2.12:1 (it was 2.08:1 before the tokens; this is the design, a light bar over a dark top), and over the brightest art it passes once it has thickened as content scrolls under it (and wherever scroll timelines are missing), or when open. If your page puts bright art directly under a resting island, keep it thick: `.sh-island { animation: none; }` in a stylesheet linked after the kit's.
 
@@ -135,6 +136,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the isla
 | `--island-r`, `--bar-h`, `--bar-inset`, `--panel-pad` | corner radius, bar height, the gap round the buttons, the card's padding |
 | `--lucent-thin`, `--lucent-thick` | Lucent: the two thicknesses of glass |
 | `--paper`, `--deep`, `--press` | Tactile: the paper, its shadow and the action colour |
+| `--panel`, `--line`, `--accent` | Graphic: the plate, its hairline, and Contact and Copy (the brand mark is `--ink`, white) |
 
 ## Browser support
 

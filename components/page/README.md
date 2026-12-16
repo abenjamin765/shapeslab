@@ -192,10 +192,10 @@ A whole page, ready to copy. It links the stylesheet once, puts `.sh-page` on `<
 
 The parts, from the outside in:
 
-- `.sh-page` goes on `<body>`. It sets the language's ground (Lucent: four soft lights on near-black; Tactile: the colour field), the text colour, the font and smooth scrolling for anchor links that stop below the Island. It also turns on the Shapes reset for the whole page: margins on headings and paragraphs, list bullets, and the browser's button and link styles are cleared. Running text links (`<a>` without a class directly inside a `<p>`) stay underlined.
+- `.sh-page` goes on `<body>`. It sets the language's ground (Lucent: four soft lights on near-black; Tactile: the colour field), the text colour, the font and smooth scrolling for anchor links that stop below the Island. It also turns on the Shapes reset for the whole page: margins on headings and paragraphs, list bullets, and the browser's button and link styles are cleared. Running text links (`<a>` without a class directly inside a `<p>`) stay underlined. Graphic's ground is flat #101010 with nothing on it.
 - **The Island is the page's navigation.** It is fixed at the top of the window, outside `<main>`, and floats over the page as it scrolls; don't add a header of your own. On a phone it hides its links and shows its menu button (`.sh-island-menu`), which opens the Drawer `#site-menu` holding the same links. Keep the bar's links and the Drawer's links the same. See `components/island/README.md`.
 - `.sh-main` is the column: at most 76rem wide, centred, with 9rem at the top so the first thing on the page starts below the fixed Island. Anchor links and `.sh-section`s also stop below it. Put everything except the Island and the dialogs inside it.
-- `.sh-hero` holds the opening: `.sh-kicker` (a short line above), `.sh-display` (the one big heading; an `<em>` in it gets the language's accent), `.sh-lede` (one or two sentences) and `.sh-actions` (a row of `.sh-button`s; links are fine).
+- `.sh-hero` holds the opening: `.sh-kicker` (a short line above), `.sh-display` (the one big heading; an `<em>` in it gets the language's accent), `.sh-lede` (one or two sentences) and `.sh-actions` (a row of `.sh-button`s; links are fine). Graphic keeps its accent for what you act on, so there the `<em>` is set bold in the light heading instead.
 - `.sh-section` is each part of the page after the hero. It brings the space above it and lands anchor links below the Island. `.sh-section-head` puts the `.sh-title` and a control such as the Filter on one row. Add `.sh-narrow` to a section of reading text or an accordion (46rem wide).
 - `.sh-grid` lays tiles out, at most `--sh-columns` across (2 by default; 3 in the example) and fewer when a column would be narrower than `--sh-grid-min` (17rem). One column on a phone.
 - `.sh-tile` is the card. Its parts:
@@ -204,7 +204,7 @@ The parts, from the outside in:
   - `.sh-tile-text` is one line under the title. The Lightbox uses it as the sheet's subtitle.
   - `.sh-tile-more` is the optional "···" button, placed in the top right corner and above the stretched click target. Give it the Menu's class too: `class="sh-menu-button sh-tile-more"`.
   - `<template class="sh-tile-case">` is optional: the text the Lightbox shows for this tile. Put a `<dl class="sh-facts">` in it and it sits beside the text.
-- `.sh-card` is a surface that text is read on: a pricing plan, a feature, a quote (Lucent: thick glass; Tactile: paper with the bevel on the hard shadow). Put them in an `.sh-grid` and they share a height. Its parts, all optional:
+- `.sh-card` is a surface that text is read on: a pricing plan, a feature, a quote (Lucent: thick glass; Tactile: paper with the bevel on the hard shadow). Put them in an `.sh-grid` and they share a height. Graphic's card has no plate: a rule above it, and the words set straight on the ground. Its parts, all optional:
   - `.sh-card-title` is its heading (`<h3>` under the section's `<h2>`). A plain `<p>` in it is its text.
   - `.sh-price` is a price with its period: `<p class="sh-price">€8 <small>a month</small></p>`.
   - `.sh-checks` is a `<ul>` of short lines, each with a check mark.
@@ -288,7 +288,7 @@ Two plans on cards, and a choice between monthly and yearly prices. The choice i
 
 ## Behaviour
 
-There is no script. Linking `collections/lucent.css` or `collections/tactile.css` brings the page layer with everything else.
+There is no script. Linking `collections/lucent.css` or `collections/tactile.css` brings the page layer with everything else. Graphic's is `collections/graphic.css`.
 
 - **`hidden` always hides.** The Filter hides tiles with the `hidden` attribute. Any element whose class starts with `sh-` (and anything inside one) is `display: none` when `hidden`, even if a rule of yours gives it a `display`. If you filter your own elements without an `sh-` class, don't give them a `display` in your CSS, or add `[hidden] { display: none !important; }` for them: otherwise `display: grid` on a card beats the browser's `hidden` and the card stays visible.
 - The rhythm (space between kicker, heading, lede, actions and sections) is set with class selectors, so a bare reset such as `* { margin: 0 }` doesn't flatten it. A class rule of yours that comes later still wins.
@@ -298,12 +298,12 @@ There is no script. Linking `collections/lucent.css` or `collections/tactile.css
 
 The page itself barely moves; the components do.
 
-| | Lucent | Tactile |
-|---|---|---|
-| Anchor links | scroll smoothly | scroll smoothly |
-| Tile, hover | the picture brightens a little over 300ms | nothing |
-| Tile, press | nothing (the Lightbox opens) | the card goes down 3px onto its shadow in 120ms |
-| Opening a tile | the Lightbox: the tile grows into the sheet on the spring, 402ms | the same, on the bounce, 471ms |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Anchor links | scroll smoothly | scroll smoothly | scroll smoothly |
+| Tile, hover | the picture brightens a little over 300ms | nothing | the title is underlined, 2px, in 90ms; the picture is left alone |
+| Tile, press | nothing (the Lightbox opens) | the card goes down 3px onto its shadow in 120ms | the tile gives a little (98%) and dims to 80% in 90ms; under reduced motion it only dims |
+| Opening a tile | the Lightbox: the tile grows into the sheet on the spring, 402ms | the same, on the bounce, 471ms | the same, critically damped, never overshooting |
 
 ## Accessibility
 
@@ -314,6 +314,7 @@ The page itself barely moves; the components do.
 - Contrast, measured on the rendered page (text hidden, sampled over the brightest pixels behind it):
   - Lucent (`--on-ground-quiet` at 78% white, the lowest value that passes, sampled with `scripts/contrast.mjs page work`): kicker 5.08:1, lede 6.37:1, tile text 4.56:1 (the Azores tile, the brightest part of the ground in the grid; .72 measured 4.14:1 there), footer at least 6.53:1, muted 4.56:1 or better (the same colour as tile text). Display and titles are `--on-ground`.
   - Tactile, on the field: kicker 5.40:1, lede 5.79:1, footer and muted 5.40:1. On a paper tile: title #111 at 17.14:1, text #55555a at 6.73:1.
+  - Graphic, on the flat ground (#101010, so every sample is the same): kicker, lede, tile text, the price's period, footer and muted `--on-ground-quiet` (72% white) 10.03:1; display, titles, tile titles, card text, price and checks #fff 19.03:1. The card's rule `--line-strong` 4.5:1; the tile's hover underline and the focus ring #fff 19.03:1.
   - Card, Lucent (thick glass, sampled at 1100px and 375px with `scripts/contrast.mjs` in the Shapes repository): title `--ink` at least 15.73:1, text and list `--ink-quiet` at least 10.24:1, the price's period `--ink-quiet` 10.24:1; the check marks are `--ink`. Tactile (paper): title and price #111 17.14:1, text and list #3a3a3f 10.26:1, the period #55555a 6.73:1, the check marks --field 7.08:1.
 
 ## Reduced motion
@@ -331,6 +332,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, anchor l
 | `--sun` | Tactile: the colour of an `<em>` in `.sh-display` |
 | `--ink`, `--ink-quiet` | text on glass (a surface): the strong and the quiet strength. Every Lucent component reads these two |
 | `--on-ground`, `--on-ground-quiet` | text straight on the page's ground: `.sh-page`, `.sh-kicker`, `.sh-lede`, `.sh-foot`, `.sh-muted`, `.sh-tile-text` |
+| `--bed` | Graphic: the flat ground. Keep it dark: the quiet text is measured on #101010 |
 | `--sh-columns`, `--sh-grid-min` | the most tiles across, and the narrowest a column may get, on a `.sh-grid` |
 | `--sh-gutter` | the space either side of `.sh-main` (default `clamp(1.25rem, 6vw, 6rem)`) |
 

@@ -10,6 +10,7 @@ export default async function test({ page, assert, wait }) {
   await page.keyboard.press("ArrowDown");
   assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), "Open case study", "arrows wrap");
   const at = () => page.evaluate(() => document.activeElement.textContent.trim());
+  const keys = async (...ks) => { const seen = []; for (const k of ks) { await page.keyboard.press(k); seen.push(await at()); } return seen.join(" "); };
   await page.keyboard.press("s");
   assert.equal(await at(), "Share…", "typing a letter moves to the item that starts with it");
   await wait(600);   // the typed letters are forgotten after 500 ms
@@ -33,8 +34,21 @@ export default async function test({ page, assert, wait }) {
   assert.equal(await page.evaluate(() => document.activeElement.className), "sh-menu-button", "focus returns to the button");
   assert.equal(await page.getAttribute(".sh-menu-button", "aria-expanded"), "false");
 
+  // checkable items (menuitemcheckbox, menuitemradio) are items too: the keys reach them, a click chooses them
+  await page.evaluate(() => { const i = document.querySelectorAll('[role="menuitem"]'); i[1].setAttribute("role", "menuitemcheckbox"); i[2].setAttribute("role", "menuitemradio"); });
+  await page.click(".sh-menu-button");
+  await wait(700);
+  assert.equal(await keys("ArrowDown", "ArrowDown", "End", "ArrowUp"), "Copy link Share… Remove Share…", "the arrows reach checkable items");
+  const chosen = page.evaluate(() => new Promise(r => document.querySelector(".sh-menu").addEventListener("sh-menu-select", e => r(e.detail.item.textContent.trim()), { once: true })));
+  await page.click('[role="menuitemcheckbox"]');
+  assert.equal(await chosen, "Copy link", "a click on a checkable item chooses it");
+  await wait(400);
+  assert.equal(await page.evaluate(() => document.querySelectorAll(":popover-open").length), 0, "and closes the menu");
+  await page.evaluate(() => document.querySelectorAll('.sh-menu > [role^="menuitem"]').forEach(i => i.setAttribute("role", "menuitem")));
+
   await page.evaluate(() => (document.documentElement.dataset.motion = "reduce"));
   await page.click(".sh-menu-button");
   await wait(30);
-  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".sh-menu")).scale), "1", "no scale under reduced motion");
+  const still = await page.evaluate(() => { const s = getComputedStyle(document.querySelector(".sh-menu")); return [s.scale, s.translate]; });
+  assert.ok(["1", "none"].includes(still[0]) && /^(none|0px( 0px)?)$/.test(still[1]), `neither scales nor travels under reduced motion (${still})`);
 }

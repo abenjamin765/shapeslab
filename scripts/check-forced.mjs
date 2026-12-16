@@ -1,6 +1,7 @@
 // Forced colours (Windows high contrast) removes fills and shadows. This fails if a checkbox, a surface or a
 // selection is left with nothing to draw it: the checkbox and the menu must have an edge, and the Filter's
-// selection must have a fill. Run in Chromium, which can emulate the setting.
+// selection must have a fill, and the chosen tab's label must stand out from what is behind it (in every
+// language). Run in Chromium, which can emulate the setting.
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { serve } from "./serve.mjs";
@@ -8,7 +9,7 @@ import { serve } from "./serve.mjs";
 const { server, url } = await serve();
 const browser = await chromium.launch({ channel: "chromium" });
 let failed = 0;
-for (const c of ["lucent", "tactile"]) {
+for (const c of ["lucent", "tactile", "graphic"]) {
   const page = await browser.newPage({ forcedColors: "active" });
   const edge = sel => page.evaluate(sel => parseFloat(getComputedStyle(document.querySelector(sel)).borderTopWidth), sel);
   try {
@@ -20,6 +21,22 @@ for (const c of ["lucent", "tactile"]) {
     await page.waitForFunction(() => window.demo);
     const fill = await page.evaluate(() => getComputedStyle(document.querySelector(".sh-segmented-thumb")).backgroundColor);
     assert.ok(!/rgba\(.*, 0\)|transparent/.test(fill), `the selection has a fill (${fill})`);
+    await page.goto(`${url}/components/tabs/demo.html?collection=${c}`);
+    await page.waitForFunction(() => window.demo);
+    await page.waitForTimeout(400);   // let the thumb arrive
+    // the middle of the label (clear of the thumb under it in Graphic, and of the tabs' edge): its lightest and
+    // darkest pixels must be 3:1 apart
+    const label = await page.evaluate(async b64 => {
+      const img = new Image(); img.src = `data:image/png;base64,${b64}`; await img.decode();
+      const cv = document.createElement("canvas"); cv.width = img.width; cv.height = img.height;
+      const x = cv.getContext("2d"); x.drawImage(img, 0, 0);
+      const d = x.getImageData(Math.floor(img.width * .15), Math.floor(img.height * .2), Math.floor(img.width * .7), Math.floor(img.height * .5)).data;
+      const lum = i => [d[i], d[i + 1], d[i + 2]].map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, k) => s + v * [.2126, .7152, .0722][k], 0);
+      let lo = 1, hi = 0;
+      for (let i = 0; i < d.length; i += 4) { const l = lum(i); lo = Math.min(lo, l); hi = Math.max(hi, l); }
+      return (hi + .05) / (lo + .05);
+    }, (await page.locator('.sh-tabs [role="tab"][aria-selected="true"]').screenshot()).toString("base64"));
+    assert.ok(label >= 3, `the chosen tab's label can be read (${label.toFixed(2)}:1)`);
     await page.goto(`${url}/components/progress/demo.html?collection=${c}`);
     await page.waitForFunction(() => window.demo);
     const bar = await page.evaluate(() => { const s = getComputedStyle(document.getElementById("upload")); const probe = Object.assign(document.createElement("i"), { style: "color:Highlight" }); document.body.append(probe); const hi = getComputedStyle(probe).color; probe.remove(); return [s.outlineStyle, parseFloat(s.outlineWidth), s.getPropertyValue("--sh-progress-fill").trim() === hi]; });

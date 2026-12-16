@@ -1,0 +1,35 @@
+/* Shapes · List · Graphic skin. */
+/* ── List: rows are set straight on the ground, split by hairlines; a row lights under
+      the pointer and a little more as it is pressed. The current row carries the accent rule at its start
+      and a heavier title; a done row's words go quiet. Slips (data-variant="slips") are separate ruled boxes,
+      each a target of its own. Nothing moves but light. ──────────────────────────────────────────────── */
+.sh-list { --list-r: 0px; --list-lines: 2; font-family: var(--graphic-font); color: var(--ink); }
+.sh-list-title { font-size: 16px; font-weight: 500; line-height: 1.35; }
+.sh-list-meta, .sh-list-trail { color: var(--ink-quiet); font-size: 13.5px; }
+.sh-list-lead { color: var(--ink-quiet); font-size: 15px; font-weight: 300; }
+.sh-list-main:focus-visible::after { outline-width: 2px; outline-offset: 2px; }   /* outside the row, clear of the current rule */
+.sh-list-action { border-radius: 0; color: var(--ink-quiet); transition: background-color 90ms, color 90ms; }
+.sh-list-action:hover, .sh-list-action[aria-expanded="true"] { background: var(--tint-hover); color: var(--ink); }
+.sh-list-action:active { background: var(--tint-press); }
+
+/* the light a row takes: under the pointer, pressed */
+.sh-list > .sh-list-row { transition: background-color 90ms, box-shadow 90ms; }
+.sh-list > .sh-list-row:is(:has(> .sh-list-main:not(:disabled, [aria-disabled="true"])):hover, :has(:focus-visible)) { background: var(--tint); }
+.sh-list > .sh-list-row:is([data-pressed], :has(> .sh-list-main:active:not(:disabled, [aria-disabled="true"]))) { background: var(--tint-hover); }
+/* current: the accent rule at its start (the way the chosen tab carries it under its title) */
+.sh-list > .sh-list-row[aria-current]:not([aria-current="false"]) { box-shadow: inset 3px 0 0 var(--accent); }
+
+/* rows, the default: ruled on the ground */
+.sh-list:not([data-variant="slips"]) { --list-rule: var(--line); }
+.sh-list:not([data-variant="slips"]) > .sh-list-row { min-height: 3.5rem; padding: .5rem .25rem .5rem .875rem; }
+.sh-list:not([data-variant="slips"]) > .sh-list-row + .sh-list-row::before { content: ""; position: absolute; top: 0; inset-inline: 0; height: 1px; background: var(--list-rule); }
+
+/* slips: separate boxes, each bounded by a hairline as a control is */
+.sh-list[data-variant="slips"] { gap: .5rem; }
+.sh-list[data-variant="slips"] > .sh-list-row { min-height: 4rem; padding: .625rem .375rem .625rem 1rem; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.sh-list[data-variant="slips"] > .sh-list-row[aria-current]:not([aria-current="false"]) { box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1px var(--line-strong); }
+.sh-list[data-variant="slips"] > .sh-list-row[data-done] { box-shadow: inset 0 0 0 1px var(--line); }   /* done: its line steps back */
+
+.sh-list-row[aria-current]:not([aria-current="false"]) .sh-list-title { font-weight: 700; }
+.sh-list-row[aria-current]:not([aria-current="false"]) .sh-list-lead { color: var(--accent); }
+.sh-list-row[data-done] .sh-list-title { color: var(--ink-quiet); }

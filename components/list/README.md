@@ -43,7 +43,7 @@ Don't use it for a grid of pictures (use tiles), for navigation between pages (u
 - `.sh-list-main` is the row's own action: a `<button>` (open it, play it), an `<a href>` (go to it), or a `<label for>` the lead's checkbox when ticking is what the row is for (a to-do list: press the slip anywhere and it is done; the checkbox keeps its own name and focus ring). A row without one is a row of facts: it does not light under the pointer. It holds `.sh-list-title` and, optionally, `.sh-list-meta`. It is stretched over the whole row, so the row presses anywhere. Its words are its accessible name, so keep the meta short.
 - `.sh-list-trail` (optional) is short trailing meta: a duration, a count, a time. An Avatar can sit here too, after it and before the actions (Tally's owner of a slip).
 - Trailing controls (`.sh-list-action` for a quiet icon button, a `.sh-menu-button`, a link) and the lead's control sit above the stretched main control and stay their own.
-- The title is clamped (Lucent: 1 line, Tactile: 2 lines) and ends in an ellipsis; the meta is one line. Give the full title somewhere the row opens (a drawer, a page).
+- The title is clamped (Lucent: 1 line, Tactile: 2 lines, Graphic: 2 lines) and ends in an ellipsis; the meta is one line. Give the full title somewhere the row opens (a drawer, a page).
 
 ### Variants
 
@@ -52,7 +52,7 @@ Each language has its own natural list, and the other is one attribute away:
 | `data-variant` | What it is | Natural in |
 |---|---|---|
 | `slips` | separate pieces, with space between them | Tactile (the default there) |
-| `rows` | rows ruled by hairlines, inside a surface (`.sh-surface`, a dialog, a drawer) | Lucent (the default there) |
+| `rows` | rows ruled by hairlines, inside a surface (`.sh-surface`, a dialog, a drawer); Graphic: straight on the ground | Lucent (the default there); Graphic, where it is the default too |
 
 Without `data-variant` the list takes the language's default. Name it when the same markup must look the same kind in both languages.
 
@@ -60,7 +60,7 @@ Without `data-variant` the list takes the language's default. Name it when the s
 
 - **Pressed** while the main control is held (`:active`), or when the page sets `data-pressed` on the row (for example while the lead's checkbox is held, if ticking is the row's main act).
 - **Done**: `data-done` on the row. The row goes quiet; pair it with a ticked checkbox.
-- **Disabled**: `aria-disabled="true"` (or `disabled`) on the main control. Its words dim to `--sh-disabled`, the row does not light or press under the pointer, and the pointer is the arrow. With `aria-disabled` it stays in the Tab order, so a Tooltip or the row's meta can say why; you ignore its clicks. A row's trailing controls are their own and stay as they are.
+- **Disabled**: `aria-disabled="true"` (or `disabled`) on the main control. Its words dim to `--sh-disabled`, the row does not light or press under the pointer, and the pointer is the arrow. With `aria-disabled` it stays in the Tab order, so a Tooltip or the row's meta can say why; you ignore its clicks. The row's meta dims with its words, and its controls don't. The rule is one line: a part of the row that is a control, or holds one, is a control. So a number, thumbnail or avatar lead, the trail and an avatar dim; the lead's checkbox, `.sh-list-action`, a menu button and a link stay as they are and keep their own disabled state (disable them too if they no longer apply).
 - **Current**: `aria-current="true"` (or `"page"`, `"step"` …) on the row, for the one that is playing, open or selected.
 
 ## Behaviour
@@ -105,28 +105,29 @@ The motion is the same as `add()`, `remove()` and `move()`, under reduced motion
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Idea | rows of light: they light under the pointer and brighten as they are pressed | slips of paper: pressed, a slip goes down onto its ledge; done, it lies flat |
-| Pressed | rows: light rises to 16% white; slips: the pane gives, scale 0.985 | slips: down 3px onto the ledge in 120ms; rows: pushed into the paper (inset shade) |
-| Done | the words dim to `--ink-quiet`; a slip loses its rim and shadow | the slip lies flat in the paper (#ebebe5, an inset shade) and its title goes quiet |
-| Current | lit at 8% white with a hairline rim, title at 600 | a slip: still paper at its edge and on its ledge, with a well of the field's colour and white words. A row: the field's colour, pushed in |
-| Arrives | condenses out of a 10px blur, scale 0.94 → 1 | pops in, scale 0.86 → 1, rising 8px, on the bounce |
-| Leaves | 160ms, ease-in, into a blur | 140ms, ease-in, dropping away |
-| Moves, closes a gap | glides on the spring: k340 c26 m1 · 402ms · 4.4% overshoot | glides on the bounce: k440 c26 m1 · 471ms · 8.4% overshoot |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Idea | rows of light: they light under the pointer and brighten as they are pressed | slips of paper: pressed, a slip goes down onto its ledge; done, it lies flat | rows of type: set straight on the ground, split by hairlines; slips are ruled boxes. Nothing moves but light |
+| Pressed | rows: light rises to 16% white; slips: the pane gives, scale 0.985 | slips: down 3px onto the ledge in 120ms; rows: pushed into the paper (inset shade) | the row's light rises from 10% to 19% white; nothing moves |
+| Done | the words dim to `--ink-quiet`; a slip loses its rim and shadow | the slip lies flat in the paper (#ebebe5, an inset shade) and its title goes quiet | the title goes to `--ink-quiet`; a slip's line steps back to a hairline |
+| Current | lit at 8% white with a hairline rim, title at 600 | a slip: still paper at its edge and on its ledge, with a well of the field's colour and white words. A row: the field's colour, pushed in | a 3px accent rule at its start, the title at 700 and the lead in the accent |
+| Arrives | condenses out of a 10px blur, scale 0.94 → 1 | pops in, scale 0.86 → 1, rising 8px, on the bounce | slides up 8px as it fades in, 200ms |
+| Leaves | 160ms, ease-in, into a blur | 140ms, ease-in, dropping away | 120ms, ease-in, fading where it is |
+| Moves, closes a gap | glides on the spring: k340 c26 m1 · 402ms · 4.4% overshoot | glides on the bounce: k440 c26 m1 · 471ms · 8.4% overshoot | eases in 200ms, without overshoot: k700 c53 m1 · 200ms · no overshoot |
 
 ## Accessibility
 
 - It is a real list (`<ul>`/`<ol>`), so screen readers say how many rows there are.
 - The main control is a `<button>` or `<a>`, named by its title and meta. Trailing buttons need their own `aria-label` that names the row ("More for Obs for bed 4").
 - Keys are the platform's: Tab reaches the lead's control, the main control and each trailing control in order; Space ticks a checkbox; Enter or Space presses the main control.
-- The focus ring of the main control is drawn round the whole row: 2px white in Lucent (inside the row), 2.5px in Tactile, ink `#111` (17:1) on paper and `--focus-field` (#ffd23f, 5.4:1 on #2433e6) where a slip stands straight on the field.
+- The focus ring of the main control is drawn round the whole row: 2px white in Lucent (inside the row), 2.5px in Tactile, ink `#111` (17:1) on paper and `--focus-field` (#ffd23f, 5.4:1 on #2433e6) where a slip stands straight on the field; Graphic: 2px white, 2px clear of the row so the current row's accent rule still shows, 19.03:1 on the ground and 17.22:1 in a plate.
 - `aria-current` marks the current row; `data-done` is visual only, so pair it with a checked checkbox, or say "done" in the meta.
 - A row that leaves with focus in it hands focus on (see Behaviour).
-- Disabled title, measured with `scripts/contrast.mjs` (exempt from 1.4.3; the aim is 3:1): Lucent 3.70:1 (the current row) to 4.20:1, Tactile 3.03:1 on a slip and 2.68:1 on the current slip.
+- Disabled title, measured with `scripts/contrast.mjs` (exempt from 1.4.3; the aim is 3:1): Lucent 3.70:1 (the current row) to 4.20:1, Tactile 3.03:1 on a slip and 2.68:1 on the current slip; Graphic 4.46:1 (the current row, on its plate) to 4.53:1.
 - Contrast, measured with Shapes Color Lab (on glass, sampled from the rendered backdrop at 1100 and 375, over the demo's ground and over lit art, `.sh-art-6`, behind the glass):
   - Lucent: title #fff on thick glass at least 4.92:1 over lit art (the current row included); meta, trailing meta and numbers at `--ink-quiet` (84% white) at least 4.60:1 over lit art (a6, `--bright`) and 9.95:1 over the ground (it was 88%; 80% white fell to 4.36:1 over lit art, and 84% is the lowest shared quiet strength that holds); a done slip on thin glass fell to 2.80:1, so done slips keep the thick glass; the current row lit at 14% fell to 4.38:1 even for white words, so it is lit at 8%.
   - Tactile: title #111 on the slip #fdfdfb 18.6:1; meta #55555a on the slip 7.2:1 and on a done slip #ebebe5 6.03:1; white on the current row's `--field` #2433e6 7.6:1 (measure your own field: white needs 4.5:1).
+  - Graphic, on the rendered pixels: titles #fff on the ground (#101010) 19.03:1 and on a plate 17.22:1; meta, trailing meta, numbers and a done title at `--ink-quiet` 9.52:1 on the ground and 8.93:1 on a plate; on a pressed row 10.86:1 and 6.28:1 (5.61:1 on a plate). Over a bright picture the list is content on a picture, so it takes the scrim (`--scrim`): titles 10.07:1 and meta 5.91:1 over the lit art. Non-text: a slip's line (#7c7c7c) 4.56:1 on the ground; the current rule, the accent, 16.42:1 on the ground and 14.86:1 on a plate; the "···" glyph 9.49:1.
 
 ## Reduced motion
 
@@ -140,10 +141,11 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, nothing 
 | `--exit`, `--reveal` | how rows leave and arrive |
 | `--list-lines` (on `.sh-list`) | how many lines a title may take before its ellipsis (Lucent 1, Tactile 2) |
 | `--list-r` (on `.sh-list`) | the corner radius of a row |
-| `--list-rule` (on `.sh-list`) | the hairline between rows (Lucent 18% white, Tactile #e4e4de); on a coloured ground, with `--ink` and `--ink-quiet` set to `--on-ground` and `--on-ground-quiet`, a list of facts sits straight on the ground |
+| `--list-rule` (on `.sh-list`) | the hairline between rows (Lucent 18% white, Tactile #e4e4de, Graphic `--line`); on a coloured ground, with `--ink` and `--ink-quiet` set to `--on-ground` and `--on-ground-quiet`, a list of facts sits straight on the ground |
 | `--ink`, `--ink-quiet` | Tactile: the words and the quiet words |
 | `--field`, `--deep` | Tactile: the current row |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass of slips |
+| `--accent`, `--line-strong`, `--tint` | Graphic: the current row's rule, a slip's line, and the light under the pointer |
 
 ## Browser support
 

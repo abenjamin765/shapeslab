@@ -1,0 +1,36 @@
+/* Shapes · Dialog · Graphic skin. */
+/* ── Dialog: a plate that slides up a short way into the middle of a darkened page and stops; it leaves by
+      fading where it is. The title is set large and light; the actions are the Button's blocks ───────── */
+.sh-dialog {
+  border-radius: 0; font-size: 15px; line-height: 1.5;
+  opacity: 0; translate: 0 calc(16px * var(--sh-move));
+  transition: opacity var(--exit), translate var(--exit);
+}
+.sh-dialog[open]:not([data-closing]) {
+  opacity: 1; translate: 0 0;
+  transition: opacity 140ms linear, translate max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
+  @starting-style { opacity: 0; translate: 0 calc(16px * var(--sh-move)); }
+}
+.sh-dialog[data-closing] { translate: 0 0; }   /* it leaves where it is */
+.sh-dialog::backdrop { background: var(--scrim); opacity: 0; transition: opacity var(--exit); }
+.sh-dialog[open]:not([data-closing])::backdrop { opacity: 1; transition: opacity 160ms linear; }
+@starting-style { .sh-dialog[open]:not([data-closing])::backdrop { opacity: 0; } }
+
+.sh-dialog :is(form, .sh-dialog-body) { gap: .625rem; padding: 1.5rem 1.5rem 1.5rem; }
+.sh-dialog h2 { font-size: 26px; font-weight: 300; letter-spacing: -.03em; line-height: 1.15; }
+.sh-dialog p { color: var(--ink-quiet); }
+.sh-dialog :where(label) { font-size: 14px; font-weight: 600; color: var(--ink); }
+.sh-dialog :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])) { border-radius: 0; font-size: 16px; color: var(--ink); caret-color: var(--accent); background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.sh-dialog :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])):hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .7); }
+.sh-dialog :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])):focus-visible { outline-offset: 0; }
+/* the actions: an outline, the accent block for the main one, the trouble colour for one that destroys */
+.sh-dialog-actions { margin-top: 1.25rem; }
+.sh-dialog-actions button:not(.sh-button) { border-radius: 0; font-family: var(--graphic-font); font-size: 15px; font-weight: 600; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-strong); transition: background-color 90ms, scale 90ms; }
+.sh-dialog-actions button:not(.sh-button):hover { background: var(--tint); }
+.sh-dialog-actions button:not(.sh-button):active { background: var(--tint-hover); scale: calc(1 - .03 * var(--sh-move)); }
+.sh-dialog-actions button:not(.sh-button)[data-primary] { color: var(--on-accent); background: var(--accent); box-shadow: none; }
+.sh-dialog-actions button:not(.sh-button)[data-primary]:hover { background: color-mix(in srgb, var(--accent) 78%, #fff); }
+.sh-dialog-actions button:not(.sh-button)[data-primary]:active { background: color-mix(in srgb, var(--accent) 86%, #000); }
+.sh-dialog-actions button:not(.sh-button)[data-danger] { color: #111; background: var(--trouble); box-shadow: none; }
+.sh-dialog-actions button:not(.sh-button)[data-danger]:hover { background: color-mix(in srgb, var(--trouble) 80%, #fff); }
+.sh-dialog-actions button:not(.sh-button)[data-danger]:active { background: color-mix(in srgb, var(--trouble) 86%, #000); }

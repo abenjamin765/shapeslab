@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" data-collection="graphic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Island · Graphic · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/graphic.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="stylesheet" href="../../site/graphic.css">
+<link rel="alternate" type="text/plain" href="../../graphic/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/graphic.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Graphic">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Graphic</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab graphic</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="expanse.html">Expanse</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html" aria-current="page">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Navigation</p>
+      <h1 class="sh-display">Island</h1>
+      <p class="sh-lede">A floating navigation bar that changes shape into a contact card and back.</p>
+      <p class="docs-md"><a href="../../components/island/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/island/demo.html?collection=graphic" title="Island demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/island/demo.html?collection=graphic" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>A floating navigation bar that changes shape into a small card. Use it for a site's top navigation when one action, such as Contact, needs a few lines of content (a message, an address, three links) and you don't want to leave the page.</p>
+<p>Don't use it for a long menu or a form with many fields (give those a page or a sheet), or for navigation that has to stay visible and unchanged while the user works.</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;nav class=&quot;sh-island&quot; aria-label=&quot;Site&quot;&gt;
+  &lt;div class=&quot;sh-island-bar&quot;&gt;
+    &lt;a class=&quot;sh-island-brand&quot; href=&quot;#&quot;&gt;&lt;span class=&quot;sh-island-mark&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Mara Lind&lt;/a&gt;
+    &lt;a href=&quot;#&quot;&gt;Work&lt;/a&gt;
+    &lt;a href=&quot;#&quot;&gt;About&lt;/a&gt;
+    &lt;button class=&quot;sh-island-action sh-button&quot; type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;contact&quot;&gt;Contact&lt;/button&gt;
+    &lt;button class=&quot;sh-island-menu&quot; type=&quot;button&quot; commandfor=&quot;site-menu&quot; command=&quot;show-modal&quot; aria-label=&quot;Menu&quot;&gt;&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3.5 7h13M3.5 13h13&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;section class=&quot;sh-island-panel&quot; id=&quot;contact&quot; aria-labelledby=&quot;contact-title&quot; hidden&gt;
+    &lt;div class=&quot;sh-island-head&quot;&gt;
+      &lt;h2 id=&quot;contact-title&quot;&gt;Say hello&lt;/h2&gt;
+      &lt;button class=&quot;sh-island-close&quot; type=&quot;button&quot; aria-label=&quot;Close&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 4l8 8M12 4l-8 8&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;sh-island-note&quot;&gt;Booking two projects for spring. I reply within a day.&lt;/p&gt;
+    &lt;div class=&quot;sh-island-email&quot;&gt;
+      &lt;span class=&quot;sh-island-address&quot;&gt;hello@maralind.studio&lt;/span&gt;
+      &lt;button class=&quot;sh-island-copy sh-button&quot; type=&quot;button&quot; data-autofocus&gt;&lt;span class=&quot;sh-island-copy-label&quot;&gt;Copy&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;sh-island-links&quot;&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Read.cv&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot;&gt;LinkedIn&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Instagram&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+  &lt;p class=&quot;sh-sr-only&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+&lt;/nav&gt;
+
+&lt;!-- the mobile menu: a Drawer with the same links, opened by .sh-island-menu --&gt;
+&lt;dialog class=&quot;sh-drawer&quot; id=&quot;site-menu&quot; closedby=&quot;any&quot; aria-labelledby=&quot;site-menu-title&quot;&gt;
+  &lt;div class=&quot;sh-drawer-handle&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;sh-drawer-header&quot;&gt;
+    &lt;h2 id=&quot;site-menu-title&quot;&gt;Menu&lt;/h2&gt;
+    &lt;button class=&quot;sh-drawer-close&quot; type=&quot;button&quot; commandfor=&quot;site-menu&quot; command=&quot;close&quot; aria-label=&quot;Close menu&quot;&gt;&lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 4l8 8M12 4l-8 8&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;sh-drawer-body&quot;&gt;
+    &lt;nav aria-label=&quot;Main&quot;&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Work &lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 3.5l4.5 4.5L6 12.5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href=&quot;#&quot;&gt;About &lt;svg viewBox=&quot;0 0 16 16&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 3.5l4.5 4.5L6 12.5&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre></div>
+<ul><li><code>.sh-island</code> is the floating shell. It is <code>position: fixed</code>, 1.25rem from the top and centred.</li><li><code>.sh-island-bar</code> is the resting state: brand, links and the <code>.sh-island-action</code> button that opens the card.</li><li><code>.sh-island-panel</code> is the open state. It starts <code>hidden</code>. <code>[data-autofocus]</code> marks the element that takes focus when the card opens.</li><li><code>.sh-island-close</code> closes the card. <code>.sh-island-copy</code> and <code>.sh-island-address</code> are optional: they give a copy-the-address button.</li><li><code>[role=&quot;status&quot;]</code> is optional. It tells a screen reader when the address is copied.</li><li><code>.sh-island-menu</code> is the mobile menu button. It is hidden on wide screens and shows below 40rem, where the bar hides its links (it keeps the brand and the action). It opens a Drawer (<code>components/drawer/README.md</code>) that holds the same links: give the button <code>commandfor</code> with the Drawer's <code>id</code> and <code>command=&quot;show-modal&quot;</code>, and call <code>createDrawer()</code> on the Drawer. Keep the two lists of links the same. A page without links in the bar can leave both out.</li></ul>
+<h3 id="without-the-contact-card">Without the contact card</h3>
+<p>The card is optional. On a page whose main action is something else (a sign-up, a purchase), leave out <code>.sh-island-panel</code> and the status line, and make <code>.sh-island-action</code> do that instead: a link (<code>&lt;a class=&quot;sh-island-action sh-button&quot; href=&quot;#plans&quot;&gt;See plans&lt;/a&gt;</code>), or a button that opens a Dialog:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;button class=&quot;sh-island-action sh-button&quot; type=&quot;button&quot; commandfor=&quot;signup&quot; command=&quot;show-modal&quot;&gt;Get early access&lt;/button&gt;</code></pre></div>
+<p>Drop <code>aria-expanded</code> and <code>aria-controls</code> from it; they describe the card. <code>createIsland()</code> is then not needed, and does nothing if you call it.</p>
+<h2 id="behaviour">Behaviour</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createIsland } from &quot;./shapes/components/island/island.js&quot;;
+
+import { createDrawer } from &quot;./shapes/components/drawer/drawer.js&quot;;
+
+createDrawer(document.getElementById(&quot;site-menu&quot;));   // the mobile menu, opened by .sh-island-menu
+const island = createIsland(document.querySelector(&quot;.sh-island&quot;), {
+  onChange(open) { /* called after every open or close */ },
+});
+island.setOpen(true);                       // open and focus [data-autofocus]
+island.setOpen(false);                      // close and return focus to the button
+island.setOpen(true, { focus: false });     // change state without moving focus
+island.isOpen();                            // true while the card is showing
+island.copy();                              // press the Copy button
+island.destroy();                           // stop listening, including for the click outside</code></pre></div>
+<ul><li>The island measures its size before and after the swap and springs between the two. The bar and the card are never visible together.</li><li>Esc, the close button, or a click or tap outside the island closes it.</li><li>Copy writes the address to the clipboard. The button changes its word to &quot;Copied&quot; and its width follows. It goes back after 1.8 seconds.</li><li>The menu button and its Drawer need no script of the Island's: the Drawer opens from the button and gives focus back to it when it closes, and a link in the Drawer closes it. On a wide screen the button is hidden and the links are in the bar.</li><li>Because the island is fixed, the page under it scrolls. Give the page enough content to scroll, and the island shows over all of it.</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th><th>Graphic</th></tr></thead><tbody><tr><td>Changes shape</td><td>width and height spring between bar and card</td><td>width and height spring between bar and card</td><td>width and height ease between bar and card in 200ms, without overshoot</td></tr><tr><td>Arrives</td><td>the card's parts condense out of a 10px blur, scale 0.94 → 1, 22ms apart, after 70ms</td><td>the card's parts pop from scale 0.86 and 8px low, 40ms apart, after 70ms, on the bounce</td><td>the card's parts slide up 8px as they fade in, 200ms, 18ms apart, after 70ms</td></tr><tr><td>Material</td><td>thin glass at the top of the page, thickening to thick glass over the first 96px of scroll</td><td>bevelled paper on a hard shadow</td><td>a flat plate (#1b1b1b) with a hairline inside, square; the same at every scroll position</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td><td>k700 c53 m1 · 200ms · no overshoot</td></tr><tr><td>Leaves</td><td>what leaves goes at once; the bar's parts condense back in</td><td>what leaves goes at once; the bar's parts pop back in</td><td>what leaves goes at once; the bar's parts slide back in</td></tr><tr><td>Copied</td><td>the button grows to fit &quot;Copied&quot; in 245ms and turns pale green</td><td>the button grows to fit &quot;Copied&quot; in 283ms and turns green</td><td>the accent block empties into a white outline, and grows to fit &quot;Copied&quot; in 120ms</td></tr></tbody></table></div>
+<p>In Lucent the glass thickens with <code>animation-timeline: scroll()</code>, so it follows the scroll position and not a timer. It stays thick while the card is open, and wherever scroll timelines are not supported.</p>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>The island is a <code>&lt;nav&gt;</code> with a label. The <code>.sh-island-action</code> button gets <code>aria-expanded</code> and <code>aria-controls</code>. The card is a labelled section.</li><li>Opening moves focus to the <code>[data-autofocus]</code> element (the Copy button). Esc and the close button close it and return focus to Contact. A click outside closes it and leaves focus where the user clicked.</li><li>Copy tells a screen reader &quot;Email address copied&quot; through the status line.</li><li>The menu button needs <code>aria-label=&quot;Menu&quot;</code>. Its Drawer is a modal dialog named by its heading; Esc closes it and focus returns to the button.</li><li>Contrast, Tactile: brand name #111 on paper is 17.14:1, nav links #55555a on paper 6.73:1, the card's note #55555a on paper 6.73:1, &quot;Copied&quot; white on #00884a 4.54:1, Contact and Copy white on #da3541 4.60:1.</li><li>Contrast, Graphic, measured on the rendered pixels with <code>scripts/contrast.mjs</code> (the plate is opaque, so the page behind it does not change these): brand name and the card's title #fff on the plate (#1b1b1b) 17.22:1; nav links and the card's note <code>--ink-quiet</code> 8.93:1; Contact and Copy #111 on the accent (#d3ff33) 16.29:1; &quot;Copied&quot; #fff on the plate 17.22:1, in a white outline; the address and the links #fff on the plate 17.22:1. Non-text: the close and menu glyphs #fff on their square 12.82:1; the address box's line 4.48:1 on the plate; the focus ring, white, 17.22:1 on the plate (inside a link; round Contact and Copy it stands 2px clear of the accent, on the plate). The plate's own hairline is 1.95:1 on the ground: the island is told by its words, not by its edge.</li><li>Contrast, menu button (non-text, 3:1 needed): Lucent white on its 12% white disc over thin glass at least 4.29:1 at the top of the page and 7.40:1 scrolled; Tactile #111 on #e6e6e1 15.08:1. Measured at 375px with <code>scripts/contrast.mjs</code> in the Shapes repository.</li><li>Contrast, Lucent: the island is <code>--ink</code> and <code>--ink-quiet</code> on glass. Over its own demo the bar links measure at least 7.68:1 and the open panel's links at least 5.32:1 and note 4.60:1 (over the brightest art, a6). At rest the bar is thin glass: over a6 with nothing scrolled under it the links measure 2.12:1 (it was 2.08:1 before the tokens; this is the design, a light bar over a dark top), and over the brightest art it passes once it has thickened as content scrolls under it (and wherever scroll timelines are missing), or when open. If your page puts bright art directly under a resting island, keep it thick: <code>.sh-island { animation: none; }</code> in a stylesheet linked after the kit's.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, the island does not change size and nothing scales or travels. The new state fades in place over 120ms. The Copy button changes its word without growing.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--island-r</code>, <code>--bar-h</code>, <code>--bar-inset</code>, <code>--panel-pad</code></td><td>corner radius, bar height, the gap round the buttons, the card's padding</td></tr><tr><td><code>--lucent-thin</code>, <code>--lucent-thick</code></td><td>Lucent: the two thicknesses of glass</td></tr><tr><td><code>--paper</code>, <code>--deep</code>, <code>--press</code></td><td>Tactile: the paper, its shadow and the action colour</td></tr><tr><td><code>--panel</code>, <code>--line</code>, <code>--accent</code></td><td>Graphic: the plate, its hairline, and Contact and Copy (the brand mark is <code>--ink</code>, white)</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Copying the address uses the Clipboard API, which browsers allow only on HTTPS and on <code>localhost</code>. Elsewhere the button does nothing.</p>
+<p>Needs <code>linear()</code> easing and the Web Animations API, which current Chrome, Edge, Safari and Firefox all have. The Lucent scroll-driven thickening needs scroll-driven animations (<code>animation-timeline</code>); where they are missing the glass is simply thick all the time. Checked with the Chromium, WebKit and Firefox engines in Playwright 1.62.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>graphic.css</code> and import from <code>components/island/island.js</code>. Each depends only on <code>components/motion.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>island/<wbr>island.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Island. A site's navigation bar that changes shape into its contact card and back.
+   The island measures where it is and where it is going and springs between the two sizes. What leaves goes
+   at once; what arrives is revealed in the collection's own way (--reveal). Esc, the close button and a click
+   outside all close it, and focus goes into the card and back to the button that opened it. */
+import { token, ms, reduced, reveal, instance } from &quot;../motion.js&quot;;
+
+export function createIsland(island, { onChange } = {}) {
+  const { on, signal, destroy } = instance(island, createIsland);
+  const bar = island.querySelector(&quot;.sh-island-bar&quot;);
+  const panel = island.querySelector(&quot;.sh-island-panel&quot;);
+  const cta = island.querySelector(&quot;.sh-island-action&quot;);
+  // No card: the island is a plain navigation bar, and its action button is the page's to wire (a link, or a
+  // button that opens a dialog). There is nothing to morph into.
+  if (!panel) return { setOpen() {}, isOpen: () =&gt; false, copy() {}, destroy };
+  let morph = null;
+
+  function setOpen(open, { focus = true } = {}) {
+    if (open === !panel.hidden) return;
+    const from = island.getBoundingClientRect();
+    for (const a of island.getAnimations({ subtree: true })) a.cancel();
+
+    bar.hidden = open;
+    panel.hidden = !open;
+    cta.setAttribute(&quot;aria-expanded&quot;, String(open));
+    const to = island.getBoundingClientRect();
+    const arriving = open ? panel : bar;
+
+    if (reduced()) {
+      arriving.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: &quot;ease-out&quot; });
+    } else {
+      morph = island.animate(
+        [{ width: `${from.width}px`, height: `${from.height}px` }, { width: `${to.width}px`, height: `${to.height}px` }],
+        { duration: ms(&quot;--morph-ms&quot;), easing: token(&quot;--morph-ease&quot;) });
+      reveal([...arriving.children]);
+    }
+    if (open) document.addEventListener(&quot;pointerdown&quot;, outside, { capture: true, signal });   // gone with destroy(), open or not
+    else document.removeEventListener(&quot;pointerdown&quot;, outside, true);
+    if (focus) (open ? panel.querySelector(&quot;[data-autofocus]&quot;) : cta).focus({ preventScroll: true });
+    onChange?.(open);
+  }
+
+  function outside(e) {
+    if (!island.contains(e.target) &amp;&amp; !e.target.closest(&quot;[data-study]&quot;)) setOpen(false, { focus: false });
+  }
+
+  on(cta, &quot;click&quot;, () =&gt; setOpen(true));
+  on(panel.querySelector(&quot;.sh-island-close&quot;), &quot;click&quot;, () =&gt; setOpen(false));
+  on(island, &quot;keydown&quot;, e =&gt; { if (e.key === &quot;Escape&quot; &amp;&amp; !panel.hidden) { e.stopPropagation(); setOpen(false); } });
+
+  /* Copy the address: the button changes its word and its width, and the status line tells a screen reader. */
+  const copy = panel.querySelector(&quot;.sh-island-copy&quot;), label = copy?.querySelector(&quot;.sh-island-copy-label&quot;);
+  const status = island.querySelector('[role=&quot;status&quot;]');
+  on(copy, &quot;click&quot;, async () =&gt; {
+    try { await navigator.clipboard.writeText(panel.querySelector(&quot;.sh-island-address&quot;).textContent.trim()); } catch {}
+    const w = copy.getBoundingClientRect().width;
+    copy.dataset.done = &quot;&quot;;
+    label.textContent = &quot;Copied&quot;;
+    if (status) status.textContent = status.dataset.copied || &quot;Email address copied&quot;;
+    if (!reduced()) copy.animate([{ width: `${w}px` }, { width: `${copy.getBoundingClientRect().width}px` }], { duration: ms(&quot;--pop-ms&quot;) * .6, easing: token(&quot;--pop-ease&quot;) });
+    clearTimeout(copy.t);
+    copy.t = setTimeout(() =&gt; { delete copy.dataset.done; label.textContent = &quot;Copy&quot;; }, 1800);
+  });
+
+  /* Light that follows the pointer across the material (drawn only where the collection wants it). */
+  on(island, &quot;pointermove&quot;, e =&gt; {
+    const r = island.getBoundingClientRect();
+    island.style.setProperty(&quot;--px&quot;, `${e.clientX - r.left}px`);
+    island.style.setProperty(&quot;--py&quot;, `${e.clientY - r.top}px`);
+  });
+
+  signal.addEventListener(&quot;abort&quot;, () =&gt; clearTimeout(copy?.t));
+  return { setOpen, isOpen: () =&gt; !panel.hidden, copy: () =&gt; copy?.click(), destroy };
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>island/<wbr>island.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Island · structure. No look and no motion personality: those come from the collection skin
+   (island/lucent.css or island/tactile.css) and the collection tokens. */
+/* ── Island ─────────────────────────────────────────────────────────────────────────────────────── */
+.sh-island {
+  position: fixed; z-index: 10; top: 1.25rem; left: 50%; translate: -50% 0;
+  overflow: hidden; border-radius: var(--island-r);
+}
+.sh-island-bar { display: flex; align-items: center; gap: .125rem; height: var(--bar-h); padding: 0 var(--bar-pad-end) 0 var(--bar-pad-start); white-space: nowrap; }
+.sh-island-bar a, .sh-island-bar .sh-island-action { display: inline-flex; align-items: center; height: calc(var(--bar-h) - 2 * var(--bar-inset)); padding: 0 .875rem; border-radius: calc(var(--island-r) - var(--bar-inset)); }
+.sh-island-bar .sh-island-brand { gap: .5rem; padding-left: calc((var(--bar-h) - 2 * var(--bar-inset) - var(--mark, 1.375rem)) / 2); margin-left: calc(var(--bar-inset) - var(--bar-pad-start)); margin-right: .625rem; }
+.sh-island-bar .sh-island-action { margin-left: .5rem; }
+.sh-island-panel { width: 23rem; padding: var(--panel-pad); }
+.sh-island-head { display: flex; align-items: center; justify-content: space-between; }
+.sh-island-close { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; }
+.sh-island-close svg { width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; fill: none; }
+.sh-island-note { margin-top: .5rem; }
+.sh-island-email { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1.25rem; padding: .375rem .375rem .375rem 1rem; }
+.sh-island-email .sh-island-copy { display: inline-flex; justify-content: center; align-items: center; height: 2.25rem; padding: 0 1rem; white-space: nowrap; overflow: hidden; }
+.sh-island-links { display: flex; gap: .5rem; margin-top: 1rem; }
+.sh-island-links a { display: inline-flex; align-items: center; height: 2rem; padding: 0 .75rem; }
+/* the menu button: only on narrow screens, where the links are hidden. It opens a Drawer holding the same links. */
+.sh-island-menu { display: none; }
+.sh-island-menu svg { width: 1.25rem; height: 1.25rem; stroke: currentColor; stroke-width: 2; stroke-linecap: round; fill: none; }
+/* Narrow screens: the bar keeps the brand, the call to action and the menu button. */
+@media (max-width: 40rem) {
+  .sh-island-bar .sh-island-menu { display: grid; place-items: center; flex: none; width: calc(var(--bar-h) - 2 * var(--bar-inset)); height: calc(var(--bar-h) - 2 * var(--bar-inset)); margin-left: .375rem; border-radius: 50%; }
+  .sh-island-bar &gt; a:not(.sh-island-brand) { display: none; }
+  .sh-island-bar .sh-island-brand { margin-right: auto; }
+  .sh-island-bar { min-width: calc(100vw - 2rem); }
+  .sh-island-panel { width: calc(100vw - 2rem); }
+  .sh-island-links { flex-wrap: wrap; }
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>island/<wbr>graphic.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Island · Graphic skin. */
+/* ── Island: it floats, so it is a plate: square, flat, ruled with a hairline. The links are words that light
+      when pointed at; the brand is the one bold name with a white square beside it (lime says only &quot;act here&quot; and &quot;selected&quot;). Open, the plate
+      changes size without overshoot and the card's parts slide up into place ─────────────────────────── */
+.sh-island { font-size: 15px; font-weight: 500; }
+.sh-island-bar a { color: var(--ink-quiet); transition: background-color 90ms, color 90ms; }
+.sh-island-bar a:hover { background: var(--tint); color: var(--ink); }
+.sh-island-bar .sh-island-brand { --mark: 1.125rem; color: var(--ink); font-weight: 700; letter-spacing: -.01em; }
+.sh-island-brand .sh-island-mark { width: var(--mark); height: var(--mark); background: var(--ink); }
+.sh-island-bar .sh-island-action { font-size: 15px; }
+.sh-island-bar a:focus-visible { outline-offset: -2px; }
+/* the square tool buttons: close, and the menu on a phone */
+:is(.sh-island-close, .sh-island-menu) { border-radius: 0; color: var(--ink); background: var(--tint); transition: background-color 90ms; }
+.sh-island-bar .sh-island-menu { border-radius: 0; }
+:is(.sh-island-close, .sh-island-menu):hover { background: var(--tint-hover); }
+:is(.sh-island-close, .sh-island-menu):active { background: var(--tint-press); }
+.sh-island-close svg { stroke-width: 1.8; stroke-linecap: square; }
+.sh-island-menu svg { stroke-linecap: square; }
+
+/* the card: a large, light title, quiet words, the address in a ruled box with the accent Copy beside it */
+.sh-island-head h2 { font-size: 28px; font-weight: 300; letter-spacing: -.03em; line-height: 1.15; }
+.sh-island-note { color: var(--ink-quiet); }
+.sh-island-email { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.sh-island-address { font-weight: 600; }
+.sh-island-email .sh-island-copy { height: 2.25rem; font-size: 14px; }
+/* copied: the block empties into a white outline, as a secondary Button does when it succeeds */
+.sh-island .sh-island-copy[data-done] { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }
+.sh-island-links a { color: var(--ink); font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line-strong); transition: background-color 90ms; }
+.sh-island-links a:hover { background: var(--tint); }
+.sh-island-links a:active { background: var(--tint-press); }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

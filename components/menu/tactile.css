@@ -11,12 +11,12 @@
   transition: opacity 90ms linear, scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
   @starting-style { opacity: 0; scale: calc(1 - .45 * var(--sh-move)); }
 }
-.sh-menu [role="menuitem"] { border-radius: 16px; }
-.sh-menu [role="menuitem"] svg { stroke-width: 2; }
-.sh-menu [role="menuitem"]:focus { background: var(--field); color: #fff; }
-.sh-menu [role="menuitem"]:focus-visible { box-shadow: inset 0 0 0 2px #111; }
-.sh-menu [role="menuitem"][data-danger] { color: #d6262c; }
-.sh-menu [role="menuitem"][data-danger]:focus { background: var(--press); color: #fff; }
+.sh-menu [role^="menuitem"] { border-radius: 16px; }
+.sh-menu [role^="menuitem"] svg { stroke-width: 2; }
+.sh-menu [role^="menuitem"]:focus { background: var(--field); color: #fff; }
+.sh-menu [role^="menuitem"]:focus-visible { box-shadow: inset 0 0 0 2px #111; }
+.sh-menu [role^="menuitem"][data-danger] { color: #d6262c; }
+.sh-menu [role^="menuitem"][data-danger]:focus { background: var(--press); color: #fff; }
 .sh-menu [role="separator"] { height: 2px; border-radius: 1px; background: #e2e2dc; }
 /* the items drop into place one after another, on the same bounce */
 .sh-menu:popover-open:not([data-closing]) > * {

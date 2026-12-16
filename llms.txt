@@ -1,13 +1,14 @@
 # Shapes UI
 
-> A UI kit in two design languages, Lucent and Tactile: animated interface components for sites and applications. Plain HTML, CSS and ES modules, with no build step and no dependencies.
+> A UI kit in three design languages, Lucent, Tactile and Graphic: animated interface components for sites and applications. Plain HTML, CSS and ES modules, with no build step and no dependencies.
 
 - [Lucent](lucent/llms.txt): Interfaces made of light. Glass controls above rich content.
 - [Tactile](tactile/llms.txt): Interfaces you can press. Bevelled paper on a colour field.
+- [Graphic](graphic/llms.txt): Type on a flat ground. Large, light type with square edges.
 
 ## Start
 
-1. `npx shapeslab lucent` (or `tactile`) copies the kit into `./shapes/`.
+1. `npx shapeslab lucent` (or `tactile`, or `graphic`) copies the kit into `./shapes/`.
 2. In the page's `<head>`: `<link rel="stylesheet" href="./shapes/collections/lucent.css">`; on `<body>`: `class="sh-page"`; the content goes in `<main class="sh-main">`, the column with the page margins.
 3. Components are modules: `import { createButton } from "./shapes/components/button/button.js";` (each README has its markup).
 4. Serve the folder (`npx serve`); module scripts do not run from `file://`.

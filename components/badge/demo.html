@@ -17,6 +17,9 @@
   .row button { width: 2rem; height: 2rem; border-radius: 50%; font-size: 18px; line-height: 1; }
   [data-collection="lucent"] .row button { background: rgb(255 255 255 / .12); }
   [data-collection="tactile"] .row button { background: #e6e6e1; color: #111; font-weight: 800; }
+  [data-collection="graphic"] .row button { border-radius: 0; background: var(--tint); color: var(--ink); transition: background-color 90ms; }
+  [data-collection="graphic"] .row button:hover { background: var(--tint-hover); }
+  [data-collection="graphic"] .row button:active { background: var(--tint-press); }
   /* the Tag's panel: shown by the tag states only, so the Badge's own states are the page they always were */
   #tag-panel { width: min(28rem, 100%); padding-bottom: .5rem; }
   .tags { display: flex; flex-wrap: wrap; gap: .375rem 1.25rem; padding: .75rem 0; font-size: 16px; font-weight: 500; }

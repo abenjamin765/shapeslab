@@ -10,11 +10,11 @@
   transition: opacity 180ms ease-out, filter 260ms ease-out, scale max(var(--sh-fade), calc(var(--morph-ms) * 1ms * var(--sh-move))) var(--morph-ease);
   @starting-style { opacity: 0; scale: calc(1 - .14 * var(--sh-move)); filter: blur(calc(6px * var(--sh-move))); }
 }
-.sh-menu [role="menuitem"] { border-radius: 14px; color: var(--ink); }
-.sh-menu [role="menuitem"] svg { opacity: .7; }
-.sh-menu [role="menuitem"]:focus { background: rgb(255 255 255 / .16); color: var(--ink); }
-.sh-menu [role="menuitem"]:focus-visible { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .7); }
-.sh-menu [role="menuitem"][data-danger] { color: #ffb4b4; }
+.sh-menu [role^="menuitem"] { border-radius: 14px; color: var(--ink); }
+.sh-menu [role^="menuitem"] svg { opacity: .7; }
+.sh-menu [role^="menuitem"]:focus { background: rgb(255 255 255 / .16); color: var(--ink); }
+.sh-menu [role^="menuitem"]:focus-visible { box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .7); }
+.sh-menu [role^="menuitem"][data-danger] { color: #ffb4b4; }
 .sh-menu [role="separator"] { background: rgb(255 255 255 / .14); }
 /* the items arrive a beat after the pane, one after another */
 .sh-menu:popover-open:not([data-closing]) > * {

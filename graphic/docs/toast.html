@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en" data-collection="graphic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast · Graphic · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/graphic.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="stylesheet" href="../../site/graphic.css">
+<link rel="alternate" type="text/plain" href="../../graphic/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/graphic.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Graphic">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Graphic</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab graphic</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="expanse.html">Expanse</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html" aria-current="page">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Overlays</p>
+      <h1 class="sh-display">Toast</h1>
+      <p class="sh-lede">A short confirmation that rises near the bottom of the screen and goes by itself.</p>
+      <p class="docs-md"><a href="../../components/toast/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/toast/demo.html?collection=graphic" title="Toast demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/toast/demo.html?collection=graphic" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>A short message that confirms something the reader just did (&quot;Link copied&quot;, &quot;Saved&quot;) and then leaves on its own. Use it for results that need no decision.</p>
+<p>It may carry one action, almost always <strong>Undo</strong>, for something the reader did that can be taken back (archived, moved, deleted). Then it stays longer, waits while the pointer or focus is on it, and answers ⌘Z / Ctrl+Z from anywhere.</p>
+<p>Don't use it for errors the reader must act on (put them where the problem is), for a choice that must be made (use a Dialog), for more than one action, or for anything longer than a few words.</p>
+<h2 id="anatomy">Anatomy</h2>
+<p>There is no markup to write. The toaster builds one element and appends it to <code>&lt;body&gt;</code>:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;div class=&quot;sh-toast&quot; popover=&quot;manual&quot; aria-hidden=&quot;true&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5.5 10.5l3 3 6-7&quot;/&gt;&lt;/svg&gt;
+  &lt;span&gt;Link copied&lt;/span&gt;
+&lt;/div&gt;
+&lt;p role=&quot;status&quot; style=&quot;…visually hidden…&quot;&gt;&lt;/p&gt;</code></pre></div>
+<ul><li><code>.sh-toast</code> is the visible toast. It is a <code>popover=&quot;manual&quot;</code>, so it sits in the top layer above everything, including a modal dialog.</li><li>The tick is the only icon. The <code>&lt;span&gt;</code> holds the text.</li><li>The <code>&lt;p role=&quot;status&quot;&gt;</code> is a separate live region, always present and hidden from sight, that screen readers hear.</li></ul>
+<p>With an action, the same element becomes a named group with one button at the end:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;div class=&quot;sh-toast&quot; popover=&quot;manual&quot; role=&quot;group&quot; aria-label=&quot;Ward Six archived&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5.5 10.5l3 3 6-7&quot;/&gt;&lt;/svg&gt;
+  &lt;span&gt;Ward Six archived&lt;/span&gt;
+  &lt;button class=&quot;sh-toast-action&quot; type=&quot;button&quot;&gt;Undo&lt;/button&gt;
+&lt;/div&gt;</code></pre></div>
+<ul><li><code>.sh-toast-action</code> is the action. The text gives way to it: one line, ending in an ellipsis.</li><li>While a modal Dialog or Drawer is open, the toast and its live region live inside it (see Behaviour).</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createToaster } from &quot;./shapes/components/toast/toast.js&quot;;
+
+const toast = createToaster({ duration: 2400, actionDuration: 6000 });   // milliseconds on screen; these are the defaults
+toast(&quot;Link copied&quot;);
+toast(&quot;Ward Six archived&quot;, { action: &quot;Undo&quot;, onAction: () =&gt; restore() });   // one action
+toast(&quot;Ward Six archived&quot;, { action: &quot;Undo&quot;, onAction, spoken: &quot;Ward Six archived. Undo with Command Z.&quot; });   // what screen readers hear, if not the default
+toast.hide();      // take it away now
+toast.destroy();</code></pre></div>
+<ul><li>Make one toaster for the page and share it: two would draw their toasts on top of each other.</li><li>One toast at a time. A new message replaces the one showing: the text changes and the toast gives a small nudge (scale 1 to 1.06 and back, 260ms), and the timer starts again.</li><li>It sits at the bottom centre, 1.5rem from the edge, and is as wide as its text up to the window width minus 2rem.</li><li>It never takes focus, so what the reader was doing carries on.</li><li>When the time is up it leaves, and the popover is hidden after the exit finishes.</li></ul>
+<p>With an action:</p>
+<ul><li>It stays for <code>actionDuration</code> (6 seconds), and waits for as long as the pointer is on it or focus is in it; the time starts again when both have left.</li><li>Pressing the action runs <code>onAction</code> and takes the toast away. So does ⌘Z (Mac) or Ctrl+Z (elsewhere) anywhere on the page while it shows, except in a text field or select, which keep their own undo. Because the shortcut is Undo's, give a toast an action only when that action takes back what was just done.</li><li>Esc, with focus in the toast, dismisses it. When it goes with focus in it, focus goes back to where it was before it entered the toast.</li><li>A newer toast replaces it; a plain toast after it has no button.</li><li>Six seconds is short for someone using a screen reader on a touch screen, who has no ⌘Z and must find the toast first. Where undoing matters, raise <code>actionDuration</code>, and keep another way to undo in the page.</li><li><strong>Inside a modal.</strong> While a modal Dialog or Drawer is open, everything outside it is inert: a toast left in <code>&lt;body&gt;</code> could be seen but not pressed or heard. So each time it shows, and when a modal opens while it is showing, the toast (and its live region) moves into the topmost open modal, and moves back to <code>&lt;body&gt;</code> when that closes. A dialog that is already closing (held with <code>data-closing</code>) is not a home; a toast shown then waits to be announced until the dialog has closed.</li></ul>
+<h3 id="where-it-sits">Where it sits</h3>
+<p>Bottom centre, <code>--toast-bottom</code> (1.5rem) above the edge of the window, as wide as its words. That is where the eye already is after acting on a list, and it never covers the Island at the top. Two things can be under it:</p>
+<ul><li><strong>A bottom bar</strong> (a player, a tab bar): set <code>--toast-bottom</code> so the toast clears it, on <code>:root</code> or on the bar's page: <code>:root { --toast-bottom: calc(var(--player-h) + 1.5rem); }</code>. The toast inherits it from where it lives, so a Drawer with actions at its foot can set its own (<code>.sh-drawer { --toast-bottom: 6rem; }</code>).</li><li><strong>The foot of a list</strong>: give the scrolling page room below its last row, at least the toast's height plus its gap, <code>padding-bottom: calc(var(--toast-bottom, 1.5rem) + 4rem)</code>, so the last row can always be scrolled clear of it. The toast does not move the page.</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th><th>Graphic</th></tr></thead><tbody><tr><td>Arrives</td><td>condenses out of a 6px blur, scale 0.92 → 1, rising 12px, on the spring</td><td>pops up from below, travelling its own height and then some (140%), on the bounce</td><td>slides up 16px and stops, 200ms, no overshoot</td></tr><tr><td>Fades in</td><td>opacity over 200ms, blur over 260ms</td><td>opacity over 90ms</td><td>opacity over 120ms</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td><td>k700 c53 m1 · 200ms · no overshoot</td></tr><tr><td>Replaced</td><td>a 260ms nudge to 1.06 and back</td><td>a 260ms nudge to 1.06 and back</td><td>the new message's parts slide up 8px into place, 18ms apart; nothing scales</td></tr><tr><td>Action</td><td>a white pill, the one bright thing on the glass; pressed, it gives (scale 0.95)</td><td>a key in the field's colour on its deep ledge; pressed, it goes down onto the ledge</td><td>the accent block, as a primary Button; pressed, it gives a little (scale 0.97) and darkens</td></tr><tr><td>Leaves</td><td>160ms, ease-in, back into the blur</td><td>140ms, ease-in, back down</td><td>120ms, ease-in, fading where it is</td></tr></tbody></table></div>
+<p>The exit is held with <code>data-closing</code> until its transition ends, so it plays in every browser before the popover is hidden.</p>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>A plain toast is <code>aria-hidden</code>, because it comes and goes. Screen readers hear the message through the separate <code>role=&quot;status&quot;</code> live region, which is polite and always in the page. It is cleared and set again for each message, so repeated text is announced again.</li><li>A toast never moves focus.</li><li>With an action, the toast is a <code>role=&quot;group&quot;</code> named by its message, so its button can be found; the live region says the message and how to reach the action: &quot;Ward Six archived. Undo with Command Z.&quot; (Control Z off a Mac). Keyboard users press the shortcut without leaving what they were doing; the button is also in the tab order (last in the page, or last in the open modal), and the toast waits while focus is in it.</li><li>Two and a half seconds is short for a screen magnifier user. For longer messages, pass a larger <code>duration</code>.</li><li>Contrast: Lucent toasts use thick glass, the same as the menu, so the text stays readable over bright art (measured on the rendered backdrop). Tactile text is #111 on paper at 17.14:1, and the tick is white on #00884a at 4.54:1. The Lucent action is #111 on #fff, 18.9:1; the Tactile action is white on <code>--field</code> (#2433e6, 7.6:1; measure your own field). Focus rings: 2px white on the glass in Lucent; 2.5px #111 on paper in Tactile (17:1).</li><li>Contrast, Graphic, measured on the rendered pixels: the message #fff on the plate (#1b1b1b) 17.22:1; the tick #fff 17.22:1; the action #111 on the accent 16.29:1; its focus ring, white, 2px clear of the block, 17.22:1 on the plate. The plate's hairline is 1.95:1 on the ground; the toast is told by its words. In forced colours the tick takes the system text colour.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, the toast fades in and out in place. It does not rise, scale or blur, and a replacement does not nudge. In Graphic a replacement does not slide in again either.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--exit</code></td><td>how quickly the toast leaves</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>Lucent: the glass behind the text</td></tr><tr><td><code>--paper</code>, <code>--deep</code></td><td>Tactile: the paper ticket and its shadow</td></tr><tr><td><code>--field</code>, <code>--deep</code></td><td>Tactile: the action key and its ledge</td></tr><tr><td><code>--panel</code>, <code>--ink</code>, <code>--accent</code>, <code>--on-accent</code></td><td>Graphic: the plate, the tick and the action</td></tr><tr><td><code>--toast-bottom</code></td><td>how far above the bottom edge it sits (1.5rem); set it to clear a bottom bar</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs popover, <code>@starting-style</code>, <code>:has()</code>, <code>dialog:modal</code> and <code>linear()</code> easing, which current Chrome, Edge, Safari and Firefox all have. Checked with the Chromium, WebKit and Firefox engines in Playwright 1.62.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>graphic.css</code> and import from <code>components/toast/toast.js</code>. Each depends only on <code>components/motion.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>toast/<wbr>toast.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Toast. One short confirmation at a time (&quot;Link copied&quot;), in the top layer so it also shows over a
+   modal. A newer toast replaces the one showing (it nudges rather than stacking). It is read out through its
+   own polite live region, which is always present, so screen readers hear it even though the visible toast
+   comes and goes. Exit uses the same data-closing hold as the menu, so it plays in every browser.
+   A toast may carry one action (Undo). Then it stays longer, waits while the pointer or focus is on it, is a
+   named group a screen reader can reach, and ⌘Z / Ctrl+Z runs the action from anywhere while it shows; the
+   announcement says so. While a modal Dialog or Drawer is open the page outside it is inert, so the toast and
+   its live region move inside the open modal for as long as it is open. */
+import { reduced, instance, token, reveal } from &quot;../motion.js&quot;;
+
+const mac = () =&gt; /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);   // asked when used, not on import
+
+export function createToaster({ duration = 2400, actionDuration = 6000 } = {}) {
+  const el = document.createElement(&quot;div&quot;);
+  el.className = &quot;sh-toast&quot;;
+  el.setAttribute(&quot;popover&quot;, &quot;manual&quot;);
+  el.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+  el.innerHTML = `&lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5.5 10.5l3 3 6-7&quot;/&gt;&lt;/svg&gt;&lt;span&gt;&lt;/span&gt;`;
+  const text = el.querySelector(&quot;span&quot;);
+  const live = document.createElement(&quot;p&quot;);
+  live.setAttribute(&quot;role&quot;, &quot;status&quot;);
+  live.style.cssText = &quot;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)&quot;;
+  document.body.append(el, live);
+  const { on, signal, destroy } = instance(el, createToaster);
+  let timer, button = null, onAction = null, hovered = false, focused = false, back = null, dead = false;
+
+  function hide() {
+    clearTimeout(timer);
+    onAction = null;
+    if (!el.matches(&quot;:popover-open&quot;)) return;
+    if (el.contains(document.activeElement)) (back?.isConnected ? back : el.parentElement.closest(&quot;dialog&quot;) ?? document.body).focus?.({ preventScroll: true });
+    el.setAttribute(&quot;data-closing&quot;, &quot;&quot;);
+    getComputedStyle(el).opacity;
+    Promise.allSettled(el.getAnimations({ subtree: true }).map(a =&gt; a.finished)).then(() =&gt; {
+      if (!el.hasAttribute(&quot;data-closing&quot;)) return;
+      el.removeAttribute(&quot;data-closing&quot;);
+      el.hidePopover();
+    });
+  }
+  /* an action toast waits while the pointer is on it or focus is in it */
+  const arm = () =&gt; { clearTimeout(timer); if (!(onAction &amp;&amp; (hovered || focused))) timer = setTimeout(hide, onAction ? actionDuration : duration); };
+  on(el, &quot;pointerenter&quot;, () =&gt; { hovered = true; arm(); });
+  on(el, &quot;pointerleave&quot;, () =&gt; { hovered = false; arm(); });
+  on(el, &quot;focusin&quot;, e =&gt; { if (!focused) back = e.relatedTarget; focused = true; arm(); });
+  on(el, &quot;focusout&quot;, e =&gt; { if (!el.contains(e.relatedTarget)) { focused = false; arm(); } });
+  on(el, &quot;keydown&quot;, e =&gt; { if (e.key === &quot;Escape&quot;) { e.preventDefault(); e.stopPropagation(); hide(); } });
+  on(el, &quot;click&quot;, e =&gt; { if (e.target.closest(&quot;.sh-toast-action&quot;)) run(); });
+  on(document, &quot;keydown&quot;, e =&gt; {
+    if (!onAction || e.key?.toLowerCase() !== &quot;z&quot; || e.shiftKey || e.altKey || !(mac() ? e.metaKey : e.ctrlKey)) return;
+    if (e.target.closest?.(&quot;input:not([type=checkbox], [type=radio]), textarea, select, [contenteditable]:not([contenteditable=false])&quot;)) return;   // their own undo
+    e.preventDefault();
+    run();
+  });
+  function run() { const f = onAction; hide(); f?.(); }
+
+  /* the page outside an open modal is inert, so the toast lives inside the topmost open one */
+  function rehost() {
+    const host = [...document.querySelectorAll(&quot;dialog:modal:not([data-closing])&quot;)].at(-1) ?? document.body;
+    if (el.parentElement === host) return;
+    const showing = el.matches(&quot;:popover-open&quot;) &amp;&amp; !el.hasAttribute(&quot;data-closing&quot;);
+    if (el.matches(&quot;:popover-open&quot;)) el.hidePopover();
+    el.removeAttribute(&quot;data-closing&quot;);
+    host.append(el, live);
+    if (host !== document.body) host.addEventListener(&quot;close&quot;, () =&gt; setTimeout(rehost), { once: true, signal });
+    if (showing) { el.style.transition = &quot;none&quot;; el.showPopover(); getComputedStyle(el).opacity; el.style.transition = &quot;&quot;; }
+  }
+
+  /* a modal that opens while the toast shows would leave it outside, drawn but out of reach: follow it in.
+     An observer rather than the dialog's toggle event, which not every engine sends yet. */
+  const watch = new MutationObserver(() =&gt; { if (el.matches(&quot;:popover-open&quot;)) rehost(); });
+  watch.observe(document.body, { subtree: true, attributes: true, attributeFilter: [&quot;open&quot;] });
+
+  toast.hide = hide;
+  toast.destroy = () =&gt; { dead = true; destroy(); watch.disconnect(); clearTimeout(timer); el.remove(); live.remove(); };
+  signal.addEventListener(&quot;abort&quot;, () =&gt; clearTimeout(timer));
+  return toast;
+  /** toast(text) confirms. toast(text, { action: &quot;Undo&quot;, onAction, spoken }) offers one action. */
+  function toast(message, { action, onAction: fn, spoken } = {}) {
+    if (dead) return;
+    rehost();
+    const showing = el.matches(&quot;:popover-open&quot;) &amp;&amp; !el.hasAttribute(&quot;data-closing&quot;);
+    text.textContent = message;
+    onAction = fn ?? null;
+    if (onAction) {
+      button ??= Object.assign(document.createElement(&quot;button&quot;), { type: &quot;button&quot;, className: &quot;sh-toast-action&quot; });
+      button.textContent = action ?? &quot;Undo&quot;;
+      el.append(button);
+      el.removeAttribute(&quot;aria-hidden&quot;);
+      el.setAttribute(&quot;role&quot;, &quot;group&quot;);
+      el.setAttribute(&quot;aria-label&quot;, message);
+    } else {
+      if (button?.contains(document.activeElement)) (back?.isConnected ? back : document.body).focus?.({ preventScroll: true });   // focus was on the action this toast replaces
+      button?.remove();
+      el.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+      el.removeAttribute(&quot;role&quot;);
+      el.removeAttribute(&quot;aria-label&quot;);
+    }
+    el.removeAttribute(&quot;data-closing&quot;);
+    if (!el.matches(&quot;:popover-open&quot;)) el.showPopover();
+    // a replacement is nudged (1.06 and back), or, in a language that never overshoots (--reveal: slide), its parts slide in again
+    if (showing &amp;&amp; !reduced()) token(&quot;--reveal&quot;) === &quot;slide&quot; ? reveal([...el.children], 0) : el.animate([{ scale: 1 }, { scale: 1.06 }, { scale: 1 }], { duration: 260, easing: &quot;ease-out&quot; });
+    live.textContent = &quot;&quot;;
+    const said = spoken ?? (onAction ? `${message}. ${button.textContent} with ${mac() ? &quot;Command&quot; : &quot;Control&quot;} Z.` : message);
+    const say = () =&gt; requestAnimationFrame(() =&gt; (live.textContent = said));
+    const closing = document.querySelector(&quot;dialog:modal[data-closing]&quot;);   // the page is inert until it has closed
+    closing ? closing.addEventListener(&quot;close&quot;, say, { once: true, signal }) : say();
+    hovered = el.matches(&quot;:hover&quot;); focused = el.matches(&quot;:focus-within&quot;);
+    arm();
+  }
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>toast/<wbr>toast.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Toast · structure. No look and no motion personality: those come from the collection skin
+   (toast/lucent.css or toast/tactile.css) and the collection tokens. */
+/* ── Toast ──────────────────────────────────────────────────────────────────────────────────────── */
+.sh-toast { inset: auto 0 var(--toast-bottom, 1.5rem); margin: 0 auto; width: max-content; max-width: calc(100vw - 2rem); border: 0; display: flex; align-items: center; gap: .5rem; padding: 0 1.125rem 0 .875rem; height: 2.75rem; overflow: visible; }
+.sh-toast:not(:popover-open) { display: none; }
+.sh-toast svg { flex: none; width: 1.25rem; height: 1.25rem; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+
+/* the words keep to one line and give way (ellipsis); an action keeps its size at the end */
+.sh-toast:has(&gt; .sh-toast-action) { padding-right: .375rem; gap: .625rem; }
+.sh-toast &gt; span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-toast-action { flex: none; height: 2.25rem; margin: 0 0 0 .25rem; padding: 0 1rem; border: 0; border-radius: 999px; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>toast/<wbr>graphic.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Toast · Graphic skin. */
+/* ── Toast: a plate that slides up a short way near the bottom and stops; it leaves by fading where it is.
+      The tick is white; an action is the accent block. A new message slides in over the old ──────── */
+.sh-toast { border-radius: 0; height: 3rem; padding: 0 1.25rem 0 1rem; gap: .625rem; font-size: 15px; font-weight: 500;
+  opacity: 0; translate: 0 calc(16px * var(--sh-move));
+  transition: opacity var(--exit); }
+.sh-toast:popover-open:not([data-closing]) {
+  opacity: 1; translate: 0 0;
+  transition: opacity 120ms linear, translate calc(var(--morph-ms) * 1ms) var(--morph-ease);
+  @starting-style { opacity: 0; translate: 0 calc(16px * var(--sh-move)); }
+}
+.sh-toast[data-closing] { translate: 0 0; }
+.sh-toast svg { color: var(--ink); stroke-width: 2.2; stroke-linecap: square; stroke-linejoin: miter; }
+
+/* the action: the accent block, as a primary Button */
+.sh-toast:has(&gt; .sh-toast-action) { padding-right: .375rem; }
+.sh-toast-action { height: 2.25rem; border-radius: 0; background: var(--accent); color: var(--on-accent); font-weight: 600; transition: background-color 90ms, scale 90ms; }
+.sh-toast-action:hover { background: color-mix(in srgb, var(--accent) 78%, #fff); }
+.sh-toast-action:active { background: color-mix(in srgb, var(--accent) 86%, #000); scale: calc(1 - .03 * var(--sh-move)); }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

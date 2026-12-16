@@ -3,7 +3,7 @@
 // browser's bubble; aria-describedby carries the message only while it shows; reduced motion: no travel.
 // The contract for every control: a message per failing rule, the hint wired for you, a radio group judged as
 // one, a required switch, and a control that does not take part (disabled) never judged.
-export default async function test({ page, assert, wait, dim }) {
+export default async function test({ page, collection, assert, wait, dim }) {
   const field = s => page.evaluate(s => {
     const c = document.querySelector(s), f = c.closest(".sh-field");
     return { invalid: f.hasAttribute("data-invalid"), aria: c.getAttribute("aria-invalid"), described: c.getAttribute("aria-describedby"),
@@ -291,6 +291,61 @@ export default async function test({ page, assert, wait, dim }) {
   assert.equal(g.text, "Night shift has no one free", "enabled again: it takes part again");
   assert.deepEqual(g.members, [`true|${g.msg}`, `true|${g.msg}`]);
 
+  // ── One custom error replaced by another in a group: the new words show at once, and are read out ─────────
+  // A page's rule on the form, which runs after the Field's own listener (bubble) or before it (capture).
+  await restart();
+  const rule = capture => page.evaluate(capture => {
+    const form = document.querySelector("form"), [late, night] = document.querySelectorAll("#to input");
+    form.removeEventListener("input", window.rule, true); form.removeEventListener("input", window.rule);
+    window.rule = e => { if (e.target.name !== "to") return; late.setCustomValidity(late.checked ? "Late shift is full" : ""); night.setCustomValidity(night.checked ? "Night shift has no one free" : ""); };
+    form.addEventListener("input", window.rule, capture);
+  }, capture);
+  const live = () => page.evaluate(() => document.querySelector("#to .sh-field-message").getAttribute("aria-live"));
+  await rule(false);
+  await page.focus("#to input[value=late]");
+  await page.keyboard.press("Space");
+  await page.focus("#note");
+  g = await group();
+  assert.equal(g.text, "Late shift is full", "the page's rule is judged on leaving");
+  assert.equal(await live(), null, "the message is not a live region while the user is elsewhere");
+  await page.focus("#to input[value=late]");
+  assert.equal(await live(), "polite", "back in the group, a change to its words would be read out");
+  await page.keyboard.press("ArrowDown");                // the page answers after the Field: Night's error replaces Late's
+  await wait(50);
+  g = await group();
+  assert.deepEqual([g.invalid, g.text], [true, "Night shift has no one free"], "a custom error replaced by another: the new words show");
+  assert.deepEqual(g.members, [`true|${g.msg}`, `true|${g.msg}`], "and still describe every radio");
+  assert.equal(await live(), "polite", "and are read out");
+  await rule(true);
+  await page.keyboard.press("ArrowUp");                  // the page answers before the Field
+  await wait(50);
+  assert.deepEqual([(await group()).invalid, (await group()).text], [true, "Late shift is full"], "whichever listener runs first");
+  await page.evaluate(() => document.querySelector("form").removeEventListener("input", window.rule, true));
+  await page.evaluate(() => document.querySelectorAll("#to input").forEach(r => r.setCustomValidity("")));
+  await page.keyboard.press("ArrowDown");
+  await wait(50);
+  assert.equal((await group()).invalid, false, "the custom error gone and nothing in its place: the message goes at once");
+  await page.focus("#note");
+  assert.equal(await live(), null, "leaving the group: no longer live");
+
+  // ── A rule across the form (README, "Rules across the form"): set in a form listener, followed from another field ─
+  await restart();
+  await page.evaluate(async () => {
+    const { createField } = await import("./field.js");
+    const form = document.querySelector("form"), start = document.querySelector("#name"), end = document.querySelector("#email");
+    const endField = createField(end.closest(".sh-field"));
+    form.addEventListener("input", () => {
+      end.setCustomValidity(end.value && end.value === `${start.value.toLowerCase()}@wardsix.org` ? "Use your own address, not the shared one" : "");
+      if (end.closest(".sh-field").hasAttribute("data-invalid")) endField.validate();
+    });
+  });
+  await page.focus("#name"); await page.keyboard.type("Ward");
+  await page.focus("#email"); await page.keyboard.type("ward@wardsix.org");
+  await page.focus("#note");
+  assert.equal(await said("#email"), "Use your own address, not the shared one", "the form's rule is judged on leaving its field");
+  await page.focus("#name"); await page.keyboard.type("s");
+  assert.equal(await up("#email"), false, "an edit in the other field clears it at once, through validate()");
+
   // ── A message written as bare text, or left out, gets the inner element the styles fold and mark ───────────
   await restart();
   const bare = await page.evaluate(async () => {
@@ -326,11 +381,13 @@ export default async function test({ page, assert, wait, dim }) {
       g.append(document.createElement("legend"), ...["a", "b", "c"].map(v => Object.assign(document.createElement("input"), { type: "checkbox", className: "sh-checkbox", value: v, disabled: v === "b" })));
       document.querySelector(".sh-field").after(g);
     }
-    return [getComputedStyle(g).opacity, getComputedStyle(g.querySelector(":disabled")).opacity].join();
+    const off = getComputedStyle(g.querySelector(":disabled"));
+    return [getComputedStyle(g).opacity, off.outlineStyle === "dashed" ? "dashed" : off.opacity].join();
   });
-  assert.equal(await dims(), `1,${dim}`, "one disabled option dims alone and leaves its group as it is");
+  // Graphic draws an unavailable checkbox in dashes instead of dimming it
+  assert.equal(await dims(), `1,${collection === "graphic" ? "dashed" : dim}`, "one disabled option dims alone and leaves its group as it is");
   await page.evaluate(() => (document.querySelector("#group-probe").disabled = true));
-  assert.equal(await dims(), `${dim},1`, "a disabled group dims as one, its options not a second time");
+  assert.equal(await dims(), `${dim},${collection === "graphic" ? "dashed" : 1}`, "a disabled group dims as one, its options not a second time");
   const option = await page.evaluate(() => { const r = document.querySelector("#to input[value=night]"); r.disabled = true; const o = [getComputedStyle(r.closest("label")).opacity, getComputedStyle(r).opacity].join(); r.disabled = false; return o; });
   assert.equal(option, `${dim},1`, "a disabled option's words dim with it, and its control is not dimmed a second time");
 }

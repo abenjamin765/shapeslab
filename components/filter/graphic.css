@@ -1,0 +1,11 @@
+/* Shapes · Filter · Graphic skin. */
+/* ── Filter: a ruled strip of words set on the ground; the chosen one is a block of the accent that slides
+      across and stops, no overshoot. The words that are not chosen are quiet and light under the pointer ── */
+.sh-segmented { --seg-pad: 0px; font-size: 15px; font-weight: 500; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.sh-segmented [role="radio"] { height: 2.5rem; color: var(--on-ground-quiet); transition: color 120ms, background-color 90ms; }
+.sh-segmented [role="radio"]:not([aria-checked="true"]):hover { color: var(--on-ground); background: var(--tint); }
+.sh-segmented [role="radio"]:not([aria-checked="true"]):active { background: var(--tint-press); }
+/* the chosen word turns dark as the block arrives under it, not before: it would be dark on the ground on the way */
+.sh-segmented [role="radio"][aria-checked="true"] { color: var(--on-accent); font-weight: 600; transition: color 90ms linear calc(var(--morph-ms) * .5ms * var(--sh-move)); }
+.sh-segmented [role="radio"]:is(:disabled, [aria-disabled="true"]) { color: var(--on-ground); }   /* dimmed from white, not from the quiet grey: 4.53:1 */
+.sh-segmented .sh-segmented-thumb { background: var(--accent); }

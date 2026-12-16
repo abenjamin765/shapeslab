@@ -1,0 +1,30 @@
+/* Shapes · Island · Graphic skin. */
+/* ── Island: it floats, so it is a plate: square, flat, ruled with a hairline. The links are words that light
+      when pointed at; the brand is the one bold name with a white square beside it (lime says only "act here" and "selected"). Open, the plate
+      changes size without overshoot and the card's parts slide up into place ─────────────────────────── */
+.sh-island { font-size: 15px; font-weight: 500; }
+.sh-island-bar a { color: var(--ink-quiet); transition: background-color 90ms, color 90ms; }
+.sh-island-bar a:hover { background: var(--tint); color: var(--ink); }
+.sh-island-bar .sh-island-brand { --mark: 1.125rem; color: var(--ink); font-weight: 700; letter-spacing: -.01em; }
+.sh-island-brand .sh-island-mark { width: var(--mark); height: var(--mark); background: var(--ink); }
+.sh-island-bar .sh-island-action { font-size: 15px; }
+.sh-island-bar a:focus-visible { outline-offset: -2px; }
+/* the square tool buttons: close, and the menu on a phone */
+:is(.sh-island-close, .sh-island-menu) { border-radius: 0; color: var(--ink); background: var(--tint); transition: background-color 90ms; }
+.sh-island-bar .sh-island-menu { border-radius: 0; }
+:is(.sh-island-close, .sh-island-menu):hover { background: var(--tint-hover); }
+:is(.sh-island-close, .sh-island-menu):active { background: var(--tint-press); }
+.sh-island-close svg { stroke-width: 1.8; stroke-linecap: square; }
+.sh-island-menu svg { stroke-linecap: square; }
+
+/* the card: a large, light title, quiet words, the address in a ruled box with the accent Copy beside it */
+.sh-island-head h2 { font-size: 28px; font-weight: 300; letter-spacing: -.03em; line-height: 1.15; }
+.sh-island-note { color: var(--ink-quiet); }
+.sh-island-email { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.sh-island-address { font-weight: 600; }
+.sh-island-email .sh-island-copy { height: 2.25rem; font-size: 14px; }
+/* copied: the block empties into a white outline, as a secondary Button does when it succeeds */
+.sh-island .sh-island-copy[data-done] { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1px var(--ink); }
+.sh-island-links a { color: var(--ink); font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line-strong); transition: background-color 90ms; }
+.sh-island-links a:hover { background: var(--tint); }
+.sh-island-links a:active { background: var(--tint-press); }

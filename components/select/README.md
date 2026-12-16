@@ -49,13 +49,13 @@ shift.destroy();
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Rest | a well of thick glass, a 1px rim at 45% white, a white chevron | a white well pressed into the paper, a 2px #8c8c87 edge, an ink chevron |
-| Hover | the rim brightens to 65% | the edge darkens to #6e6e69 |
-| Pressed | the glass darkens a little | the well's inner shade deepens |
-| Wrong | the rim catches a warm light (#ff9fb2) and flickers over 700ms, then stays lit; the message condenses out of a blur | the well shakes its head (5, 4, 2, 1px over 380ms) and its edge turns red (`--press`); the message drops out on the bounce |
-| Picker | the system's, dark (`color-scheme: dark`) | the system's, light |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Rest | a well of thick glass, a 1px rim at 45% white, a white chevron | a white well pressed into the paper, a 2px #8c8c87 edge, an ink chevron | a box ruled in a 1px line at 45% white, a white chevron with square ends |
+| Hover | the rim brightens to 65% | the edge darkens to #6e6e69 | the line brightens to 70% |
+| Pressed | the glass darkens a little | the well's inner shade deepens | the box lights (`--tint-press`) |
+| Wrong | the rim catches a warm light (#ff9fb2) and flickers over 700ms, then stays lit; the message condenses out of a blur | the well shakes its head (5, 4, 2, 1px over 380ms) and its edge turns red (`--press`); the message drops out on the bounce | the line thickens to 2px in the trouble colour (#ff8b70); the message fades in, nothing shakes |
+| Picker | the system's, dark (`color-scheme: dark`) | the system's, light | the system's, dark (`color-scheme: dark`) |
 
 The message's motion and timing are the Field's, on each language's spring (Lucent k340 c26 m1 · 402ms; Tactile k440 c26 m1 · 471ms).
 
@@ -67,11 +67,12 @@ The message's motion and timing are the Field's, on each language's spring (Luce
 - Forced colours: the system draws its own select and arrow.
 - Contrast, measured with Shapes Color Lab:
   - Lucent (sampled on the rendered backdrop, the form on thick glass): the value #fff on the well at least 17.42:1 (1100 and 375); the rim at 45% white 4.46:1 against the well; the wrong rim #ff9fb2 at least 8.94:1.
+  - Graphic, measured on the rendered pixels at 2× (the demo sits on the ground, #101010): the value, the label #fff 19.03:1; the hint `--ink-quiet` 9.52:1; the chevron #fff 19.03:1; the box's line (#7c7c7c) 4.56:1; the wrong line and the message `--trouble` 8.32:1; the white focus ring, closed round the box, 19.03:1. A disabled select's line breaks into dashes, and the field dims as one (its words 4.53:1).
   - Tactile: the value #111 on #fff 18.88:1; the chevron #111 on #fff 18.88:1; the edge #8c8c87 3.07:1 on paper and 3.38:1 on white; the wrong edge #da3541 on white 4.60:1.
 
 ## Reduced motion
 
-With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the well does not shake and the message fades in place, as in a Field. Lucent's rim lights once softly instead of flickering.
+With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the well does not shake and the message fades in place, as in a Field. Lucent's rim lights once softly instead of flickering. Graphic never shakes or flickers, so it is the same with reduced motion.
 
 ## Customise
 
@@ -81,6 +82,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the well
 | `--exit` | how quickly a cleared message folds away |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass of the well |
 | `--press`, `--press-deep` | Tactile: the wrong edge and the message |
+| `--line-strong`, `--trouble`, `--tint-press` | Graphic: the box's line, the wrong line and the message, and the box pressed |
 
 ## Browser support
 

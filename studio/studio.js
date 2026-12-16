@@ -73,7 +73,7 @@ document.getElementById("motion").addEventListener("click", e => {
   root.dataset.motion = on ? "reduce" : "full";
 });
 
-const fromHash = () => pick(location.hash.slice(1) === "tactile" ? "tactile" : "lucent");
+const fromHash = () => pick(["tactile", "graphic"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "lucent");
 addEventListener("hashchange", fromHash);
 fromHash();
 window.studio = { island, menus, lightbox, filter, toast, accordion, pick, play: PLAYS };

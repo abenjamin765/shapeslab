@@ -76,7 +76,9 @@ export default async function test({ page, assert, wait }) {
   await page.click("#ask");
   await wait(300);
   assert.equal(await page.evaluate(() => document.activeElement?.value), "mo", "the Dialog opens with focus on the chosen radio, not the first");
-  const size = await page.$eval("#assign .sh-radio", e => { const r = e.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; });
+  // the layout box, not the painted one: 300 ms in, the Dialog is still arriving on its spring (scale .997-1.018 measured),
+  // so the painted size was the radio's times the Dialog's arrival (it failed once in Firefox, where animations can start late)
+  const size = await page.$eval("#assign .sh-radio", e => [e.offsetWidth, e.offsetHeight]);
   assert.equal(size[0], size[1], `a radio in a Dialog is round (${size})`);
   assert.ok(size[0] >= 22 && size[0] <= 24, `and keeps its size (${size})`);
   const dlgRow = await page.$eval("#assign .sh-radio-option", e => e.getBoundingClientRect().height);

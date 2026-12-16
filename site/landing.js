@@ -122,26 +122,30 @@ const group = $(".collection-switch");
 if (group) {
   const sheets = [...document.querySelectorAll("[data-collection-sheet]")];
   for (const s of sheets) s.disabled = s.dataset.collectionSheet !== root.dataset.collection;   // sheets further down the page (an experiment's skins) arrive after the head has chosen
-  const APPS = { lucent: { name: "Afterglow", path: "apps/afterglow/", line: "a listening room for a record label" },
-                 tactile: { name: "Tally", path: "apps/tally/", line: "a week planner for a small studio" } };
+  // Lucent and Tactile each have an application; Graphic has none, so its window holds the starter page and says so.
+  const APPS = { lucent: { name: "Afterglow", path: "apps/afterglow/", skip: "Skip the application", caption: "<strong>Afterglow</strong>, a listening room for a record label. It is built with the components below and it is running: use it." },
+                 tactile: { name: "Tally", path: "apps/tally/", skip: "Skip the application", caption: "<strong>Tally</strong>, a week planner for a small studio. It is built with the components below and it is running: use it." },
+                 graphic: { name: "Ines Vale", path: "components/page/demo.html?collection=graphic", skip: "Skip the page", caption: "Graphic has no application. This is <strong>Ines Vale</strong>, a photographer's site: the starter page that comes with the kit, built with the components below. It is running, so open a project." } };
   const frame = $(".app-window iframe");
   const relink = () => {
     const c = root.dataset.collection;
     for (const a of document.querySelectorAll("[data-c-href]")) a.href = `${c}/${a.dataset.cHref}`;
     for (const el of document.querySelectorAll("[data-c]")) el.textContent = c;
+    for (const el of document.querySelectorAll("[data-kb]")) el.textContent = el.dataset[c];   // each language's own size
     const app = APPS[c];
     if (frame.getAttribute("src") !== app.path) frame.src = app.path;
     frame.title = `${app.name}, running`;
     for (const el of document.querySelectorAll("[data-app]")) el.textContent = app.name;
-    for (const el of document.querySelectorAll("[data-app-line]")) el.textContent = app.line;
+    for (const el of document.querySelectorAll("[data-app-caption]")) el.innerHTML = app.caption;   // our own text, above
+    for (const el of document.querySelectorAll("[data-app-skip]")) el.textContent = app.skip;
     for (const el of document.querySelectorAll("[data-app-href]")) el.href = app.path;
     for (const t of tiles) t.querySelector("template").content.querySelector(".docs-link")?.setAttribute("href", `${c}/docs/${t.dataset.name}.html`);
   };
   const apply = name => new Promise(done => {
-    const next = sheets.find(s => s.dataset.collectionSheet === name);
+    const next = sheets.find(s => s.dataset.collectionSheet === name);   // the language's stylesheet; the others marked with it (the site's own, an experiment's skin) come too
     const ready = () => done();   // no rAF here: rendering is paused while a View Transition updates the page
     if (next.disabled) next.addEventListener("load", ready, { once: true });
-    for (const s of sheets) s.disabled = s !== next;
+    for (const s of sheets) s.disabled = s.dataset.collectionSheet !== name;
     root.dataset.collection = name;
     relink();
     if (next.sheet) ready();

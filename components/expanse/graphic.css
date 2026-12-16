@@ -1,0 +1,23 @@
+/* Shapes · Expanse · Graphic skin. A folio rule: one hairline runs under the title across every place and on out of
+   the window, like the rule of a timeline. Each place stands on it with its number; the current place's number is
+   lit and the accent marks its start on the rule. The rule and the next number running off the edge say there is
+   more, sideways. Headings are bold and moderate: the rule is the architecture, not the size of the words. */
+.sh-expanse { color: var(--on-ground); counter-reset: sh-place; }
+.sh-expanse-title { font-size: 15px; font-weight: 600; color: var(--on-ground-quiet); }
+.sh-expanse-place { counter-increment: sh-place; padding-top: calc(var(--expanse-pad) * .6); }
+/* the rule runs the place's full width, so the places' rules meet; the accent is drawn along it on the spring */
+.sh-expanse-place::before {
+  content: counter(sh-place, decimal-leading-zero) / ""; display: block; margin-inline: calc(-1 * var(--expanse-pad)); padding: 14px var(--expanse-pad) 0;
+  font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--on-ground-quiet);
+  background: linear-gradient(var(--accent) 0 0) var(--expanse-pad) 0 / 0 4px no-repeat, linear-gradient(var(--line-strong) 0 0) 0 0 / 100% 1px no-repeat;
+  transition: background-size calc(var(--morph-ms) * 1ms * var(--sh-move)) var(--morph-ease), color 120ms;
+}
+.sh-expanse[data-sh-expanse] .sh-expanse-place:has(> h2 [aria-current])::before { color: var(--on-ground); background-size: 2.5rem 4px, 100% 1px; }
+.sh-expanse-place > :where(h2) { margin-top: .5rem; font-size: clamp(36px, 5.6vw, 72px); font-weight: 700; letter-spacing: -.035em; line-height: 1; }
+.sh-expanse-place > :where(h2) :focus-visible, .sh-expanse-place > :where(h2):focus-visible { outline-offset: 4px; }
+.sh-expanse-view { scrollbar-color: var(--line-strong) transparent; }
+/* Forced colours: backgrounds go, so the rule is a border and the current number is underlined in Highlight. */
+@media (forced-colors: active) {
+  .sh-expanse-place::before { border-top: 1px solid CanvasText; }
+  .sh-expanse[data-sh-expanse] .sh-expanse-place:has(> h2 [aria-current])::before { text-decoration: underline 3px Highlight; text-underline-offset: 5px; }
+}

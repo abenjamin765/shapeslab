@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-collection="graphic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs · Graphic · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/graphic.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="stylesheet" href="../../site/graphic.css">
+<link rel="alternate" type="text/plain" href="../../graphic/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/graphic.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Graphic">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Graphic</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab graphic</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="expanse.html">Expanse</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html" aria-current="page">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Navigation</p>
+      <h1 class="sh-display">Tabs</h1>
+      <p class="sh-lede">A few views of one thing, side by side, with the selection moving to the one you choose.</p>
+      <p class="docs-md"><a href="../../components/tabs/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/tabs/demo.html?collection=graphic" title="Tabs demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/tabs/demo.html?collection=graphic" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>A few views of one thing, side by side, with the selection moving to the one you choose. Use it for two to five short, parallel views of the same subject: Overview, Process, Outcome.</p>
+<p>Don't use it to filter a list (use the Filter), to move between pages (use links), or when people need to compare the views (put them on one page). If the labels don't fit on a phone in one row, there are too many. (Graphic sets them as columns that wrap into even rows, so it holds up to six; past that there are too many there too.)</p>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;div class=&quot;sh-tabs&quot;&gt;
+  &lt;div role=&quot;tablist&quot; aria-label=&quot;Harbourlight&quot;&gt;
+    &lt;span class=&quot;sh-tabs-thumb&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; aria-controls=&quot;p-overview&quot;&gt;Overview&lt;/button&gt;
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; aria-controls=&quot;p-process&quot;&gt;Process&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div role=&quot;tabpanel&quot; id=&quot;p-overview&quot;&gt;&lt;p&gt;Berth planning for a container port, on one tide-aware timeline.&lt;/p&gt;&lt;/div&gt;
+  &lt;div role=&quot;tabpanel&quot; id=&quot;p-process&quot;&gt;&lt;p&gt;A month on the quay at night, then weekly tests with the planners.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+<ul><li><code>.sh-tabs</code> is the card: tab list on top, panels below.</li><li><code>[role=&quot;tablist&quot;]</code> holds the <code>.sh-tabs-thumb</code> (the selection indicator, decorative) and the tabs, which share the width equally. In Graphic they are even columns, each under a rule of its own, that wrap into balanced rows (2 + 2, 3 + 2, 3 + 3) when one row is too narrow.</li><li>A panel holds ordinary content: a heading (<code>&lt;h3 class=&quot;sh-card-title&quot;&gt;</code>), paragraphs, a list (<code>.sh-checks</code>), a picture (<code>.sh-art</code>). <code>.sh-tabs</code> is already the surface, so don't put an <code>.sh-card</code> inside it.</li><li>Each tab names its panel with <code>aria-controls</code>; the script gives tabs ids and panels <code>aria-labelledby</code>.</li><li><strong>You don't hide the other panels.</strong> <code>createTabs()</code> puts <code>hidden</code> on every panel but the selected one, and the kit's stylesheet makes <code>hidden</code> win over any <code>display</code> of yours (<code>display: none !important</code> inside Shapes components). Don't add <code>hidden</code> or your own show/hide CSS to the panels. Without script every panel shows, one under another.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createTabs } from &quot;./shapes/components/tabs/tabs.js&quot;;
+
+const tabs = createTabs(element);
+tabs.select(1);        // by index, or pass the tab element
+tabs.selected();       // the selected tab
+
+element.addEventListener(&quot;sh-tabs-change&quot;, e =&gt; { e.detail.tab; e.detail.panel; });</code></pre></div>
+<ul><li>Automatic activation: arrow keys move focus and select in the same step, so the panel always shows the focused tab.</li><li>Roving tabindex: only the selected tab is in the Tab order. Tab moves on into the panel (which is focusable itself when it holds no controls).</li><li><strong>Disabled:</strong> put <code>disabled</code> or <code>aria-disabled=&quot;true&quot;</code> on a tab. It dims to <code>--sh-disabled</code>, answers no pointer, and the arrow keys, Home and End pass over it. A disabled tab that is selected (by you, at creation or with <code>tabs.select()</code>) stays selected and its panel shows; its indicator dims and its words stay readable on it. If it is <code>aria-disabled</code> it stays the Tab stop; a natively <code>disabled</code> tab can't take focus, so the first tab that can is the Tab stop, and Tab lands on a tab whose panel isn't showing. So use <code>aria-disabled</code> on a tab that may be selected. Say why in words near the tabs: a Tooltip on a tab that isn't selected can't be reached with Tab.</li><li>The indicator glides to the chosen tab on the language's spring. It is the same glide as the Filter's thumb (<code>glide()</code> in <code>motion.js</code>), from wherever it is, so quick presses never jump. Graphic's titles may stand on two rows, so nothing glides there: the chosen column's own rule is drawn in from its start on the spring and stops, and the thumb is hidden.</li><li>The new panel's content arrives with the language's reveal, while the card eases to the new panel's height on the spring.</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th><th>Graphic</th></tr></thead><tbody><tr><td>Indicator</td><td>a lit glass pill, flat 36% white with a bright top rim and a soft glow, glides over a dark track</td><td>a field-blue key pressed into the paper (shaded at its top edge) bounces across</td><td>the titles are column heads on the ground, each under a 1px rule of its own; the chosen column's rule is drawn 4px heavy in the accent from its start and stops. Nothing glides</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td><td>k700 c53 m1 · 200ms · no overshoot</td></tr><tr><td>Panel</td><td>content condenses out of a 10px blur, scale 0.94 → 1, 22ms apart, 340ms</td><td>content pops from scale 0.86 and 8px down, 40ms apart, on the bounce</td><td>content slides up 8px and fades in, 18ms apart, 200ms</td></tr><tr><td>Height</td><td>the card eases to the new height on the spring</td><td>the card eases to the new height on the bounce</td><td>the space below eases to the new height and stops</td></tr></tbody></table></div>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li><code>role=&quot;tablist&quot;</code>, <code>role=&quot;tab&quot;</code> with <code>aria-selected</code> and <code>aria-controls</code>, <code>role=&quot;tabpanel&quot;</code> with <code>aria-labelledby</code>. Name the tab list with <code>aria-label</code>.</li><li><strong>← / →</strong> move and select, wrapping at the ends; in a right-to-left page <strong>←</strong> is next. <strong>Home / End</strong> go to the first and last tab. All of them skip a disabled tab (<code>rove()</code> in <code>components/rove.js</code>). <strong>Tab</strong> goes on into the panel.</li><li>Contrast, measured with Shapes Color Lab on the rendered pixels (Lucent sampled over the hot spot of <code>.sh-art-1</code>, the brightest place the card sits):</li></ul>
+<div class="table"><table><thead><tr><th>Pair</th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Selected label on the indicator</td><td>#fff on the lit pill: 5.03:1</td><td>#fff on --field: 7.80:1</td></tr><tr><td>Other labels</td><td><code>--ink-quiet</code> on the track: 10.75:1</td><td>#55555a on paper: 6.73:1</td></tr><tr><td>Indicator against its track (non-text, 3:1)</td><td>3.13:1</td><td>--field on paper: 7.08:1</td></tr><tr><td>Panel heading</td><td>#fff on glass: 9.76:1</td><td>#111 on paper: 17.14:1</td></tr><tr><td>Panel text</td><td><code>--ink-quiet</code> on glass: 7.86:1 (5.38:1 over the brightest art, a6)</td><td>#3a3a3f on paper: 10.26:1</td></tr></tbody></table></div>
+<ul><li>Disabled, measured with <code>scripts/contrast.mjs</code> (inactive controls are exempt from 1.4.3; the aim is 3:1): a tab's words Lucent 2.84:1, Tactile 2.05:1. Disabled and selected, the words on the dimmed indicator: Lucent white 9.80:1, Tactile white 2.52:1.</li><li>Focus ring: Lucent 2px white inside the tab; Tactile 2.5px #111 around the tab.</li><li>Contrast, Graphic, on the ground (#101010), where there is no card: the chosen title #fff 19.03:1; the others <code>--on-ground-quiet</code> 10.03:1; each column's rule (non-text) 4.53:1, the chosen one's accent rule 16.42:1; panel heading #fff 19.03:1; panel text <code>--on-ground-quiet</code> 10.03:1. Disabled, a title is dimmed from white, 4.53:1; disabled and chosen, the dimmed accent rule 4.05:1. The focus ring is 2px white, 19.03:1, 2px outside the column (the tabs keep 8px of room for it inside their edge) and 6px outside a panel, clear of its words.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, the indicator fades in under the new tab (in Graphic, the chosen column's rule fades in where it is) and the panel fades in place over 120ms. Nothing glides, scales or changes height over time.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the glide and the height change</td></tr><tr><td><code>--reveal</code></td><td>how the panel's content arrives (<code>condense</code> or <code>pop</code>)</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>Lucent: the glass of the card</td></tr><tr><td><code>--paper</code>, <code>--field</code>, <code>--deep</code></td><td>Tactile: the card, the selected key and its shaded edge</td></tr><tr><td><code>--accent</code></td><td>Graphic: the rule over the chosen column</td></tr></tbody></table></div>
+<h2 id="browser-support">Browser support</h2>
+<p>Plain buttons, ARIA and the Web Animations API, with <code>linear()</code> easing for the spring. Checked with the Chromium, WebKit and Firefox engines in Playwright.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>graphic.css</code> and import from <code>components/tabs/tabs.js</code>. Each depends only on <code>components/motion.js</code>, <code>components/rove.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>tabs/<wbr>tabs.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Tabs. WAI-ARIA tabs with automatic activation: arrow keys move focus and select at once, so the
+   panel always shows what is focused. Roving tabindex keeps the tab list one Tab stop. The selection indicator
+   (.sh-tabs-thumb) glides to the chosen tab on the collection's spring (the same glide as the Filter's thumb); the
+   new panel's content arrives with the collection's reveal while the card eases to the panel's height.
+   Markup: .sh-tabs &gt; [role=tablist] &gt; .sh-tabs-thumb + button[role=tab][aria-controls]; then [role=tabpanel]s. */
+import { reduced, reveal, token, ms, glide, instance } from &quot;../motion.js&quot;;
+import { rove, unavailable } from &quot;../rove.js&quot;;
+
+export function createTabs(root) {
+  const { on, signal, destroy } = instance(root, createTabs);
+  const list = root.querySelector('[role=&quot;tablist&quot;]');
+  const tabs = [...list.querySelectorAll('[role=&quot;tab&quot;]')];
+  const thumb = list.querySelector(&quot;.sh-tabs-thumb&quot;);
+  const panel = tab =&gt; document.getElementById(tab.getAttribute(&quot;aria-controls&quot;));
+  const selected = () =&gt; tabs.find(t =&gt; t.getAttribute(&quot;aria-selected&quot;) === &quot;true&quot;) ?? tabs[0];
+  const roving = rove(list, { items: () =&gt; tabs, onMove: select, signal });
+
+  for (const t of tabs) {
+    const p = panel(t);
+    t.id ||= `${p.id}-tab`;
+    p.setAttribute(&quot;aria-labelledby&quot;, t.id);
+    if (!p.querySelector(&quot;a, button, input, select, textarea, [tabindex]&quot;)) p.tabIndex = 0;   // reachable by Tab
+  }
+  function mark(tab) {
+    for (const t of tabs) {
+      t.setAttribute(&quot;aria-selected&quot;, String(t === tab));
+      panel(t).hidden = t !== tab;
+    }
+    roving.tabstop(tab);
+  }
+  mark(selected());
+  thumb &amp;&amp; Object.assign(thumb.style, { left: `${selected().offsetLeft}px`, width: `${selected().offsetWidth}px` });
+  const resized = new ResizeObserver(() =&gt; thumb &amp;&amp; Object.assign(thumb.style, { left: `${selected().offsetLeft}px`, width: `${selected().offsetWidth}px` })); resized.observe(list);
+  signal.addEventListener(&quot;abort&quot;, () =&gt; resized.disconnect());
+
+  function select(tab) {
+    if (!tab || tab === selected()) return;
+    const from = root.getBoundingClientRect().height;
+    mark(tab);
+    if (thumb) glide(thumb, tab);
+    const p = panel(tab);
+    root.dispatchEvent(new CustomEvent(&quot;sh-tabs-change&quot;, { bubbles: true, detail: { tab, panel: p } }));
+    if (reduced()) { p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, easing: &quot;ease-out&quot; }); return; }
+    root.getAnimations().forEach(a =&gt; a.cancel());
+    const to = root.getBoundingClientRect().height;
+    if (from !== to) root.animate([{ height: `${from}px` }, { height: `${to}px` }], { duration: ms(&quot;--morph-ms&quot;), easing: token(&quot;--morph-ease&quot;) });
+    p.getAnimations({ subtree: true }).forEach(a =&gt; a.cancel());
+    reveal([...p.children], 40);
+  }
+
+  on(list, &quot;click&quot;, e =&gt; { const t = e.target.closest('[role=&quot;tab&quot;]'); if (t &amp;&amp; !unavailable(t)) select(t); });   // script may still select it
+  return { select: i =&gt; select(typeof i === &quot;number&quot; ? tabs[i] : i), selected, destroy };
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>tabs/<wbr>tabs.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Tabs · structure. No look and no motion personality: those come from the collection skin
+   (tabs/lucent.css or tabs/tactile.css) and the collection tokens. */
+/* ── Tabs ───────────────────────────────────────────────────────────────────────────────────────── */
+.sh-tabs { position: relative; overflow: clip; }
+.sh-tabs [role=&quot;tablist&quot;] { position: relative; display: flex; isolation: isolate; }
+.sh-tabs [role=&quot;tab&quot;] { position: relative; flex: 1 1 0; min-width: 0; height: 2.5rem; padding: 0 .875rem; white-space: nowrap; transition: color .2s; }
+/* disabled: dimmed, and nothing under the pointer (no hover light, no click). Selected as well, the thumb dims and the
+   words on it don't: dimmed twice they measured 1.0–1.4:1 on the dimmed thumb. */
+.sh-tabs [role=&quot;tab&quot;]:is(:disabled, [aria-disabled=&quot;true&quot;]) { pointer-events: none; }
+.sh-tabs [role=&quot;tab&quot;]:is(:disabled, [aria-disabled=&quot;true&quot;]):not([aria-selected=&quot;true&quot;]) { opacity: var(--sh-disabled); }
+.sh-tabs:has([aria-selected=&quot;true&quot;]:is(:disabled, [aria-disabled=&quot;true&quot;])) .sh-tabs-thumb { opacity: var(--sh-disabled); }
+.sh-tabs .sh-tabs-thumb { position: absolute; z-index: -1; top: var(--tab-pad, 4px); bottom: var(--tab-pad, 4px); left: 0; pointer-events: none; }
+.sh-tabs [role=&quot;tabpanel&quot;] { outline-offset: -2px; }
+/* Content defaults weigh one attribute: they beat a page reset (h3, p { margin: 0 }) and lose to any class of yours. */
+:where(.sh-tabs) [role=&quot;tabpanel&quot;] &gt; :where(* + *) { margin-top: .5rem; }
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>tabs/<wbr>graphic.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Tabs · Graphic skin. */
+/* ── Tabs: column heads, each under a rule of its own, in even rows. The chosen rule is drawn in the accent ── */
+.sh-tabs { container-type: inline-size; padding: 8px; margin: -8px; font-size: 16px; }   /* room in the clip for rings */
+.sh-tabs [role=&quot;tablist&quot;] { --tab-pad: 0px; display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: .5rem .75rem; }
+.sh-tabs [role=&quot;tablist&quot;]:not(:has(&gt; [role=&quot;tab&quot;]:nth-of-type(4))) { grid: auto / auto-flow minmax(0, 1fr); }
+@container (width &lt; 24.25rem) { .sh-tabs [role=&quot;tablist&quot;]:has(&gt; [role=&quot;tab&quot;]:first-of-type:nth-last-child(4)) { grid-template-columns: 1fr 1fr; } }
+@container (width &lt; 30.5rem) { .sh-tabs [role=&quot;tablist&quot;]:has(&gt; [role=&quot;tab&quot;]:first-of-type:nth-last-child(5)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (width &lt; 36.75rem) { .sh-tabs [role=&quot;tablist&quot;]:has(&gt; [role=&quot;tab&quot;]:first-of-type:nth-last-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sh-tabs [role=&quot;tab&quot;] { display: flex; height: auto; min-height: 3rem; padding: 14px 0 10px; white-space: normal; text-align: start; line-height: 1.25; font-size: 15px; font-weight: 500; color: var(--on-ground-quiet); box-shadow: inset 0 1px var(--line-strong); transition: color 90ms, box-shadow 90ms; }
+.sh-tabs [role=&quot;tab&quot;]::after { content: &quot;&quot;; position: absolute; inset: 0 0 auto; height: 4px; background: var(--accent); scale: 0 1; opacity: 0; transform-origin: left; }
+.sh-tabs [role=&quot;tab&quot;]:dir(rtl)::after { transform-origin: right; }
+.sh-tabs [aria-selected=&quot;true&quot;]::after { scale: 1; opacity: 1; transition: scale calc(var(--morph-ms) * 1ms * var(--sh-move)) var(--morph-ease), opacity calc(120ms - 120ms * var(--sh-move)); }
+.sh-tabs [aria-selected=&quot;true&quot;]:is(:disabled, [aria-disabled=&quot;true&quot;])::after { opacity: var(--sh-disabled); }
+.sh-tabs [role=&quot;tab&quot;]:hover { color: var(--on-ground); box-shadow: inset 0 1px var(--on-ground); }
+.sh-tabs [role=&quot;tab&quot;]:is([aria-selected=&quot;true&quot;], :disabled, [aria-disabled=&quot;true&quot;]) { color: #fff; }   /* disabled: dimmed from white, 4.53:1 */
+.sh-tabs .sh-tabs-thumb { visibility: hidden; }
+.sh-tabs [role=&quot;tabpanel&quot;] { margin-top: 1.25rem; line-height: 1.5; color: var(--on-ground-quiet); }
+.sh-tabs [role=&quot;tabpanel&quot;]:focus-visible { outline-offset: 6px; }
+:where(.sh-tabs) [role=&quot;tabpanel&quot;] :where(h3) { margin: 0 0 .375rem; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; color: #fff; }
+@media (forced-colors: active) {
+  .sh-tabs [role=&quot;tab&quot;] { border-top: 1px solid CanvasText; }
+  .sh-tabs [aria-selected=&quot;true&quot;] { color: CanvasText !important; border-top: 4px solid Highlight; padding-top: 11px; }
+  .sh-tabs [role=&quot;tab&quot;]::after { display: none; }
+}
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

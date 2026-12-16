@@ -1,0 +1,27 @@
+/* Shapes · Switch · Graphic skin. */
+/* ── Switch: a ruled slot with a square block in it. On, the slot fills with the accent and the block goes
+      dark at the far end; the block slides across and stops, it does not bounce ─────────────────────── */
+.sh-switch {
+  --w: 3.25rem; --h: 1.75rem; --gap: 4px;
+  border-radius: 0; background: transparent;
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+  transition: background-color 120ms, box-shadow 120ms;
+}
+.sh-switch::before, .sh-switch::after { border-radius: 0; }
+.sh-switch:hover:not(:disabled) { background: var(--tint); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .75); }
+.sh-switch:checked { background: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.sh-switch:checked:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 78%, #fff); box-shadow: none; }
+/* the block: white off, dark on the accent. Pressed, it stretches toward the way it will go */
+.sh-switch::before {
+  background: #fff;
+  transition: translate calc(var(--morph-ms) * 1ms * var(--sh-move)) var(--morph-ease), scale 90ms, transform-origin calc(var(--morph-ms) * 1ms * var(--sh-move)) var(--morph-ease), background-color 120ms;
+}
+.sh-switch:checked::before { background: var(--on-accent); }
+.sh-switch::before { transform-origin: 0 50%; }
+.sh-switch:checked::before { transform-origin: 100% 50%; }
+.sh-switch:active:not(:disabled)::before { scale: calc(1 + .35 * var(--sh-move)) 1; }
+/* unavailable: a broken line, as on a drawing */
+.sh-switch:disabled { box-shadow: none; outline: 2px dashed var(--line-strong); outline-offset: -2px; }
+.sh-switch:disabled:checked { background: transparent; }
+.sh-switch:disabled:checked::before { background: var(--accent); }
+.sh-switch:focus-visible { outline-offset: 3px; }

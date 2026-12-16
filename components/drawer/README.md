@@ -59,13 +59,13 @@ drawer.isOpen();
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Arrives | rises from the edge out of an 8px blur, on the spring | pops up from the edge on the bounce, overshooting and landing |
-| Behind | the page dims and blurs (10px), 260ms | the field darkens to deep blue (72%), 200ms |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Leaves | 160ms ease-in, back to the edge, blurring | 140ms ease-in, back to the edge |
-| Let go | springs back on the spring, or carries on at its own speed | springs back on the bounce, or carries on at its own speed |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Arrives | rises from the edge out of an 8px blur, on the spring | pops up from the edge on the bounce, overshooting and landing | a flat plate slides in from the edge in 280ms and stops dead, fading in over 120ms |
+| Behind | the page dims and blurs (10px), 260ms | the field darkens to deep blue (72%), 200ms | the page darkens under the scrim (`--scrim`), 160ms |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · no overshoot |
+| Leaves | 160ms ease-in, back to the edge, blurring | 140ms ease-in, back to the edge | 120ms ease-in, back to the edge, fading |
+| Let go | springs back on the spring, or carries on at its own speed | springs back on the bounce, or carries on at its own speed | slides back and stops, or carries on at its own speed |
 
 The bottom sheet reaches 64px below the window and pads that back, so the overshoot never lifts its bottom edge into view. The side panel floats 8px in from the edges, so its overshoot needs no room.
 
@@ -82,6 +82,7 @@ The bottom sheet reaches 64px below the window and pads that back, so the oversh
 | Links | `--ink` on glass: 9.54:1 (6.74:1 over the brightest art, a6) | #111 on paper: 17.14:1 |
 | Current link | #fff on the lit row: 6.93:1 | #fff on --field: 7.80:1 |
 | Note | `--ink-quiet` on glass: 8.78:1 (7.78:1 over a6) | #55555a on paper: 6.73:1 |
+- Contrast, Graphic, measured on the rendered pixels (the plate is opaque, so the page behind does not change these): the heading and the note at `--ink-quiet` on the plate (#1b1b1b) 8.93:1; links #fff 17.22:1, and 12.82:1 on a lit link; the current link's 3px accent rule 14.86:1 on the plate; the chevrons 5.97:1; the close glyph #fff on its square 12.82:1; the handle (`--line-strong`) 4.48:1; the white focus ring 17.22:1 inside a link and round the close square, and 19.03:1 round the menu button on the ground. The plate's own hairline is not what marks the drawer out (the scrim and the links do). In forced colours the current link keeps a 3px rule in the system highlight.
 
 ## Reduced motion
 
@@ -95,6 +96,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, it does 
 | `--exit` | how quickly it leaves |
 | `--lucent-thick`, `--lucent-thick-filter` | Lucent: the glass of the sheet |
 | `--paper`, `--field`, `--deep` | Tactile: the sheet, the current link and its pressed edge |
+| `--panel`, `--scrim`, `--accent` | Graphic: the plate, the darkened page and the current link's rule |
 
 The flick speed and pull distance are `FLICK` and `PULL` in `drawer.js`.
 

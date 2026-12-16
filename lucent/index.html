@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lucent · Interfaces made of light · Shapes UI</title>
-<meta name="description" content="Lucent is one of the two design languages of Shapes UI: animated interface components made of glass. Controls float above your work, condense out of a blur and settle on one spring. Plain HTML, CSS and JavaScript.">
+<meta name="description" content="Lucent is one of the three design languages of Shapes UI: animated interface components made of glass. Controls float above your work, condense out of a blur and settle on one spring. Plain HTML, CSS and JavaScript.">
 <link rel="stylesheet" href="../dist/lucent.css">
 <link rel="stylesheet" href="../site/landing.css">
 <link rel="stylesheet" href="../site/specimens.css">
@@ -129,7 +129,7 @@
     <div class="sh-expanse-view">
       <div class="sh-expanse-world">
         <div class="sh-expanse-place">
-          <h2>Tonight</h2>
+          <h2><a aria-current="true">Tonight</a></h2>
           <div class="sh-card"><p class="sh-card-title">MV Tern · Berth 4</p><p>Alongside until the 04:10 tide.</p></div>
         </div>
         <div class="sh-expanse-place">
@@ -276,9 +276,9 @@
   </div>
 </div></div></div>
     <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Tabs</button></h3>
-    <p class="sh-tile-text">A few views of one thing, side by side, with the selection gliding to the one you choose.</p>
+    <p class="sh-tile-text">A few views of one thing, side by side, with the selection moving to the one you choose.</p>
     <template class="sh-tile-case">
-      <p>Don't use it to filter a list (use the Filter), to move between pages (use links), or when people need to compare the views (put them on one page). If the labels don't fit on a phone in one row, there are too many.</p>
+      <p>Don't use it to filter a list (use the Filter), to move between pages (use links), or when people need to compare the views (put them on one page). If the labels don't fit on a phone in one row, there are too many. (Graphic sets them as columns that wrap into even rows, so it holds up to six; past that there are too many there too.)</p>
       <dl class="sh-facts"><div><dt>Group</dt><dd>Navigation</dd></div><div><dt>Spring</dt><dd>k340 c26 m1 · 402 ms · 4.4% overshoot</dd></div><div><dt>Status</dt><dd>Ready</dd></div></dl>
       <p><a class="docs-link" href="docs/tabs.html">Read the Tabs docs</a></p>
     </template>
@@ -405,7 +405,7 @@
   </div></div>
 </div></div></div>
     <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Avatar</button></h3>
-    <p class="sh-tile-text">A person's initials on their own colour, in a round disc, alone or overlapping in a stack.</p>
+    <p class="sh-tile-text">A person's initials on their own colour, alone or overlapping in a stack.</p>
     <template class="sh-tile-case">
       <p>A person (or a team) in a small space: who a task is assigned to, who wrote a comment, who is in a call. The initials sit on the person's own colour, so each person is recognisable before their name is read. A photo, when there is one, lies over the initials. It is markup and CSS: no script, and nothing moves.</p>
 <p>Use something else when:</p>
@@ -442,7 +442,7 @@
   <span class="spec-zoom spec-b3"><span class="sh-button" data-state="success"><span class="sh-button-label">Save draft</span><span class="sh-button-spinner"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="7" pathLength="1"/></svg></span><span class="sh-button-outcome" data-outcome="success"><svg viewBox="0 0 20 20"><path pathLength="1" d="M5 10.5l3.2 3.2L15 6.5"/></svg><span>Saved</span></span></span></span>
 </div></div></div>
     <h3 class="sh-tile-title"><button class="sh-tile-open" type="button">Button</button></h3>
-    <p class="sh-tile-text">A primary or secondary button, or a round icon button, that can show the work it started, and how it went, without changing size.</p>
+    <p class="sh-tile-text">A primary or secondary button, or an icon button, that can show the work it started, and how it went, without changing size.</p>
     <template class="sh-tile-case">
       <p>A primary or secondary button that can show the work it started, and how it went, without changing size. Use it for the one or two actions that finish a card, a form or a dialog: Publish, Send, Save draft. Give it <code>createButton()</code> when the action takes a moment and might fail.</p>
 <p>Don't use it for navigation (use a link), for a choice between values (use a segmented control or a switch), or for more than two actions side by side (put the rest in a menu). Don't use the pending state for work that finishes in under about 300ms; the ring would only flicker.</p>
@@ -687,8 +687,8 @@ Follow .agents/skills/lucent/SKILL.md.</code></pre></div>
         <div class="sh-accordion-body"><p>Yes. Shapes UI is MIT licensed, for personal and client work.</p></div>
       </details>
       <details>
-        <summary><span>Lucent or Tactile?</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
-        <div class="sh-accordion-body"><p>Lucent suits work that is rich and visual: photography, product shots, artwork. Tactile suits sites with a bright, physical, playful voice. Each was designed as a whole, so pick the one that suits the work.</p></div>
+        <summary><span>Lucent, Tactile or Graphic?</span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+        <div class="sh-accordion-body"><p>Lucent suits work that is rich and visual: photography, product shots, artwork. Tactile suits sites with a bright, physical, playful voice. Graphic suits work that speaks in words and pictures and wants nothing in their way: a studio, a publication, a portfolio. Each was designed as a whole, so pick the one that suits the work.</p></div>
       </details>
     </div>
   </section>
@@ -696,7 +696,7 @@ Follow .agents/skills/lucent/SKILL.md.</code></pre></div>
 </main>
 <footer class="sh-foot">
   <p><a href="../">Shapes UI</a> · Lucent</p>
-  <p class="other">Prefer things you can press? <a href="../tactile/">Tactile</a></p>
+  <p class="other">Prefer things you can press? <a href="../tactile/">Tactile</a>. Type on a flat ground? <a href="../graphic/">Graphic</a></p>
   <p><a href="docs/">Docs</a> · <a href="llms.txt">llms.txt</a> · <a href="../studio/#lucent">Studio</a></p>
   <p><a href="https://github.com/abenjamin765/shapeslab">GitHub</a> · <a href="https://github.com/abenjamin765/shapeslab/discussions">Discussions</a> · <a href="https://github.com/abenjamin765/shapeslab/issues/new/choose">Report a problem</a></p>
 </footer>

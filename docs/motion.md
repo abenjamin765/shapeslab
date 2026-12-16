@@ -14,14 +14,15 @@ Every movement in {{C}} answers one of three questions: where did this come from
 
 - **Lucent** condenses things out of light. They start slightly smaller and blurred and come into focus on the spring. Its items follow 22 ms apart.
 - **Tactile** pops things up from smaller, and they overshoot a little and land. Its items drop into place 30–40 ms apart.
+- **Graphic** never overshoots, and nothing grows or shrinks into place. Things slide a short way into place and stop, critically damped, in 200 ms; its items follow 18 ms apart. Only a press changes size, and slightly: a pressed control gives to 94–98% of its size, and a switch's block stretches toward the way it will go.
 
-Leaving is always quick and eased in, at 140–160 ms. Nobody waits to watch something go. Exits are held with a `data-closing` attribute until they finish, so they play in every browser before the element is hidden.
+Leaving is always quick and eased in, at 120–160 ms. Nobody waits to watch something go. Exits are held with a `data-closing` attribute until they finish, so they play in every browser before the element is hidden.
 
 ## Where it comes from
 
 Things grow out of the place that caused them:
 
-- a menu grows from the corner nearest its button;
+- a menu opens from its button: Lucent and Tactile grow it from the nearest corner, Graphic drops it a short way;
 - the lightbox grows out of the tile you opened;
 - the island changes shape from the bar into the card.
 

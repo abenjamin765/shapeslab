@@ -24,6 +24,11 @@
   [data-collection="tactile"] .menu-button { background: #e6e6e1; }
   [data-collection="tactile"] .bar :focus-visible { outline-color: var(--focus); }   /* this bar is our own paper, so its ring is ink (see Tokens: focus) */
   [data-collection="tactile"] .menu-button svg { stroke-width: 2.6; }
+  [data-collection="graphic"] .bar { border-radius: 0; box-shadow: inset 0 -1px 0 var(--line); }
+  [data-collection="graphic"] .hero h1 { font-weight: 300; }
+  [data-collection="graphic"] .menu-button { border-radius: 0; color: var(--ink); transition: background-color 90ms; }
+  [data-collection="graphic"] .menu-button:hover { background: var(--tint); }
+  [data-collection="graphic"] .menu-button svg { stroke-linecap: square; }
 </style>
 </head>
 <body>

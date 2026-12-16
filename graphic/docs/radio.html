@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-collection="graphic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio group · Graphic · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/graphic.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="stylesheet" href="../../site/graphic.css">
+<link rel="alternate" type="text/plain" href="../../graphic/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/graphic.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Graphic">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Graphic</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab graphic</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="expanse.html">Expanse</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html" aria-current="page">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Forms · preview</p>
+      <h1 class="sh-display">Radio group</h1>
+      <p class="sh-lede">One choice from a short list where each option needs more than a word: a person with a role, a plan with a price, a delivery with a date.</p>
+      <p class="docs-md"><a href="../../components/radio/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/radio/demo.html?collection=graphic" title="Radio group demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/radio/demo.html?collection=graphic" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>Choose exactly one option from a short list. Each option is a whole row, so there is room for a lead (a person's initials, an icon), a name and a quieter line under it, and the whole row is the target. The chosen row is lit (Lucent) or pressed into the paper (Tactile), so the choice reads from across the screen.</p>
+<p>It is native radios, so it needs no script: the arrow keys, the form's value and <code>required</code> are the browser's.</p>
+<p>Use something else when:</p>
+<ul><li><strong>Two to five short labels that switch a view</strong>: the Filter (segmented).</li><li><strong>More than about seven options</strong>: the Select.</li></ul>
+<p>Plain one-word options are fine here: a row needs only its text and its input, <code>&lt;label class=&quot;sh-radio-option&quot;&gt;&lt;span class=&quot;sh-radio-text&quot;&gt;Saturday&lt;/span&gt;&lt;input class=&quot;sh-radio&quot; type=&quot;radio&quot; name=&quot;day&quot; value=&quot;sat&quot;&gt;&lt;/label&gt;</code>. For two or three choices that go into a form (Saturday or Sunday), a Radio group beats a Select, which hides them behind a press.</p>
+<ul><li><strong>Any number of options at once</strong>: Checkboxes.</li><li><strong>An action rather than a value</strong>: a Menu.</li></ul>
+<h2 id="anatomy">Anatomy</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;fieldset class=&quot;sh-field&quot; id=&quot;who&quot;&gt;
+  &lt;legend&gt;Assign to&lt;/legend&gt;
+  &lt;div class=&quot;sh-radio-group&quot;&gt;
+    &lt;label class=&quot;sh-radio-option&quot;&gt;
+      &lt;span class=&quot;sh-radio-lead&quot;&gt;&lt;span class=&quot;sh-avatar&quot; style=&quot;--tone: #ffd0a8&quot; aria-hidden=&quot;true&quot;&gt;AB&lt;/span&gt;&lt;/span&gt;
+      &lt;span class=&quot;sh-radio-text&quot;&gt;Aaron Benjamin &lt;small class=&quot;sh-radio-hint&quot;&gt;Design&lt;/small&gt;&lt;/span&gt;
+      &lt;input class=&quot;sh-radio&quot; type=&quot;radio&quot; name=&quot;who&quot; value=&quot;ab&quot; required&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;sh-radio-option&quot;&gt;
+      &lt;span class=&quot;sh-radio-lead&quot;&gt;&lt;span class=&quot;sh-avatar&quot; style=&quot;--tone: #a9cbff&quot; aria-hidden=&quot;true&quot;&gt;MO&lt;/span&gt;&lt;/span&gt;
+      &lt;span class=&quot;sh-radio-text&quot;&gt;Mira Okafor &lt;small class=&quot;sh-radio-hint&quot;&gt;Art direction&lt;/small&gt;&lt;/span&gt;
+      &lt;input class=&quot;sh-radio&quot; type=&quot;radio&quot; name=&quot;who&quot; value=&quot;mo&quot;&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;sh-field-message&quot;&gt;&lt;span&gt;Choose who to assign this to&lt;/span&gt;&lt;/div&gt;
+&lt;/fieldset&gt;</code></pre></div>
+<ul><li><strong><code>fieldset.sh-field</code> and its <code>&lt;legend&gt;</code></strong> name the group and carry its hint and its message. This is the Field's own markup for a group (<code>components/field/README.md</code>); there is nothing extra to learn. Hide the legend with <code>.sh-sr-only</code> when a heading already names the group.</li><li><strong><code>.sh-radio-group</code></strong> lays the options out. The Field asks for a wrapper of your own around the members of a group, because a <code>&lt;label&gt;</code> straight inside <code>.sh-field</code> takes the field label's type.</li><li><strong><code>.sh-radio-option</code></strong> is the row: a <code>&lt;label&gt;</code> at least 3.25rem tall. Its parts are in DOM order, so the radio may come first or last.</li><li><strong><code>.sh-radio</code></strong> is the native input, redrawn.</li><li><strong><code>.sh-radio-lead</code></strong> (optional) is an Avatar (<code>.sh-avatar</code>, see <code>components/avatar/</code>), an icon or a tag key.</li><li><strong><code>.sh-radio-text</code></strong> holds the name and, in a <code>&lt;small class=&quot;sh-radio-hint&quot;&gt;</code>, an optional quieter line. The hint is inside the label, so a screen reader reads it with the name.</li><li><strong><code>.sh-radio-trail</code></strong> (optional) is a short value at the end of the row: a price, a date.</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<p>No script and no API. It is a native radio group:</p>
+<ul><li><strong>Tab</strong> enters the group at the chosen radio (or the first, when none is chosen) and leaves it; the group is one Tab stop.</li><li><strong>← → ↑ ↓</strong> move to the next or previous option and choose it. They pass over a disabled option. At the ends the keys wrap in Chrome and Firefox and stop in Safari: that is the platform's own choice, and the Radio group leaves it alone.</li><li><strong>Space</strong> chooses the focused option. A press anywhere on a row chooses it.</li><li><strong>Disabled:</strong> put <code>disabled</code> on an option. It dims to <code>--sh-disabled</code>, answers no pointer and is skipped by the arrow keys. A disabled option that is also the chosen one dims its fill and keeps its words at full strength, because words dimmed twice are unreadable. Disabling the whole <code>&lt;fieldset&gt;</code> dims the group once, as the Field does. Say why in words beside the option (&quot;On leave until January&quot;): a disabled option is not in the Tab order, so a Tooltip can't explain it.</li><li><strong>Required and messages:</strong> <code>required</code> on one radio in a group makes the group required. The Field judges it when the user has left the group or tried to submit, and shows the message beneath (<code>data-value-missing</code> on <code>.sh-field-message</code> for a custom sentence). Call <code>createField(fieldset)</code> as for any Field.</li><li><strong>Long names</strong> wrap under themselves, and the radio and the lead stay centred on the row. In a right-to-left page the row mirrors, because its padding and order are logical.</li><li><strong>A highlight gliding from the old row to the new one</strong> is not part of this piece; the chosen row changes at once, and the dot arrives with the language's motion.</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th><th>Graphic</th></tr></thead><tbody><tr><td>Chosen row</td><td>the lit glass fades in over 200 ms and the title firms to weight 600</td><td>the key lands on its ledge: it falls 3 px into place on the bounce (k440 c26, 471 ms)</td><td>the row's light and a 3 px accent rule at its start fade in over 90 ms where they are, and the title firms to 600; nothing travels</td></tr><tr><td>The dot</td><td>condenses from a blur: scale from .45, a 4 px blur and the glow clearing on the spring (k340 c26 m1, 402 ms)</td><td>pops in on the bounce (k440 c26 m1, 471 ms, 8.4% overshoot)</td><td>the ring fills with the accent and the dark dot fades in, 90 ms; it does not grow</td></tr><tr><td>The old dot</td><td>goes at once</td><td>goes at once</td><td>goes at once</td></tr><tr><td>Pressed</td><td>the ring shrinks to .92</td><td>the radio shrinks to .86</td><td>the row lights a little more (<code>--tint-hover</code>); nothing shrinks</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402 ms · 4.4% overshoot</td><td>k440 c26 m1 · 471 ms · 8.4% overshoot</td><td>none: fades only</td></tr></tbody></table></div>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>The group is named by its <code>&lt;legend&gt;</code>; each option by its <code>&lt;label&gt;</code>, whose text includes the hint. The lead is decorative: give it <code>aria-hidden=&quot;true&quot;</code>.</li><li>The focus ring goes round the whole row (2px white in Lucent, 2.5px <code>--focus</code> in Tactile, 1px off the row), not round the small radio. Graphic's is 2px white, 2px off the row, so it stands clear of the chosen row's accent rule.</li><li>The target is the whole row, at least 3.25rem (52 px) tall.</li><li>Forced colours: the radio is the system's own, and the chosen row has a 3px <code>Highlight</code> edge, since its fill is lost. A disabled row is <code>GrayText</code>.</li><li>Contrast, measured: - Lucent over the brightest art (<code>scripts/contrast.mjs radio bright … lucent --bright</code>): the hint on the chosen row <code>--ink</code> 4.60:1 at lowest (the name is the same ink, larger and heavier, on the same fill); a hint and a trailing value on an unchosen row <code>--ink-quiet</code> at least 5.20:1; the ring against the glass round it 4.53:1 at rest (it was .62 white and measured 2.73:1) and 4.64:1 chosen or under the pointer. On the demo's own art the hint on the chosen row is 12.39:1. - Tactile: the chosen row's white on the field colours of the Tally application, #2433e6 7.80:1, #6a2fd8 6.97:1, #b01f6e 6.43:1, #0f766e 5.47:1, #c2410c 5.18:1 at worst; the hint <code>#55555a</code> on paper 6.73:1 and on the row under the pointer (#e9e9e4) 6.09:1; the ring <code>#8c8c87</code> on paper 3.07:1 and on white 3.38:1, and darker under the pointer (<code>#757570</code>, 3.80:1 on #e9e9e4, where <code>#8c8c87</code> would be 2.77:1); the dot <code>--field</code> on its white well 7.80:1. - Graphic, measured on the rendered pixels at 2×: names #fff on the ground (#101010) 19.03:1 and on the chosen row's light (#282828) 14.74:1; hints and trailing values <code>--ink-quiet</code> 9.52:1 on the ground and 7.97:1 on the chosen row; in a Dialog's plate 8.93:1, and 7.16:1 on its chosen row. Non-text: the ring's 2px line (#7c7c7c) on the ground 4.56:1 and 4.48:1 on a plate (brighter under the pointer); the chosen radio's accent on the lit row 12.72:1, and its dark dot on the accent 16.29:1; the accent rule 16.42:1 on the ground; the white focus ring 19.03:1 on the ground. The radio stays round in Graphic, where everything else is square: the circle is what tells it from a checkbox. A disabled radio's ring breaks into dashes. Disabled words, as dimmed: 2.75:1. - Disabled (exempt from 1.4.3; the aim is 3:1), the words as dimmed: Lucent 2.27:1, Tactile 2.52:1. That is below the aim and is what the one shared <code>--sh-disabled</code> gives; say why in words beside the option.</li><li>Not yet checked with a screen reader. Native radios announce their group, position and state in every engine, but that has not been confirmed here with VoiceOver.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, the dot fades in place over 120 ms: no scale and no blur, and the Tactile key does not fall. The row's fill still changes. Graphic moves nothing in any case, so it is the same with reduced motion.</p>
+<h2 id="customise">Customise</h2>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--exit</code></td><td>how quickly a row's fill goes when another is chosen</td></tr><tr><td><code>--sh-disabled</code></td><td>how far a disabled option dims</td></tr><tr><td><code>--field</code>, <code>--deep</code></td><td>Tactile: the chosen row's fill and its ledge. Check white text against <code>--field</code> when you change it</td></tr><tr><td><code>--lucent-thick</code>, <code>--lucent-thick-filter</code></td><td>Lucent: the glass inside the ring</td></tr><tr><td><code>--accent</code>, <code>--on-accent</code>, <code>--tint</code>, <code>--line-strong</code></td><td>Graphic: the chosen radio and its row's rule, the dot, the row's light, and the ring</td></tr><tr><td><code>--focus</code></td><td>the ring round a focused row. In Tactile it is <code>#111</code>, which is right on paper; a group sitting straight on the field wants <code>--focus-field</code></td></tr></tbody></table></div>
+<p>Put a radio group on a surface of its own: Lucent's hint and chosen row are measured on thick glass, and Tactile's on paper.</p>
+<h2 id="inside-a-dialog">Inside a Dialog</h2>
+<p>The Dialog gives every text input in it a text well's height and padding; it leaves checkboxes, radios and sliders alone, so a radio group in a Dialog keeps its size.</p>
+<p>A Dialog opens with focus on its first focusable control, which for a radio group is the first radio, not the chosen one, and Space would then change the choice. Put <code>autofocus</code> on the chosen radio (set it from the same code that sets <code>checked</code>) and the Dialog opens with focus there, as the Tab key would enter the group. The demo's &quot;Assign to…&quot; dialog shows it, and the test measures it.</p>
+<h2 id="browser-support">Browser support</h2>
+<p>Native radios and <code>appearance: none</code>, <code>:has()</code>, <code>:focus-visible</code>, <code>::before</code> on an input, and <code>linear()</code> easing, which current Chrome, Edge, Safari and Firefox all have. Checked with the Chromium, WebKit and Firefox engines in Playwright.</p>
+<h2 id="source">Source</h2>
+<p>CSS only: linking <code>graphic.css</code> brings it in. It depends only on the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>radio/<wbr>radio.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Radio group · structure. No look and no motion personality: those come from radio/lucent.css or radio/tactile.css.
+   One choice from a short list of rich options, on native radios: the arrow keys, the form value and `required` are the
+   browser's, so there is no script. The whole row is the control: its &lt;label&gt; is the target, and the chosen row is lit.
+   The group is a fieldset.sh-field (components/field), so its legend, hint and message come from the Field. */
+/* ── Radio group ────────────────────────────────────────────────────────────────────────────────── */
+.sh-radio-group { display: grid; gap: .25rem; margin: .5rem 0 0; padding: 0; min-width: 0; }
+.sh-radio-option {
+  position: relative; isolation: isolate; box-sizing: border-box; display: flex; align-items: center; gap: .75rem;
+  min-height: 3.25rem; margin: 0; padding-block: .375rem; padding-inline: .5rem .75rem; border-radius: 18px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* the row's fill, on its own layer so that a disabled chosen row can dim it and leave the words alone */
+.sh-radio-option::before { content: &quot;&quot;; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0; }
+.sh-radio-option:has(.sh-radio:checked)::before { opacity: 1; }
+.sh-radio-lead { flex: none; display: grid; place-items: center; }
+.sh-radio-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+.sh-radio-hint { display: block; margin-top: .125rem; }
+.sh-radio-trail { flex: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* the native input, redrawn: it is the ring, ::before is the dot */
+.sh-radio {
+  --size: 1.375rem;
+  appearance: none; -webkit-appearance: none; margin: 0; padding: 0; flex: none; font: inherit;
+  position: relative; display: inline-block; box-sizing: border-box; width: var(--size); min-width: 0; height: var(--size); border-radius: 50%; cursor: inherit;
+}
+.sh-radio::before { content: &quot;&quot;; position: absolute; inset: calc(var(--size) * .27); border-radius: 50%; opacity: 0; pointer-events: none; }
+.sh-radio:checked::before { opacity: 1; }
+.sh-radio:focus-visible { outline: none; }   /* the ring goes round the row (below) */
+.sh-radio-option:has(.sh-radio:focus-visible) { outline: 2.5px solid var(--focus); outline-offset: 1px; }
+
+/* disabled: the row dims to --sh-disabled and answers no pointer; the arrow keys pass over it (the platform's own). A chosen one dims
+   its fill and not its words, which dimmed twice would be unreadable. A disabled fieldset is dimmed whole by the Field, so no row dims
+   a second time inside it. */
+.sh-radio-option:has(.sh-radio:disabled) { cursor: default; }
+.sh-radio-option:has(.sh-radio:disabled:not(:checked)):not(:disabled *) { opacity: var(--sh-disabled); }
+.sh-radio-option:has(.sh-radio:disabled:checked):not(:disabled *)::before { opacity: var(--sh-disabled); }
+.sh-radio-option:has(.sh-radio:disabled:checked):not(:disabled *)::before { transition: none; }   /* disabling is at once; the skins' fill transitions are for choosing */
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>radio/<wbr>graphic.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Radio group · Graphic skin. */
+/* ── Radio group: rows set straight on the ground. A row lights under the pointer and a little more as it is
+      pressed; the chosen row stays lit and carries the accent rule at its start, as the current row of a List
+      does. The radio keeps its round shape, the one thing that tells it from a checkbox: a ruled ring that,
+      chosen, fills with the accent around a dark dot. Nothing travels: the light and the dot fade in place ── */
+.sh-radio-option { border-radius: 0; font-family: var(--graphic-font); font-size: 16px; font-weight: 500; line-height: 1.3; color: var(--ink); }
+.sh-radio-hint { color: var(--ink-quiet); font-size: 13.5px; font-weight: 400; }
+.sh-radio-trail { color: var(--ink-quiet); font-size: 14px; }
+.sh-radio-option:has(.sh-radio:checked) .sh-radio-text { font-weight: 600; }
+.sh-radio-option:has(.sh-radio:checked) .sh-radio-hint { font-weight: 400; }
+.sh-radio-option::before { background: var(--tint); box-shadow: inset 3px 0 0 var(--accent); transition: opacity var(--exit); }
+.sh-radio-option:has(.sh-radio:checked)::before { transition: opacity 90ms linear; }
+.sh-radio-option:hover:not(:has(.sh-radio:disabled, .sh-radio:checked))::before { opacity: 1; box-shadow: none; transition: opacity 90ms linear; }
+.sh-radio-option:active:not(:has(.sh-radio:disabled, .sh-radio:checked))::before { opacity: 1; background: var(--tint-hover); box-shadow: none; }
+.sh-radio-option:has(.sh-radio:focus-visible) { outline-width: 2px; outline-offset: 2px; }   /* in the gap between rows, 2px clear of the accent rule */
+
+.sh-radio-group .sh-radio { border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 2px var(--line-strong); transition: box-shadow 90ms, background-color 90ms; }   /* .sh-radio-group: a Field's own input rules do not reach it */
+.sh-radio-option:hover .sh-radio:not(:disabled, :checked) { box-shadow: inset 0 0 0 2px rgb(255 255 255 / .75); }
+.sh-radio-group .sh-radio:checked { background: var(--accent); box-shadow: none; }
+.sh-radio::before { background: var(--on-accent); transition: none; }   /* the old dot goes at once */
+.sh-radio:checked::before { transition: opacity 90ms linear; }
+/* unavailable: the ring breaks into dashes; a chosen one keeps its accent */
+.sh-radio:disabled:not(:checked) { box-shadow: none; outline: 2px dashed var(--line-strong); outline-offset: -2px; }
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#inside-a-dialog">Inside a Dialog</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

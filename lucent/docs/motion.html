@@ -74,11 +74,11 @@
 <h2 id="one-spring">One spring</h2>
 <p>Lucent uses one spring for everything that arrives or changes shape: k340 c26 m1 · 402 ms · 4.4% overshoot. A single spring is what makes a language feel like one material rather than a set of effects. The spring is written as a CSS <code>linear()</code> easing, sampled from the real spring equation, so it runs on the compositor with no JavaScript animation loop.</p>
 <h2 id="arriving-and-leaving">Arriving and leaving</h2>
-<ul><li><strong>Lucent</strong> condenses things out of light. They start slightly smaller and blurred and come into focus on the spring. Its items follow 22 ms apart.</li><li><strong>Tactile</strong> pops things up from smaller, and they overshoot a little and land. Its items drop into place 30–40 ms apart.</li></ul>
-<p>Leaving is always quick and eased in, at 140–160 ms. Nobody waits to watch something go. Exits are held with a <code>data-closing</code> attribute until they finish, so they play in every browser before the element is hidden.</p>
+<ul><li><strong>Lucent</strong> condenses things out of light. They start slightly smaller and blurred and come into focus on the spring. Its items follow 22 ms apart.</li><li><strong>Tactile</strong> pops things up from smaller, and they overshoot a little and land. Its items drop into place 30–40 ms apart.</li><li><strong>Graphic</strong> never overshoots, and nothing grows or shrinks into place. Things slide a short way into place and stop, critically damped, in 200 ms; its items follow 18 ms apart. Only a press changes size, and slightly: a pressed control gives to 94–98% of its size, and a switch's block stretches toward the way it will go.</li></ul>
+<p>Leaving is always quick and eased in, at 120–160 ms. Nobody waits to watch something go. Exits are held with a <code>data-closing</code> attribute until they finish, so they play in every browser before the element is hidden.</p>
 <h2 id="where-it-comes-from">Where it comes from</h2>
 <p>Things grow out of the place that caused them:</p>
-<ul><li>a menu grows from the corner nearest its button;</li><li>the lightbox grows out of the tile you opened;</li><li>the island changes shape from the bar into the card.</li></ul>
+<ul><li>a menu opens from its button: Lucent and Tactile grow it from the nearest corner, Graphic drops it a short way;</li><li>the lightbox grows out of the tile you opened;</li><li>the island changes shape from the bar into the card.</li></ul>
 <p>The origin is what lets someone follow the change without reading it.</p>
 <h2 id="reduced-motion">Reduced motion</h2>
 <p>Under <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, nothing travels or scales. The end state and the information stay, and changes cross-fade over 120 ms so they never jump-cut. Every component's docs describe exactly what it does in this mode.</p>

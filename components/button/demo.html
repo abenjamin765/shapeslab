@@ -8,6 +8,8 @@
 <style>
   .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; margin: 1.5rem .5rem 0; }
   [data-collection="tactile"] .actions { margin-top: 1.25rem; }
+  [data-collection="graphic"] .actions { margin-inline: 0; justify-content: flex-start; }
+  @media (min-width: 30rem) { [data-collection="graphic"] .actions .sh-button { flex: 0 0 auto; } }   /* on a phone, stacked blocks fill the card */
   .actions .sh-button { flex: 1 0 auto; }
   body { gap: 2rem 3rem; align-content: center; }
   @media (min-width: 60rem) { body { grid-auto-flow: column; justify-content: center; } }
@@ -34,7 +36,7 @@
     <button class="sh-button" type="button" data-success="Published" data-error="Couldn’t publish">Publish</button>
   </div>
 </article>
-<article class="demo-card sh-surface player" aria-label="Now playing">
+<article class="demo-card sh-surface player" data-plate aria-label="Now playing">
   <div class="sh-art sh-art-5">
     <button class="sh-button sh-icon-button" data-variant="over" type="button" aria-label="More for Salt Season"><svg viewBox="0 0 20 20" aria-hidden="true"><circle fill="currentColor" cx="4.5" cy="10" r="1.6"/><circle fill="currentColor" cx="10" cy="10" r="1.6"/><circle fill="currentColor" cx="15.5" cy="10" r="1.6"/></svg></button>
   </div>

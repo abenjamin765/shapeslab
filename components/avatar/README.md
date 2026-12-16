@@ -1,6 +1,6 @@
 ---
 name: Avatar
-summary: A person's initials on their own colour, in a round disc, alone or overlapping in a stack.
+summary: A person's initials on their own colour, alone or overlapping in a stack.
 status: preview
 ---
 
@@ -45,7 +45,7 @@ Use something else when:
 - **`--tone`** is the person's colour. Pick pale tones: the initials are `#111`. With no `--tone` the disc is a pale grey. The same person should always have the same tone (store it with the person, or derive it from their id).
 - **Initials** are the text. Write one to three letters in capitals; the avatar does not shorten a name for you.
 - **The photo** is an `<img alt="">` inside, covering the disc. The initials are already drawn under it, so a slow photo shows initials, not an empty disc. The glass rim (Lucent) and the paper lip (Tactile) are drawn over the photo, so the two kinds of avatar are one family.
-- **`.sh-avatar-stack`** is a `<ul>` of avatars (`<li class="sh-avatar">`). Each overlaps the one before by a quarter of its width (`--overlap`, .28) and has a bite taken out of it where the earlier one sits, `--avatar-gap` wide (2px). The first is on top. `data-size` on the stack sizes them all.
+- **`.sh-avatar-stack`** is a `<ul>` of avatars (`<li class="sh-avatar">`). Each covers 28% of the one before (`--overlap`, .28), and has a bite taken out of it where the one before sits, `--avatar-gap` (2px) wider than that avatar. The first is on top. `data-size` on the stack sizes them all.
 - **`.sh-avatar-more`** is the "+3": an avatar whose text you write. The kit does not count.
 - The stack is for a few people: write the first four or five and then a "+N".
 
@@ -65,13 +65,13 @@ The stack's order needs no script and no `z-index`. Each later avatar is masked 
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Idea | a bead of the person's colour in the glass: a glass rim and a soft light across the top | a paper disc with a lip of light on its top edge and a fine dark edge |
-| Initials | `#111`, weight 650 | `#111`, weight 800 |
-| "+N" | a darker glass disc, `--ink` | a disc of grey paper one shade down, `--ink` |
-| Between avatars in a stack | the cut-out shows the glass | the cut-out shows the paper |
-| Motion | none | none |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Idea | a bead of the person's colour in the glass: a glass rim and a soft light across the top | a paper disc with a lip of light on its top edge and a fine dark edge | a flat square of the person's colour, nothing drawn over it; a photo fills it edge to edge |
+| Initials | `#111`, weight 600 | `#111`, weight 800 | `#111`, weight 600 |
+| "+N" | a darker glass disc, `--ink` | a disc of grey paper one shade down, `--ink` | an empty square ruled in `--line-strong`, `--ink` |
+| Between avatars in a stack | the cut-out shows the glass | the cut-out shows the paper | each later square is cut straight down: a 2px slot of whatever is behind |
+| Motion | none | none | none |
 
 An avatar has nothing to say with motion, so it has none. A stack whose avatars join or leave is not covered.
 
@@ -83,6 +83,7 @@ An avatar has nothing to say with motion, so it has none. A stack whose avatars 
 - An avatar takes no focus and has no state. If the person must be pressable (open their profile), wrap the avatar in a `<button>` or `<a>` with its own label.
 - Contrast, measured with Shapes Color Lab (`#111` on each tone the demo and Tally use): `#ffd0a8` 13.34:1, `#a9cbff` 11.40:1, `#b9f0c8` 14.71:1, `#ffb4a6` 11.09:1, `#d3c1ff` 11.55:1, `#ffd23f` 13.08:1, `#8de0c2` 12.21:1, and the no-tone greys `#e4e4ec` 14.93:1 (Lucent) and `#e6e6e1` 15.08:1 (Tactile). Lucent draws a soft light over the top of the disc, which lightens the ink a little where they overlap; with the ink taken as `#222` the lowest is 9.34:1 (`#ffb4a6`). **Measure a new tone**: a tone darker than about `#888` fails `#111` at 4.5:1.
 - The "+N" disc: Lucent `--ink` (`#fff`) on the dark glass, 14.97:1 at lowest on the rendered disc over the brightest art (a6) in the demo's glass panel (straight on bare art the disc is 72% dark over the art, so it is lighter there: about 7:1 over cream, estimated and not measured); Tactile `#111` on `#d6d6d0` 12.94:1.
+- Contrast, Graphic, measured on the rendered pixels: the initials are `#111` on the tone, as above (11.40:1 on `#a9cbff`), with nothing drawn over them; the "+N" `--ink` (#fff) on the ground (#101010) 19.03:1, and its line (#7c7c7c) 4.56:1 on the ground.
 - Forced colours: the disc is a 1px `CanvasText` edge on `Canvas`, the initials are `CanvasText`, and the sheen and lip are dropped; a photo stays.
 - Not yet checked with a screen reader. `role="img"` with `aria-label` is read as the person's name by every engine, but that has not been confirmed here with VoiceOver.
 
@@ -96,7 +97,7 @@ Nothing moves, so nothing changes.
 |---|---|
 | `--avatar` | the diameter (2rem); the initials follow at 41% (36% in a stack) |
 | `--tone` | the person's colour |
-| `--avatar-gap`, `--overlap` (on `.sh-avatar-stack`) | the gap between stacked avatars (2px) and how much of one the next covers (.28) |
+| `--avatar-gap`, `--overlap` (on `.sh-avatar-stack`) | the gap between stacked avatars (2px), and how much of the one before each avatar covers (.28: 28% of the one before) |
 
 ## Browser support
 

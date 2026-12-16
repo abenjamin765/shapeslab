@@ -48,12 +48,12 @@ accordion.close(0);   // fold it
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Opens | the item grows to its new height on the spring, and its words condense out of a blur, 40ms apart | the item grows to its new height on the bounce, and its words pop in, 40ms apart |
-| Icon | turns 45 degrees on the spring | turns 45 degrees on the bounce; the disc turns red with a white cross |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot |
-| Folds | 200ms, eased, then the item is closed | 200ms, eased, then the item is closed |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Opens | the item grows to its new height on the spring, and its words condense out of a blur, 40ms apart | the item grows to its new height on the bounce, and its words pop in, 40ms apart | the item grows to its new height and stops, and its words slide up a short way into place, 40ms apart |
+| Icon | turns 45 degrees on the spring | turns 45 degrees on the bounce; the disc turns red with a white cross | the square-ended plus turns 45 degrees into a cross and stops |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot | k440 c26 m1 · 471ms · 8.4% overshoot | k700 c53 m1 · 200ms · no overshoot |
+| Folds | 200ms, eased, then the item is closed | 200ms, eased, then the item is closed | 200ms, eased, then the item is closed |
 
 The item below an opening one is pushed down in step with its growth, since the height is animated and not faked. The fold is held until its animation finishes, so it plays before the native `open` attribute is removed.
 
@@ -61,11 +61,12 @@ The item below an opening one is pushed down in step with its growth, since the 
 
 - It uses native `<details>` and `<summary>`, so the role, the expanded state and find-in-page come from the browser.
 - **Enter** or **Space** on a heading opens or folds its item. **Tab** moves between headings.
-- Headings are at least 3.5rem tall in Lucent and 4rem in Tactile, which is a comfortable target.
+- Headings are at least 3.5rem tall in Lucent and 4rem in Tactile, which is a comfortable target. Graphic's are 3.5rem, set straight on the ground between hairlines, and light under the pointer.
 - Contrast, Tactile: headings #111 on paper 17.14:1, body text #3a3a3f on paper 10.26:1, the open icon white on #da3541 4.60:1.
 - Contrast, Lucent, measured on the rendered glass over the page ground (`scripts/contrast.mjs` in the Shapes repository): headings (`--ink`) at least 13.55:1 over the page ground and 5.72:1 over the brightest art (a6, laid behind the page with `--bright`); body text (`--ink-quiet`, 84% white) at least 11.00:1 over the ground and 4.77:1 over a6. The Accordion is thick glass (`--lucent-thick`) for that reason: on thin glass its body text measured 1.80:1 over a6, so the card is a darker pane than it was.
 - Disabled heading, measured with `scripts/contrast.mjs` (exempt from 1.4.3; the aim is 3:1): Lucent 3.27:1 (at 0.45), Tactile 4.67:1 (at 0.6).
 - Focus ring: Lucent 2px white, Tactile 2.5px #111, inset on the heading.
+- Contrast, Graphic, measured on the rendered pixels: headings #fff on the ground (#101010) 19.03:1, and 14.74:1 on the heading lit under the pointer; body text `--on-ground-quiet` 10.03:1; the plus #fff 19.03:1; the focus ring, 2px white inside the heading, 19.03:1. Disabled, a heading's words measure 4.53:1 (at 0.45). The hairlines between items (1.70:1) only divide: each heading is told by its words and its plus.
 
 ## Reduced motion
 
@@ -78,6 +79,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, items op
 | `--morph-ms`, `--morph-ease` | the language's spring, shared with every component |
 | `--reveal` | whether the words condense (Lucent) or pop (Tactile) |
 | `--paper`, `--deep`, `--press` | Tactile: the card, its shadow and the open icon |
+| `--line`, `--tint` | Graphic: the hairlines between items, and the light under the pointer |
 
 ## Browser support
 

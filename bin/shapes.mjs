@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Shapes installer. Copies the kit and the agent skill into a project. No dependencies.
-//   npx shapeslab <lucent|tactile> [dir=shapes] [--portfolio]
+//   npx shapeslab <lucent|tactile|graphic> [dir=shapes] [--portfolio]
 // --portfolio also writes a one-page portfolio site (index.html and portfolio.js) to start from.
 import { cp, mkdir, access, readFile, writeFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -8,11 +8,11 @@ import { join, resolve } from "node:path";
 
 const args = process.argv.slice(2), portfolio = args.includes("--portfolio");
 const [collection, dir = "shapes"] = args.filter(a => !a.startsWith("--"));
-if (!["lucent", "tactile"].includes(collection)) {
-  console.error("Usage: npx shapeslab <lucent|tactile> [dir] [--portfolio]\n\n  lucent   interfaces made of light: glass over rich content\n  tactile  interfaces you can press: bevelled paper on a colour field\n\n  --portfolio  also write a one-page portfolio site (index.html, portfolio.js) to start from");
+const from = fileURLToPath(new URL("..", import.meta.url));
+if (!["lucent", "tactile", "graphic"].includes(collection)) {
+  console.error(`Usage: npx shapeslab <lucent|tactile|graphic> [dir] [--portfolio]\n\n  lucent   interfaces made of light: glass over rich content\n  tactile  interfaces you can press: bevelled paper on a colour field\n  graphic  type on a flat ground: large and light, with square edges\n\n  --portfolio  also write a one-page portfolio site (index.html, portfolio.js) to start from`);
   process.exit(collection ? 1 : 0);
 }
-const from = fileURLToPath(new URL("..", import.meta.url));
 const to = resolve(dir);
 const has = p => access(p).then(() => true, () => false);
 const skip = /(^|[/\\])(demo\.html|demo\.css|demo\.js|test\.mjs)$|\.test\.(mjs|html)$/;
@@ -25,11 +25,12 @@ for (const part of ["shapes.css", "collections", "components", "dist", "LICENSE"
 await cp(join(from, collection, "docs"), join(to, "docs"), { recursive: true, filter: src => !src.endsWith(".html") });
 await cp(join(from, collection, "llms-full.txt"), join(to, "llms-full.txt"));
 // The component docs are written once for every collection; their examples link Lucent. Make the examples'
-// stylesheet link point at this one, and leave prose that names both collections alone.
+// stylesheet link point at this one, and leave prose that names the collections alone.
 if (collection !== "lucent")
   for (const name of await readdir(join(to, "components"))) {
     const readme = join(to, "components", name, "README.md");
-    if (await has(readme)) await writeFile(readme, (await readFile(readme, "utf8")).replace(/(<link rel="stylesheet" href="[^"]*collections\/)lucent\.css"/g, `$1${collection}.css"`));
+    if (!(await has(readme))) continue;
+    await writeFile(readme, (await readFile(readme, "utf8")).replace(/(<link rel="stylesheet" href="[^"]*collections\/)lucent\.css"/g, `$1${collection}.css"`));
   }
 
 // The skill goes where agents look: .agents/skills (Cursor, Codex and others) and .claude/skills (Claude Code).
@@ -56,7 +57,7 @@ if (portfolio) {
 
 const name = collection[0].toUpperCase() + collection.slice(1);
 console.log(`
-${name}, one of the two design languages of Shapes UI, is in ${dir}/.
+${name}, one of the three design languages of Shapes UI, is in ${dir}/.
 Its skill for coding assistants is in ${skills.join(" and ")}.
 
 1. Link it once, in your <head>:

@@ -124,17 +124,17 @@ lightbox.isOpen();</code></pre></div>
   for (const b of dialog.querySelectorAll(&quot;.sh-lightbox-case .sh-menu-button&quot;)) createMenu(b, b.nextElementSibling);
 });</code></pre></div>
 <h2 id="motion">Motion</h2>
-<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th></tr></thead><tbody><tr><td>Opens</td><td>the tile grows into the sheet on the spring, the picture grows with it, then the words condense out of a blur, 120ms after</td><td>the tile grows into the sheet on the bounce, then the words pop in, 120ms after</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td></tr><tr><td>Page behind</td><td>dims and blurs 6px</td><td>covered by a deep blue wash</td></tr><tr><td>Pages</td><td>the old page slips 24px aside and blurs out over 140ms, the new one arrives 32px from the other side on the spring, picture first and text 40ms after</td><td>the same, without the blur</td></tr><tr><td>Closes</td><td>the sheet shrinks back into its tile on the same spring</td><td>the sheet shrinks back into its tile on the same spring</td></tr></tbody></table></div>
-<p>The sheet and the picture cross-fade for 220ms while they morph, and the rest of the page cross-fades for 0.6 times the spring (245ms in Lucent, 283ms in Tactile).</p>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th><th>Graphic</th></tr></thead><tbody><tr><td>Opens</td><td>the tile grows into the sheet on the spring, the picture grows with it, then the words condense out of a blur, 120ms after</td><td>the tile grows into the sheet on the bounce, then the words pop in, 120ms after</td><td>the tile becomes the flat plate without overshoot, the picture running to its edges, then the words slide up 8px into place one after another, 120ms after</td></tr><tr><td>Spring</td><td>k340 c26 m1 · 402ms · 4.4% overshoot</td><td>k440 c26 m1 · 471ms · 8.4% overshoot</td><td>k700 c53 m1 · 200ms · no overshoot</td></tr><tr><td>Page behind</td><td>dims and blurs 6px</td><td>covered by a deep blue wash</td><td>darkened under the scrim (<code>--scrim</code>)</td></tr><tr><td>Pages</td><td>the old page slips 24px aside and blurs out over 140ms, the new one arrives 32px from the other side on the spring, picture first and text 40ms after</td><td>the same, without the blur</td><td>the same, without the blur, and the new page stops dead</td></tr><tr><td>Closes</td><td>the sheet shrinks back into its tile on the same spring</td><td>the sheet shrinks back into its tile on the same spring</td><td>the plate goes back into its tile and stops</td></tr></tbody></table></div>
+<p>The sheet and the picture cross-fade for 220ms (<code>--sh-base</code>) while they morph, and the rest of the page cross-fades for 0.6 times the spring (245ms in Lucent, 283ms in Tactile, 120ms in Graphic). That timing belongs to the Lightbox's own View Transition. A page that loads this CSS and runs a View Transition of its own keeps the browser's timing. Where the browser has no view-transition types, the Lightbox still opens and closes, on the browser's default timing.</p>
 <h2 id="accessibility">Accessibility</h2>
-<ul><li>The dialog is labelled by its title. It is modal, so keyboard focus stays inside while it is open and the page behind is inert.</li><li>Opening focuses the first control (the close button). Closing returns focus to the <code>.sh-tile-open</code> button of the tile that was showing, even after paging.</li><li><strong>Esc</strong> closes. <strong>← / →</strong> page, except in an input or text area. <strong>Tab</strong> and <strong>Shift+Tab</strong> move between the close button and the pager.</li><li>Contrast, Tactile (all on paper, #f4f4f1): title and body #111 and #2a2a2e at 17.14:1 and 12.97:1, the subtitle and &quot;Case study&quot; #55555a at 6.73:1, and the facts' labels #6a6a70 on their white well at 5.37:1. The pager's small &quot;Previous&quot; and &quot;Next&quot; labels are #55555a on the pager's #e6e6e1 button, at 5.92:1.</li><li>Contrast, Lucent, measured on the rendered pane (22, 22, 32 at 64% over the blurred page): title 15.75:1, body text (<code>--ink-quiet</code>) at least 10.97:1, subtitle (<code>--ink-quiet</code>) 11.16:1, the facts' labels (<code>--ink-quiet</code>, raised from 60%) at least 10.83:1 and their values at least 14.32:1, the pager's &quot;Previous&quot; and &quot;Next&quot; (<code>--ink-quiet</code>, raised from 60%) at least 9.99:1 and its names at least 13.58:1. Over the brightest art (a6) behind the page the lowest quiet line is 7.03:1.</li></ul>
+<ul><li>The dialog is labelled by its title. It is modal, so keyboard focus stays inside while it is open and the page behind is inert.</li><li>Opening focuses the first control (the close button). Closing returns focus to the <code>.sh-tile-open</code> button of the tile that was showing, even after paging.</li><li><strong>Esc</strong> closes. <strong>← / →</strong> page, except in an input or text area. <strong>Tab</strong> and <strong>Shift+Tab</strong> move between the close button and the pager.</li><li>Contrast, Tactile (all on paper, #f4f4f1): title and body #111 and #2a2a2e at 17.14:1 and 12.97:1, the subtitle and &quot;Case study&quot; #55555a at 6.73:1, and the facts' labels #6a6a70 on their white well at 5.37:1. The pager's small &quot;Previous&quot; and &quot;Next&quot; labels are #55555a on the pager's #e6e6e1 button, at 5.92:1.</li><li>Contrast, Lucent, measured on the rendered pane (22, 22, 32 at 64% over the blurred page): title 15.75:1, body text (<code>--ink-quiet</code>) at least 10.97:1, subtitle (<code>--ink-quiet</code>) 11.16:1, the facts' labels (<code>--ink-quiet</code>, raised from 60%) at least 10.83:1 and their values at least 14.32:1, the pager's &quot;Previous&quot; and &quot;Next&quot; (<code>--ink-quiet</code>, raised from 60%) at least 9.99:1 and its names at least 13.58:1. Over the brightest art (a6) behind the page the lowest quiet line is 7.03:1.</li><li>Contrast, Graphic, measured on the rendered pixels (the plate, #1b1b1b, is opaque): title, the facts' values and the pager's names #fff 17.22:1; &quot;Case study&quot;, the subtitle, body text, the facts' labels and the pager's &quot;Previous&quot; and &quot;Next&quot; at <code>--ink-quiet</code> 8.93:1. Non-text: the pager's lines 4.48:1 on the plate and its chevrons 17.22:1; the close glyph #fff on its dark square 16.86:1 (the square itself is 2.26:1 against a mid-grey picture: the glyph marks the control); focused, the close square is ringed dark and then white, 7.46:1 against the picture, and every other ring is white, 17.22:1 on the plate. The rule beside the facts is a divider, not a control.</li></ul>
 <h2 id="reduced-motion">Reduced motion</h2>
 <p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, there is no View Transition: the sheet fades in and out over 120ms in place, the words do not move, and paging swaps the content at once.</p>
 <h2 id="customise">Customise</h2>
-<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--reveal</code></td><td>whether the words condense (Lucent) or pop (Tactile)</td></tr><tr><td><code>--paper</code>, <code>--deep</code>, <code>--field</code></td><td>Tactile: the sheet, its shadow and the wash behind it</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--morph-ms</code>, <code>--morph-ease</code></td><td>the language's spring, shared with every component</td></tr><tr><td><code>--reveal</code></td><td>whether the words condense (Lucent) or pop (Tactile)</td></tr><tr><td><code>--paper</code>, <code>--deep</code>, <code>--field</code></td><td>Tactile: the sheet, its shadow and the wash behind it</td></tr><tr><td><code>--panel</code>, <code>--scrim</code>, <code>--line-strong</code></td><td>Graphic: the plate, the darkened page and the pager's lines</td></tr></tbody></table></div>
 <p>The sheet is <code>min(50rem, 100vw - 2rem)</code> wide and <code>100dvh - 2rem</code> tall at most. Under 40rem the facts move below the text.</p>
 <h2 id="browser-support">Browser support</h2>
-<p>Needs <code>&lt;dialog&gt;</code> with <code>showModal()</code>, View Transitions (same-document), and <code>linear()</code> easing, which current Chrome, Edge, Safari and Firefox all have. Where View Transitions are missing the sheet fades instead of morphing. Checked with the Chromium, WebKit and Firefox engines in Playwright 1.62.</p>
+<p>Needs <code>&lt;dialog&gt;</code> with <code>showModal()</code>, View Transitions (same-document), and <code>linear()</code> easing, which current Chrome, Edge, Safari and Firefox all have. Where View Transitions are missing the sheet fades instead of morphing. The spring timing uses a view-transition type (<code>sh-lightbox</code>); where types are missing the morph still runs, on the browser's default timing. Checked with the Chromium, WebKit and Firefox engines in Playwright 1.62.</p>
 <h2 id="source">Source</h2>
 <p>Copy these files into your project, or link <code>tactile.css</code> and import from <code>components/lightbox/lightbox.js</code>. Each depends only on <code>components/motion.js</code> and the collection’s tokens.</p>
 <div class="sh-accordion docs-source">
@@ -156,12 +156,17 @@ export function createLightbox(dialog, { tiles = () =&gt; [] } = {}) {
 
   const name = (el, n) =&gt; el &amp;&amp; (el.style.viewTransitionName = n || &quot;&quot;);
   const fade = (frames, done) =&gt; dialog.animate(frames, { duration: 120, easing: &quot;ease-out&quot; }).finished.then(done, done);
-  const morph = (change, opening) =&gt; {
-    if (document.startViewTransition &amp;&amp; !reduced()) {
-      const root = document.documentElement;
-      root.dataset.shLightbox = &quot;&quot;;   // lightbox.css times the transition only while this is set
-      return document.startViewTransition(change).finished.catch(() =&gt; {}).finally(() =&gt; delete root.dataset.shLightbox);
+  /* A type keeps this timing off every other View Transition on the page. An engine that rejects the options
+     object, or has no :active-view-transition-type, still morphs, on the browser's own timing. */
+  const start = update =&gt; {
+    if (CSS.supports(&quot;selector(:active-view-transition-type(sh-lightbox))&quot;)) {
+      try { return document.startViewTransition({ update, types: [&quot;sh-lightbox&quot;] }); }
+      catch { /* this engine takes a callback, not an options object */ }
     }
+    return document.startViewTransition(update);
+  };
+  const morph = (change, opening) =&gt; {
+    if (document.startViewTransition &amp;&amp; !reduced()) return start(change).finished.catch(() =&gt; {});
     if (opening) { change(); return fade([{ opacity: 0 }, { opacity: 1 }], () =&gt; {}); }
     return fade([{ opacity: 1 }, { opacity: 0 }], change);
   };
@@ -286,15 +291,17 @@ html:has(.sh-lightbox[open]) { overflow: hidden; }
 html { scrollbar-gutter: stable; }
 
 /* The tile becomes the sheet and its picture becomes the sheet's picture, on the collection's spring.
-   Only while the Lightbox runs its own transition (it sets data-sh-lightbox on &lt;html&gt; for that long):
-   a page's other View Transitions keep their own timing. */
-html[data-sh-lightbox]::view-transition-group(*) {
+   The timing is on this transition's type, so a page's own View Transitions keep theirs. An engine without
+   transition types does not match these rules and uses its own timing. The named snapshots keep the
+   Lightbox's names; their cross-fade is --sh-base (220ms). */
+html:active-view-transition-type(sh-lightbox)::view-transition-group(*) {
   animation-duration: calc(var(--morph-ms) * 1ms);
   animation-timing-function: var(--morph-ease);
 }
-::view-transition-old(sh-lightbox), ::view-transition-new(sh-lightbox) { animation-duration: 220ms; height: 100%; }
-::view-transition-old(sh-lightbox-art), ::view-transition-new(sh-lightbox-art) { height: 100%; object-fit: cover; animation-duration: 220ms; }
-html[data-sh-lightbox]::view-transition-old(root), html[data-sh-lightbox]::view-transition-new(root) { animation-duration: calc(var(--morph-ms) * .6ms); }
+::view-transition-old(sh-lightbox), ::view-transition-new(sh-lightbox) { animation-duration: var(--sh-base); height: 100%; }
+::view-transition-old(sh-lightbox-art), ::view-transition-new(sh-lightbox-art) { height: 100%; object-fit: cover; animation-duration: var(--sh-base); }
+html:active-view-transition-type(sh-lightbox)::view-transition-old(root),
+html:active-view-transition-type(sh-lightbox)::view-transition-new(root) { animation-duration: calc(var(--morph-ms) * .6ms); }
 
 /* ── Lightbox pager ─────────────────────────────────────────────────────────────────────────────── */
 .sh-lightbox .sh-lightbox-pager { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }

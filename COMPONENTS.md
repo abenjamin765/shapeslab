@@ -24,12 +24,13 @@ components/<name>/
   <name>.css      structure only: layout, sizing, states. No colour, no material, no motion personality
   lucent.css      Lucent skin: look and motion
   tactile.css     Tactile skin: look and motion
+  graphic.css     Graphic skin: look and motion
   demo.html       the live demo (see below)
   README.md       the docs page (see below)
   test.mjs        the behaviour test (see below)
 ```
 
-Add both skins to `collections/lucent.css` and `collections/tactile.css` as two `@import` lines, structure first and skin second. Class names start with `sh-` (for example `.sh-switch`), and so do the names of its parts (`.sh-switch-thumb`); the foundation's reset keys on that prefix, so a class without it gets no reset. The page around components (ground, type, tile, grid, section spacing) is the page layer in `components/page/`; a demo uses it rather than styling its own page. State lives in attributes such as `data-open`, `data-state`, `aria-*` and `:popover-open`, never in classes added by script.
+Add each skin to its collection (`collections/lucent.css`, `collections/tactile.css`, `collections/graphic.css`) as two `@import` lines, structure first and skin second. Class names start with `sh-` (for example `.sh-switch`), and so do the names of its parts (`.sh-switch-thumb`); the foundation's reset keys on that prefix, so a class without it gets no reset. The page around components (ground, type, tile, grid, section spacing) is the page layer in `components/page/`; a demo uses it rather than styling its own page. State lives in attributes such as `data-open`, `data-state`, `aria-*` and `:popover-open`, never in classes added by script.
 
 ## Behaviour (JS)
 
@@ -87,7 +88,7 @@ On glass the background is not a colour, so measure the rendered pixels: `node s
 
 ## demo.html
 
-This is a single page that loads `../demo.js` (which picks the collection from `?collection=lucent|tactile` and injects the stylesheets) and shows the component on its real ground. Use the shared sample art (`.sh-art.sh-art-1`–`.sh-art-6`) and `.demo-card` from `components/demo.css`. End with:
+This is a single page that loads `../demo.js` (which picks the collection from `?collection=lucent|tactile|graphic` and injects the stylesheets) and shows the component on its real ground. Use the shared sample art (`.sh-art.sh-art-1`–`.sh-art-6`) and `.demo-card` from `components/demo.css`. End with:
 
 ```js
 demoStage({
@@ -116,7 +117,7 @@ Then these sections in this order: **Anatomy** (the complete markup, ready to co
 export default async function test({ page, collection, browser, assert, wait }) { … }
 ```
 
-It runs against `demo.html` in Chromium, WebKit and Firefox, in both collections. A shared engine has no folder, so its test sits beside it: `components/rove.test.mjs` runs against `components/rove.test.html` (`node scripts/test.mjs rove`). Cover the keyboard path, focus return, the ARIA state, and one reduced-motion assertion: nothing scales or travels.
+It runs against `demo.html` in Chromium, WebKit and Firefox, in every collection. A shared engine has no folder, so its test sits beside it: `components/rove.test.mjs` runs against `components/rove.test.html` (`node scripts/test.mjs rove`). Cover the keyboard path, focus return, the ARIA state, and one reduced-motion assertion: nothing scales or travels.
 
 WebKit skips buttons on Tab unless macOS "Keyboard navigation" is on, so a test that Tabs to a button passes in Chromium and Firefox and fails in WebKit. Focus the button directly, or use the arrow keys the component defines.
 

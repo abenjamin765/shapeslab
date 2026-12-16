@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A page's own View Transition · Lightbox timing</title>
+<link rel="stylesheet" href="../../dist/lucent.css">
+</head>
+<body>
+<p id="mark">before</p>
+<iframe id="bare" title="A document without the kit"></iframe>
+<script>
+  const ms = value => { const n = parseFloat(value); return /ms\s*$/.test(String(value).trim()) ? n : n * 1000; };
+  /* The duration of ::view-transition-group(root) while this document's own transition is ready. */
+  async function duration(doc, update) {
+    const vt = doc.startViewTransition(update);
+    await vt.ready;
+    const value = getComputedStyle(doc.documentElement, "::view-transition-group(root)").animationDuration;
+    vt.skipTransition?.();
+    await vt.finished.catch(() => {});
+    return value;
+  }
+  window.measure = async () => {
+    const bare = document.getElementById("bare");
+    const doc = bare.contentDocument;
+    doc.open();
+    doc.write("<!doctype html><title>bare</title><p id=m>a</p>");
+    doc.close();
+    const browser = await duration(doc, () => { doc.getElementById("m").textContent = "b"; });
+    const kit = await duration(document, () => { document.getElementById("mark").textContent = "after"; });
+    const morph = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--morph-ms"));
+    return { browser, kit, browserMs: ms(browser), kitMs: ms(kit), morph, types: CSS.supports("selector(:active-view-transition-type(sh-lightbox))") };
+  };
+</script>
+</body>
+</html>

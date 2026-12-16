@@ -1,0 +1,33 @@
+/* Shapes · Drawer · Graphic skin. */
+/* ── Drawer: a plate that slides in from its edge and stops dead, over a darkened page, and goes back to its
+      edge quickly when it leaves. The heading is a small label; the links are the large, light words, and the
+      current one carries the accent rule at its start, as the current row of a List does ─────────────── */
+.sh-drawer {
+  border-radius: 0; font-size: 16px;
+  opacity: 0; translate: calc(var(--_fx) * var(--sh-move)) calc(var(--_fy) * var(--sh-move));
+  transition: opacity var(--exit), translate var(--exit);
+}
+.sh-drawer[open]:not([data-closing]) {
+  opacity: 1; translate: 0 0;
+  transition: opacity 120ms linear, translate max(var(--sh-fade), calc(var(--morph-ms) * 1.4ms * var(--sh-move))) var(--morph-ease);
+  @starting-style { opacity: 0; translate: calc(var(--_fx) * var(--sh-move)) calc(var(--_fy) * var(--sh-move)); }
+}
+.sh-drawer::backdrop { background: var(--scrim); opacity: 0; transition: opacity var(--exit); }
+.sh-drawer[open]:not([data-closing])::backdrop { opacity: calc(1 - .8 * var(--_pull, 0)); transition: opacity 160ms linear; }
+.sh-drawer[data-dragging]::backdrop { transition: none; }
+@starting-style { .sh-drawer[open]:not([data-closing])::backdrop { opacity: 0; } }
+.sh-drawer-handle::before { border-radius: 0; height: 3px; background: var(--line-strong); }
+.sh-drawer-header h2 { font-size: 15px; font-weight: 600; color: var(--ink-quiet); }
+.sh-drawer-close { border-radius: 0; color: var(--ink); background: var(--tint); transition: background-color 90ms, scale 90ms; }
+.sh-drawer-close:hover { background: var(--tint-hover); }
+.sh-drawer-close:active { background: var(--tint-press); scale: calc(1 - .06 * var(--sh-move)); }
+.sh-drawer-close svg { stroke-linecap: square; }
+.sh-drawer nav a { font-size: 32px; font-weight: 300; letter-spacing: -.03em; color: var(--ink); transition: background-color 90ms; }
+.sh-drawer nav a:hover { background: var(--tint); }
+.sh-drawer nav a:active { background: var(--tint-hover); }
+.sh-drawer nav a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--accent); }
+.sh-drawer nav a svg { opacity: .55; stroke-linecap: square; stroke-linejoin: miter; }
+.sh-drawer nav a:focus-visible { outline-offset: -2px; }
+.sh-drawer .sh-drawer-note { margin: 1rem .875rem 0; font-size: 14px; color: var(--ink-quiet); }
+/* Forced colours remove the inset rule, so the current link keeps a real one */
+@media (forced-colors: active) { .sh-drawer nav a[aria-current="page"] { border-inline-start: 3px solid Highlight; } }

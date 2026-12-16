@@ -1,0 +1,62 @@
+/* Shapes UI site · Graphic: the landing page, the docs and the catalog's specimens, in Graphic. Linked by the pages in
+   graphic/, and by the home page while it is in Graphic. Everything is set on the ground: rules and
+   hairlines bound things, corners are square, and the accent marks only the current page and what you act on. */
+
+/* ── the docs ─────────────────────────────────────────────────────────────────────────────────────── */
+.docs-nav-head { color: var(--on-ground-quiet); }
+:is(.docs-nav, .docs-toc) a { border-radius: 0; color: var(--on-ground-quiet); transition: background-color 90ms, color 90ms; }
+:is(.docs-nav, .docs-toc) a:hover { color: var(--on-ground); background: var(--tint); }
+.docs-nav a[aria-current] { color: var(--on-ground); font-weight: 600; box-shadow: inset 2px 0 var(--accent); }   /* the page you are on is the chosen one */
+.docs-head .sh-kicker, .docs-head .sh-lede, .docs-md { color: var(--on-ground-quiet); }
+.docs-head h1 { font-weight: 300; letter-spacing: -.035em; }
+.prose h2 { font-weight: 300; font-size: 30px; letter-spacing: -.03em; }
+.prose :is(h3, strong, th) { font-weight: 600; }
+.prose :not(pre) > code { border-radius: 0; background: var(--tint); }
+.prose :is(th, td) { border-bottom: 1px solid var(--line); }
+.docs-demo { border: 1px solid var(--line); }
+.docs-demo figcaption { box-shadow: inset 0 1px var(--line); }
+.docs-demo button { border-radius: 0; color: var(--on-ground); box-shadow: inset 0 0 0 1px var(--line-strong); transition: background-color 90ms; }
+.docs-demo button:hover { background: var(--tint); }
+.docs-demo button:active { background: var(--tint-press); }
+.docs-demo button[aria-pressed="true"] { color: var(--on-accent); background: var(--accent); box-shadow: none; }
+.docs-demo a { color: var(--on-ground-quiet); }
+
+/* ── code, on the docs and the landing page: a hairline box on the ground; Copy is a ruled control ──── */
+.code pre { border-radius: 0; color: var(--on-ground); box-shadow: inset 0 0 0 1px var(--line); }
+.code-copy { border-radius: 0; color: var(--on-ground); background: var(--bed); box-shadow: inset 0 0 0 1px var(--line-strong); transition: background-color 90ms; }
+.code-copy:hover { background: #2a2a2a; }   /* --tint over the ground, opaque: a long first line runs under it */
+.code-copy:active { background: #222; }
+.agent-code pre { padding-block: 1.75rem; font-size: 15px; }
+
+/* ── the landing page ─────────────────────────────────────────────────────────────────────────────── */
+/* the page in the hero is a picture of a page: a hairline frame says where it stops */
+.app-window { outline: 1px solid var(--line-strong); }
+.app-caption, .app-open, .switch-label { color: var(--on-ground-quiet); }
+.app-caption strong { color: var(--on-ground); font-weight: 600; }
+.app-open:hover { color: var(--on-ground); }
+.points li, .principles p { color: var(--on-ground-quiet); }
+.points strong, .principles h3 { color: var(--on-ground); font-weight: 600; }
+.principles h3 { font-size: 22px; font-weight: 300; letter-spacing: -.02em; }
+.principles > div { padding-top: 1.25rem; box-shadow: inset 0 1px var(--line); }
+.spring-card { padding: 1.75rem 0 0; box-shadow: inset 0 1px var(--line); }
+.spring-curve .target { stroke: var(--line-strong); }
+.spring-curve .line { stroke: var(--on-ground); stroke-linecap: butt; }
+.spring-facts dt { color: var(--on-ground-quiet); }
+.spring-facts dd { font-size: clamp(22px, 5.5vw, 34px); font-weight: 300; letter-spacing: -.03em; }
+.sh-lede code { font-size: .9em; color: var(--on-ground); }
+.docs-link { border-radius: 0; color: var(--on-accent); background: var(--accent); }   /* the lightbox's one action */
+.docs-link:hover { background: color-mix(in srgb, var(--accent) 78%, #fff); }
+.sh-island .sh-island-address { color: var(--ink); }
+.sh-foot { flex-wrap: wrap; }
+
+/* ── the catalog's specimens: square, as everything in Graphic is ─────────────────────────────────── */
+:is(.spec-filter .spec-chips i, .spec-checkbox :is(.spec-all, .spec-one, .spec-two), .spec-toast .spec-under, .spec-tabs .spec-sheet,
+    .spec-dialog .spec-card, .spec-dialog .spec-card :is(i, span), .spec-lightbox .spec-thumb, .spec-lightbox .spec-ring:nth-child(n), .spec-page .spec-sheet, .spec-page .spec-grid i, .spec-expanse .sh-card) { border-radius: 0; }
+.spec-checkbox .spec-link::before, .spec-checkbox .spec-link::after { border-radius: 0; color: var(--line-strong); }
+.spec-checkbox .spec-link { color: var(--line-strong); }
+.spec-switch :is(.spec-slab, .spec-glow) { display: none; }
+.spec-switch .spec-trail i { border-radius: 0; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.spec-lightbox .spec-ring { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.spec-page .spec-sheet { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.spec-toast .spec-under, .spec-dialog .spec-card { background: #2a2a2a; }
+.spec-tabs .spec-sheet { display: none; }   /* tabs are set on the ground: there are no sheets behind them */

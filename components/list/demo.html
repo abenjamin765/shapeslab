@@ -107,7 +107,7 @@
       async done() { row("tonight", 0).querySelector(".sh-checkbox").click(); await wait(900); },
       async arrive() { tonight.add(fresh(), row("tonight", 1)); await wait(900); },
       async leave() { const r = row("quiet", 2); r.querySelector(".sh-list-main").focus({ focusVisible: true }); await quiet.remove(r); await wait(700); },
-      async bright() { const a = document.createElement("div"); a.className = "sh-art sh-art-6"; a.style.cssText = "position:fixed;inset:0;z-index:-1;aspect-ratio:auto;height:100%"; document.body.prepend(a); await wait(200); },   // the worst ground: lit art behind the glass
+      async bright() { const a = document.createElement("div"); a.className = "sh-art sh-art-6 backdrop"; a.style.cssText = "position:fixed;inset:0;z-index:-1;aspect-ratio:auto;height:100%"; document.body.prepend(a); await wait(200); },   // the worst ground: lit art behind the glass (Graphic lays its scrim over it, as content on a picture must)
       async reorder() { quiet.move(row("quiet", 3), row("quiet", 0)); await wait(900); },
     },
   });

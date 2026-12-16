@@ -38,6 +38,10 @@
 [data-collection="tactile"] .spec-switch .spec-glow { display: none; }
 [data-collection="tactile"] .spec-switch .sh-switch { --w: 20.25rem; box-shadow: inset 0 12px 0 rgb(0 0 0 / .18), inset 0 0 0 6px rgb(0 0 0 / .06); }
 [data-collection="tactile"] .spec-switch .sh-switch::before { box-shadow: inset 0 -12px 0 rgb(0 0 0 / .08), 0 12px 0 rgb(0 0 30 / .38); }
+/* Graphic: the switch at its own proportions (52 by 28, a 4px gap, six times over), so the dark block reads as a
+   block in a lime slot and not as a hole in a frame; it slides and stops, so it leaves no trail */
+[data-collection="graphic"] .spec-switch .sh-switch { --w: 19.5rem; --h: 10.5rem; --gap: 24px; }
+[data-collection="graphic"] .spec-switch :is(.spec-trail, .spec-glow, .spec-slab) { display: none; }
 
 /* ── Menu: the pane, large, unfolding out of its button; the lit row is where the pointer rests ───────── */
 .spec-menu .spec-zoom-button { left: 100px; top: 18px; --z: 1.45; }
@@ -323,5 +327,6 @@
 .spec-expanse .sh-expanse-place > h2 { font-size: 52px; }
 .spec-expanse .sh-card { margin-top: 14px; padding: 18px 20px 20px; gap: 4px; border-radius: 22px; font-size: 15px; }
 .spec-expanse .sh-card-title { font-size: 18px; }
+[data-collection="graphic"] .spec-expanse .sh-card { padding-inline: 0; }   /* Graphic's card is a rule, not a plate: its words line up with the heading */
 [data-collection="lucent"] .spec-expanse .sh-expanse-field { background: radial-gradient(40% 90% at 8% 0%, #ff7a3d, transparent 70%), radial-gradient(40% 90% at 60% 30%, #b3246e, transparent 70%), radial-gradient(40% 90% at 100% 100%, #2a3cff, transparent 70%), #0a0a12; }
 [data-collection="tactile"] .spec-expanse .sh-expanse-field { background: radial-gradient(circle at 70% 96%, var(--deep) 0 150px, transparent 151px), var(--field); }

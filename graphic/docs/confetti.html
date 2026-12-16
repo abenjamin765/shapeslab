@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" data-collection="graphic">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confetti · Graphic · Shapes UI</title>
+<link rel="stylesheet" href="../../dist/graphic.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="stylesheet" href="../../site/graphic.css">
+<link rel="alternate" type="text/plain" href="../../graphic/llms.txt" title="llms.txt">
+<link rel="icon" href="../../assets/graphic.svg">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="Graphic">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../../"><span class="sh-island-mark" aria-hidden="true"></span>Shapes UI</a>
+    <a href="../#components">Components</a>
+    <a href="../docs/">Docs</a>
+    <a href="../../lab/">Lab</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Get Graphic</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start with one line</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Run this in your project. It adds the kit and the agent skill.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">npx shapeslab graphic</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#components">Components</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../lab/">Lab</a></li>
+      <li><a href="../llms.txt">llms.txt</a></li>
+      <li><a href="../../">Shapes</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#components">Components <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../lab/">Lab <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">Start</p><ul><li><a href="./">Getting started</a></li><li><a href="tokens.html">Tokens</a></li><li><a href="motion.html">Motion</a></li><li><a href="icons.html">Icons</a></li><li><a href="frameworks.html">Frameworks</a></li><li><a href="assistants.html">Assistants</a></li></ul>
+<p class="docs-nav-head">Page</p><ul><li><a href="page.html">Page</a></li><li><a href="expanse.html">Expanse</a></li><li><a href="list.html">List</a></li></ul>
+<p class="docs-nav-head">Navigation</p><ul><li><a href="accordion.html">Accordion</a></li><li><a href="drawer.html">Drawer</a></li><li><a href="filter.html">Filter</a></li><li><a href="island.html">Island</a></li><li><a href="tabs.html">Tabs</a></li></ul>
+<p class="docs-nav-head">Overlays</p><ul><li><a href="dialog.html">Dialog</a></li><li><a href="lightbox.html">Lightbox</a></li><li><a href="menu.html">Menu</a></li><li><a href="toast.html">Toast</a></li><li><a href="tooltip.html">Tooltip</a></li></ul>
+<p class="docs-nav-head">Forms</p><ul><li><a href="avatar.html">Avatar</a></li><li><a href="badge.html">Badge</a></li><li><a href="button.html">Button</a></li><li><a href="checkbox.html">Checkbox</a></li><li><a href="confetti.html" aria-current="page">Confetti</a></li><li><a href="field.html">Field</a></li><li><a href="progress.html">Progress</a></li><li><a href="radio.html">Radio group</a></li><li><a href="select.html">Select</a></li><li><a href="setting.html">Setting row</a></li><li><a href="slider.html">Slider</a></li><li><a href="switch.html">Switch</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">Forms</p>
+      <h1 class="sh-display">Confetti</h1>
+      <p class="sh-lede">A short burst out of a control, for the one moment in a flow that deserves it.</p>
+      <p class="docs-md"><a href="../../components/confetti/README.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<figure class="docs-demo">
+  <iframe src="../../components/confetti/demo.html?collection=graphic" title="Confetti demo" loading="lazy"></iframe>
+  <figcaption>
+    <button type="button" class="demo-play">Play</button>
+    <button type="button" class="demo-motion" aria-pressed="false">Reduce motion</button>
+    <a href="../../components/confetti/demo.html?collection=graphic" target="_blank">Open the demo</a>
+  </figcaption>
+</figure>
+<p>A short burst out of a control, for the one moment in a flow that deserves it: published, paid, liked, checklist finished. It tells the person that the thing they just did was the thing that mattered.</p>
+<p>Don't use it for routine changes (a setting toggled, a row saved), more than once in a flow, or as the only sign that something worked. The control still has to say what happened; the confetti only marks it.</p>
+<h2 id="anatomy">Anatomy</h2>
+<p>There is no markup to write. Each burst adds one element to the page and removes it when it ends:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;span class=&quot;sh-confetti&quot; aria-hidden=&quot;true&quot; popover=&quot;manual&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;…&lt;/span&gt;</code></pre></div>
+<ul><li><code>.sh-confetti</code> is a zero-size point placed over the middle of the element you gave it. It is shown in the top layer, so it is never clipped by a card and it shows above a dialog.</li><li>Each <code>&lt;i&gt;</code> is one piece. Its colour, shape and size come from the language, by position (<code>:nth-child</code>).</li></ul>
+<h2 id="behaviour">Behaviour</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { createConfetti } from &quot;./shapes/components/confetti/confetti.js&quot;;
+
+const confetti = createConfetti(button);    // any element: a button, a checkbox, a switch
+confetti.fire();                             // throw one burst from the middle of it
+
+// a like button
+like.addEventListener(&quot;change&quot;, () =&gt; like.checked &amp;&amp; confetti.fire());
+
+// a Shapes button, when its work succeeds
+button.addEventListener(&quot;sh-button-state&quot;, e =&gt; e.detail.state === &quot;success&quot; &amp;&amp; confetti.fire());
+
+createConfetti(button, { count: 30 });       // more pieces than the language's default</code></pre></div>
+<ul><li><code>fire()</code> is nearly the whole API. Call it when the moment happens, not when the button is pressed. <code>destroy()</code> takes down any burst still in the air and makes <code>fire()</code> do nothing, for a framework's cleanup.</li><li>The pieces leave from across the element's width. A burst aimed upward (Tactile) leaves from the top edge, so it does not cover the label.</li><li>Where each piece goes is random, so no two bursts are the same. The pieces are spread evenly around the arc first and then jittered, so a burst is never lopsided.</li><li>The element sends <code>sh-confetti-fire</code> (it bubbles) each time a burst is thrown.</li><li>The burst ignores the pointer and never takes focus.</li></ul>
+<h2 id="motion">Motion</h2>
+<div class="table"><table><thead><tr><th></th><th>Lucent</th><th>Tactile</th><th>Graphic</th></tr></thead><tbody><tr><td>Idea</td><td>motes of light leave the control and dissolve</td><td>cut-paper chips pop out, tumble and fall</td><td>a few flat cut squares are thrown up, turn a little and fall</td></tr><tr><td>Pieces</td><td>18 circles, 4–8px, white with a warm and a cool tint, glowing</td><td>18 chips, 6–10px: squares, circles and strips in red, yellow, mint, blue and white</td><td>12 flat pieces, 8px squares and 3 × 12px strips, in white and grey (#8c8c8c), each with a 1px edge of the ground so it reads over the accent button too; never the accent</td></tr><tr><td>Direction</td><td>every direction (360°)</td><td>an upward fan (140°)</td><td>an upward fan (120°)</td></tr><tr><td>Reach</td><td>up to 120px, slowing as they go</td><td>up to 150px, slowing as they go</td><td>up to 130px, slowing as they go</td></tr><tr><td>Weight</td><td>they drift up 18px</td><td>they fall 120px, accelerating</td><td>they fall 140px, accelerating</td></tr><tr><td>Turn</td><td>none</td><td>up to 420° either way</td><td>up to 180° either way</td></tr><tr><td>Arrive</td><td>out of a 3px blur, scale 0.4 → 1</td><td>pop from scale 0.2 to 1.2, then 1</td><td>at once, at full size: nothing scales (fade-in 45ms)</td></tr><tr><td>Leave</td><td>fade into a 5px blur from 60%</td><td>fade from 78%</td><td>fade from 70%</td></tr><tr><td>Length</td><td>820ms</td><td>950ms</td><td>900ms</td></tr></tbody></table></div>
+<p>The language's spring is not used here: a thrown piece is not arriving anywhere, so it slows down and, in Tactile, falls.</p>
+<h2 id="accessibility">Accessibility</h2>
+<ul><li>The burst is <code>aria-hidden</code>, cannot be focused and does not catch clicks. Focus stays where it was.</li><li>It carries no information of its own. Say what happened in the control or in a status message; the Shapes button announces its outcome through a live region.</li><li>It lasts under a second, does not loop and does not flash.</li><li>The pieces are decoration, so they have no contrast requirement. They cross the label for less than a tenth of a second.</li><li>Contrast, Graphic, measured on the rendered pixels: the demo's title #fff 19.03:1 and its line <code>--ink-quiet</code> 9.52:1 on the ground, the button's label #111 on the accent 16.29:1, and its white focus ring 19.03:1 on the ground. The pieces are never the accent: white is 1.1:1 on lime and would vanish crossing the button, so each piece carries a 1px edge of the ground (#101010, 16.3:1 on the accent); grey #8c8c8c is 5.6:1 on the ground and 3.0:1 on the accent.</li></ul>
+<h2 id="reduced-motion">Reduced motion</h2>
+<p>With <code>prefers-reduced-motion: reduce</code>, or <code>html[data-motion=&quot;reduce&quot;]</code>, <code>fire()</code> does nothing. Nothing is thrown and nothing fades in its place, because the control's own change of state already says what happened.</p>
+<h2 id="customise">Customise</h2>
+<p>Set these on <code>.sh-confetti</code>:</p>
+<div class="table"><table><thead><tr><th>Token</th><th>What it changes</th></tr></thead><tbody><tr><td><code>--count</code></td><td>how many pieces (or pass <code>count</code>)</td></tr><tr><td><code>--reach</code></td><td>how far the farthest piece travels, in px</td></tr><tr><td><code>--arc</code></td><td>the width of the fan in degrees, centred on straight up; 360 is every direction</td></tr><tr><td><code>--fall</code></td><td>how far gravity pulls a piece down by the end, in px; negative drifts up</td></tr><tr><td><code>--spin</code></td><td>the most a piece turns, in degrees</td></tr><tr><td><code>--ms</code></td><td>how long the burst lasts</td></tr><tr><td><code>--size</code></td><td>the size of a piece</td></tr></tbody></table></div>
+<p>Colours and shapes are plain rules on <code>.sh-confetti i:nth-child(…)</code> in the language's skin.</p>
+<h2 id="browser-support">Browser support</h2>
+<p>Needs the Web Animations API, individual transform properties (<code>translate</code>, <code>rotate</code>, <code>scale</code>) and the Popover API, which current Chrome, Edge, Safari and Firefox all have. Without the Popover API the burst is still thrown, but it can be covered by an open dialog. CSS <code>random()</code> would let this lose its script, but it is not in every browser yet. Checked with the Chromium, WebKit and Firefox engines in Playwright.</p>
+<h2 id="source">Source</h2>
+<p>Copy these files into your project, or link <code>graphic.css</code> and import from <code>components/confetti/confetti.js</code>. Each depends only on <code>components/motion.js</code> and the collection’s tokens.</p>
+<div class="sh-accordion docs-source">
+  <details>
+    <summary><span><code>components/<wbr>confetti/<wbr>confetti.js</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Confetti. A short burst out of the middle of an element, for the one moment in a flow that deserves
+   it: published, paid, liked, all done. The collection's CSS owns the look and the numbers (how many, how far,
+   how long); this file only throws the dice, because CSS random() is not in every browser yet.
+   The burst lives in the top layer (a manual popover), so it is never clipped and shows above a dialog.
+   Under reduced motion nothing is thrown: the control's own change of state is the message. */
+import { reduced } from &quot;../motion.js&quot;;
+
+const rand = (a, b) =&gt; a + Math.random() * (b - a);
+
+export function createConfetti(el, { count } = {}) {
+  const live = new Set();   // bursts in the air, so destroy() can take them down
+  let dead = false;
+  function fire() {
+    if (dead || reduced()) return;
+    const r = el.getBoundingClientRect();
+    const layer = document.createElement(&quot;span&quot;);
+    layer.className = &quot;sh-confetti&quot;;
+    layer.setAttribute(&quot;aria-hidden&quot;, &quot;true&quot;);
+    Object.assign(layer.style, { left: `${r.left + r.width / 2}px`, top: `${r.top + r.height / 2}px` });
+    if (layer.showPopover) layer.popover = &quot;manual&quot;;
+    document.body.append(layer);
+    live.add(layer);
+    layer.showPopover?.();
+
+    const style = getComputedStyle(layer), num = name =&gt; parseFloat(style.getPropertyValue(name)) || 0;
+    const n = count ?? num(&quot;--count&quot;), reach = num(&quot;--reach&quot;), arc = num(&quot;--arc&quot;) * Math.PI / 180;
+    const fall = num(&quot;--fall&quot;), spin = num(&quot;--spin&quot;), duration = num(&quot;--ms&quot;);
+    const flights = [];
+    for (let i = 0; i &lt; n; i++) {
+      const bit = layer.appendChild(document.createElement(&quot;i&quot;));
+      // one piece per slice of the arc, jittered inside it, so the burst is full rather than clumped
+      const a = -Math.PI / 2 - arc / 2 + arc * (i + rand(.1, .9)) / n, d = reach * rand(.45, 1);
+      // thrown hard and slowing (1 - (1-p)³), while the fall grows with p²
+      // pieces leave from across the element's width; a fan aimed upward leaves from its top edge
+      const x0 = rand(-.3, .3) * r.width, y0 = arc &lt; 6 ? -r.height / 2 : 0;
+      const frames = Array.from({ length: 11 }, (_, k) =&gt; {
+        const p = k / 10, out = 1 - (1 - p) ** 3;
+        return { translate: `${(x0 + Math.cos(a) * d * out).toFixed(1)}px ${(y0 + Math.sin(a) * d * out + fall * p * p).toFixed(1)}px` };
+      });
+      bit.style.rotate = `${rand(0, 360)}deg`;
+      flights.push(bit.animate(frames, { duration, fill: &quot;forwards&quot; }).finished);
+      if (spin) bit.animate({ rotate: `${rand(-spin, spin)}deg` }, { duration, easing: &quot;ease-out&quot;, composite: &quot;add&quot; });
+    }
+    Promise.allSettled(flights).then(() =&gt; { layer.remove(); live.delete(layer); });
+    el.dispatchEvent(new CustomEvent(&quot;sh-confetti-fire&quot;, { bubbles: true }));
+  }
+  return { fire, destroy() { dead = true; live.forEach(layer =&gt; layer.remove()); live.clear(); } };
+}
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>confetti/<wbr>confetti.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Confetti · structure. A zero-size point in the top layer; the pieces are thrown from it by
+   confetti.js. No look here: colours, shapes and the numbers come from the collection skin. */
+.sh-confetti {
+  position: fixed; inset: auto; width: 0; height: 0; margin: 0; padding: 0; border: 0;
+  overflow: visible; background: none; pointer-events: none;
+}
+.sh-confetti i { position: absolute; left: calc(var(--size) / -2); top: calc(var(--size) / -2); width: var(--size); height: var(--size); }
+</code></pre></div></div>
+  </details>
+  <details>
+    <summary><span><code>components/<wbr>confetti/<wbr>graphic.css</code></span><svg class="sh-accordion-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></summary>
+    <div class="sh-accordion-body"><div class="code"><button class="code-copy" type="button">Copy</button><pre><code>/* Shapes · Confetti · Graphic. Flat cut squares and strips in white and grey, a few of them, each with a
+   1px edge of the ground so it still reads where it crosses the accent button (lime is for acting, not for
+   celebrating):
+   thrown up out of the control, turning a little, falling under their own weight and fading. Nothing
+   scales and nothing bounces; they appear at once and go by fading. */
+.sh-confetti { --count: 12; --reach: 130; --arc: 120; --fall: 140; --spin: 180; --ms: 900; --size: 8px; }
+.sh-confetti i { background: #fff; box-shadow: 0 0 0 1px var(--bed); animation: sh-confetti-graphic calc(var(--ms) * 1ms) linear forwards; }
+.sh-confetti i:nth-child(3n + 2) { background: #8c8c8c; }
+.sh-confetti i:nth-child(4n + 3) { width: calc(var(--size) * .4); height: calc(var(--size) * 1.5); }
+@keyframes sh-confetti-graphic {
+  from { opacity: 0; }
+  5%   { opacity: 1; }
+  70%  { opacity: 1; }
+  to   { opacity: 0; }
+}
+</code></pre></div></div>
+  </details>
+</div>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#anatomy">Anatomy</a></li><li><a href="#behaviour">Behaviour</a></li><li><a href="#motion">Motion</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#reduced-motion">Reduced motion</a></li><li><a href="#customise">Customise</a></li><li><a href="#browser-support">Browser support</a></li><li><a href="#source">Source</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@ summary: Install the kit, start the page from the page layer, then add the compo
 
 # Getting started
 
-Lucent is one of the two design languages of Shapes UI. In file names a language is still called a collection (`collections/lucent.css`). It is plain HTML, CSS and a little JavaScript. There is no build step and no framework. One command copies the kit into your project; you link one stylesheet and import the components you use.
+Lucent is one of the three design languages of Shapes UI. In file names a language is still called a collection (`collections/lucent.css`). It is plain HTML, CSS and a little JavaScript. There is no build step and no framework. One command copies the kit into your project; you link one stylesheet and import the components you use.
 
 ## 1. Add the files
 
@@ -18,7 +18,7 @@ This puts the kit in `shapes/` (`shapes.css`, `collections/`, `components/`, the
 <link rel="stylesheet" href="./shapes/collections/lucent.css">
 ```
 
-That stylesheet imports each component's own file, which is the easiest form to read and edit. For production, link `./shapes/dist/lucent.css` instead: the same styles in one file and one request (about 29 KB compressed).
+That stylesheet imports each component's own file, which is the easiest form to read and edit. For production, link `./shapes/dist/lucent.css` instead: the same styles in one file and one request (about 30 KB compressed).
 
 A whole application stays small. The two on our site, measured with everything they load (page, kit, their own styles and scripts, text compressed): Afterglow sends 73 KB and Tally 60 KB. The font stack starts with the system's font, so Apple devices fetch no font file; elsewhere the language's one font file is fetched (39 to 48 KB).
 
@@ -92,8 +92,9 @@ Lucent is designed to sit on a particular kind of page, and `.sh-page` gives it 
 
 - **Lucent** wants rich, dark, colourful content underneath it: photography, gradients, artwork. Its glass takes its colour from whatever is behind it, so a plain white page gives it nothing to work with. The ground's four lights are tokens (`--lucent-aurora-1` to `4`), so the site can be its own colour.
 - **Tactile** wants a saturated colour field. Its paper objects cast a hard shadow onto it. `--field` sets the colour.
+- **Graphic** wants a flat, near-black ground and your own words and pictures set straight on it. There are no cards and no shadows; only what floats over the page (a menu, a dialog, a toast) gets a plate. `--bed` sets the ground, and `--accent` the one colour, kept for what you act on and what is chosen.
 
-Use one language per site. Each was designed as a whole. The components keep the same markup and class names in both, but anything you designed yourself for one (your layout, your colours, your pictures) will need designing again for the other.
+Use one language per site. Each was designed as a whole. The components keep the same markup and class names in every language, but anything you designed yourself for one (your layout, your colours, your pictures) will need designing again for another.
 
 ## Class names
 

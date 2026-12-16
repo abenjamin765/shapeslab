@@ -1,0 +1,20 @@
+/* Shapes · Progress · Graphic skin. A flat rule the width of the task, filled white from its start (a bar is watched,
+   not acted on, so it is not the accent); the fill slides to its new length and stops. Done, the fill goes quiet: nothing
+   more to watch. Unknown, a square white band crosses the rule again and again, at an even pace. */
+.sh-progress {
+  --sh-progress-track: var(--line-strong); --sh-progress-fill: var(--ink);
+  border-radius: 0;
+  transition: --sh-progress calc(var(--morph-ms) * 1ms * var(--sh-move)) var(--morph-ease), --sh-progress-fill max(var(--sh-fade), calc(120ms * var(--sh-move)));
+}
+.sh-progress[data-continuous] { transition: --sh-progress-fill max(var(--sh-fade), calc(120ms * var(--sh-move))); }   /* the fill follows the sound at once */
+.sh-progress[data-done] { --sh-progress-fill: var(--ink-quiet); }
+
+/* the band rides on an image two and a half tracks wide and slides clear across; under reduced motion that width is 0 and a
+   steady white wash breathes in its place */
+.sh-progress:indeterminate {
+  background-image:
+    linear-gradient(90deg, transparent 40%, var(--sh-progress-fill) 40% 60%, transparent 60%),
+    linear-gradient(color-mix(in srgb, var(--sh-progress-fill) calc(100% * (1 - var(--sh-move))), transparent), color-mix(in srgb, var(--sh-progress-fill) calc(100% * (1 - var(--sh-move))), transparent));
+  background-repeat: no-repeat; background-size: calc(250% * var(--sh-move)) 100%, 100% 100%;
+  animation: sh-progress-sweep 1.4s linear infinite, sh-progress-breathe .6s ease-in-out infinite alternate;
+}

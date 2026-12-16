@@ -1,0 +1,12 @@
+/* Shapes · Accordion · Graphic skin. */
+/* ── Accordion: headings are set straight on the ground between hairlines; a heading lights
+      under the pointer. Open, the item grows to its height without overshoot, the plus turns to a cross and the
+      words slide up into place ─────────────────────────────────────────────────────────────────────────── */
+.sh-accordion { font-size: 16px; border-top: 1px solid var(--line); }
+.sh-accordion details { border-bottom: 1px solid var(--line); }
+.sh-accordion summary { padding-inline: .875rem .75rem; font-size: 17px; font-weight: 600; transition: background-color 90ms; }
+.sh-accordion summary:not([aria-disabled="true"]):hover { background: var(--tint); }
+.sh-accordion summary:not([aria-disabled="true"]):active { background: var(--tint-press); }
+.sh-accordion summary:focus-visible { outline-offset: -2px; }
+.sh-accordion .sh-accordion-icon { stroke-width: 1.8; stroke-linecap: square; }
+.sh-accordion .sh-accordion-body { padding: 0 3rem 1.25rem .875rem; line-height: 1.5; color: var(--on-ground-quiet); }

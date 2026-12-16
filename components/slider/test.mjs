@@ -2,7 +2,7 @@
 // from format(), the fill is --sh-slider-value; a jump (a key, a click on the track, set()) glides the thumb and a drag
 // does not; a datalist draws ticks and marks the value that sits on one; disabled does not answer; RTL fills from the
 // right; and under reduced motion nothing glides or swells.
-export default async function test({ page, assert, wait }) {
+export default async function test({ page, collection, assert, wait }) {
   const vol = "#volume";
   const value = sel => page.$eval(sel, e => +e.value);
   const text = sel => page.getAttribute(sel, "aria-valuetext");
@@ -110,8 +110,24 @@ export default async function test({ page, assert, wait }) {
   assert.equal(await page.$eval("#bright", e => e.hasAttribute("data-detent")), true, "50 is on a tick");
   await page.focus("#bright"); await page.keyboard.press("ArrowRight");
   assert.equal(await page.$eval("#bright", e => e.hasAttribute("data-detent")), false, "55 is not");
-  await page.keyboard.press("ArrowLeft");
-  assert.equal(await page.$eval("#bright", e => e.hasAttribute("data-detent")), true, "and back on 50 it is");
+  // the key drops as the thumb lands on the mark, not when the value changes: data-detent goes at once and comes
+  // back when the glide reaches the mark (from mark to mark too, so the drop plays every time)
+  const landing = async key => {
+    await page.evaluate(() => { const el = document.querySelector("#bright"), t = performance.now(); window.seen = []; window.watch?.disconnect(); (window.watch = new MutationObserver(() => window.seen.push(`${el.hasAttribute("data-detent")}@${Math.round(performance.now() - t)}`))).observe(el, { attributeFilter: ["data-detent"] }); });
+    await page.keyboard.press(key);
+    await wait(700);
+    return page.evaluate(() => window.seen.map(s => s.split("@")).map(([on, t]) => [on === "true", +t]));
+  };
+  await wait(600);   // let 50 → 55 land, so the way back is a glide of its own
+  const glide = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--morph-ms")));
+  const late = collection === "graphic" ? 50 : 0;   // Graphic's glide has no overshoot, so the thumb reaches the mark as the glide ends
+  for (const [key, from] of [["ArrowLeft", "55"], ["End", "50"], ["Home", "100"]]) {
+    const seen = await landing(key);
+    const went = seen[0]?.[0] === false ? seen[0][1] : 0;   // from a mark, time the landing from the moment it went (a loaded machine can take the key late)
+    const on = seen.find(([d]) => d)?.[1] - went;
+    assert.ok(on >= 60 && on < glide + late && seen.at(-1)[0], `${from} → a mark: data-detent comes as the thumb lands, after ${on} ms of a ${glide} ms glide (${JSON.stringify(seen)})`);
+    if (from !== "55") assert.equal(seen[0][0], false, `${from} → a mark: from a mark it goes first, so the drop plays again`);
+  }
   assert.equal(await page.$eval(vol, e => e.hasAttribute("data-ticks")), false, "no list, no marks");
 
   // disabled: dims to the one token and does not answer

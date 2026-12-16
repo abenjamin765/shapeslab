@@ -62,14 +62,14 @@ bar.destroy();    // back to the native bar
 
 ## Motion
 
-| | Lucent | Tactile |
-|---|---|---|
-| Idea | a line of light on glass | a groove pressed into the paper, filled with the field's colour |
-| Value changes | the fill's end glides on the spring | the fill's end steps on the bounce |
-| Spring | k340 c26 m1 · 402ms · 4.4% overshoot (clipped at the track's end) | k440 c26 m1 · 471ms · 8.4% overshoot (clipped at the track's end) |
-| Done | the fill turns mint `#c8ffd9` over 300ms | the fill turns green `#00884a` over 90ms |
-| Unknown | a soft band of light sweeps across, 1.6s a pass | a stripe marches along the groove, 0.7s a period |
-| `data-continuous` | no glide; the fill follows at once | the same |
+| | Lucent | Tactile | Graphic |
+|---|---|---|---|
+| Idea | a line of light on glass | a groove pressed into the paper, filled with the field's colour | a flat rule, filled white from its start (a bar is watched, not acted on, so it is not the accent) |
+| Value changes | the fill's end glides on the spring | the fill's end steps on the bounce | the fill's end slides there and stops |
+| Spring | k340 c26 m1 · 402ms · 4.4% overshoot (clipped at the track's end) | k440 c26 m1 · 471ms · 8.4% overshoot (clipped at the track's end) | k700 c53 m1 · 200ms · no overshoot |
+| Done | the fill turns mint `#c8ffd9` over 300ms | the fill turns green `#00884a` over 90ms | the fill goes quiet (`--ink-quiet`) over 120ms: nothing more to watch |
+| Unknown | a soft band of light sweeps across, 1.6s a pass | a stripe marches along the groove, 0.7s a period | a square white band crosses at an even pace, 1.4s a pass |
+| `data-continuous` | no glide; the fill follows at once | the same | the same |
 
 The glide is a transition on a registered number (`--sh-progress`), over `--morph-ms` on `--morph-ease`, so the numbers come from the collection and a collection can change them.
 
@@ -82,11 +82,12 @@ The glide is a transition on a registered number (`--sh-progress`), over `--morp
 - Contrast of the fill against what is next to it (non-text, 3:1), colours sampled from 2× shots of the demo (the fill, the empty track and the surface beside it), ratios by the WCAG formula and spot-checked with Shapes Color Lab (`measure --usage non-text`):
   - Lucent, white fill on thick glass: 15.60:1 against the glass and 8.41:1 against the empty track; over the brightest art (a6) 5.93:1 and 3.81:1. The mint fill when done: 13.94:1 and 7.51:1, and over the brightest art 5.30:1 and 3.40:1.
   - Tactile, `--field` `#2433e6` fill: 7.08:1 against the paper and 5.66:1 against the groove (`#dcdcd5`). The done green `#00884a`: 4.12:1 and 3.30:1. If you change `--field`, keep it at 3:1 against both.
+  - Graphic, on the rendered pixels: the white fill 19.03:1 against the ground and 4.17:1 against the empty track (`--line-strong`, #7c7c7c on the ground); the track 4.56:1 against the ground; the quiet done fill (#b7b7b7) 9.49:1. The count beside it, `--ink-quiet`, 9.52:1.
 - Forced colours: the track is outlined in `CanvasText` on `Canvas`, and the fill, the sweep and the stripe are `Highlight`.
 
 ## Reduced motion
 
-With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the fill jumps to its value with no glide, and the done colour fades in over 120ms. An unknown bar neither sweeps nor marches: it breathes in place (its opacity pulses, with the same keyframes as the Button's pending ring), as a steady wash in Lucent and as still stripes in Tactile.
+With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the fill jumps to its value with no glide, and the done colour fades in over 120ms. An unknown bar neither sweeps nor marches: it breathes in place (its opacity pulses, with the same keyframes as the Button's pending ring), as a steady wash in Lucent and as still stripes in Tactile. Graphic's unknown bar is the whole rule in white, breathing.
 
 ## Customise
 
@@ -97,6 +98,7 @@ With `prefers-reduced-motion: reduce`, or `html[data-motion="reduce"]`, the fill
 | `--morph-ms`, `--morph-ease` | how the fill glides |
 | `--period` (Tactile, on `.sh-progress`) | the width of one stripe and its gap |
 | `--field` | Tactile: the fill's colour |
+| `--ink`, `--ink-quiet`, `--line-strong` | Graphic: the fill, the done fill and the empty rule |
 
 ## Browser support
 

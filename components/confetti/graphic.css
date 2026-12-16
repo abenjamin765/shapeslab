@@ -1,0 +1,15 @@
+/* Shapes · Confetti · Graphic. Flat cut squares and strips in white and grey, a few of them, each with a
+   1px edge of the ground so it still reads where it crosses the accent button (lime is for acting, not for
+   celebrating):
+   thrown up out of the control, turning a little, falling under their own weight and fading. Nothing
+   scales and nothing bounces; they appear at once and go by fading. */
+.sh-confetti { --count: 12; --reach: 130; --arc: 120; --fall: 140; --spin: 180; --ms: 900; --size: 8px; }
+.sh-confetti i { background: #fff; box-shadow: 0 0 0 1px var(--bed); animation: sh-confetti-graphic calc(var(--ms) * 1ms) linear forwards; }
+.sh-confetti i:nth-child(3n + 2) { background: #8c8c8c; }
+.sh-confetti i:nth-child(4n + 3) { width: calc(var(--size) * .4); height: calc(var(--size) * 1.5); }
+@keyframes sh-confetti-graphic {
+  from { opacity: 0; }
+  5%   { opacity: 1; }
+  70%  { opacity: 1; }
+  to   { opacity: 0; }
+}

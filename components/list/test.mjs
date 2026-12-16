@@ -30,6 +30,21 @@ export default async function test({ page, assert, wait, dim }) {
   await page.evaluate(() => document.querySelector(".quiet > .sh-list-row:nth-child(4) .sh-list-main").removeAttribute("aria-disabled"));
   await page.mouse.move(0, 0);
 
+  // a disabled row: its meta dims with its words (a lead that holds no control, the trail, an avatar); its controls
+  // (the lead's checkbox, an action) are their own and stay as they are; aria-disabled and disabled alike
+  const parts = () => page.evaluate(() => {
+    const op = el => getComputedStyle(el).opacity, q = document.querySelector(".quiet > .sh-list-row:nth-child(4)"), t = document.querySelector(".tonight > .sh-list-row");
+    return { lead: op(q.querySelector(".sh-list-lead")), trail: op(q.querySelector(".sh-list-trail")), avatar: op(t.querySelector(".sh-avatar")),
+      checkbox: [t.querySelector(".sh-list-lead"), t.querySelector(".sh-checkbox")].map(op).join(), action: op(t.querySelector(".sh-list-action")) };
+  });
+  const rest = await parts();
+  assert.deepEqual([rest.lead, rest.trail, rest.avatar, rest.checkbox], ["1", "1", "1", "1,1"], "an enabled row dims nothing");
+  for (const [name, to] of [["aria-disabled", "true"], ["disabled", ""]]) {
+    await page.evaluate(([name, to]) => document.querySelectorAll(".quiet > .sh-list-row:nth-child(4) .sh-list-main, .tonight > .sh-list-row:first-child .sh-list-main").forEach(m => m.setAttribute(name, to)), [name, to]);
+    assert.deepEqual(await parts(), { lead: dim, trail: dim, avatar: dim, checkbox: "1,1", action: rest.action }, `${name}: the meta dims, the controls stay their own`);
+    await page.evaluate(name => document.querySelectorAll(".sh-list-main").forEach(m => m.removeAttribute(name)), name);
+  }
+
   // the whole row presses the main control, but the trailing button is its own
   await page.evaluate(() => { window.hits = []; document.addEventListener("click", e => e.target.closest("button") && hits.push(e.target.closest("button").className)); });
   const box = await page.locator(".tonight > .sh-list-row").first().boundingBox();
