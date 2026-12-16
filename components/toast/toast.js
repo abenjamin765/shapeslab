@@ -8,7 +8,7 @@
    its live region move inside the open modal for as long as it is open. */
 import { reduced, instance } from "../motion.js";
 
-const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const mac = () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);   // asked when used, not on import
 
 export function createToaster({ duration = 2400, actionDuration = 6000 } = {}) {
   const el = document.createElement("div");
@@ -46,7 +46,7 @@ export function createToaster({ duration = 2400, actionDuration = 6000 } = {}) {
   on(el, "keydown", e => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); hide(); } });
   on(el, "click", e => { if (e.target.closest(".sh-toast-action")) run(); });
   on(document, "keydown", e => {
-    if (!onAction || e.key?.toLowerCase() !== "z" || e.shiftKey || e.altKey || !(mac ? e.metaKey : e.ctrlKey)) return;
+    if (!onAction || e.key?.toLowerCase() !== "z" || e.shiftKey || e.altKey || !(mac() ? e.metaKey : e.ctrlKey)) return;
     if (e.target.closest?.("input:not([type=checkbox], [type=radio]), textarea, select, [contenteditable]:not([contenteditable=false])")) return;   // their own undo
     e.preventDefault();
     run();
@@ -99,7 +99,7 @@ export function createToaster({ duration = 2400, actionDuration = 6000 } = {}) {
     if (!el.matches(":popover-open")) el.showPopover();
     if (showing && !reduced()) el.animate([{ scale: 1 }, { scale: 1.06 }, { scale: 1 }], { duration: 260, easing: "ease-out" });
     live.textContent = "";
-    const said = spoken ?? (onAction ? `${message}. ${button.textContent} with ${mac ? "Command" : "Control"} Z.` : message);
+    const said = spoken ?? (onAction ? `${message}. ${button.textContent} with ${mac() ? "Command" : "Control"} Z.` : message);
     const say = () => requestAnimationFrame(() => (live.textContent = said));
     const closing = document.querySelector("dialog:modal[data-closing]");   // the page is inert until it has closed
     closing ? closing.addEventListener("close", say, { once: true, signal }) : say();

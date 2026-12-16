@@ -1,22 +1,23 @@
 /* Motion helpers shared by every Shapes component. The collection's CSS owns the numbers; this file only reads
-   them, so a component behaves the same in Lucent and Tactile and differs only in personality. */
-const root = document.documentElement;
+   them, so a component behaves the same in Lucent and Tactile and differs only in personality.
+   Importing it touches nothing: the page is read only when a function runs, so a server can import any component. */
 
 /** A motion token from the collection, read from <html> (or from `el` if the token is overridden there). */
-export function token(name, el = root) {
+export function token(name, el = document.documentElement) {
   return getComputedStyle(el).getPropertyValue(name).trim();
 }
 
 /** The duration token as milliseconds ("402" and "402ms" both work). */
-export function ms(name, el = root) {
+export function ms(name, el = document.documentElement) {
   const v = parseFloat(token(name, el));
   return Number.isFinite(v) ? v : 300;
 }
 
 /** Movement is off when the page says so (data-motion) or, failing that, when the system does. */
 export function reduced() {
-  if (root.dataset.motion === "reduce") return true;
-  if (root.dataset.motion === "full") return false;
+  const { motion } = document.documentElement.dataset;
+  if (motion === "reduce") return true;
+  if (motion === "full") return false;
   return matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
@@ -126,18 +127,27 @@ export function leave(parts) {
  * Plain FLIP rather than a View Transition, so nothing paints above a fixed header or a glass layer.
  * Under reduced motion nothing travels: elements take their new places and arrivals fade in.
  */
-export function flip(items, change, { delay = 60 } = {}) {
-  const before = new Map(items().map(el => [el, el.getBoundingClientRect()]));
+export function flip(items, change, opts) {
+  const play = measure(items, opts);
   change();
-  const arriving = [], still = reduced();
-  for (const el of items()) {
-    const a = before.get(el);
-    el.getAnimations().forEach(x => x.cancel());
-    if (!a) { arriving.push(el); continue; }
-    if (still) continue;
-    const b = el.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
-    if (Math.abs(dx) + Math.abs(dy) >= .5) el.animate([{ translate: `${dx}px ${dy}px` }, { translate: "0 0" }], { duration: ms("--morph-ms"), easing: token("--morph-ease") });
-  }
-  arrive(arriving, delay);
-  return arriving;
+  return play();
+}
+
+/** flip() in two halves, for a change made by someone else (a framework's render): measure `items()` now, and
+    call the function it returns once the page has changed. It returns the elements that arrived. */
+export function measure(items, { delay = 60 } = {}) {
+  const before = new Map(items().map(el => [el, el.getBoundingClientRect()]));
+  return () => {
+    const arriving = [], still = reduced();
+    for (const el of items()) {
+      const a = before.get(el);
+      el.getAnimations().forEach(x => x.cancel());
+      if (!a) { arriving.push(el); continue; }
+      if (still) continue;
+      const b = el.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+      if (Math.abs(dx) + Math.abs(dy) >= .5) el.animate([{ translate: `${dx}px ${dy}px` }, { translate: "0 0" }], { duration: ms("--morph-ms"), easing: token("--morph-ease") });
+    }
+    arrive(arriving, delay);
+    return arriving;
+  };
 }

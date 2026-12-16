@@ -1,6 +1,7 @@
 // List: the main control presses the row and names it; trailing controls stay their own; ticking a slip with Space
 // marks it done and moves it among the done ones with focus kept; a row that leaves with focus in it hands focus to
 // the next row that can take it; a disabled row does not light; aria-current marks the playing row; reduced motion: nothing travels, arrivals only fade.
+// The framework form (leave, arrive, reorder, with the rows changed by their owner a task later) moves exactly as add, remove and move do.
 export default async function test({ page, assert, wait, dim }) {
   const active = () => page.evaluate(() => { const a = document.activeElement; return (a.closest(".sh-list-row")?.querySelector(".sh-list-title")?.textContent ?? "") + "|" + a.className; });
   const titles = l => page.evaluate(l => [...document.querySelectorAll(`.${l} .sh-list-title`)].map(t => t.textContent), l);
@@ -118,4 +119,57 @@ export default async function test({ page, assert, wait, dim }) {
     return getComputedStyle(r).opacity;
   });
   assert.equal(back, "1", "a row that left and arrives again is visible");
+
+  // the framework form: List only animates and the rows' owner changes them, a task later (as a framework renders).
+  // Every animation it makes is the one add(), remove() and move() make, frame for frame; focus is kept and handed on.
+  for (const motion of ["full", "reduce"]) {
+    const same = await page.evaluate(async motion => {
+      document.documentElement.dataset.motion = motion;
+      const { createList } = await import("./list.js");
+      const make = () => {
+        const ul = document.createElement("ul"); ul.className = "sh-list";
+        ul.innerHTML = [1, 2, 3, 4].map(n => `<li class="sh-list-row"><button class="sh-list-main" type="button"><span class="sh-list-title">Row ${n}</span></button><button class="sh-list-action" type="button" aria-label="Delete ${n}">×</button></li>`).join("");
+        document.querySelector(".tonight").after(ul); return ul;
+      };
+      const a = make(), b = make(), la = createList(a), lb = createList(b), out = {};
+      const own = r => r.getAnimations().filter(x => !(x instanceof CSSTransition || x instanceof CSSAnimation));   // List's, not the skin's
+      const anims = ul => [...ul.children].map(r => own(r).map(x => { const t = x.effect.getTiming(); return JSON.stringify([x.effect.getKeyframes(), t.duration, t.easing, t.delay]); }).join("+"));
+      const count = ul => [...ul.children].reduce((n, r) => n + own(r).length, 0);
+      const render = () => new Promise(r => setTimeout(r));                      // the owner renders in a later task
+      const committed = () => Promise.resolve();                                // the MutationObserver's turn comes first
+      const calm = () => [a, b].forEach(ul => ul.getAnimations({ subtree: true }).forEach(x => x.cancel()));
+      const fresh = ul => { const li = ul.children[1].cloneNode(true); li.querySelector(".sh-list-title").textContent = "New"; return li; };
+
+      la.add(fresh(a), a.children[1]);
+      lb.arrive(); await render(); b.insertBefore(fresh(b), b.children[1]); await committed();
+      out.arrive = [JSON.stringify(anims(a)) === JSON.stringify(anims(b)), count(b)];
+      calm();
+
+      a.children[3].querySelector(".sh-list-main").focus(); la.move(a.children[3], a.children[0]);
+      b.children[3].querySelector(".sh-list-main").focus(); lb.reorder(); await render(); b.insertBefore(b.children[3], b.children[0]); await committed();
+      out.reorder = [JSON.stringify(anims(a)) === JSON.stringify(anims(b)), count(b), document.activeElement === b.children[0].querySelector(".sh-list-main")];
+      calm();
+
+      const ra = a.children[1], rb = b.children[1];
+      ra.querySelector(".sh-list-action").focus(); const pa = la.remove(ra); const exitA = anims(a);
+      rb.querySelector(".sh-list-action").focus(); const pb = lb.leave(rb); const exitB = anims(b);
+      const [toA, toB] = await Promise.all([pa, pb]);
+      const stays = rb.isConnected && getComputedStyle(rb).opacity === "0";
+      await render(); rb.remove(); await committed();
+      // how many rows glide depends on the page's scroll (a shorter page at its end scrolls back), so: some, and as after remove()
+      out.leave = [JSON.stringify(exitA) === JSON.stringify(exitB) && JSON.stringify(anims(a)) === JSON.stringify(anims(b)), count(b) > 0, stays,
+        toB === b.children[1].querySelector(".sh-list-main") && document.activeElement === toB && toA === a.children[1].querySelector(".sh-list-main")];
+
+      calm(); lb.destroy(); lb.arrive(); b.insertBefore(fresh(b), b.children[0]); await committed();  // destroyed: the observer is gone
+      out.destroyed = count(b);
+      a.remove(); b.remove();
+      return out;
+    }, motion);
+    const moving = motion === "full";
+    assert.deepEqual(same.arrive, [true, moving ? 4 : 1], `${motion} motion: a row arriving from arrive() moves as from add(), the rows after making room (${same.arrive})`);
+    assert.deepEqual(same.reorder, [true, moving ? 4 : 0, true], `${motion} motion: reorder() glides the rows as move() does and the moved row keeps focus (${same.reorder})`);
+    assert.deepEqual(same.leave, [true, moving, true, true], `${motion} motion: leave() plays remove()'s exit and hands focus on, the row stays unseen until its owner removes it, then the rows close the gap as after remove() (${same.leave})`);
+    assert.equal(same.destroyed, 0, "after destroy() a change to the rows does not animate");
+  }
+  await page.evaluate(() => (document.documentElement.dataset.motion = "reduce"));
 }

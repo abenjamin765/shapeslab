@@ -5,8 +5,7 @@
    Markup: .sh-expanse > .sh-expanse-field (the backdrop, optional) + .sh-expanse-title (optional)
            + .sh-expanse-view[tabindex=0][role=region][aria-label] > .sh-expanse-world > .sh-expanse-place#id,
            each place with a heading. A link inside .sh-expanse to "#<place id>" travels there and carries
-           aria-current="location" while its place is the current one. Without the script the places stack down the page.
-   The wheel and drag handling began in NeoMetro's Panorama. */
+           aria-current="location" while its place is the current one. Without the script the places stack down the page. */
 import { reduced, instance } from "../motion.js";
 
 const nearest = (regions, x) => regions.reduce((a, b) => (Math.abs(a.x - x) <= Math.abs(b.x - x) ? a : b));

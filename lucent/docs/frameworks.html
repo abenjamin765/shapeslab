@@ -78,10 +78,14 @@
 menu.destroy();                           // stop: removes every listener it added</code></pre></div>
 <p>Creating a component again on the same element first undoes the earlier one. So a framework that runs your setup twice (React's Strict Mode does this in development) still gets one working component, and a hot reload does not stack listeners.</p>
 <p>Server-rendered pages (Astro, Rails, Laravel, Django, Eleventy, plain files) need none of this: create the components once when the page loads.</p>
+<h2 id="server-rendering">Server rendering</h2>
+<p>Importing a component's script only defines it: nothing reads <code>document</code>, <code>window</code> or <code>navigator</code> until you call a function. So a server can import any component, as Next.js, Astro and SvelteKit do when they render on the server. Create the component where only the browser runs: in an effect, in <code>onMount</code>, in an action.</p>
+<p>In Next.js's App Router, the component that calls <code>createMenu()</code> and the like is a client component: its file starts with <code>&quot;use client&quot;</code>. Import the stylesheet in <code>app/layout.js</code>:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import &quot;../shapes/dist/lucent.css&quot;;</code></pre></div>
 <h2 id="react">React</h2>
-<p>Create in an effect and return <code>destroy</code> as its cleanup.</p>
+<p>Create in an effect and return <code>destroy</code> as its cleanup. The imports below are written for a file in <code>src/</code> of a Vite app, with <code>shapes/</code> at the project's root where <code>npx shapeslab lucent</code> puts it.</p>
 <div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="jsx"><code>import { useEffect, useRef } from &quot;react&quot;;
-import { createMenu } from &quot;./shapes/components/menu/menu.js&quot;;
+import { createMenu } from &quot;../shapes/components/menu/menu.js&quot;;
 
 export function MoreMenu({ label, onSelect }) {
   const button = useRef(null), panel = useRef(null);
@@ -103,8 +107,82 @@ export function MoreMenu({ label, onSelect }) {
     &lt;/&gt;
   );
 }</code></pre></div>
-<p>Two things to know:</p>
-<ul><li><strong>The component owns some attributes</strong> on its elements while it runs (<code>aria-expanded</code>, <code>data-open</code>, <code>hidden</code> and the like). Leave those to it: don't also set them from React state. Ask the component instead (<code>menu.isOpen()</code>), or listen for its <code>sh-…</code> events.</li><li><strong>Components report through events,</strong> named <code>sh-&lt;component&gt;-&lt;event&gt;</code> and bubbling, as in the example. Each component's page lists its own.</li></ul>
+<p>When you need a component's methods, keep what it returns in a ref. A dialog that renames, and a toast that confirms:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="jsx"><code>import { useEffect, useRef, useState } from &quot;react&quot;;
+import { createDialog } from &quot;../shapes/components/dialog/dialog.js&quot;;
+import { createToaster } from &quot;../shapes/components/toast/toast.js&quot;;
+
+export function Project() {
+  const [name, setName] = useState(&quot;Ward Six&quot;);
+  const dialog = useRef(null), toast = useRef(null);
+  useEffect(() =&gt; createDialog(dialog.current).destroy, []);
+  useEffect(() =&gt; { toast.current = createToaster(); return toast.current.destroy; }, []);   // one toaster per page: in an app, make it in your top component
+  function closed(e) {
+    if (e.currentTarget.returnValue !== &quot;save&quot;) return;
+    const next = new FormData(e.currentTarget.querySelector(&quot;form&quot;)).get(&quot;name&quot;);
+    setName(next);
+    toast.current(`Renamed to ${next}`);
+  }
+  return (
+    &lt;&gt;
+      &lt;h2&gt;{name}&lt;/h2&gt;
+      &lt;button className=&quot;sh-button&quot; type=&quot;button&quot; commandfor=&quot;rename&quot; command=&quot;show-modal&quot;&gt;Rename…&lt;/button&gt;
+      &lt;dialog ref={dialog} className=&quot;sh-dialog&quot; id=&quot;rename&quot; closedby=&quot;any&quot; aria-labelledby=&quot;rename-title&quot; onClose={closed}&gt;
+        &lt;form method=&quot;dialog&quot;&gt;
+          &lt;h2 id=&quot;rename-title&quot;&gt;Rename project&lt;/h2&gt;
+          &lt;label&gt;Name &lt;input name=&quot;name&quot; defaultValue={name} required /&gt;&lt;/label&gt;
+          &lt;div className=&quot;sh-dialog-actions&quot;&gt;
+            &lt;button type=&quot;button&quot; commandfor=&quot;rename&quot; command=&quot;close&quot; value=&quot;cancel&quot;&gt;Cancel&lt;/button&gt;
+            &lt;button value=&quot;save&quot; data-primary&gt;Save&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/form&gt;
+      &lt;/dialog&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<p>A List whose rows React renders: React owns the rows, and List only moves them. Tell the list just before the rows change, then change your state; to take a row away, let it leave first:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="jsx"><code>import { useEffect, useRef, useState } from &quot;react&quot;;
+import { createList } from &quot;../shapes/components/list/list.js&quot;;
+
+export function Tasks() {
+  const [tasks, setTasks] = useState([{ id: 1, title: &quot;Obs for bed 4&quot; }, { id: 2, title: &quot;Call pharmacy about bed 9&quot; }, { id: 3, title: &quot;Restock the drug trolley&quot; }]);
+  const ul = useRef(null), list = useRef(null), next = useRef(4);
+  useEffect(() =&gt; { list.current = createList(ul.current); return list.current.destroy; }, []);
+  function add() {
+    const id = next.current++;
+    list.current.arrive();                                   // the new row arrives, the rows after it make room
+    setTasks(t =&gt; [{ id, title: `Task ${id}` }, ...t]);
+  }
+  function toTop(task) {
+    list.current.reorder();                                  // every row that shifts glides; focus stays in the moved row
+    setTasks(t =&gt; [task, ...t.filter(x =&gt; x !== task)]);
+  }
+  async function done(task, row) {
+    await list.current.leave(row);                           // it leaves and hands focus to the next row; then take it out
+    setTasks(t =&gt; t.filter(x =&gt; x !== task));                // the rows after it close the gap
+  }
+  return (
+    &lt;&gt;
+      &lt;button className=&quot;sh-button&quot; type=&quot;button&quot; onClick={add}&gt;Add a task&lt;/button&gt;
+      &lt;ul ref={ul} className=&quot;sh-list&quot;&gt;
+        {tasks.map(task =&gt; (
+          &lt;li key={task.id} className=&quot;sh-list-row&quot;&gt;
+            &lt;button className=&quot;sh-list-main&quot; type=&quot;button&quot; onClick={() =&gt; toTop(task)}&gt;&lt;span className=&quot;sh-list-title&quot;&gt;{task.title}&lt;/span&gt;&lt;/button&gt;
+            &lt;button className=&quot;sh-list-action&quot; type=&quot;button&quot; aria-label={`Done: ${task.title}`} onClick={e =&gt; done(task, e.currentTarget.closest(&quot;li&quot;))}&gt;
+              &lt;svg viewBox=&quot;0 0 20 20&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5.4 4 10 8.6 14.6 4 16 5.4 11.4 10 16 14.6 14.6 16 10 11.4 5.4 16 4 14.6 8.6 10 4 5.4z&quot; /&gt;&lt;/svg&gt;
+            &lt;/button&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/&gt;
+  );
+}</code></pre></div>
+<p>Link the stylesheet and put <code>sh-page</code> on <code>&lt;body&gt;</code> in <code>index.html</code>, which React does not render. Vite bundles the stylesheet in <code>vite build</code>.</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;link rel=&quot;stylesheet&quot; href=&quot;./shapes/collections/lucent.css&quot;&gt;
+…
+&lt;body class=&quot;sh-page&quot;&gt;</code></pre></div>
+<p>What to know:</p>
+<ul><li><strong>Write <code>commandfor</code>, <code>command</code> and <code>closedby</code> in lower case.</strong> React 19 does not know these attributes yet: it passes lower-case names through and warns about <code>commandFor</code>.</li><li><strong>The component owns some attributes</strong> on its elements while it runs (<code>aria-expanded</code>, <code>data-open</code>, <code>hidden</code>, a Field's <code>aria-invalid</code> and <code>aria-describedby</code>, and the like). Leave those to it: don't also set them from React state. Ask the component instead (<code>menu.isOpen()</code>), or listen for its events.</li><li><strong>Components report through events.</strong> Their own are named <code>sh-&lt;component&gt;-&lt;event&gt;</code> and bubble, as in the menu. A dialog's is the native <code>close</code>, which React's <code>onClose</code> receives after the exit has played, with the button's <code>value</code> as <code>returnValue</code>.</li><li><strong>Form controls stay React's.</strong> A Select in a Field (<code>createSelect()</code>) and a Switch work with <code>value</code> or <code>checked</code> and <code>onChange</code> as usual.</li><li><strong>Give List's rows to React, and use <code>arrive()</code>, <code>reorder()</code> and <code>leave()</code>.</strong> List's <code>add()</code>, <code>remove()</code> and <code>move()</code> insert, take away and reorder the rows themselves, for a page that owns its markup; on rows React renders, React's next render throws. <code>arrive()</code> and <code>reorder()</code> measure the rows, and List plays the motion when React's render changes them, if that comes within a second (a change from a click does). Give each row a stable <code>key</code>, so a row that moves is the same element.</li></ul>
 <h2 id="vue">Vue</h2>
 <div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="js"><code>import { onMounted, onBeforeUnmount, ref } from &quot;vue&quot;;
 import { createTabs } from &quot;./shapes/components/tabs/tabs.js&quot;;
@@ -129,10 +207,10 @@ export const accordion = node =&gt; ({ destroy: createAccordion(node).destroy })
 <p>The <code>@layer</code> line has to come before the imports: a layer is placed where it is first named. Any app with its own layers works the same way: name <code>shapes</code> after your reset and before everything else. Rules of yours that are not in any layer still beat the whole kit, so if a plain <code>button { … }</code> rule of yours changes Lucent's buttons, move it into a layer.</p>
 <p>The components' scripts are unchanged: import them as above.</p>
 <h2 id="what-is-tested">What is tested</h2>
-<ul><li>The layer order above, against Tailwind v4's own order and the parts of its reset that touch the kit, in Chromium, WebKit and Firefox on every run (<code>scripts/check-layers.mjs</code>). It also checks that without the layer the fault is there, so the check can fail. It is a slice of Tailwind, not Tailwind itself.</li><li>Creating twice and destroying are tested in the kit on every run (<code>scripts/check-lifecycle.mjs</code>).</li><li>The React example above was run as written in React 19 with Vite, in Strict Mode: one click opens the menu, a choice reaches React state, and it works again after the component is unmounted and mounted (checked by hand on 2026-12-11; it is not part of the automatic tests).</li><li>The Vue and Svelte examples follow the same two calls and have not been run. If one does not work in your setup, that is a bug we want to hear about.</li></ul>
+<ul><li>The layer order above, against Tailwind v4's own order and the parts of its reset that touch the kit, in Chromium, WebKit and Firefox on every run (<code>scripts/check-layers.mjs</code>). It also checks that without the layer the fault is there, so the check can fail. It is a slice of Tailwind, not Tailwind itself.</li><li>Every component's script is imported in Node with no <code>document</code>, <code>window</code> or <code>navigator</code>, each in a fresh process, on every run (<code>scripts/check-server.mjs</code>).</li><li>In a new Next.js 16.5 app with React 19.3 and the App Router (once, on 2026-12-15, with this repo's <code>components</code>, <code>collections</code> and <code>dist</code> copied into <code>shapes/</code>; not part of the automatic tests): a server component renders a client component that imports all 18 components and creates the menu in an effect. <code>next build</code> prerenders the page, and <code>next start</code> and <code>next dev</code> serve it. The server's HTML holds the menu; in Chromium, WebKit and Firefox the page hydrates, one click opens the menu and a choice reaches React state, with no console errors or warnings. With shapeslab 1.1.0 the same app fails in <code>next build</code>: <code>ReferenceError: document is not defined</code>.</li><li>Creating twice and destroying are tested in the kit on every run (<code>scripts/check-lifecycle.mjs</code>).</li><li>The three React examples above, as written, on every run (<code>scripts/check-react.mjs</code>): compiled with esbuild against React 19 and run with Lucent's stylesheet in Chromium, WebKit and Firefox, in development with Strict Mode (so every effect runs twice) and in a production build. One click opens the menu and a choice reaches React state; Enter opens the dialog and puts focus in it; Esc closes it with focus back on its button; a saved name reaches React state and one toast confirms it. In the list, a task added to React state arrives and the rows after it glide; a row moved to the top by keyboard glides there with the rows it passes, and keeps focus; a row marked done by keyboard leaves, focus goes to the next row, React takes it out of state and the rows after it close the gap. Every one of those animations is checked by name. After the components are unmounted and mounted again they work the same, with the same listeners as the first time and none left behind; no console errors or warnings.</li><li>In a new Vite app with React 19, with the kit installed by <code>npx shapeslab@latest lucent</code> (once, on 2026-12-15, driven by Playwright in the same three engines, in development and after <code>vite build</code>; not part of the automatic tests): the dialog and toaster above, a required Select in a Field with <code>value</code> and <code>onChange</code>, and a Switch with <code>checked</code>. Also that List's <code>remove()</code> on a row React renders makes React throw, as above.</li><li>The Vue and Svelte examples follow the same two calls and have not been run. If one does not work in your setup, that is a bug we want to hear about.</li></ul>
     </article>
   </main>
-  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#the-rule">The rule</a></li><li><a href="#react">React</a></li><li><a href="#vue">Vue</a></li><li><a href="#svelte">Svelte</a></li><li><a href="#an-app-that-has-its-own-styles">An app that has its own styles</a></li><li><a href="#what-is-tested">What is tested</a></li></ul></aside>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#the-rule">The rule</a></li><li><a href="#server-rendering">Server rendering</a></li><li><a href="#react">React</a></li><li><a href="#vue">Vue</a></li><li><a href="#svelte">Svelte</a></li><li><a href="#an-app-that-has-its-own-styles">An app that has its own styles</a></li><li><a href="#what-is-tested">What is tested</a></li></ul></aside>
 </div>
 <script type="module" src="../../site/docs.js"></script>
 </body>

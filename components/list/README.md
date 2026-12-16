@@ -77,7 +77,7 @@ list.move(row, before);       // it glides to its new place, and so does every r
 list.destroy();
 ```
 
-- `remove()`: if focus is in the row, focus goes to the next row's main control. If that control is disabled (or the row has none), it goes to the row's next control that isn't; a row with nothing that can take focus is passed over. With no row after that can take it, focus goes back to the nearest row before. A row that is already leaving is never chosen. With no rows left it goes to `remove(row, { fallback })` if you pass one (an "Add" button, the list's heading with `tabindex="-1"`). Focus moves before the row leaves, so it is never lost to the page.
+- `remove()` and `leave()`: if focus is in the row, focus goes to the next row's main control. If that control is disabled (or the row has none), it goes to the row's next control that isn't; a row with nothing that can take focus is passed over. With no row after that can take it, focus goes back to the nearest row before. A row that is already leaving is never chosen. With no rows left it goes to `remove(row, { fallback })` (or `leave(row, { fallback })`) if you pass one (an "Add" button, the list's heading with `tabindex="-1"`). Focus moves before the row leaves, so it is never lost to the page.
 - `move()`: a moved row keeps focus (moving an element in the DOM drops focus in most browsers; this puts it back).
 - For a change the list's methods don't cover (sorting, filtering, moving rows between two lists), use the same motion from `components/motion.js`:
 
@@ -89,7 +89,19 @@ arrive([row]);            // the language's entrance; a fade in place under redu
 await leave([row]);       // the language's exit; a fade under reduced motion. Remove the row afterwards
 ```
 
-`flip(items, change)` measures `items()` before and after `change()`. Rows that stay glide from where they were on screen, mid-glide too, on the language's spring; rows that were not there before arrive. It is plain FLIP rather than a View Transition, so nothing paints above a fixed header or a glass layer. The Filter uses the same function.
+`flip(items, change)` measures `items()` before and after `change()`. Rows that stay glide from where they were on screen, mid-glide too, on the language's spring; rows that were not there before arrive. It is plain FLIP rather than a View Transition, so nothing paints above a fixed header or a glass layer. The Filter uses the same function. `measure(items)` is its first half, for a change someone else makes: it measures now and returns the function to call after.
+
+### When a framework renders the rows
+
+`add()`, `remove()` and `move()` change the rows themselves. If React, Vue or Svelte renders them, leave the rows to it, and use the three methods that only animate. Call `arrive()` or `reorder()` just before your state changes; the list measures the rows, and plays the motion when your framework's render changes them (it watches its own children). To take a row away, let it leave first:
+
+```js
+list.arrive();               // then add rows to your state: they arrive, the rows after make room
+list.reorder();              // then reorder, sort or filter your state: every row that shifts glides
+await list.leave(row);       // it leaves and hands focus on, as remove() does; then take it out of your state
+```
+
+The motion is the same as `add()`, `remove()` and `move()`, under reduced motion too. A row your framework moves keeps focus. The render has to come within a second of `arrive()` or `reorder()` (one that follows a click does), or the rows take their new places without moving. Give rows a stable key, so a row that moves stays the same element. Tested with React 19 under Strict Mode; the whole example is in the Frameworks guide. Vue and Svelte render the same way but have not been run.
 
 ## Motion
 

@@ -121,7 +121,8 @@ import { settled, instance } from &quot;../motion.js&quot;;
 
 const WARM = 600;                                   // ms after a tooltip goes in which the next one skips the delay
 const GRACE = 120;                                  // ms to cross the gap from trigger to tooltip
-const hint = (() =&gt; { const el = document.createElement(&quot;div&quot;); el.popover = &quot;hint&quot;; return el.popover === &quot;hint&quot;; })();
+let hint;                                          // does the browser have popover=&quot;hint&quot;? asked on first use, not on import
+const hasHint = () =&gt; (hint ??= (() =&gt; { const el = document.createElement(&quot;div&quot;); el.popover = &quot;hint&quot;; return el.popover === &quot;hint&quot;; })());
 let current = null, warmUntil = 0, uid = 0;
 
 export function createTooltip(trigger, tip, { delay = 500 } = {}) {
@@ -130,7 +131,7 @@ export function createTooltip(trigger, tip, { delay = 500 } = {}) {
   const gap = 10, edge = 8;
   let showTimer, hideTimer;
 
-  tip.setAttribute(&quot;popover&quot;, hint ? &quot;hint&quot; : &quot;manual&quot;);
+  tip.setAttribute(&quot;popover&quot;, hasHint() ? &quot;hint&quot; : &quot;manual&quot;);
   tip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
   tip.id ||= `sh-tooltip-${++uid}`;
   const refs = (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;).split(&quot; &quot;).filter(Boolean);

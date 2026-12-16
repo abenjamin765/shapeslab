@@ -137,7 +137,7 @@ toast.destroy();</code></pre></div>
    its live region move inside the open modal for as long as it is open. */
 import { reduced, instance } from &quot;../motion.js&quot;;
 
-const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+const mac = () =&gt; /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);   // asked when used, not on import
 
 export function createToaster({ duration = 2400, actionDuration = 6000 } = {}) {
   const el = document.createElement(&quot;div&quot;);
@@ -175,7 +175,7 @@ export function createToaster({ duration = 2400, actionDuration = 6000 } = {}) {
   on(el, &quot;keydown&quot;, e =&gt; { if (e.key === &quot;Escape&quot;) { e.preventDefault(); e.stopPropagation(); hide(); } });
   on(el, &quot;click&quot;, e =&gt; { if (e.target.closest(&quot;.sh-toast-action&quot;)) run(); });
   on(document, &quot;keydown&quot;, e =&gt; {
-    if (!onAction || e.key?.toLowerCase() !== &quot;z&quot; || e.shiftKey || e.altKey || !(mac ? e.metaKey : e.ctrlKey)) return;
+    if (!onAction || e.key?.toLowerCase() !== &quot;z&quot; || e.shiftKey || e.altKey || !(mac() ? e.metaKey : e.ctrlKey)) return;
     if (e.target.closest?.(&quot;input:not([type=checkbox], [type=radio]), textarea, select, [contenteditable]:not([contenteditable=false])&quot;)) return;   // their own undo
     e.preventDefault();
     run();
@@ -228,7 +228,7 @@ export function createToaster({ duration = 2400, actionDuration = 6000 } = {}) {
     if (!el.matches(&quot;:popover-open&quot;)) el.showPopover();
     if (showing &amp;&amp; !reduced()) el.animate([{ scale: 1 }, { scale: 1.06 }, { scale: 1 }], { duration: 260, easing: &quot;ease-out&quot; });
     live.textContent = &quot;&quot;;
-    const said = spoken ?? (onAction ? `${message}. ${button.textContent} with ${mac ? &quot;Command&quot; : &quot;Control&quot;} Z.` : message);
+    const said = spoken ?? (onAction ? `${message}. ${button.textContent} with ${mac() ? &quot;Command&quot; : &quot;Control&quot;} Z.` : message);
     const say = () =&gt; requestAnimationFrame(() =&gt; (live.textContent = said));
     const closing = document.querySelector(&quot;dialog:modal[data-closing]&quot;);   // the page is inert until it has closed
     closing ? closing.addEventListener(&quot;close&quot;, say, { once: true, signal }) : say();
