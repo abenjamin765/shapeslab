@@ -29,7 +29,7 @@ createFilter($("#components .sh-segmented"), tiles);
    the page's collection, and performs its state again when the tile is pointed at or reached by keyboard. The
    frame is inert, so nothing in it can take focus or be read out. */
 const catalog = $(".catalog");
-new ResizeObserver(() => catalog.style.setProperty("--tile-w", catalog.querySelector(".sh-art").clientWidth)).observe(catalog);
+new ResizeObserver(() => catalog.style.setProperty("--tile-w", catalog.querySelector(".sh-tile:not([hidden]) .sh-art").clientWidth)).observe(catalog);
 specimens(catalog);
 /* Opened, the picture becomes the demo itself, live and usable. */
 const stage = $("dialog .sh-lightbox-art"), heading = $("dialog .sh-lightbox-title");   // the real lightbox, not the one pictured in the catalog

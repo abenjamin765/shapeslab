@@ -49,7 +49,11 @@ for (const width of [375, 1280]) {
     const tiles = await p.locator(".catalog .sh-tile").count();
     await p.locator(".catalog .sh-tile").nth(8).hover(); await p.waitForTimeout(1500);
     const after = await p.evaluate(() => ({ focus: document.activeElement === document.body, said: [...document.querySelectorAll('[role="status"]')].map(e => e.textContent).join("") }));
-    const found = [...(specimens < tiles ? [`${tiles} tiles but ${specimens} show a component`] : []), ...(after.focus ? [] : ["hovering a tile moved focus"]), ...(after.said ? [`hovering a tile announced "${after.said}"`] : [])];
+    // Filtering hides tiles; the specimens' scale must not come from a hidden one (it read 0 and drew them blank)
+    await p.getByRole("radio", { name: "Navigation" }).click(); await p.waitForTimeout(800);
+    const blank = await p.$$eval(".catalog .sh-tile:not([hidden]) .spec", s => s.filter(e => e.getBoundingClientRect().width < 10).length);
+    await p.getByRole("radio", { name: "All" }).click();
+    const found = [...(specimens < tiles ? [`${tiles} tiles but ${specimens} show a component`] : []), ...(blank ? [`${blank} specimens drawn blank after filtering`] : []), ...(after.focus ? [] : ["hovering a tile moved focus"]), ...(after.said ? [`hovering a tile announced "${after.said}"`] : [])];
     if (found.length) { bad++; console.log(`\n${path} catalogue\n  ${found.join("\n  ")}`); }
   }
   await p.close();
