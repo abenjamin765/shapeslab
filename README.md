@@ -35,6 +35,7 @@ node scripts/page.mjs lucent/ shots/lucent.png          # screenshot a site page
 | `docs/` | the guides, written once with `{{C}}` placeholders and rendered for each language |
 | `skills/<c>/SKILL.md` | the skill for coding assistants, one per language |
 | `index.html`, `lucent/`, `tactile/`, `graphic/`, `site/` | the site: home, the three landing pages with their generated docs, and the site's styles |
+| `jellybean/` | JellyBean's section: landing, install, the gallery of specimen films and the docs. `node scripts/build-jellybean.mjs [--engine <jellybean repo>]` writes it; the films in `jellybean/specimens/` come from the engine (`npx tsx scripts/specimens.ts <this repo>/jellybean/specimens`, run in the JellyBean repository) |
 | `studio/` | a designer's portfolio built from every language, with a live spring tuner. `npx shapeslab <collection> --portfolio` installs the same page (`portfolio.js`) without the tuner |
 | `COMPONENTS.md` | the contract every component meets. Read this before writing one |
 

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-collection="lucent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production format · JellyBean</title>
+<meta name="description" content="The JSON a production compiles from and to, for writing or generating films without TypeScript.">
+<link rel="icon" href="../../assets/shapes.svg">
+<link rel="stylesheet" href="../../dist/lucent.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="stylesheet" href="../../site/jellybean.css">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="JellyBean">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../"><span class="sh-island-mark" aria-hidden="true"></span>JellyBean</a>
+    <a href="../#gallery">Gallery</a>
+    <a href="../docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/abenjamin765/jellybean">GitHub</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Install</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start from the repository</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Clone it, then run <code>pnpm install</code>. You need Node 20 or later, and ffmpeg for MP4.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">git clone https://github.com/abenjamin765/jellybean.git</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#install">Install</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../">Shapes UI</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite" data-copied="Command copied"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#gallery">Gallery <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="https://github.com/abenjamin765/jellybean">GitHub <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../#install">Install <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../">Shapes UI <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">JellyBean</p><ul><li><a href="./">Getting started</a></li><li><a href="api.html">API reference</a></li><li><a href="production-format.html" aria-current="page">Production format</a></li><li><a href="../#gallery">Gallery</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">JellyBean</p>
+      <h1 class="sh-display">Production format</h1>
+      <p class="sh-lede">The JSON a production compiles from and to, for writing or generating films without TypeScript.</p>
+      <p class="docs-md"><a href="production-format.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<p>Everything is plain JSON. There are two documents:</p>
+<ul><li><strong>Source</strong> (<code>schema/source.schema.json</code>): what a person or an agent writes. The TS helpers only build this object.</li><li><strong>Compiled</strong> (<code>schema/compiled.schema.json</code>): what the player and exporter read. Every value over time is explicit. Nothing is computed at playback beyond sampling.</li></ul>
+<p>Both schemas are generated from <code>src/model.ts</code> (<code>pnpm schema</code>). The CLI validates JSON input against them, and the renderer escapes every attribute, so a hostile package can't inject markup.</p>
+<h2 id="source">Source</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="jsonc"><code>{
+  &quot;version&quot;: 1,
+  &quot;size&quot;: [1280, 720],
+  &quot;fps&quot;: 60,
+  &quot;background&quot;: &quot;{{canvas}}&quot;,
+  &quot;seed&quot;: 1,                                   // typing jitter etc. are seeded: same seed → same timeline
+  &quot;fonts&quot;: [{ &quot;family&quot;: &quot;Inter&quot;, &quot;weight&quot;: 600, &quot;src&quot;: &quot;assets/fonts/Inter-SemiBold.ttf&quot; },
+            { &quot;family&quot;: &quot;Brand Serif&quot;, &quot;weight&quot;: 400, &quot;style&quot;: &quot;italic&quot;, &quot;src&quot;: &quot;assets/brand/Serif-Italic.ttf&quot; }],  // any declared family; matched like CSS
+  &quot;params&quot;: { &quot;headline&quot;: { &quot;type&quot;: &quot;string&quot;, &quot;default&quot;: &quot;Find anything.&quot; }, &quot;canvas&quot;: { &quot;type&quot;: &quot;color&quot;, &quot;default&quot;: &quot;#eceef4&quot; } },
+  &quot;direction&quot;: &quot;commercial&quot;,                   // or { &quot;name&quot;: &quot;x&quot;, &quot;tempo&quot;: 1.1, &quot;hold&quot;: 250, &quot;prosody&quot;: { &quot;rest&quot;: 300, &quot;punctuation&quot;: 250 }, … }
+  &quot;layouts&quot;: { &quot;portrait&quot;: { &quot;size&quot;: [1080, 1920], &quot;nodes&quot;: { &quot;guide&quot;: { &quot;x&quot;: 90, &quot;y&quot;: 1180 }, &quot;guide.card.title&quot;: { &quot;font&quot;: { &quot;size&quot;: 30 } } } } },  // compile with layout: &quot;portrait&quot;
+  &quot;tail&quot;: 900,                                 // ms after the last cue
+  &quot;poster&quot;: 4200,                              // optional poster time (default: chosen by the compiler)
+  &quot;stage&quot;: { &quot;type&quot;: &quot;group&quot;, &quot;children&quot;: [ … ] },
+  &quot;script&quot;: { &quot;seq&quot;: [ … ] }
+}</code></pre></div>
+<h3 id="rules-for-the-top-level-fields">Rules for the top-level fields</h3>
+<ul><li><strong>Fonts</strong> are relative paths: no URLs, no absolute paths, no <code>..</code>. They're used for measuring and rendering, so layout is the same everywhere.</li><li><strong>Placeholders.</strong> <code>{{name}}</code> may appear in any string and is bound before layout. - A string that is exactly one placeholder takes the value's type, so <code>&quot;width&quot;: &quot;{{cardWidth}}&quot;</code> can become a number. - Undeclared or ill-typed values are errors.</li><li><strong>Colours</strong> are <code>#rgb</code>, <code>#rrggbb</code>, <code>#rrggbbaa</code>, <code>none</code>, or a placeholder.</li></ul>
+<h3 id="node">Node</h3>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="jsonc"><code>{
+  &quot;type&quot;: &quot;group&quot; | &quot;rect&quot; | &quot;text&quot; | &quot;path&quot; | &quot;image&quot;,
+  &quot;src&quot;: &quot;assets/img/maya.jpg&quot;, &quot;fit&quot;: &quot;cover&quot;,   // image only: relative png/jpg (fonts' path rules); cover | contain | fill
+  &quot;id&quot;: &quot;field&quot;,                         // local; full ids are dotted paths (app.body.field)
+  &quot;layout&quot;: { &quot;dir&quot;: &quot;row&quot; | &quot;column&quot;, &quot;gap&quot;: 12, &quot;pad&quot;: [0, 18, 0, 18], &quot;align&quot;: &quot;center&quot;, &quot;justify&quot;: &quot;center&quot; },
+  &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;width&quot;: 640 | &quot;fill&quot;, &quot;height&quot;: 56,
+  &quot;fill&quot;: &quot;#fff&quot;, &quot;stroke&quot;: &quot;#ddd&quot;, &quot;strokeWidth&quot;: 1, &quot;radius&quot;: 12, &quot;opacity&quot;: 1,
+  &quot;shadow&quot;: { &quot;y&quot;: 24, &quot;blur&quot;: 60, &quot;color&quot;: &quot;#0b1020&quot;, &quot;opacity&quot;: 0.16 },
+  &quot;clip&quot;: true, &quot;hidden&quot;: false, &quot;screen&quot;: false,
+  &quot;text&quot;: &quot;Search&quot;, &quot;font&quot;: { &quot;size&quot;: 19, &quot;weight&quot;: 500, &quot;style&quot;: &quot;normal&quot;, &quot;family&quot;: &quot;Inter&quot;, &quot;lineHeight&quot;: 1.3 },
+  &quot;maxWidth&quot;: 320, &quot;maxLines&quot;: 3, &quot;textAlign&quot;: &quot;start&quot;,   // text only: wrap (or a numeric width), clamp with &quot;…&quot;, align lines
+  &quot;d&quot;: &quot;M0 0L10 10&quot;,
+  &quot;states&quot;: { &quot;focused&quot;: { &quot;&quot;: { &quot;stroke&quot;: &quot;{{accent}}&quot; }, &quot;input.caret&quot;: { &quot;opacity&quot;: 1 } } },
+  &quot;score&quot;: [{ &quot;at&quot;: &quot;never&quot;, &quot;cues&quot;: [&quot;rest&quot;, &quot;stress&quot;] }, { &quot;at&quot;: [&quot;have&quot;, &quot;chase&quot;], &quot;cues&quot;: [&quot;rush&quot;], &quot;ms&quot;: 0 }],  // text only (docs/api.md, Text score)
+  &quot;children&quot;: [ … ]
+}</code></pre></div>
+<h4 id="layout">Layout</h4>
+<ul><li>A node with <code>layout</code> stacks its children. Without it, children sit at their <code>x</code>/<code>y</code>.</li><li>One <code>fill</code> child per row shares the leftover width.</li><li>A <code>hidden</code> child keeps a box but takes no space and isn't drawn. Making it visible in a state opens its slot, and the change animates.</li><li>Content that no longer fits produces an <code>overflow</code> warning instead of being clipped silently.</li></ul>
+<h4 id="screen-layers">Screen layers</h4>
+<p><code>screen: true</code> on a direct child of the stage draws that layer over the camera, unaffected by it. Use it for title cards, captions and fixed panels.</p>
+<h4 id="states">States</h4>
+<p>States map a part path to overrides: paint (<code>fill</code>, <code>stroke</code>, <code>opacity</code>, <code>radius</code>) and layout (<code>width</code>, <code>height</code>, <code>x</code>, <code>y</code>, <code>hidden</code>, <code>layout</code>). Only one state per node is active at a time.</p>
+<h3 id="script-cue">Script (Cue)</h3>
+<p>Composition:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="jsonc"><code>{ &quot;seq&quot;: [ …cues ] }                         // one after another
+{ &quot;par&quot;: [ …cues ], &quot;stagger&quot;: 80 }          // together (optionally staggered)
+{ &quot;wait&quot;: 400 }</code></pre></div>
+<p>Actions (targets are full ids or unique suffixes):</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="jsonc"><code>{ &quot;action&quot;: &quot;reveal&quot;, &quot;target&quot;: &quot;title&quot;, &quot;by&quot;: &quot;word&quot;, &quot;from&quot;: &quot;below&quot;, &quot;duration&quot;: 600, &quot;stagger&quot;: 70 }
+{ &quot;action&quot;: &quot;type&quot;, &quot;target&quot;: &quot;composer.input.query&quot;, &quot;text&quot;: &quot;…&quot;, &quot;interval&quot;: 42, &quot;score&quot;: [{ &quot;at&quot;: &quot;week?&quot;, &quot;cues&quot;: [&quot;hold&quot;], &quot;ms&quot;: 900 }] }
+{ &quot;action&quot;: &quot;hide&quot;, &quot;target&quot;: &quot;title&quot;, &quot;duration&quot;: 300 }
+{ &quot;action&quot;: &quot;state&quot;, &quot;target&quot;: &quot;search&quot;, &quot;state&quot;: &quot;focused&quot;, &quot;duration&quot;: 200 }
+{ &quot;action&quot;: &quot;type&quot;, &quot;target&quot;: &quot;search.field.input.query&quot;, &quot;text&quot;: &quot;quarterly report&quot;, &quot;interval&quot;: 55 }
+{ &quot;action&quot;: &quot;morph&quot;, &quot;target&quot;: &quot;card&quot;, &quot;to&quot;: &quot;row&quot;, &quot;duration&quot;: 900, &quot;ease&quot;: &quot;house&quot; }
+{ &quot;action&quot;: &quot;set&quot;, &quot;target&quot;: &quot;invite&quot;, &quot;prop&quot;: &quot;strokeWidth&quot;, &quot;to&quot;: 3, &quot;duration&quot;: 250 }
+{ &quot;action&quot;: &quot;move&quot; | &quot;click&quot;, &quot;target&quot;: &quot;search.field&quot; }
+{ &quot;action&quot;: &quot;drag&quot;, &quot;target&quot;: &quot;pro&quot;, &quot;to&quot;: &quot;widget&quot;, &quot;carry&quot;: true, &quot;duration&quot;: 1200 }
+{ &quot;action&quot;: &quot;cursor&quot;, &quot;visible&quot;: false, &quot;duration&quot;: 0 }
+{ &quot;action&quot;: &quot;camera&quot;, &quot;fit&quot;: [&quot;app&quot;, &quot;widget&quot;], &quot;pad&quot;: 40, &quot;maxZoom&quot;: 1.5, &quot;area&quot;: [0, 0, 900, 720], &quot;duration&quot;: 1100 }
+{ &quot;action&quot;: &quot;camera&quot;, &quot;reset&quot;: true }</code></pre></div>
+<h2 id="compiled">Compiled</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="jsonc"><code>{
+  &quot;version&quot;: 1, &quot;size&quot;: [1280, 720], &quot;fps&quot;: 60, &quot;duration&quot;: 9750, &quot;background&quot;: &quot;#eceef4&quot;, &quot;poster&quot;: 4200,
+  &quot;fonts&quot;: [ … ],
+  &quot;scene&quot;: { &quot;id&quot;: &quot;stage&quot;, &quot;type&quot;: &quot;group&quot;, &quot;box&quot;: { &quot;x&quot;: 0, &quot;y&quot;: 0, &quot;w&quot;: 1280, &quot;h&quot;: 720 }, &quot;children&quot;: [ … ] },
+  &quot;cursor&quot;: { &quot;start&quot;: [1040, 620] },
+  &quot;tracks&quot;: {
+    &quot;camera:zoom&quot;: { &quot;base&quot;: 1, &quot;segments&quot;: [{ &quot;t0&quot;: 1500, &quot;t1&quot;: 2600, &quot;from&quot;: 1, &quot;to&quot;: 1.6, &quot;ease&quot;: &quot;house&quot;, &quot;cue&quot;: &quot;c5&quot; }] },
+    &quot;search:stroke&quot;: { &quot;base&quot;: &quot;#dfe1ea&quot;, &quot;segments&quot;: [ … ] },
+    &quot;search.field.input.query:chars&quot;: { &quot;base&quot;: 0, &quot;segments&quot;: [ … ] }
+  },
+  &quot;cues&quot;: [{ &quot;id&quot;: &quot;c3&quot;, &quot;action&quot;: &quot;click&quot;, &quot;target&quot;: &quot;search.field&quot;, &quot;t0&quot;: 1980, &quot;t1&quot;: 2600 }],
+  &quot;diagnostics&quot;: [],
+  &quot;direction&quot;: { &quot;name&quot;: &quot;commercial&quot;, &quot;tempo&quot;: 0.8, … }
+}</code></pre></div>
+<h3 id="what-the-compiled-fields-mean">What the compiled fields mean</h3>
+<ul><li><strong><code>images</code></strong> lists every image <code>src</code> in the scene (the player preloads them, <code>publish</code> copies them).</li><li><strong><code>scene</code></strong> is the laid-out tree with absolute boxes, full ids and text metrics (graphemes, advances, baseline of the first line, and for wrapped text <code>wrap: { width, lineHeight, align }</code>; renderers break the shown graphemes into lines with <code>src/lines.ts</code>).</li><li><strong><code>tracks</code></strong> are keyed <code>&lt;node id&gt;:&lt;prop&gt;</code>, or <code>camera:cx|cy|zoom</code> and <code>cursor:x|y|opacity|press</code>. - Each track has a <code>base</code> value and time-ordered <code>segments</code>. - The value at t comes from the latest-started segment covering or preceding t, eased between <code>from</code> and <code>to</code>. That is <code>evaluate()</code>. - Relayouts appear as <code>bx/by/bw/bh/vis</code> tracks. Morphs add <code>lift</code> (draw above the scene), <code>so</code> (surface opacity), and <code>cs/ctx/cty/co</code> (content transform).</li><li><strong><code>cues</code></strong> list where every script cue landed in time. This is what the inspector's timeline and contact sheets show.</li><li><strong><code>diagnostics</code></strong> are errors and warnings with a <code>path</code> to the offending node or param.</li></ul>
+<p>Playback and export only call <code>evaluate(c, t)</code> and <code>renderSVG(c, frame)</code>. Both are pure, so a frame at any t can be computed without playing up to it.</p>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#source">Source</a></li><li><a href="#compiled">Compiled</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

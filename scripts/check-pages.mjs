@@ -4,7 +4,7 @@ import { chromium } from "playwright";
 import { readdirSync, mkdirSync } from "node:fs";
 import { serve } from "./serve.mjs";
 const docs = c => readdirSync(`${c}/docs`).filter(f => f.endsWith(".html")).map(f => `${c}/docs/${f}`);
-const pages = ["index.html", "lucent/index.html", "tactile/index.html", "studio/index.html", "lab/index.html", "apps/afterglow/index.html", "apps/tally/index.html", "graphic/index.html", ...docs("lucent"), ...docs("tactile"), ...docs("graphic")];
+const pages = ["index.html", "lucent/index.html", "tactile/index.html", "studio/index.html", "lab/index.html", "apps/afterglow/index.html", "apps/tally/index.html", "graphic/index.html", ...docs("lucent"), ...docs("tactile"), ...docs("graphic"), "jellybean/index.html", ...docs("jellybean")];
 const shots = process.argv.includes("--shots");
 if (shots) mkdirSync("shots/pages", { recursive: true });
 const { server, url } = await serve();

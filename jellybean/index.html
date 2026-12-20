@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en" data-collection="lucent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JellyBean · Interface films from a description</title>
+<meta name="description" content="JellyBean turns a short description of an interface, and what happens to it, into a deterministic film that plays in the browser and exports to MP4, WebP, GIF, PNG, SVG and a web page.">
+<link rel="icon" href="../assets/shapes.svg">
+<link rel="stylesheet" href="../dist/lucent.css">
+<link rel="stylesheet" href="../site/landing.css">
+<link rel="stylesheet" href="../site/jellybean.css">
+</head>
+<body class="sh-page">
+<nav class="sh-island" aria-label="JellyBean">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="./"><span class="sh-island-mark" aria-hidden="true"></span>JellyBean</a>
+    <a href="./#gallery">Gallery</a>
+    <a href="./docs/">Docs</a>
+    <a href="https://github.com/abenjamin765/jellybean">GitHub</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Install</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start from the repository</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Clone it, then run <code>pnpm install</code>. You need Node 20 or later, and ffmpeg for MP4.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">git clone https://github.com/abenjamin765/jellybean.git</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="./#install">Install</a></li>
+      <li><a href="./docs/">Docs</a></li>
+      <li><a href="../">Shapes UI</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite" data-copied="Command copied"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="./#gallery">Gallery <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="./docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="https://github.com/abenjamin765/jellybean">GitHub <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="./#install">Install <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../">Shapes UI <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<main class="sh-main">
+  <header class="sh-hero jb-hero">
+    <div>
+      <p class="sh-kicker">JellyBean · by Shapes</p>
+      <h1 class="sh-display">Describe the interface. <em>Direct</em> the film.</h1>
+      <p class="sh-lede">JellyBean turns a short TypeScript description of an interface, and what happens to it, into a film. You name the parts and say what they do: reveal, click, type, morph, frame. It works out where everything is and how it moves. The same source plays in the browser and exports to MP4, WebP, GIF, PNG, SVG and a web page, frame for frame the same.</p>
+      <p class="sh-actions"><a class="sh-button" href="#install">Install</a><a class="sh-button" data-variant="secondary" href="#gallery">See everything it does</a></p>
+    </div>
+    <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/hero.json" assets="specimens/" loop aria-label="A headline appears word by word, a search box rises, the cursor clicks it, types quarterly report, and the camera moves in"></ui-production>
+        
+      </figure>
+  </header>
+
+  <section class="sh-section" aria-labelledby="how-title">
+    <h2 class="sh-title" id="how-title">No keyframes, no positions</h2>
+    <p class="sh-lede">The film above is the whole source on the right. Nothing in it says where the search box is, how far the cursor travels or how long the camera takes. JellyBean lays the scene out, aims every cue at what it names and times it.</p>
+    <div class="split jb-how">
+      <div class="principles">
+        <div><h3>A stage</h3><p>A tree of rows, columns and props, laid out like a page. Props are functions that return named parts and named states.</p></div>
+        <div><h3>A script</h3><p>Cues that say what happens, in order or together: <code>reveal</code>, <code>cursor.click</code>, <code>type</code>, <code>state</code>, <code>morph</code>, <code>camera.fit</code>.</p></div>
+        <div><h3>A production</h3><p>Size, fonts, theme and pacing. Compiled once to a timeline you can seek to any moment, and render anywhere.</p></div>
+      </div>
+      <div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="ts"><code>import { camera, column, cursor, production, reveal, sequence, state, type, wait } from './src/author'
+import { Headline, INTER, SearchBar, theme } from './src/props'
+
+const title = Headline({ id: 'title', text: 'Find anything.' })
+const search = SearchBar({ id: 'search', placeholder: 'Search your files' })
+
+export default production({
+  size: [1280, 720],
+  fonts: INTER,
+  background: theme.canvas,
+  stage: column({ align: 'center', justify: 'center', gap: 32 }, title, search),
+  script: sequence(
+    reveal(title, { by: 'word' }),
+    reveal(search, { from: 'below' }),
+    cursor.click(search.field),
+    state(search, 'focused'),
+    type(search.query, 'quarterly report'),
+    camera.fit(search, { maxZoom: 1.6 }),
+    wait(600),
+    camera.reset(),
+  ),
+})</code></pre></div>
+    </div>
+  </section>
+
+  <section id="install" class="sh-section" aria-labelledby="install-title">
+    <h2 class="sh-title" id="install-title">Install</h2>
+    <p class="sh-lede">JellyBean is not on npm yet. You run it from its repository, where the examples live too.</p>
+    <ol class="jb-steps">
+      <li>
+        <h3>Get the repository</h3>
+        <p>You need Node 20 or later and pnpm. For MP4 you also need ffmpeg on your PATH.</p>
+        <div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="bash"><code>git clone https://github.com/abenjamin765/jellybean.git
+cd jellybean
+pnpm install</code></pre></div>
+      </li>
+      <li>
+        <h3>Export your first film</h3>
+        <p>This writes the compiled timeline, a poster and an MP4 to <code>out/hello</code>, and prints a report of what it did.</p>
+        <div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="bash"><code>pnpm export examples/hello.ts --mp4 --out out/hello</code></pre></div>
+      </li>
+      <li>
+        <h3>Rehearse it</h3>
+        <p>The inspector scrubs the film, marks every cue on the timeline, and draws the bounds, anchors and camera frame over it.</p>
+        <div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="bash"><code>pnpm rehearse</code></pre></div>
+      </li>
+      <li>
+        <h3>Put it on a page</h3>
+        <p><code>--publish</code> writes a page with the player, the fonts and downloads. Or embed the player yourself: it is one element and one script.</p>
+        <div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;ui-production src=&quot;production.json&quot; assets=&quot;./&quot; autoplay loop
+  aria-label=&quot;Searching for a report&quot;&gt;&lt;/ui-production&gt;
+&lt;script src=&quot;player.js&quot;&gt;&lt;/script&gt;</code></pre></div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="gallery" class="sh-section" aria-labelledby="gallery-title">
+    <h2 class="sh-title" id="gallery-title">Everything it does, one film each</h2>
+    <p class="sh-lede">20 small films, each made to show one thing. Every one is compiled by JellyBean and played live by its own player: scrub any of them. Their sources are in <a href="https://github.com/abenjamin765/jellybean/tree/main/examples/specimens"><code>examples/specimens</code></a>.</p>
+    <div class="jb-gallery">
+  <article class="jb-spec" id="words">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/words.json" assets="specimens/" loop aria-label="Word reveal: A headline arrives one word at a time. The words stay real text, so every frame is searchable and selectable in SVG."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>Word reveal</h3>
+    <p>A headline arrives one word at a time. The words stay real text, so every frame is searchable and selectable in SVG.</p>
+    <p class="jb-cue"><code>reveal('title', { by: 'word' })</code></p>
+  </article>
+  <article class="jb-spec" id="entrances">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/entrances.json" assets="specimens/" loop aria-label="Entrances: Anything can come in from below, fade in or scale up. Nothing is on screen until its reveal."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>Entrances</h3>
+    <p>Anything can come in from below, fade in or scale up. Nothing is on screen until its reveal.</p>
+    <p class="jb-cue"><code>reveal(card, { from: 'below' | 'fade' | 'scale' })</code></p>
+  </article>
+  <article class="jb-spec" id="stagger">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/stagger.json" assets="specimens/" loop aria-label="Stagger: Cues run in sequence, in parallel or in a stagger. Here five rows start 90 ms apart."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>Stagger</h3>
+    <p>Cues run in sequence, in parallel or in a stagger. Here five rows start 90 ms apart.</p>
+    <p class="jb-cue"><code>stagger(90, rows.map((r) =&gt; reveal(r)))</code></p>
+  </article>
+  <article class="jb-spec" id="hide">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/hide.json" assets="specimens/" loop aria-label="Reveal and hide: What comes in can go out. A toast arrives from below, waits to be read and fades away."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>Reveal and hide</h3>
+    <p>What comes in can go out. A toast arrives from below, waits to be read and fades away.</p>
+    <p class="jb-cue"><code>reveal('toast', { from: 'below' }), wait(1400), hide('toast')</code></p>
+  </article>
+  <article class="jb-spec" id="click">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/click.json" assets="specimens/" loop aria-label="Click and state: The cursor travels to a part by name and clicks it. A state is a named set of overrides that animates in."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>Click and state</h3>
+    <p>The cursor travels to a part by name and clicks it. A state is a named set of overrides that animates in.</p>
+    <p class="jb-cue"><code>cursor.click('switch'), state('switch', 'on')</code></p>
+  </article>
+  <article class="jb-spec" id="typing">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/typing.json" assets="specimens/" loop aria-label="Typing: Type into any text node. The caret follows the text and the placeholder clears on the first key."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>Typing</h3>
+    <p>Type into any text node. The caret follows the text and the placeholder clears on the first key.</p>
+    <p class="jb-cue"><code>type(search.query, 'tomato seedlings')</code></p>
+  </article>
+  <article class="jb-spec" id="grow">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/grow.json" assets="specimens/" loop aria-label="Text that grows: Text is measured with the real font. When typing wraps to a new line, the box and everything below it make room."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>Text that grows</h3>
+    <p>Text is measured with the real font. When typing wraps to a new line, the box and everything below it make room.</p>
+    <p class="jb-cue"><code>type('note.input.body', '…')</code></p>
+  </article>
+  <article class="jb-spec" id="score">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/score.json" assets="specimens/" loop aria-label="Text score: A score marks words to stress, rush, rest before or hold after, like directions on a script. The text stays plain text."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>Text score</h3>
+    <p>A score marks words to stress, rush, rest before or hold after, like directions on a script. The text stays plain text.</p>
+    <p class="jb-cue"><code>score: [{ at: 'today.', cues: ['rest', 'stress'] }]</code></p>
+  </article>
+  <article class="jb-spec" id="relayout">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/relayout.json" assets="specimens/" loop aria-label="Relayout: A state can change size, layout or visibility. Every box it moves animates to its new place."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>Relayout</h3>
+    <p>A state can change size, layout or visibility. Every box it moves animates to its new place.</p>
+    <p class="jb-cue"><code>state('q2', 'open')</code></p>
+  </article>
+  <article class="jb-spec" id="highlight">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/highlight.json" assets="specimens/" loop aria-label="Highlight: A ring draws the eye to one control before anything happens to it. Good for teaching a step."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>Highlight</h3>
+    <p>A ring draws the eye to one control before anything happens to it. Good for teaching a step.</p>
+    <p class="jb-cue"><code>highlight('save'), cursor.click('save')</code></p>
+  </article>
+  <article class="jb-spec" id="drag">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/drag.json" assets="specimens/" loop aria-label="Drag: The cursor picks something up and carries it. On the way it turns into what it becomes where it lands."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>Drag</h3>
+    <p>The cursor picks something up and carries it. On the way it turns into what it becomes where it lands.</p>
+    <p class="jb-cue"><code>cursor.drag('todo.c1', 'done.c1', { carry: true })</code></p>
+  </article>
+  <article class="jb-spec" id="morph">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/morph.json" assets="specimens/" loop aria-label="Morph: One element becomes another across the scene, so the eye never loses it. Position, size, colour and corners all travel."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>Morph</h3>
+    <p>One element becomes another across the scene, so the eye never loses it. Position, size, colour and corners all travel.</p>
+    <p class="jb-cue"><code>morph('tile2', 'detail')</code></p>
+  </article>
+  <article class="jb-spec" id="keyed">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/keyed.json" assets="specimens/" loop aria-label="List changes: Give rows a key and a morph between two lists removes, reorders and inserts rows instead of retyping them."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>List changes</h3>
+    <p>Give rows a key and a morph between two lists removes, reorders and inserts rows instead of retyping them.</p>
+    <p class="jb-cue"><code>morph('before', 'after')  // rows carry key</code></p>
+  </article>
+  <article class="jb-spec" id="camera">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/camera.json" assets="specimens/" loop aria-label="Camera: Frame anything by name. The camera works out where it is and how far to zoom, even after things move."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>Camera</h3>
+    <p>Frame anything by name. The camera works out where it is and how far to zoom, even after things move.</p>
+    <p class="jb-cue"><code>camera.fit('rain', { maxZoom: 2 }), camera.reset()</code></p>
+  </article>
+  <article class="jb-spec" id="screen">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/screen.json" assets="specimens/" loop aria-label="Screen layer: Mark a layer screen: true and it sits on the glass, over the camera. Captions and step lists stay still while the scene moves."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>Screen layer</h3>
+    <p>Mark a layer screen: true and it sits on the glass, over the camera. Captions and step lists stay still while the scene moves.</p>
+    <p class="jb-cue"><code>column({ screen: true, … }, caption)</code></p>
+  </article>
+  <article class="jb-spec" id="images">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/images.json" assets="specimens/" loop aria-label="Images: PNG and JPEG images from your project, cropped to cover, contained or rounded into a circle. Export embeds them."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>Images</h3>
+    <p>PNG and JPEG images from your project, cropped to cover, contained or rounded into a circle. Export embeds them.</p>
+    <p class="jb-cue"><code>image({ src: 'img/person-1.png', width: 64, height: 64, radius: 32 })</code></p>
+  </article>
+  <article class="jb-spec is-wide" id="layouts">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/layouts.0.json" assets="specimens/" loop aria-label="Layout variants, Landscape: One script, several frame sizes. Name the nodes that change for portrait; the cursor and camera re-aim on their own."></ui-production>
+        <figcaption>Landscape</figcaption>
+      </figure>
+      <figure class="jb-film" style="--ar: 0.5625">
+        <ui-production src="specimens/layouts.1.json" assets="specimens/" loop aria-label="Layout variants, Portrait: One script, several frame sizes. Name the nodes that change for portrait; the cursor and camera re-aim on their own."></ui-production>
+        <figcaption>Portrait</figcaption>
+      </figure>
+    </div>
+    <h3>Layout variants</h3>
+    <p>One script, several frame sizes. Name the nodes that change for portrait; the cursor and camera re-aim on their own.</p>
+    <p class="jb-cue"><code>layouts: { portrait: { size: [540, 960], nodes: { … } } }</code></p>
+  </article>
+  <article class="jb-spec is-wide" id="params">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/params.0.json" assets="specimens/" loop aria-label="Parameters, Ferry Lane Bakery: Any text or theme colour can be a {{placeholder}}. Bind new values and the text is remeasured and every cue re-aims."></ui-production>
+        <figcaption>Ferry Lane Bakery</figcaption>
+      </figure>
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/params.1.json" assets="specimens/" loop aria-label="Parameters, Fernhill Garden Supply: Any text or theme colour can be a {{placeholder}}. Bind new values and the text is remeasured and every cue re-aims."></ui-production>
+        <figcaption>Fernhill Garden Supply</figcaption>
+      </figure>
+    </div>
+    <h3>Parameters</h3>
+    <p>Any text or theme colour can be a {{placeholder}}. Bind new values and the text is remeasured and every cue re-aims.</p>
+    <p class="jb-cue"><code>--params '{ &quot;shop&quot;: &quot;Fernhill&quot;, &quot;accent&quot;: &quot;#2f7d4f&quot; }'</code></p>
+  </article>
+  <article class="jb-spec is-wide" id="direction">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/direction.0.json" assets="specimens/" loop aria-label="Direction, Commercial: A direction sets tempo, easing, entrances and holds. Commercial is quick and cinematic; tutorial slows down and lets each step land."></ui-production>
+        <figcaption>Commercial</figcaption>
+      </figure>
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/direction.1.json" assets="specimens/" loop aria-label="Direction, Tutorial: A direction sets tempo, easing, entrances and holds. Commercial is quick and cinematic; tutorial slows down and lets each step land."></ui-production>
+        <figcaption>Tutorial</figcaption>
+      </figure>
+    </div>
+    <h3>Direction</h3>
+    <p>A direction sets tempo, easing, entrances and holds. Commercial is quick and cinematic; tutorial slows down and lets each step land.</p>
+    <p class="jb-cue"><code>direction: 'commercial' | 'tutorial'</code></p>
+  </article>
+  <article class="jb-spec" id="capture">
+    <div class="jb-films">
+      <figure class="jb-film" style="--ar: 1.7777777777777777">
+        <ui-production src="specimens/capture.json" assets="specimens/" loop aria-label="Product capture: Point it at a page and it measures the UI into ordinary, editable props, with hover and pressed states read from the real CSS."></ui-production>
+        
+      </figure>
+    </div>
+    <h3>Product capture</h3>
+    <p>Point it at a page and it measures the UI into ordinary, editable props, with hover and pressed states read from the real CSS.</p>
+    <p class="jb-cue"><code>pnpm capture page.html → pnpm generate spec.json</code></p>
+  </article>
+    </div>
+  </section>
+
+  <section class="sh-section" aria-labelledby="formats-title">
+    <h2 class="sh-title" id="formats-title">One source, every format</h2>
+    <div class="split">
+      <ul class="points">
+        <li><strong>MP4, animated WebP and GIF</strong>, rendered in parallel and byte for byte the same at any worker count.</li>
+        <li><strong>PNG and SVG stills</strong> of any moment, and a contact sheet with one frame per cue.</li>
+        <li><strong>A web page</strong> with the player, the fonts and the downloads, ready to host.</li>
+        <li><strong>Parameters, themes and directions</strong> change the words, the colours and the pacing without touching the script.</li>
+      </ul>
+      <div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="bash"><code>pnpm export film.ts --mp4 --webp --gif \
+  --png 1200,4500 --sheet cues --publish</code></pre></div>
+    </div>
+    <p class="sh-actions"><a class="sh-button" href="docs/">Read the docs</a><a class="sh-button" data-variant="secondary" href="https://github.com/abenjamin765/jellybean">JellyBean on GitHub</a></p>
+  </section>
+</main>
+<script type="module" src="../site/jellybean.js"></script>
+<script src="specimens/player.js"></script>
+</body>
+</html>

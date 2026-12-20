@@ -1,0 +1,35 @@
+/* JellyBean's pages (jellybean/), on the Lucent ground. The films are light pictures in their own frames. */
+.jb-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3.5rem; align-items: center; max-width: 80rem; }
+@media (max-width: 60rem) { .jb-hero { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; } }
+
+/* a film: the player in a light frame, its controls under the picture */
+.jb-film { margin: 0; min-width: 0; flex: var(--ar) 1 0; }
+.jb-film ui-production { display: block; overflow: hidden; border-radius: 16px; background: #fff; color: #1b1d29; }
+.jb-film ui-production::part(controls) { padding: 6px 12px 6px 6px; }   /* the player's own bar: keep its time off the rounded edge */
+.jb-film figcaption { margin-top: .5rem; font-size: 13px; color: var(--on-ground-quiet); }
+.jb-hero .jb-film ui-production { border-radius: 22px; box-shadow: 0 24px 60px rgb(0 0 0 / .35); }
+
+.jb-how { margin-top: 2.5rem; align-items: start; }
+.jb-how .principles { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+.jb-how .principles code, .jb-cue code { font-size: .88em; }
+
+.jb-steps { display: grid; gap: 2.5rem; max-width: 62rem; margin-top: 2.5rem; counter-reset: step; }
+.jb-steps li { counter-increment: step; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); grid-template-rows: auto 1fr; gap: .5rem 3rem; align-items: start; }
+.jb-steps h3 { font-size: 19px; }
+.jb-steps h3::before { content: counter(step) ". "; }
+.jb-steps p { margin-top: .25rem; color: var(--on-ground-quiet); }
+.jb-steps .code { grid-column: 2; grid-row: 1 / span 2; }
+.jb-steps li > :not(.code) { grid-column: 1; }
+@media (max-width: 56rem) { .jb-steps li { grid-template-columns: minmax(0, 1fr); } .jb-steps .code { grid-column: 1; grid-row: auto; } }
+
+/* the gallery: two films across; one with variants takes the whole row */
+.jb-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2rem; margin-top: 2.5rem; }
+.jb-spec.is-wide { grid-column: 1 / -1; }
+.jb-spec.is-wide .jb-films { max-width: 56rem; }
+.jb-films { display: flex; gap: 1.25rem; align-items: start; }
+.jb-spec h3 { margin-top: 1.25rem; font-size: 19px; }
+.jb-spec p { margin-top: .375rem; max-width: 36rem; color: var(--on-ground-quiet); }
+.jb-cue { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.jb-cue code { display: inline-block; margin-top: .25rem; padding: .25em .5em; border-radius: 8px; background: rgb(255 255 255 / .08); color: #fff; overflow-wrap: anywhere; }
+@media (max-width: 52rem) { .jb-gallery { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) { .jb-films { flex-direction: column; } .jb-film { width: 100%; } .jb-spec.is-wide .jb-film[style*="0.5625"] { width: 70%; } }

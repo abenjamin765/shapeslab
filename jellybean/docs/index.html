@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" data-collection="lucent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · JellyBean</title>
+<meta name="description" content="Install JellyBean, make your first film, and export it to every format.">
+<link rel="icon" href="../../assets/shapes.svg">
+<link rel="stylesheet" href="../../dist/lucent.css">
+<link rel="stylesheet" href="../../site/docs.css">
+<link rel="stylesheet" href="../../site/jellybean.css">
+</head>
+<body class="sh-page docs-page">
+<nav class="sh-island" aria-label="JellyBean">
+  <div class="sh-island-bar">
+    <a class="sh-island-brand" href="../"><span class="sh-island-mark" aria-hidden="true"></span>JellyBean</a>
+    <a href="../#gallery">Gallery</a>
+    <a href="../docs/" aria-current="page">Docs</a>
+    <a href="https://github.com/abenjamin765/jellybean">GitHub</a>
+    <button class="sh-island-action sh-button" type="button" aria-expanded="false" aria-controls="get">Install</button>
+    <button class="sh-island-menu" type="button" commandfor="site-menu" command="show-modal" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7h13M3.5 13h13"/></svg></button>
+  </div>
+  <section class="sh-island-panel" id="get" aria-labelledby="get-title" hidden>
+    <div class="sh-island-head">
+      <h2 id="get-title">Start from the repository</h2>
+      <button class="sh-island-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <p class="sh-island-note">Clone it, then run <code>pnpm install</code>. You need Node 20 or later, and ffmpeg for MP4.</p>
+    <div class="sh-island-email">
+      <code class="sh-island-address">git clone https://github.com/abenjamin765/jellybean.git</code>
+      <button class="sh-island-copy sh-button" type="button" data-autofocus><span class="sh-island-copy-label">Copy</span></button>
+    </div>
+    <ul class="sh-island-links">
+      <li><a href="../#install">Install</a></li>
+      <li><a href="../docs/">Docs</a></li>
+      <li><a href="../../">Shapes UI</a></li>
+    </ul>
+  </section>
+  <p class="sh-sr-only" role="status" aria-live="polite" data-copied="Command copied"></p>
+</nav>
+<!-- the mobile menu: the island's links, opened by .sh-island-menu below 40rem -->
+<dialog class="sh-drawer" id="site-menu" closedby="any" aria-labelledby="site-menu-title">
+  <div class="sh-drawer-handle" aria-hidden="true"></div>
+  <div class="sh-drawer-header">
+    <h2 id="site-menu-title">Menu</h2>
+    <button class="sh-drawer-close" type="button" commandfor="site-menu" command="close" aria-label="Close menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+  </div>
+  <div class="sh-drawer-body">
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="../#gallery">Gallery <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../docs/">Docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="https://github.com/abenjamin765/jellybean">GitHub <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../#install">Install <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+        <li><a href="../../">Shapes UI <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</dialog>
+<div class="docs">
+  <aside class="docs-nav" aria-label="Docs"><p class="docs-nav-head">JellyBean</p><ul><li><a href="./" aria-current="page">Getting started</a></li><li><a href="api.html">API reference</a></li><li><a href="production-format.html">Production format</a></li><li><a href="../#gallery">Gallery</a></li></ul></aside>
+  <main class="docs-main">
+    <header class="docs-head">
+      <p class="sh-kicker">JellyBean</p>
+      <h1 class="sh-display">Getting started</h1>
+      <p class="sh-lede">Install JellyBean, make your first film, and export it to every format.</p>
+      <p class="docs-md"><a href="getting-started.md">Markdown</a></p>
+    </header>
+    <article class="prose">
+<p>JellyBean turns a short TypeScript (or JSON) description of an interface and what happens to it into a deterministic timeline. One compiled file plays in the browser and exports to MP4, animated WebP, GIF, PNG and SVG with identical frames.</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre><code>source (.ts or .json)  ──compile──▶  production.json  ──▶  &lt;ui-production&gt; player
+  props, stages, cues                 (explicit tracks)      MP4 · WebP · GIF · PNG · SVG · web page</code></pre></div>
+<h2 id="install">Install</h2>
+<p>Requirements: Node 20+, pnpm, and <code>ffmpeg</code> on your PATH (only for MP4).</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="bash"><code>pnpm install</code></pre></div>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="bash"><code>pnpm test</code></pre></div>
+<h2 id="your-first-production">Your first production</h2>
+<p><code>examples/hello.ts</code> is complete and runs as-is:</p>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="ts"><code>import { camera, column, cursor, production, reveal, sequence, state, type, wait } from '../src/author'
+import { Headline, INTER, SearchBar, theme } from '../src/props'
+
+const title = Headline({ id: 'title', text: 'Find anything.' })
+const search = SearchBar({ id: 'search', placeholder: 'Search your files' })
+
+export default production({
+  size: [1280, 720],
+  fonts: INTER,
+  background: theme.canvas,
+  stage: column({ align: 'center', justify: 'center', gap: 32 }, title, search),
+  script: sequence(
+    reveal(title, { by: 'word' }),
+    reveal(search, { from: 'below' }),
+    cursor.click(search.field),
+    state(search, 'focused'),
+    type(search.query, 'quarterly report'),
+    camera.fit(search, { maxZoom: 1.6 }),
+    wait(600),
+    camera.reset(),
+  ),
+})</code></pre></div>
+<p>There are three parts:</p>
+<ul><li><strong>Stage.</strong> A tree of nodes laid out by stacks: <code>column</code>, <code>row</code>, a gap, padding, <code>align</code> on the cross axis, and <code>justify</code> on the main axis. Props such as <code>Headline</code> and <code>SearchBar</code> are functions that return nodes with named parts (<code>search.field</code>, <code>search.query</code>) and named states (<code>focused</code>).</li><li><strong>Script.</strong> Semantic cues such as <code>reveal</code>, <code>click</code>, <code>type</code>, <code>state</code>, <code>morph</code> and <code>camera.fit</code>, composed with <code>sequence</code>, <code>parallel</code> and <code>stagger</code>. You never write keyframes or positions. Cues aim at targets by id, and the compiler resolves where everything is, including after layout changes.</li><li><strong>production().</strong> Size, fps, fonts, background, theme and pacing.</li></ul>
+<h2 id="compile-and-export">Compile and export</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="bash"><code>pnpm export examples/hello.ts --mp4 --out out/hello</code></pre></div>
+<p>This writes <code>out/hello/production.json</code> (the compiled timeline), <code>poster.png</code> and <code>video.mp4</code>. It prints a JSON report to stdout with diagnostics, duration and timings. It exits 1 on compile errors and 2 on bad arguments.</p>
+<p>Other outputs, from the same source:</p>
+<div class="table"><table><thead><tr><th>Want</th><th>Flags</th></tr></thead><tbody><tr><td>Animated WebP / GIF</td><td><code>--webp</code>, <code>--gif</code> (add <code>--width 640 --fps 25</code> for smaller files)</td></tr><tr><td>Stills</td><td><code>--png 1200,4500</code> (ms), standalone SVG: <code>--svg 4500</code></td></tr><tr><td>Contact sheet</td><td><code>--sheet cues</code> (one frame per cue end) or <code>--sheet 12</code> (evenly spaced)</td></tr><tr><td>A web page</td><td><code>--publish --title &quot;Find anything&quot;</code> (embed page + player + fonts + downloads)</td></tr><tr><td>Inspect a moment</td><td><code>--inspect 4500</code> (every named node's box, camera and cursor at that time)</td></tr></tbody></table></div>
+<h2 id="watch-and-rehearse">Watch and rehearse</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="bash"><code>pnpm rehearse</code></pre></div>
+<p>This opens the <strong>rehearsal inspector</strong> on <code>out/follow/production.json</code>. For any other production, use <code>/inspector.html?src=/out/&lt;name&gt;/production.json</code>, or pick a file. It's read-only:</p>
+<ul><li>a scrubber</li><li>every cue as a marker on the timeline (click one to jump to it)</li><li>overlays you can switch on and off: prop bounds, named anchors, and the camera frame (shown in a camera-free &quot;world view&quot;)</li><li>the cues active at the current time</li><li>a node inspector</li><li>the diagnostics</li></ul>
+<p>If a dev server for this project is already running, <code>pnpm rehearse</code> and <code>pnpm dev</code> reuse it.</p>
+<h2 id="embed">Embed</h2>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="html"><code>&lt;ui-production src=&quot;production.json&quot; assets=&quot;./&quot; autoplay loop aria-label=&quot;Searching for a report&quot;&gt;&lt;/ui-production&gt;
+&lt;script src=&quot;player.js&quot;&gt;&lt;/script&gt;</code></pre></div>
+<p><code>--publish</code> writes exactly this page next to the bundled player and fonts. The player renders every frame through the same <code>evaluate → renderSVG</code> path as export. If the viewer prefers reduced motion, it shows the poster and waits for play.</p>
+<h2 id="change-it-without-touching-the-choreography">Change it without touching the choreography</h2>
+<ul><li><strong>Parameters.</strong> Any string can be a <code>{{placeholder}}</code> declared in <code>params</code>. Bind values at export time:</li></ul>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="bash"><code>pnpm export examples/follow.ts --params examples/brands/fernhill.json</code></pre></div>
+<p>  Text is re-measured and every cue re-aims.</p>
+<ul><li><strong>Theme.</strong> Every prop paints with <code>theme.*</code> tokens. Pass <code>theme: { accent: '#ff8a4c', … }</code> to <code>production()</code>, or the same keys as params.</li><li><strong>Direction.</strong> <code>direction: 'commercial' | 'tutorial'</code>, or your own <code>{ tempo, ease, reveal, hold, zoom }</code>, changes pacing and motion treatment but never which cues happen:</li></ul>
+<div class="code"><button class="code-copy" type="button">Copy</button><pre data-lang="bash"><code>pnpm export examples/follow.ts --direction tutorial</code></pre></div>
+<h2 id="next">Next</h2>
+<ul><li><a href="api.html">API reference</a>: every cue, helper, prop, CLI flag and player member.</li><li><a href="production-format.html">Production format</a>: the JSON you can write or generate directly.</li><li><a href="https://github.com/abenjamin765/jellybean/blob/main/docs/assessment.md">What it simplifies / what remains hard</a>: the evidence.</li><li>Reference productions: - <code>examples/ref-commercial.ts</code> (cinematic) - <code>examples/ref-walkthrough.ts</code> (instructional) - <code>examples/ref-casestudy.ts</code> (design-system case study)</li></ul>
+    </article>
+  </main>
+  <aside class="docs-toc" aria-label="On this page"><p class="docs-nav-head">On this page</p><ul><li><a href="#install">Install</a></li><li><a href="#your-first-production">Your first production</a></li><li><a href="#compile-and-export">Compile and export</a></li><li><a href="#watch-and-rehearse">Watch and rehearse</a></li><li><a href="#embed">Embed</a></li><li><a href="#change-it-without-touching-the-choreography">Change it without touching the choreography</a></li><li><a href="#next">Next</a></li></ul></aside>
+</div>
+<script type="module" src="../../site/docs.js"></script>
+</body>
+</html>

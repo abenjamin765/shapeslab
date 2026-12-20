@@ -1,0 +1,369 @@
+[
+  {
+    "name": "words",
+    "title": "Word reveal",
+    "line": "A headline arrives one word at a time. The words stay real text, so every frame is searchable and selectable in SVG.",
+    "cue": "reveal('title', { by: 'word' })",
+    "films": [
+      {
+        "file": "words.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 2000
+      }
+    ]
+  },
+  {
+    "name": "entrances",
+    "title": "Entrances",
+    "line": "Anything can come in from below, fade in or scale up. Nothing is on screen until its reveal.",
+    "cue": "reveal(card, { from: 'below' | 'fade' | 'scale' })",
+    "films": [
+      {
+        "file": "entrances.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 2720
+      }
+    ]
+  },
+  {
+    "name": "stagger",
+    "title": "Stagger",
+    "line": "Cues run in sequence, in parallel or in a stagger. Here five rows start 90 ms apart.",
+    "cue": "stagger(90, rows.map((r) => reveal(r)))",
+    "films": [
+      {
+        "file": "stagger.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 2080
+      }
+    ]
+  },
+  {
+    "name": "hide",
+    "title": "Reveal and hide",
+    "line": "What comes in can go out. A toast arrives from below, waits to be read and fades away.",
+    "cue": "reveal('toast', { from: 'below' }), wait(1400), hide('toast')",
+    "films": [
+      {
+        "file": "hide.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 4020
+      }
+    ]
+  },
+  {
+    "name": "click",
+    "title": "Click and state",
+    "line": "The cursor travels to a part by name and clicks it. A state is a named set of overrides that animates in.",
+    "cue": "cursor.click('switch'), state('switch', 'on')",
+    "films": [
+      {
+        "file": "click.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 2826
+      }
+    ]
+  },
+  {
+    "name": "typing",
+    "title": "Typing",
+    "line": "Type into any text node. The caret follows the text and the placeholder clears on the first key.",
+    "cue": "type(search.query, 'tomato seedlings')",
+    "films": [
+      {
+        "file": "typing.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 3290
+      }
+    ]
+  },
+  {
+    "name": "grow",
+    "title": "Text that grows",
+    "line": "Text is measured with the real font. When typing wraps to a new line, the box and everything below it make room.",
+    "cue": "type('note.input.body', '…')",
+    "films": [
+      {
+        "file": "grow.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 4846
+      }
+    ]
+  },
+  {
+    "name": "score",
+    "title": "Text score",
+    "line": "A score marks words to stress, rush, rest before or hold after, like directions on a script. The text stays plain text.",
+    "cue": "score: [{ at: 'today.', cues: ['rest', 'stress'] }]",
+    "films": [
+      {
+        "file": "score.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 2850
+      }
+    ]
+  },
+  {
+    "name": "relayout",
+    "title": "Relayout",
+    "line": "A state can change size, layout or visibility. Every box it moves animates to its new place.",
+    "cue": "state('q2', 'open')",
+    "films": [
+      {
+        "file": "relayout.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 3248
+      }
+    ]
+  },
+  {
+    "name": "highlight",
+    "title": "Highlight",
+    "line": "A ring draws the eye to one control before anything happens to it. Good for teaching a step.",
+    "cue": "highlight('save'), cursor.click('save')",
+    "films": [
+      {
+        "file": "highlight.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 3464
+      }
+    ]
+  },
+  {
+    "name": "drag",
+    "title": "Drag",
+    "line": "The cursor picks something up and carries it. On the way it turns into what it becomes where it lands.",
+    "cue": "cursor.drag('todo.c1', 'done.c1', { carry: true })",
+    "films": [
+      {
+        "file": "drag.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 3950
+      }
+    ]
+  },
+  {
+    "name": "morph",
+    "title": "Morph",
+    "line": "One element becomes another across the scene, so the eye never loses it. Position, size, colour and corners all travel.",
+    "cue": "morph('tile2', 'detail')",
+    "films": [
+      {
+        "file": "morph.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 3653
+      }
+    ]
+  },
+  {
+    "name": "keyed",
+    "title": "List changes",
+    "line": "Give rows a key and a morph between two lists removes, reorders and inserts rows instead of retyping them.",
+    "cue": "morph('before', 'after')  // rows carry key",
+    "films": [
+      {
+        "file": "keyed.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 3100
+      }
+    ]
+  },
+  {
+    "name": "camera",
+    "title": "Camera",
+    "line": "Frame anything by name. The camera works out where it is and how far to zoom, even after things move.",
+    "cue": "camera.fit('rain', { maxZoom: 2 }), camera.reset()",
+    "films": [
+      {
+        "file": "camera.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 4500
+      }
+    ]
+  },
+  {
+    "name": "screen",
+    "title": "Screen layer",
+    "line": "Mark a layer screen: true and it sits on the glass, over the camera. Captions and step lists stay still while the scene moves.",
+    "cue": "column({ screen: true, … }, caption)",
+    "films": [
+      {
+        "file": "screen.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 6120
+      }
+    ]
+  },
+  {
+    "name": "images",
+    "title": "Images",
+    "line": "PNG and JPEG images from your project, cropped to cover, contained or rounded into a circle. Export embeds them.",
+    "cue": "image({ src: 'img/person-1.png', width: 64, height: 64, radius: 32 })",
+    "films": [
+      {
+        "file": "images.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 2140
+      }
+    ]
+  },
+  {
+    "name": "layouts",
+    "title": "Layout variants",
+    "line": "One script, several frame sizes. Name the nodes that change for portrait; the cursor and camera re-aim on their own.",
+    "cue": "layouts: { portrait: { size: [540, 960], nodes: { … } } }",
+    "films": [
+      {
+        "file": "layouts.0.json",
+        "label": "Landscape",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 5092
+      },
+      {
+        "file": "layouts.1.json",
+        "label": "Portrait",
+        "size": [
+          540,
+          960
+        ],
+        "duration": 5116
+      }
+    ]
+  },
+  {
+    "name": "params",
+    "title": "Parameters",
+    "line": "Any text or theme colour can be a {{placeholder}}. Bind new values and the text is remeasured and every cue re-aims.",
+    "cue": "--params '{ \"shop\": \"Fernhill\", \"accent\": \"#2f7d4f\" }'",
+    "films": [
+      {
+        "file": "params.0.json",
+        "label": "Ferry Lane Bakery",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 3728
+      },
+      {
+        "file": "params.1.json",
+        "label": "Fernhill Garden Supply",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 3728
+      }
+    ]
+  },
+  {
+    "name": "direction",
+    "title": "Direction",
+    "line": "A direction sets tempo, easing, entrances and holds. Commercial is quick and cinematic; tutorial slows down and lets each step land.",
+    "cue": "direction: 'commercial' | 'tutorial'",
+    "films": [
+      {
+        "file": "direction.0.json",
+        "label": "Commercial",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 5202
+      },
+      {
+        "file": "direction.1.json",
+        "label": "Tutorial",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 9418
+      }
+    ]
+  },
+  {
+    "name": "capture",
+    "title": "Product capture",
+    "line": "Point it at a page and it measures the UI into ordinary, editable props, with hover and pressed states read from the real CSS.",
+    "cue": "pnpm capture page.html → pnpm generate spec.json",
+    "films": [
+      {
+        "file": "capture.json",
+        "label": "",
+        "size": [
+          960,
+          540
+        ],
+        "duration": 3954
+      }
+    ]
+  }
+]
