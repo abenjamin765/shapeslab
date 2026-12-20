@@ -5,7 +5,16 @@
 /* a film: the player in a light frame, its controls under the picture */
 .jb-film { margin: 0; min-width: 0; flex: var(--ar) 1 0; }
 .jb-film ui-production { display: block; overflow: hidden; border-radius: 16px; background: #fff; color: #1b1d29; }
-.jb-film ui-production::part(controls) { padding: 6px 12px 6px 6px; }   /* the player's own bar: keep its time off the rounded edge */
+.jb-film { position: relative; }
+.jb-film ui-production { cursor: pointer; }
+.jb-film ui-production::part(controls) { display: none; }   /* a click on the picture plays and pauses it */
+/* paused: a play mark in the middle of the picture */
+.jb-film::after { content: ""; position: absolute; left: 50%; top: 50%; width: 3.5rem; height: 3.5rem; margin: -1.75rem 0 0 -1.75rem; border-radius: 50%; pointer-events: none;
+  background: rgb(15 18 34 / .72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 2v10l8-5z' fill='white'/%3E%3C/svg%3E") 56% 50% / 40% no-repeat;
+  opacity: 0; scale: .8; transition: opacity .2s, scale .2s; }
+.jb-film:has(figcaption)::after { top: calc(50% - .875rem); }
+.jb-film.is-paused::after { opacity: 1; scale: 1; }
+@media (prefers-reduced-motion: reduce) { .jb-film::after { transition: none; } }
 .jb-film figcaption { margin-top: .5rem; font-size: 13px; color: var(--on-ground-quiet); }
 .jb-hero .jb-film ui-production { border-radius: 22px; box-shadow: 0 24px 60px rgb(0 0 0 / .35); }
 

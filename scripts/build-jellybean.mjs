@@ -179,7 +179,7 @@ ${island("./", "../")}
 
   <section id="gallery" class="sh-section" aria-labelledby="gallery-title">
     <h2 class="sh-title" id="gallery-title">Everything it does, one film each</h2>
-    <p class="sh-lede">${specimens.length} small films, each made to show one thing. Every one is compiled by JellyBean and played live by its own player: scrub any of them. Their sources are in <a href="${REPO}/tree/main/examples/specimens"><code>examples/specimens</code></a>.</p>
+    <p class="sh-lede">${specimens.length} small films, each made to show one thing. Every one is compiled by JellyBean and played live by its own player. Click one to pause or play it. Their sources are in <a href="${REPO}/tree/main/examples/specimens"><code>examples/specimens</code></a>.</p>
     <div class="jb-gallery">
 ${specimens.map(tile).join("\n")}
     </div>
